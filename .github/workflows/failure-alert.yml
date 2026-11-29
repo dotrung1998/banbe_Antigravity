@@ -14,7 +14,11 @@ permissions:
 
 jobs:
   discord:
-    if: github.event.workflow_run.conclusion == 'failure'
+    # failure only covers a red run; timed_out and startup_failure are just as red and
+    # used to pass silently.
+    if: >-
+      contains(fromJSON('["failure","timed_out","startup_failure"]'),
+      github.event.workflow_run.conclusion)
     runs-on: ubuntu-latest
     steps:
       - name: Post to Discord
@@ -27,16 +31,19 @@ jobs:
           SHA: ${{ github.event.workflow_run.head_sha }}
           TITLE: ${{ github.event.workflow_run.display_title }}
           URL: ${{ github.event.workflow_run.html_url }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
         run: |
           set -euo pipefail
           hook="${WEBHOOK:-$FALLBACK}"
           if [ -z "$hook" ]; then
-            echo "No Discord webhook secret set; nothing to send."
-            exit 0
+            # A missing or rotated webhook must turn this workflow red instead of
+            # succeeding quietly: silence is the failure mode this alert exists for.
+            echo "::error::DISCORD_WEBHOOK_ALERTS and DISCORD_WEBHOOK are both empty; the alert was not sent."
+            exit 1
           fi
           jq -n \
             --arg content "🔴 **$REPO** · $WORKFLOW failed on \`$BRANCH\`
-          $TITLE (\`${SHA:0:7}\`)
+          $TITLE (\`${SHA:0:7}\`) — $CONCLUSION
           $URL" \
             '{content: $content, allowed_mentions: {parse: []}}' > payload.json
           curl -fsS -H 'Content-Type: application/json' --data @payload.json "$hook"
