@@ -1,0 +1,28 @@
+/* Occasion calendar Dec 2026 → Dec 2027 (source: ../research/occasions.md; dates verified there unless marked C = computed).
+   id = the value used in data-occ on each design card; theme = the .th-* class in shell.css. */
+window.BB_OCCASIONS = [
+  { id: 'any', label: 'Mọi ngày', date: 'quanh năm', pri: 'A', theme: 'th-daily', motifs: 'ảnh sự kiện thật, giấy, clay', line: 'Tối nay có 3 bàn còn chỗ ở Quận 10', note: 'Mặc định của banbe: không chủ đề, dữ liệu thật.' },
+  { id: 'noel', label: 'Noel', date: '24–25/12/2026 · 24–25/12/2027', pri: 'A', theme: 'th-noel', motifs: 'cây thông, ngôi sao, len đỏ', line: 'Noel này ăn tối cùng nhau nhé?', note: 'Chân thành, không sến.' },
+  { id: 'newyear', label: 'Countdown 31/12', date: '31/12/2026 · 31/12/2027', pri: 'A', theme: 'th-newyear', motifs: 'pháo hoa, confetti, đồng hồ đếm ngược', line: 'Còn vài giờ nữa là 2027!', note: 'Nói "năm mới dương lịch"; Tết mới là năm mới thật.' },
+  { id: 'tet-runup', label: 'Trước Tết', date: '1/1 → 5/2/2027', pri: 'A', theme: 'th-tet', motifs: 'hoa mai/đào, phong bao, tất niên', line: 'Còn 10 ngày nữa là Tết, tất niên cùng ai chưa?', note: 'Người dùng rời thành phố từ ~28 Tết: dừng đẩy sự kiện thành phố từ 3/2.' },
+  { id: 'taoquan', label: 'Ông Táo', date: 'T7 30/1/2027 (C)', pri: 'B', theme: 'th-tao', motifs: 'cá chép, bếp lửa', line: 'Tiễn ông Táo, bữa cơm ấm cuối năm', note: 'Gia đình/tín ngưỡng: không hype tiệc.' },
+  { id: 'giaothua', label: 'Giao thừa', date: 'T6 5/2/2027', pri: 'A', theme: 'th-newyear', motifs: 'pháo hoa, đồng hồ 00:00, mâm cỗ', line: 'Giao thừa Đinh Mùi, đón năm mới cùng nhau', note: 'Buổi tối gia đình: chỉ lời chúc, không bán vé.' },
+  { id: 'tet', label: 'Tết Đinh Mùi', date: 'Mùng 1–3: 6–8/2/2027', pri: 'A', theme: 'th-tet', motifs: 'lì xì, dê Đinh Mùi, hoa đào', line: 'An khang thịnh vượng! Chúc bạn năm mới vạn sự như ý', note: 'Mùng 1 không đẩy tiệc; chỉ chúc. Nghỉ lễ 4–10/2.' },
+  { id: 'khaixuan', label: 'Khai xuân', date: '9–14/2/2027', pri: 'B', theme: 'th-tet', motifs: 'khai xuân, hoa đào, bàn tiệc đầu năm', line: 'Khai xuân rồi, hẹn bạn một bữa tối', note: 'Valentine 14/2 rơi vào mùng 9.' },
+  { id: 'valentine', label: 'Valentine', date: 'CN 14/2/2027', pri: 'B', theme: 'th-valentine', motifs: 'tim, hoa hồng, bàn hai người', line: 'Valentine mùng 9 Tết, tối nay hẹn ai?', note: 'Trùng Tết: pha đỏ Tết + hồng.' },
+  { id: 'ramgieng', label: 'Rằm tháng Giêng', date: 'T7 20/2/2027', pri: 'B', theme: 'th-trungthu', motifs: 'đèn lồng, trăng rằm, trà', line: 'Rằm tháng Giêng, trà và trăng đêm nay', note: 'Tôn trọng, nhẹ.' },
+  { id: 'women', label: '8/3 · 20/10', date: 'T2 8/3 · T4 20/10/2027', pri: 'A', theme: 'th-women', motifs: 'hoa hồng, mimosa, tulip', line: '20/10: bữa tối tri ân phụ nữ Việt Nam', note: 'Tránh giọng kẻ cả, "phái yếu".' },
+  { id: 'hungvuong', label: 'Giỗ Tổ', date: 'T6 16/4/2027', pri: 'B', theme: 'th-reunify', motifs: 'trống đồng, bánh chưng', line: 'Uống nước nhớ nguồn, cuối tuần dài 3 ngày', note: 'Không dùng chữ "quẩy/tiệc".' },
+  { id: 'reunify', label: '30/4 · 2/9', date: '30/4–1/5 · 2–5/9/2027', pri: 'A', theme: 'th-reunify', motifs: 'cờ, pháo hoa, đường phố', line: 'Đại lễ 30/4, tối nay có gì ở thành phố?', note: 'Trang trọng, không nhí nhố; không dùng cờ làm trang trí bán hàng.' },
+  { id: 'kids', label: '1/6 Thiếu nhi', date: 'T3 1/6/2027', pri: 'C', theme: 'th-kids', motifs: 'bóng bay, kẹo', line: 'Tìm lại đứa trẻ trong bạn', note: 'Sự kiện có tuổi tối thiểu thì không gắn chủ đề này.' },
+  { id: 'grad', label: 'Mùa tốt nghiệp', date: '5 → 7/2027', pri: 'B', theme: 'th-teacher', motifs: 'mũ cử nhân, hoa', line: 'Tốt nghiệp rồi, ăn mừng một bữa?', note: 'Tránh tuần thi.' },
+  { id: 'pride', label: 'Pride', date: 'tháng 6/2027', pri: 'B', theme: 'th-pride', motifs: 'cầu vồng tinh tế', line: 'Một tối để là chính mình', note: 'Chỉ khi có sự kiện thật của cộng đồng; tránh rainbow-washing.' },
+  { id: 'quiet', label: '27/7 · ngày tưởng niệm', date: 'T3 27/7/2027', pri: 'B', theme: 'th-vulan', motifs: 'nến, hoa cúc', line: '(không đẩy) chỉ đổi widget sang bản tĩnh', note: 'Không quảng cáo, không tiệc.' },
+  { id: 'cohon', label: 'Tháng cô hồn', date: '~2 → 30/8/2027 (C)', pri: 'B', theme: 'th-night', motifs: 'ấm, trong nhà, đèn vàng', line: 'Tối nay ở trong nhà, nấu cùng nhau', note: 'Chỉ đổi giọng: không đùa ma, không "khai trương".' },
+  { id: 'vulan', label: 'Vu Lan', date: 'T2 16/8/2027', pri: 'A', theme: 'th-vulan', motifs: 'bông hồng cài áo, sen', line: 'Vu Lan: bữa cơm với ba mẹ tối nay?', note: 'Có người đã mất cha mẹ: nhẹ, không sale.' },
+  { id: 'trungthu', label: 'Trung Thu', date: 'T4 15/9/2027', pri: 'A', theme: 'th-trungthu', motifs: 'đèn ông sao, trăng, thỏ, bánh nướng', line: 'Rằm tháng Tám: rước đèn, phá cỗ tối nay', note: 'Ấm, hợp cả gia đình.' },
+  { id: 'football', label: 'Bóng đá · SEA Games', date: '18–29/9/2027 (Malaysia)', pri: 'B', theme: 'th-football', motifs: 'bóng, cờ, màn chiếu', line: 'Đêm nay Việt Nam đá, xem cùng banbe', note: 'Ủng hộ, không mỉa đội bạn.' },
+  { id: 'halloween', label: 'Halloween', date: 'CN 31/10/2027', pri: 'B', theme: 'th-halloween', motifs: 'bí ngô, dơi, hoá trang', line: 'Hoá trang đêm Halloween', note: 'Không máu me; tránh nếu đang tháng cô hồn.' },
+  { id: 'teacher', label: '20/11 Nhà giáo', date: 'T7 20/11/2027', pri: 'B', theme: 'th-teacher', motifs: 'hoa, sách, phấn', line: 'Tri ân thầy cô ngày 20/11', note: 'Ấm.' },
+  { id: 'sale', label: '11.11 · Black Friday · 12.12', date: '11/11 · 26/11 · 12/12/2027', pri: 'C', theme: 'th-sale', motifs: 'số lớn, tag giá', line: 'Chỉ khi có ưu đãi thật', note: 'Bỏ qua nếu không có giảm giá thật.' },
+];

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>banbe · Widget & thông báo iOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/shell.css">
+<script src="shared/occasions.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <h1>banbe · Widget &amp; thông báo iOS</h1>
+    <nav>
+      <a href="#sec-calendar">Lịch dịp lễ</a>
+      <a href="#sec-lock">Màn khoá · AOD</a>
+      <a href="#sec-home">Widget màn chính</a>
+      <a href="#sec-notif">Thông báo</a>
+      <a href="#sec-live">Live Activity · StandBy</a>
+    </nav>
+    <button class="picks-btn" type="button">Lựa chọn (0)</button>
+  </div>
+  <div class="occ-row" aria-label="Lọc theo dịp"></div>
+</header>
+<main>
+<!--SECTION:00-intro-->
+<!--SECTION:01-lock-->
+<!--SECTION:02-home-->
+<!--SECTION:03-notif-->
+<!--SECTION:04-live-->
+</main>
+<dialog class="picks">
+  <h3 style="margin:0 0 8px;font-family:var(--serif)">Các design đã chọn</h3>
+  <p style="margin:0 0 10px;font-size:13px">Lưu trong trình duyệt này. Bấm Copy rồi dán vào chat / Discord để chốt.</p>
+  <pre></pre>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button class="chip" data-copy>Copy JSON</button>
+    <button class="chip" data-clear>Xoá hết</button>
+    <form method="dialog" style="margin-left:auto"><button class="chip">Đóng</button></form>
+  </div>
+</dialog>
+<script src="shared/shell.js"></script>
+</body>
+</html>

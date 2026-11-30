@@ -1,0 +1,441 @@
+<section class="wsec" id="sec-notif">
+<style>
+#sec-notif .nx-wall{position:relative;overflow:hidden;background:#3b2c24;min-height:250px}
+#sec-notif .nx-wall::before{content:"";position:absolute;inset:-24px;background:var(--wp,linear-gradient(160deg,#C98B63,#6B4E7C)) center/cover;filter:blur(12px) saturate(1.15) brightness(.88)}
+#sec-notif .nx-wall.nx-dim::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.38)}
+#sec-notif .nx-in{position:relative;z-index:1;isolation:isolate;width:100%;max-width:370px;display:grid;gap:8px;justify-items:center}
+#sec-notif .nx-in>*{width:100%}
+#sec-notif .nx-cap{font:600 11px/1 var(--ios);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.82);margin:4px 0 -2px 6px;width:auto;justify-self:start}
+#sec-notif .notif.nx-th .body,#sec-notif .notif.nx-th .sub{grid-column:2}
+#sec-notif .notif .thumb{overflow:hidden}
+#sec-notif .notif .thumb svg{width:100%;height:100%;display:block}
+#sec-notif .nx-ts .time-sens{grid-column:2;grid-row:1;display:flex;gap:4px;align-items:center;margin-bottom:2px}
+#sec-notif .nx-ts .ttl{grid-row:2;grid-column:2/4}
+#sec-notif .nx-ts .body{grid-row:3}
+#sec-notif .nx-ts .time-sens svg{width:12px;height:12px}
+#sec-notif .notif .ico.avatar{background-position:center}
+#sec-notif .notif.dark .ico.avatar::after{box-shadow:0 0 0 2px rgba(40,40,40,.9)}
+#sec-notif .nx-more{font:500 13px/1 var(--ios);color:rgba(255,255,255,.85);text-align:center;margin-top:10px}
+/* expanded (long-press) */
+#sec-notif .nx-exp{border-radius:26px;overflow:hidden;background:rgba(246,246,246,.84);backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.6),0 10px 30px rgba(0,0,0,.25);color:#000;font-family:var(--ios)}
+#sec-notif .nx-exp .md{height:176px;position:relative;background-size:cover;background-position:center}
+#sec-notif .nx-exp .md>svg{position:absolute;inset:0;width:100%;height:100%}
+#sec-notif .nx-exp .tx{padding:11px 14px 14px;display:grid;grid-template-columns:22px 1fr auto;gap:3px 8px;align-items:center}
+#sec-notif .nx-exp .tx i{width:22px;height:22px;border-radius:6px;background:url(../../../public/banbe-mark.png) center/cover,var(--paper)}
+#sec-notif .nx-exp .tx b{font:600 15px/1.25 var(--ios)}
+#sec-notif .nx-exp .tx small{font:400 13px/1 var(--ios);opacity:.55}
+#sec-notif .nx-exp .tx p{grid-column:1/4;margin:0;font:400 15px/1.3 var(--ios)}
+#sec-notif .nx-tk{display:grid;grid-template-columns:repeat(3,1fr);margin:0 14px 14px;border-radius:14px;background:rgba(255,255,255,.7);overflow:hidden}
+#sec-notif .nx-tk div{padding:8px 10px;font:500 11px/1.2 var(--ios);color:rgba(0,0,0,.55)}
+#sec-notif .nx-tk div+div{border-left:1px dashed rgba(0,0,0,.18)}
+#sec-notif .nx-tk b{display:block;font:600 14px/1.25 var(--ios);color:#000;margin-top:2px}
+#sec-notif .nx-acts{border-radius:22px;max-width:262px;justify-self:start;background:rgba(246,246,246,.86);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.6),0 10px 30px rgba(0,0,0,.25);overflow:hidden;font-family:var(--ios)}
+#sec-notif .nx-acts div{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font:400 16px/1.2 var(--ios);color:#000}
+#sec-notif .nx-acts div+div{border-top:.5px solid rgba(0,0,0,.14)}
+#sec-notif .nx-acts svg{width:19px;height:19px}
+/* scheduled summary */
+#sec-notif .nx-sum{border-radius:26px;background:rgba(246,246,246,.8);backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8);color:#000;font-family:var(--ios);padding:14px;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.6),0 6px 20px rgba(0,0,0,.14)}
+#sec-notif .nx-sum h4{margin:0;font:700 22px/1.15 var(--ios)}
+#sec-notif .nx-sum .k{font:500 13px/1 var(--ios);opacity:.55;display:flex;justify-content:space-between;margin-bottom:10px}
+#sec-notif .nx-sum .hero{height:112px;border-radius:14px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+#sec-notif .nx-sum .hero span{position:absolute;left:10px;right:10px;bottom:8px;color:#fff;font:600 15px/1.25 var(--ios);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+#sec-notif .nx-sum .row{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 0 0;font:400 14px/1.3 var(--ios)}
+#sec-notif .nx-sum .row i{width:26px;height:26px;border-radius:7px;background:url(../../../public/banbe-mark.png) center/cover,var(--paper)}
+#sec-notif .nx-sum .row b{font-weight:600}
+/* iOS 17/18 fallback */
+#sec-notif .notif.nx-old{border-radius:20px;background:rgba(250,250,250,.86);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 2px 10px rgba(0,0,0,.1)}
+#sec-notif .notif.nx-old .ico{border-radius:8px}
+/* lock phones */
+#sec-notif .nx-lk .wall{background:linear-gradient(172deg,#E2C29E 0%,#B9774F 38%,#6B4E7C 78%,#2B2238 100%)}
+#sec-notif .nx-lk .wall::after{background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.22))}
+#sec-notif .nx-lk .lk-clock{font-weight:600}
+#sec-notif .nx-lk .notif-stack::before,#sec-notif .nx-lk .notif-stack::after{z-index:-1}
+#sec-notif .nx-lk .lk-bottom{isolation:isolate}
+#sec-notif .nx-lk .lk-buttons svg{width:22px;height:22px}
+#sec-notif .nx-step{font:700 11px/1 var(--sans);color:#fff;background:var(--clay);border-radius:99px;padding:4px 8px;margin-right:6px;vertical-align:1px}
+/* copy bank */
+#sec-notif .nx-bank{width:100%;overflow-x:auto;align-self:stretch}
+#sec-notif .nx-tbl{width:100%;border-collapse:collapse;font:13px/1.4 var(--sans);min-width:860px;background:var(--paper);border-radius:14px;overflow:hidden}
+#sec-notif .nx-tbl th{font:600 11px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--clay);text-align:left;padding:10px;border-bottom:1.5px solid var(--ink);background:var(--mat)}
+#sec-notif .nx-tbl td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+#sec-notif .nx-tbl td:first-child{font:600 13px/1.3 var(--serif);white-space:nowrap}
+#sec-notif .nx-tbl td:nth-child(2){font-weight:600}
+#sec-notif .nx-tbl td:nth-child(4){white-space:nowrap;font-variant-numeric:tabular-nums}
+#sec-notif .nx-tbl tr.nx-q td{background:#F2EEE6;color:rgba(27,25,22,.7)}
+#sec-notif .nx-lv{display:inline-block;font:600 11px/1 var(--sans);padding:4px 7px;border-radius:99px;white-space:nowrap}
+#sec-notif .lv-p{background:var(--field);color:rgba(27,25,22,.75)}
+#sec-notif .lv-a{background:var(--clay-bg);color:var(--clay)}
+#sec-notif .lv-t{background:var(--honey-bg);color:var(--honey)}
+#sec-notif .lv-n{background:#EADDDA;color:var(--alert)}
+#sec-notif .nx-tbl .nx-no{color:var(--alert);font-size:12.5px}
+#sec-notif .nx-rule{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 12.5px/1.3 var(--sans);margin:0 0 10px;color:rgba(27,25,22,.75)}
+#sec-notif .nx-rule b{color:var(--ink)}
+/* bad examples */
+#sec-notif .nx-bad{position:relative}
+#sec-notif .nx-bad .notif{filter:saturate(.7)}
+#sec-notif .nx-bad::after{content:"";position:absolute;left:4%;right:4%;top:50%;height:3px;background:var(--alert);border-radius:2px;transform:rotate(-4deg);box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+#sec-notif .nx-why{width:auto;justify-self:start;font:500 12px/1.35 var(--sans);color:#fff;background:rgba(154,62,45,.92);padding:6px 10px;border-radius:10px;margin:2px 0 8px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="nx-i-tk" viewBox="0 0 24 24"><path d="M3 8.5a2.5 2.5 0 0 0 0-3V5h18v.5a2.5 2.5 0 0 0 0 3v7a2.5 2.5 0 0 0 0 3V19H3v-.5a2.5 2.5 0 0 0 0-3z" transform="translate(0 0)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15 6v12" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></symbol>
+  <symbol id="nx-i-clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="nx-i-go" viewBox="0 0 24 24"><path d="M6 19v-5a3 3 0 0 1 3-3h10M15 7l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="nx-i-off" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 9.5-4.9M18 11v5l1.5 2H6.5M10 20.5h4M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="nx-i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="nx-i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="nx-i-cam" viewBox="0 0 24 24"><path d="M4 8.5A2 2 0 0 1 6 6.5h2l1.5-2h5l1.5 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="nx-i-fl" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 4H7l3-4zM12 13v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <!-- motifs (40×40) -->
+  <symbol id="nx-flw" viewBox="-6 -6 12 12"><g fill="currentColor"><circle cy="-2.9" r="2.4"/><circle cx="2.8" cy="-.9" r="2.4"/><circle cx="1.7" cy="2.4" r="2.4"/><circle cx="-1.7" cy="2.4" r="2.4"/><circle cx="-2.8" cy="-.9" r="2.4"/></g><circle r="1.3" fill="#B8452B"/></symbol>
+  <symbol id="nx-mai" viewBox="0 0 40 40"><path d="M2 36C12 30 18 22 26 13M18 23c4 1 8 0 12-3M26 13c2-3 3-6 3-9" stroke="#5A2E1C" stroke-width="1.6" fill="none" stroke-linecap="round"/><use href="#nx-flw" x="9" y="22" width="12" height="12"/><use href="#nx-flw" x="21" y="8" width="11" height="11"/><use href="#nx-flw" x="26" y="15" width="10" height="10"/><circle cx="31" cy="4" r="2" fill="currentColor"/><circle cx="7" cy="31" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="nx-star" viewBox="0 0 40 40"><path d="M20 3l4.3 11.6H37l-10 7.6 3.8 12.3L20 27.2 9.2 34.5 13 22.2 3 14.6h12.7z" fill="currentColor"/><path d="M20 8.5l2.6 7h7.6l-6 4.6 2.3 7.4L20 23l-6.5 4.5 2.3-7.4-6-4.6h7.6z" fill="rgba(255,255,255,.28)"/></symbol>
+  <symbol id="nx-burst" viewBox="0 0 40 40"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 5v7M20 28v7M5 20h7M28 20h7M9.4 9.4l5 5M25.6 25.6l5 5M30.6 9.4l-5 5M14.4 25.6l-5 5"/></g><circle cx="20" cy="20" r="2.2" fill="currentColor"/></symbol>
+  <symbol id="nx-lixi" viewBox="0 0 40 40"><rect x="9" y="5" width="22" height="31" rx="3" fill="#C6372B"/><path d="M9 8l11 9 11-9" fill="none" stroke="#F2C14E" stroke-width="1.6"/><circle cx="20" cy="24" r="5" fill="none" stroke="#F2C14E" stroke-width="1.6"/><path d="M17.5 24h5M20 21.5v5" stroke="#F2C14E" stroke-width="1.4"/></symbol>
+  <symbol id="nx-heart" viewBox="0 0 40 40"><path d="M20 34C8 25 4.5 19 4.5 13.5a7.5 7.5 0 0 1 15.5-3 7.5 7.5 0 0 1 15.5 3C35.5 19 32 25 20 34z" fill="currentColor"/></symbol>
+  <symbol id="nx-tulip" viewBox="0 0 40 40"><path d="M20 22v15M20 31c-5 0-8-3-9-7 4 0 8 2 9 7zM20 33c4 0 7-3 8-6-4 0-7 2-8 6z" stroke="#4F6B45" stroke-width="1.6" fill="#6E8A5E"/><path d="M12 9l4 4 4-8 4 8 4-4v7a8 8 0 0 1-16 0z" fill="currentColor"/></symbol>
+  <symbol id="nx-lotus" viewBox="0 0 40 40"><g fill="currentColor"><path d="M20 8c4 5 4 13 0 20-4-7-4-15 0-20z"/><path d="M8 15c6 1 11 6 12 13-7-1-11-6-12-13zM32 15c-6 1-11 6-12 13 7-1 11-6 12-13z" opacity=".8"/><path d="M4 24c5-1 11 1 16 4-6 3-12 2-16-4zM36 24c-5-1-11 1-16 4 6 3 12 2 16-4z" opacity=".6"/></g><path d="M8 33h24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></symbol>
+  <symbol id="nx-rose" viewBox="0 0 40 40"><path d="M20 22v14M20 29c-4-1-7 0-9 3M20 31c3-2 6-2 8 0" stroke="#5F7A52" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="20" cy="14" r="9" fill="currentColor"/><path d="M20 9a5 5 0 1 1-4.5 7M20 12a2.4 2.4 0 1 1-2 3" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="nx-pump" viewBox="0 0 40 40"><path d="M20 10c1-3 3-5 6-5" stroke="#4F6B45" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="13" cy="23" rx="8" ry="11" fill="currentColor"/><ellipse cx="27" cy="23" rx="8" ry="11" fill="currentColor"/><ellipse cx="20" cy="23" rx="7" ry="12" fill="currentColor"/><path d="M20 12v22M13 13v20M27 13v20" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/></symbol>
+  <symbol id="nx-tree" viewBox="0 0 40 40"><path d="M20 6l9 11h-5l7 9h-6l7 8H8l7-8H9l7-9h-5z" fill="currentColor"/><path d="M18 34h4v4h-4z" fill="#7A4A2A"/><path d="M20 2l1.2 2.6 2.8.3-2.1 1.9.6 2.8L20 8.2l-2.5 1.4.6-2.8L16 4.9l2.8-.3z" fill="#E9C46A"/><circle cx="16" cy="22" r="1.4" fill="#D2453A"/><circle cx="24" cy="28" r="1.4" fill="#E9C46A"/><circle cx="22" cy="15" r="1.2" fill="#E9C46A"/></symbol>
+  <symbol id="nx-ball" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#fff"/><path d="M20 13l6 4.3-2.3 7h-7.4l-2.3-7z" fill="#111"/><path d="M20 13V5.5M26 17.3l7-2.3M23.7 24.3l4.4 6.1M16.3 24.3l-4.4 6.1M14 17.3l-7-2.3" stroke="#111" stroke-width="1.3"/><circle cx="20" cy="20" r="15" fill="none" stroke="#111" stroke-width="1.3"/></symbol>
+  <symbol id="nx-book" viewBox="0 0 40 40"><path d="M20 11c-4-3-9-3-14-2v21c5-1 10-1 14 2 4-3 9-3 14-2V9c-5-1-10-1-14 2z" fill="currentColor"/><path d="M20 11v21" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/><path d="M30 4l-6 9" stroke="#C2803B" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="nx-tag" viewBox="0 0 40 40"><path d="M6 7h14l15 15-13 13L7 20z" fill="currentColor"/><circle cx="13" cy="13" r="2.6" fill="#0B0B0C"/><path d="M17 26l9-9" stroke="#0B0B0C" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="nx-moon" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="currentColor"/><circle cx="14" cy="15" r="2.4" fill="rgba(0,0,0,.08)"/><circle cx="25" cy="25" r="3.4" fill="rgba(0,0,0,.07)"/></symbol>
+</svg>
+
+<header class="wsec-head">
+  <h2>Thông báo đẩy kéo người ta quay lại</h2>
+  <p>Banner Liquid Glass của iOS 26 (có bản lùi cho iOS 17/18), hành trình một vé từ lúc giữ chỗ đến sau buổi tối, thông báo theo dịp và ngân hàng câu chữ. Nguyên tắc chung: chỉ gửi khi gắn với một vé, một chủ nhà bạn theo dõi hoặc một dịp thật. Khi máy khoá thì không hiện mã QR, số tiền hay tên khách.</p>
+</header>
+
+<!-- ═════════════ 1. Kiểu thông báo ═════════════ -->
+<h3 class="wsub">Kiểu thông báo</h3>
+<div class="wgrid">
+
+<article class="wcard" data-id="N-any-01" data-occ="any" data-surface="Banner · tiêu chuẩn">
+  <div class="wstage nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF6107.webp)"><div class="nx-in">
+    <div class="notif"><div class="ico"></div><div class="ttl">Bữa Chay Sân Gạch mở đặt chỗ</div><div class="time">bây giờ</div><div class="body">Nhà Chung mở 10 chỗ cho T7 28.11 lúc 18:30. Bạn nhận tin này vì đang theo dõi Nhà Chung.</div></div>
+  </div></div>
+  <div class="wmeta"><h3>Banner tiêu chuẩn</h3><p>Gửi khi một chủ nhà bạn theo dõi mở bữa mới. Tiêu đề là tên sự kiện, thân bài nói ai, khi nào và vì sao bạn nhận.</p><p class="why">Vì sao: thông báo có ngữ cảnh mở 14,4% so với 4,2% của tin chung chung (vn-market §4, Batch); câu "vì đang theo dõi" giúp người dùng không thấy bị làm phiền.</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-02" data-occ="any" data-surface="Banner · ảnh thu nhỏ">
+  <div class="wstage nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF2128.webp)"><div class="nx-in">
+    <div class="notif nx-th"><div class="ico"></div><div class="ttl">Cuối tuần ở Quận 10</div><div class="time">19:45</div><div class="body">Bữa Chay Sân Gạch, T7 28.11 lúc 18:30. Supper club 10 chỗ của Nhà Chung ở Khu phố 4.</div><div class="thumb" style="background-image:url(../../../public/photos/optimized/DSCF2023.webp)"></div></div>
+  </div></div>
+  <div class="wmeta"><h3>Có ảnh thu nhỏ thật</h3><p>Tối T5 lúc 19:45 cho sự kiện cuối tuần bạn đã lưu. Ảnh đính kèm 38 pt là ảnh thật của bữa tối, không phải banner quảng cáo.</p><p class="why">Vì sao: khung 19:30–21:00 là giờ cao điểm ở VN (vn-market §4); một tấm ảnh món ăn nói nhanh hơn một dòng chữ.</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-03" data-occ="any" data-surface="Communication · avatar chủ nhà">
+  <div class="wstage nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF4039.webp)"><div class="nx-in">
+    <div class="notif"><div class="ico avatar" style="background-image:url(../../../public/photos/optimized/DSCF4254.webp)"></div><div class="ttl">Nhà Chung</div><div class="time">2 phút</div><div class="sub" style="font-weight:400;opacity:.6;font-size:13px">Bữa Chay Sân Gạch</div><div class="body">Chào Minh Anh, tối T7 bếp nấu toàn món chay theo mùa. Bạn có dị ứng món gì không?</div></div>
+  </div></div>
+  <div class="wmeta"><h3>Tin nhắn từ chủ nhà</h3><p>Communication notification: avatar của Nhà Chung, huy hiệu banbe nhỏ ở góc, dòng phụ là tên sự kiện. Chỉ dùng khi một người thật nhắn bạn.</p><p class="why">Vì sao: người dùng VN quen kiểu tin Zalo/Messenger (vn-market §2); avatar người thật được ưu tiên trong Focus và Tóm tắt (ios-specs §6).</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-04" data-occ="any" data-surface="Nhạy thời gian">
+  <div class="wstage nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF1683.webp)"><div class="nx-in">
+    <div class="notif nx-ts"><div class="ico"></div><span class="time-sens"><svg><use href="#nx-i-clk"/></svg>Nhạy thời gian</span><div class="time">12:35</div><div class="ttl">Còn 5 phút giữ chỗ</div><div class="body">2 chỗ ở Bữa Chay Sân Gạch hết giữ lúc 12:40. Chuyển khoản xong thì bấm Đã thanh toán để Nhà Chung xác nhận.</div></div>
+  </div></div>
+  <div class="wmeta"><h3>Nhạy thời gian · giữ chỗ sắp hết</h3><p>Gửi đúng 5 phút trước khi hết 30 phút giữ chỗ. Xuyên qua Focus và Tóm tắt theo lịch, có nhãn "Nhạy thời gian".</p><p class="why">Vì sao: người dùng thường rời app sang app ngân hàng để chuyển khoản, đây là lúc dễ quên nhất. Nếu Live Activity đang chạy thì không gửi push trùng (ios-specs §5).</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-05" data-occ="any" data-surface="Nhóm theo sự kiện">
+  <div class="wstage nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF2060.webp)"><div class="nx-in">
+    <div class="notif-stack"><div class="notif nx-th"><div class="ico"></div><div class="ttl">Vé đã được xác nhận</div><div class="time">13:05</div><div class="body">Nhà Chung đã xác nhận 2 vé Bữa Chay Sân Gạch. Mở khoá để xem mã.</div><div class="thumb" style="background-image:url(../../../public/photos/optimized/DSCF2023.webp)"></div></div></div>
+    <div class="nx-more">+3 thông báo khác về Bữa Chay Sân Gạch</div>
+  </div></div>
+  <div class="wmeta"><h3>Gom nhóm theo sự kiện</h3><p>Mọi tin của một vé dùng chung threadIdentifier là id sự kiện: giữ chỗ, xác nhận, nhắc lịch, tin chủ nhà xếp thành một chồng.</p><p class="why">Vì sao: màn khoá của người dùng VN đã đầy badge Zalo, ngân hàng, Shopee (vn-market §2); một chồng gọn đỡ ồn hơn bốn banner rời.</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-06" data-occ="any" data-surface="Nhấn giữ · nút hành động">
+  <div class="wstage nx-wall nx-dim" style="--wp:url(../../../public/photos/optimized/DSCF6107.webp);padding:26px 14px"><div class="nx-in">
+    <div class="nx-exp"><div class="tx"><i></i><b>Bữa Chay Sân Gạch tối nay</b><small>11:45</small><p>Bạn đã lưu bữa này. 18:30 ở Khu phố 4, Quận 10, giữ chỗ được 30 phút.</p></div></div>
+    <div class="nx-acts"><div>Giữ chỗ<svg><use href="#nx-i-tk"/></svg></div><div>Nhắc tôi sau<svg><use href="#nx-i-clk"/></svg></div><div>Chỉ đường<svg><use href="#nx-i-go"/></svg></div></div>
+  </div></div>
+  <div class="wmeta"><h3>Nhấn giữ · 3 hành động</h3><p>Nhấn giữ banner "tối nay" của một sự kiện đã lưu: Giữ chỗ, Nhắc tôi sau (17:00), Chỉ đường. Tối đa 4 nút, không có nút "Mở app".</p><p class="why">Vì sao: HIG cho tối đa 4 hành động, động từ ngắn có icon (ios-specs §6). Gửi 11:45, giữa khung trưa 11:30–13:30.</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-07" data-occ="any" data-surface="Mở rộng · nội dung giàu">
+  <div class="wstage nx-wall nx-dim" style="--wp:url(../../../public/photos/optimized/DSCF2128.webp);padding:26px 14px"><div class="nx-in">
+    <div class="nx-exp">
+      <div class="md" style="display:grid;grid-template-columns:1.25fr 1fr">
+        <div style="background:url(../../../public/photos/optimized/DSCF2023.webp) center/cover"></div>
+        <div style="position:relative;background:#EDE6D6"><svg viewBox="0 0 150 176" style="position:absolute;inset:0;width:100%;height:100%"><path d="M-5 40L160 70M-5 120L160 98M40 -5L58 190M110 -5L96 190" stroke="#fff" stroke-width="9"/><path d="M-5 150L160 160M20 -5L-5 60" stroke="#fff" stroke-width="5"/><path d="M58 84l40-6" stroke="#F0C46A" stroke-width="9"/><circle cx="77" cy="80" r="16" fill="rgba(156,91,59,.2)"/><path d="M77 62a11 11 0 0 1 11 11c0 8-11 18-11 18s-11-10-11-18a11 11 0 0 1 11-11z" fill="#9C5B3B"/><circle cx="77" cy="73" r="4" fill="#fff"/><text x="77" y="112" text-anchor="middle" font-size="10" font-weight="600" fill="#1B1916" font-family="-apple-system,system-ui">Khu phố 4</text></svg></div>
+      </div>
+      <div class="tx"><i></i><b>Bữa Chay Sân Gạch</b><small>T5 19:45</small><p>Supper club của Nhà Chung ở Quận 10. Mười người, một bàn dài, món chay theo mùa.</p></div>
+      <div class="nx-tk"><div>Ngày<b>T7 28.11</b></div><div>Giờ<b>18:30–21:00</b></div><div>Giá / vé<b>380.000₫</b></div></div>
+    </div>
+  </div></div>
+  <div class="wmeta"><h3>Mở rộng · ảnh, bản đồ, cuống vé</h3><p>Notification Content Extension: ảnh thật, bản đồ nhỏ và cuống vé ba ô theo ngôn ngữ vé của banbe. Chỉ hiện khi máy đã mở khoá nên được phép có giá.</p><p class="why">Vì sao: đây là chỗ duy nhất được tô màu và bố cục riêng trong thông báo (ios-specs §6); đủ thông tin để quyết định mà không cần mở app.</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-08" data-occ="any" data-surface="Tóm tắt theo lịch">
+  <div class="wstage nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF4039.webp)"><div class="nx-in">
+    <div class="nx-sum">
+      <div class="k"><span>Tóm tắt buổi trưa</span><span>12:00</span></div>
+      <h4 style="margin-bottom:10px">Tóm tắt lúc 12:00</h4>
+      <div class="hero" style="background-image:url(../../../public/photos/optimized/DSCF2060.webp)"><span>Nhà Chung đang có 7 sự kiện mở đặt chỗ</span></div>
+      <div class="row"><i></i><div><b>Bữa Chay Sân Gạch</b> còn 3 ngày, T7 28.11 lúc 18:30.</div></div>
+      <div class="row"><i></i><div><b>Ảnh mới</b> từ bữa tối bạn đã đến tuần trước.</div></div>
+      <div class="row" style="opacity:.55;font-size:13px"><span></span><div>+2 thông báo khác</div></div>
+    </div>
+  </div></div>
+  <div class="wmeta"><h3>Vào Tóm tắt lúc 12:00</h3><p>Tin không gấp (gợi ý, ảnh mới, chủ nhà mở bữa) gửi mức thụ động để iOS gom vào Tóm tắt theo lịch của người dùng.</p><p class="why">Vì sao: tôn trọng người đã bật Tóm tắt; tin giữ chỗ và cửa mở thì dùng nhạy thời gian để không bị kẹt lại (ios-specs §6).</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-09" data-occ="any" data-surface="Ẩn xem trước">
+  <div class="wstage nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF1683.webp)"><div class="nx-in">
+    <div class="nx-cap">Khi máy khoá</div>
+    <div class="notif"><div class="ico"></div><div class="ttl">banbe</div><div class="time">13:05</div><div class="body">1 thông báo</div></div>
+    <div class="nx-cap">Sau Face ID</div>
+    <div class="notif"><div class="ico"></div><div class="ttl">Vé đã được xác nhận</div><div class="time">13:05</div><div class="body">Nhà Chung đã xác nhận 2 vé Bữa Chay Sân Gạch. Chạm để xem mã QR.</div></div>
+  </div></div>
+  <div class="wmeta"><h3>Ẩn xem trước · banbe · 1 thông báo</h3><p>Khi người dùng chọn "Hiện xem trước: Khi mở khoá", banner chỉ còn tên app. Nội dung thật hiện sau Face ID.</p><p class="why">Vì sao: báo chí công nghệ VN dạy cách ẩn nội dung tin nhắn, người dùng biết và dùng (vn-market §5). Mã QR là giấy vào cửa, không bao giờ nằm trên màn khoá.</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-10" data-occ="any" data-surface="Chế độ tối">
+  <div class="wstage dark nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF7597.webp)"><div class="nx-in">
+    <div class="notif dark"><div class="ico avatar" style="background-image:url(../../../public/photos/optimized/DSCF4254.webp)"></div><div class="ttl">Nhà Chung</div><div class="time">18:02</div><div class="body">Bàn đã dọn xong, cổng sân gạch mở lúc 18:30. Hẹn gặp bạn!</div></div>
+    <div class="notif dark nx-th"><div class="ico"></div><div class="ttl">Cửa mở lúc 18:30</div><div class="time">17:45</div><div class="body">Bữa Chay Sân Gạch ở Khu phố 4, Quận 10. Chạm để xem đường đi.</div><div class="thumb" style="background-image:url(../../../public/photos/optimized/DSCF2023.webp)"></div></div>
+  </div></div>
+  <div class="wmeta"><h3>Chế độ tối</h3><p>Kính tối của iOS 26 trên hình nền tối, buổi chiều trước giờ mở cửa. Ảnh thu nhỏ giữ màu thật, chữ trắng 15 pt.</p><p class="why">Vì sao: phần lớn tin quan trọng của banbe rơi vào buổi tối, lúc máy hay ở chế độ tối; kiểm tra để icon banbe và avatar không chìm.</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-11" data-occ="any" data-surface="Bản lùi iOS 17/18">
+  <div class="wstage nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF2060.webp)"><div class="nx-in">
+    <div class="nx-cap">iOS 26 · Liquid Glass</div>
+    <div class="notif nx-th"><div class="ico"></div><div class="ttl">Tối mai, 18:30</div><div class="time">18:30</div><div class="body">Bữa Chay Sân Gạch ở Khu phố 4, Quận 10.</div><div class="thumb" style="background-image:url(../../../public/photos/optimized/DSCF2023.webp)"></div></div>
+    <div class="nx-cap">iOS 17/18</div>
+    <div class="notif nx-th nx-old"><div class="ico"></div><div class="ttl">Tối mai, 18:30</div><div class="time">18:30</div><div class="body">Bữa Chay Sân Gạch ở Khu phố 4, Quận 10.</div><div class="thumb" style="background-image:url(../../../public/photos/optimized/DSCF2023.webp)"></div></div>
+  </div></div>
+  <div class="wmeta"><h3>Cùng nội dung, hai thế hệ iOS</h3><p>Hệ thống tự vẽ khung: iOS 26 bo 26 pt với viền sáng của kính, iOS 17/18 bo 20 pt mờ phẳng. Câu chữ và ảnh đính kèm giống hệt nhau.</p><p class="why">Vì sao: banbe không vẽ được khung banner, chỉ chọn chữ và ảnh; viết sao cho đọc tốt trên cả hai (ios-specs §6, kiểm tra tỉ lệ phiên bản iOS trước, vn-market §1).</p></div>
+</article>
+
+</div>
+
+<!-- ═════════════ 2. Hành trình vé ═════════════ -->
+<h3 class="wsub">Hành trình vé · Bữa Chay Sân Gạch</h3>
+<div class="wgrid">
+
+<article class="wcard" data-id="N-any-12" data-occ="any" data-surface="Màn khoá · hành trình 1/6">
+  <div class="wstage"><div class="dev" style="--s:.6"><div class="iphone nx-lk"><div class="wall"></div><div class="di"></div><div class="status"><span></span><span class="icons">5G <span class="bat"></span></span></div>
+    <div class="lock"><div class="lk-inline">Thứ Tư, 25 tháng 11</div><div class="lk-clock">12:10</div>
+      <div class="lk-bottom"><div class="notif"><div class="ico"></div><div class="ttl">Đang giữ 2 chỗ cho bạn</div><div class="time">bây giờ</div><div class="body">Bữa Chay Sân Gạch, T7 28.11 lúc 18:30. Giữ đến 12:40, thanh toán để chốt vé.</div></div></div></div>
+    <div class="lk-buttons"><span><svg><use href="#nx-i-fl"/></svg></span><span><svg><use href="#nx-i-cam"/></svg></span></div><div class="home-ind"></div></div></div></div>
+  <div class="wmeta"><h3><span class="nx-step">1</span>Bắt đầu giữ chỗ · 12:10</h3><p>Người dùng giữ 2 vé rồi rời app sang app ngân hàng. Màn khoá chỉ có tên, giờ và hạn giữ, không có số tiền (760.000₫ chỉ trong app).</p><p class="why">Vì sao: hạn 30 phút là thật (note 01); màn khoá không hiện số tiền (CONTRACT, vn-market §5). Mức chủ động.</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-13" data-occ="any" data-surface="Màn khoá · hành trình 2/6">
+  <div class="wstage"><div class="dev" style="--s:.6"><div class="iphone nx-lk"><div class="wall"></div><div class="di"></div><div class="status"><span></span><span class="icons">5G <span class="bat"></span></span></div>
+    <div class="lock"><div class="lk-inline">Thứ Tư, 25 tháng 11</div><div class="lk-clock">12:35</div>
+      <div class="lk-bottom"><div class="notif nx-ts"><div class="ico"></div><span class="time-sens"><svg><use href="#nx-i-clk"/></svg>Nhạy thời gian</span><div class="time">bây giờ</div><div class="ttl">Còn 5 phút giữ chỗ</div><div class="body">2 chỗ ở Bữa Chay Sân Gạch hết giữ lúc 12:40.</div></div>
+      <div class="notif-stack"><div class="notif" style="opacity:.92"><div class="ico"></div><div class="ttl">Đang giữ 2 chỗ cho bạn</div><div class="time">25 phút</div><div class="body">Bữa Chay Sân Gạch, T7 28.11 lúc 18:30.</div></div></div></div></div>
+    <div class="lk-buttons"><span><svg><use href="#nx-i-fl"/></svg></span><span><svg><use href="#nx-i-cam"/></svg></span></div><div class="home-ind"></div></div></div></div>
+  <div class="wmeta"><h3><span class="nx-step">2</span>Giữ chỗ sắp hết · 12:35</h3><p>Nhạy thời gian, nằm trên tin cũ cùng nhóm. Một câu, một giờ hết hạn, không đếm ngược giả.</p><p class="why">Vì sao: lúc dễ mất vé nhất; nếu Live Activity giữ chỗ đang chạy thì dùng alert của nó thay vì push này (ios-specs §5).</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-14" data-occ="any" data-surface="Màn khoá · hành trình 3/6">
+  <div class="wstage"><div class="dev" style="--s:.6"><div class="iphone nx-lk"><div class="wall"></div><div class="di"></div><div class="status"><span></span><span class="icons">5G <span class="bat"></span></span></div>
+    <div class="lock"><div class="lk-inline">Thứ Tư, 25 tháng 11</div><div class="lk-clock">13:05</div>
+      <div class="lk-bottom"><div class="notif"><div class="ico avatar" style="background-image:url(../../../public/photos/optimized/DSCF4254.webp)"></div><div class="ttl">Vé đã sẵn sàng</div><div class="time">bây giờ</div><div class="body">Nhà Chung đã xác nhận 2 vé Bữa Chay Sân Gạch. Mở khoá để xem mã QR.</div></div></div></div>
+    <div class="lk-buttons"><span><svg><use href="#nx-i-fl"/></svg></span><span><svg><use href="#nx-i-cam"/></svg></span></div><div class="home-ind"></div></div></div></div>
+  <div class="wmeta"><h3><span class="nx-step">3</span>Chủ nhà xác nhận, QR sẵn sàng · 13:05</h3><p>Avatar Nhà Chung vì chính chủ nhà bấm xác nhận. Màn khoá nói "mở khoá để xem mã", mã QR chỉ hiện sau Face ID.</p><p class="why">Vì sao: QR là giấy vào cửa, chụp màn hình qua vai là mất vé (vn-market §5); chủ nhà có 1 giờ để xác nhận (note 02).</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-15" data-occ="any" data-surface="Màn khoá · hành trình 4/6">
+  <div class="wstage"><div class="dev" style="--s:.6"><div class="iphone nx-lk"><div class="wall"></div><div class="di"></div><div class="status"><span></span><span class="icons">5G <span class="bat"></span></span></div>
+    <div class="lock"><div class="lk-inline">Thứ Sáu, 27 tháng 11</div><div class="lk-clock">18:30</div>
+      <div class="lk-bottom"><div class="notif nx-th"><div class="ico"></div><div class="ttl">Tối mai, 18:30</div><div class="time">bây giờ</div><div class="body">Bữa Chay Sân Gạch ở Khu phố 4, Quận 10. Nhấn giữ để thêm vào lịch.</div><div class="thumb" style="background-image:url(../../../public/photos/optimized/DSCF2023.webp)"></div></div></div></div>
+    <div class="lk-buttons"><span><svg><use href="#nx-i-fl"/></svg></span><span><svg><use href="#nx-i-cam"/></svg></span></div><div class="home-ind"></div></div></div></div>
+  <div class="wmeta"><h3><span class="nx-step">4</span>Nhắc trước 24 giờ · T6 18:30</h3><p>Đúng 24 giờ trước giờ bắt đầu, theo múi giờ của địa điểm. Ảnh món ăn làm người ta nhớ vì sao đã đặt.</p><p class="why">Vì sao: nhắc theo vé là loại push người dùng muốn nhận (vn-market §4); gửi theo tz của sự kiện để khách ở Mỹ không nhận giờ VN (note 60).</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-16" data-occ="any" data-surface="Màn khoá · hành trình 5/6">
+  <div class="wstage"><div class="dev" style="--s:.6"><div class="iphone nx-lk"><div class="wall"></div><div class="di"></div><div class="status"><span></span><span class="icons">5G <span class="bat"></span></span></div>
+    <div class="lock"><div class="lk-inline">Thứ Bảy, 28 tháng 11</div><div class="lk-clock">17:45</div>
+      <div class="lk-bottom"><div class="notif nx-ts"><div class="ico"></div><span class="time-sens"><svg><use href="#nx-i-clk"/></svg>Nhạy thời gian</span><div class="time">bây giờ</div><div class="ttl">Cửa mở lúc 18:30</div><div class="body">📍 Khu phố 4, Quận 10. Chạm để xem chỉ đường, mã vé nằm sẵn trong app.</div></div></div></div>
+    <div class="lk-buttons"><span><svg><use href="#nx-i-fl"/></svg></span><span><svg><use href="#nx-i-cam"/></svg></span></div><div class="home-ind"></div></div></div></div>
+  <div class="wmeta"><h3><span class="nx-step">5</span>Cửa mở, chỉ đường · 17:45</h3><p>45 phút trước giờ mở cửa, đủ để gọi xe. Chạm mở thẳng màn vé có nút Chỉ đường. Một emoji chức năng.</p><p class="why">Vì sao: nhạy thời gian để xuyên qua Focus giờ tan làm; tin theo ngữ cảnh mở cao gấp ~3 lần (vn-market §4).</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-17" data-occ="any" data-surface="Màn khoá · hành trình 6/6">
+  <div class="wstage"><div class="dev" style="--s:.6"><div class="iphone nx-lk"><div class="wall"></div><div class="di"></div><div class="status"><span></span><span class="icons">5G <span class="bat"></span></span></div>
+    <div class="lock"><div class="lk-inline">Chủ Nhật, 29 tháng 11</div><div class="lk-clock">10:00</div>
+      <div class="lk-bottom"><div class="notif nx-th"><div class="ico avatar" style="background-image:url(../../../public/photos/optimized/DSCF4254.webp)"></div><div class="ttl">Nhà Chung</div><div class="time">bây giờ</div><div class="body">Cảm ơn bạn đã đến tối qua. Ảnh bữa tối đã lên, xem và lưu lại nhé.</div><div class="thumb" style="background-image:url(../../../public/photos/optimized/DSCF2060.webp)"></div></div></div></div>
+    <div class="lk-buttons"><span><svg><use href="#nx-i-fl"/></svg></span><span><svg><use href="#nx-i-cam"/></svg></span></div><div class="home-ind"></div></div></div></div>
+  <div class="wmeta"><h3><span class="nx-step">6</span>Cảm ơn và ảnh · CN 10:00</h3><p>Sáng hôm sau, không phải lúc 22:00 khi vừa tan tiệc. Giọng của chủ nhà, mức thụ động, kèm ảnh thật.</p><p class="why">Vì sao: im lặng sau 22:00 (vn-market §4); ảnh là lý do quay lại theo dõi Nhà Chung cho bữa sau, không cần chào bán.</p></div>
+</article>
+
+</div>
+
+<!-- ═════════════ 3. Thông báo theo dịp ═════════════ -->
+<h3 class="wsub">Thông báo theo dịp</h3>
+<div class="wgrid">
+
+<article class="wcard" data-id="N-tet-runup-01" data-occ="tet-runup" data-surface="Mở rộng · tranh Tết">
+  <div class="wstage nx-wall nx-dim" style="--wp:url(../../../public/photos/optimized/DSCF6107.webp);padding:26px 14px"><div class="nx-in">
+    <div class="nx-exp">
+      <div class="md th-tet o-surface"><svg viewBox="0 0 370 176"><use href="#nx-mai" x="-10" y="-6" width="150" height="150" style="color:#F2C14E"/><use href="#nx-mai" x="250" y="40" width="140" height="140" style="color:#FFD98A"/><use href="#nx-lixi" x="290" y="18" width="56" height="56"/><text x="185" y="98" text-anchor="middle" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="34" fill="#FFF4D6">Tất niên</text><text x="185" y="124" text-anchor="middle" font-family="-apple-system,system-ui" font-size="13" font-weight="600" letter-spacing="2" fill="#F2C14E">CÒN 10 NGÀY NỮA LÀ TẾT</text></svg></div>
+      <div class="tx"><i></i><b>Tất niên ở Nhà Chung (mẫu)</b><small>12:00</small><p>Một bữa tối nhỏ trước khi về quê. Bàn dài, món nhà nấu, ai ở lại thành phố cũng có chỗ.</p></div>
+    </div>
+    <div class="nx-acts"><div>Giữ chỗ<svg><use href="#nx-i-tk"/></svg></div><div>Tắt nhắc dịp Tết<svg><use href="#nx-i-off"/></svg></div></div>
+  </div></div>
+  <div class="wmeta"><h3>Trước Tết · tất niên</h3><p>Gửi T4 27.1 lúc 12:00, 10 ngày trước mùng 1. Banner ngoài màn khoá vẫn là kính trắng, màu Tết chỉ nằm trong ảnh đính kèm và bản mở rộng.</p><p class="why">Vì sao: iOS không cho đổi màu banner; người dùng rời thành phố từ ~28 Tết nên dừng đẩy sự kiện thành phố từ 3/2 (occasions.md).</p></div>
+</article>
+
+<article class="wcard" data-id="N-giaothua-01" data-occ="giaothua tet" data-surface="Banner · chỉ lời chúc">
+  <div class="wstage nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF7597.webp)"><div class="nx-in">
+    <div class="nx-cap">Giao thừa · 00:01, thụ động</div>
+    <div class="notif nx-th"><div class="ico"></div><div class="ttl">Giao thừa Đinh Mùi</div><div class="time">00:01</div><div class="body">Chúc bạn và gia đình một năm mới bình an, ấm áp.</div><div class="thumb th-newyear" style="background:#0E1328;color:#E9C46A"><svg viewBox="0 0 40 40"><use href="#nx-burst" x="2" y="2" width="22" height="22"/><use href="#nx-burst" x="18" y="16" width="20" height="20" style="color:#C9D3FF"/></svg></div></div>
+    <div class="nx-cap">Mùng 1 · 08:30, thụ động</div>
+    <div class="notif nx-th"><div class="ico"></div><div class="ttl">Chúc mừng năm mới</div><div class="time">08:30</div><div class="body">An khang thịnh vượng, vạn sự như ý. Tụi mình nghỉ Tết cùng bạn, hẹn gặp lại khi khai xuân.</div><div class="thumb" style="background:#A8201A"><svg viewBox="0 0 40 40"><use href="#nx-lixi" x="0" y="0" width="40" height="40"/></svg></div></div>
+  </div></div>
+  <div class="wmeta"><h3>Giao thừa và mùng 1 · chỉ chúc</h3><p>Hai lời chúc, không có sự kiện, giá hay nút giữ chỗ. Mức thụ động nên không reo chuông giữa bữa cơm gia đình.</p><p class="why">Vì sao: giao thừa và mùng 1 là thời gian gia đình, không đẩy tiệc, không bán (occasions.md, CONTRACT); 00:01 vượt giờ im lặng nên bắt buộc thụ động.</p></div>
+</article>
+
+<article class="wcard" data-id="N-khaixuan-01" data-occ="khaixuan valentine" data-surface="Banner · ảnh chủ đề">
+  <div class="wstage nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF2128.webp)"><div class="nx-in">
+    <div class="nx-cap">Khai xuân · T5 11.2, 11:45</div>
+    <div class="notif nx-th"><div class="ico"></div><div class="ttl">Khai xuân rồi</div><div class="time">11:45</div><div class="body">Thành phố đông vui trở lại. Nhà Chung mở bàn khai xuân tối T7 này (mẫu).</div><div class="thumb" style="background:#FBEAF0;color:#E78A9A"><svg viewBox="0 0 40 40"><use href="#nx-mai" width="40" height="40"/></svg></div></div>
+    <div class="nx-cap">Valentine mùng 9 · T6 12.2, 19:45</div>
+    <div class="notif nx-th"><div class="ico"></div><div class="ttl">Valentine rơi vào mùng 9</div><div class="time">19:45</div><div class="body">Hẹn một người hay rủ cả nhóm bạn. Bàn đôi và bàn chung, chọn kiểu bạn thích (mẫu).</div><div class="thumb" style="background:#F9E4E6;color:#C2324A"><svg viewBox="0 0 40 40"><use href="#nx-heart" x="7" y="7" width="26" height="26"/><use href="#nx-flw" x="25" y="2" width="12" height="12" style="color:#F2C14E"/></svg></div></div>
+  </div></div>
+  <div class="wmeta"><h3>Khai xuân và Valentine mùng 9</h3><p>Ngày đi làm lại đầu tiên (11.2) mời gặp lại; Valentine pha hoa đào Tết với tim hồng và luôn có lựa chọn "nhóm bạn" cho người độc thân.</p><p class="why">Vì sao: Valentine 2027 trùng mùng 9 Tết, năng lượng thấp (occasions.md); đào hồng cho khai xuân thay vì đỏ rực của mùng 1.</p></div>
+</article>
+
+<article class="wcard" data-id="N-women-01" data-occ="women" data-surface="Mở rộng · hoa">
+  <div class="wstage nx-wall nx-dim" style="--wp:url(../../../public/photos/optimized/DSCF4039.webp);padding:26px 14px"><div class="nx-in">
+    <div class="nx-exp">
+      <div class="md th-women o-surface"><svg viewBox="0 0 370 176"><use href="#nx-tulip" x="18" y="40" width="96" height="120" style="color:#C04C7E"/><use href="#nx-tulip" x="70" y="70" width="70" height="90" style="color:#E9A23B"/><use href="#nx-tulip" x="276" y="52" width="84" height="110" style="color:#E78A9A"/><text x="200" y="88" text-anchor="middle" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="48" fill="#4B1830">20/10</text><text x="200" y="116" text-anchor="middle" font-family="-apple-system,system-ui" font-size="13" font-weight="600" fill="#C04C7E">Ngày Phụ nữ Việt Nam</text></svg></div>
+      <div class="tx"><i></i><b>Bữa tối 20/10 (mẫu)</b><small>19:45</small><p>Một tối để cảm ơn những người phụ nữ của bạn. Mời mẹ, chị hay bạn thân cùng ngồi một bàn.</p></div>
+    </div>
+  </div></div>
+  <div class="wmeta"><h3>8/3 · 20/10 · tri ân</h3><p>Gửi CN 17.10 lúc 19:45, ba ngày trước để kịp rủ người đi cùng. Dùng chung mẫu cho 8/3, đổi số và tông hoa.</p><p class="why">Vì sao: tránh giọng kẻ cả kiểu "quà cho phái yếu", tập trung vào cảm ơn (occasions.md); bản mở rộng là chỗ duy nhất được tô hồng.</p></div>
+</article>
+
+<article class="wcard" data-id="N-reunify-01" data-occ="reunify hungvuong" data-surface="Banner · trang trọng">
+  <div class="wstage nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF1683.webp)"><div class="nx-in">
+    <div class="notif nx-th"><div class="ico"></div><div class="ttl">Cuối tuần dài 30/4</div><div class="time">12:00</div><div class="body">Nếu bạn ở lại thành phố, Nhà Chung có vài bữa tối yên tĩnh trong kỳ nghỉ (mẫu).</div><div class="thumb" style="background:#F5EFE3;color:#B42318"><svg viewBox="0 0 40 40"><use href="#nx-lotus" x="4" y="4" width="32" height="32"/></svg></div></div>
+  </div></div>
+  <div class="wmeta"><h3>30/4 · 2/9 · trang trọng</h3><p>Gửi T5 29.4 lúc 12:00, trước kỳ nghỉ, không gửi sáng 30/4. Hoa sen kem đỏ, không dùng cờ làm hình trang trí, không chữ "quẩy".</p><p class="why">Vì sao: ngày lễ quốc gia cần trang trọng, không nhí nhố, không dùng cờ để bán hàng (occasions.md); nhắm người ở lại thành phố.</p></div>
+</article>
+
+<article class="wcard" data-id="N-vulan-01" data-occ="vulan" data-surface="Banner · nhẹ, có tắt">
+  <div class="wstage nx-wall nx-dim" style="--wp:url(../../../public/photos/optimized/DSCF2060.webp);padding:26px 14px"><div class="nx-in">
+    <div class="notif nx-th"><div class="ico"></div><div class="ttl">Vu Lan tuần này</div><div class="time">12:00</div><div class="body">Một bữa cơm chay cùng ba mẹ, hay chỉ một cuộc gọi về nhà. Tuỳ bạn.</div><div class="thumb" style="background:#F6EEEE;color:#B5566A"><svg viewBox="0 0 40 40"><use href="#nx-rose" x="4" y="3" width="32" height="34"/></svg></div></div>
+    <div class="nx-acts"><div>Xem bữa chay<svg><use href="#nx-i-cal"/></svg></div><div>Không nhắc dịp này nữa<svg><use href="#nx-i-off"/></svg></div></div>
+  </div></div>
+  <div class="wmeta"><h3>Vu Lan · nhẹ nhàng</h3><p>Gửi T6 13.8 lúc 12:00, mức thụ động. Nút tắt dịp này nằm ngay trong menu nhấn giữ, ngang hàng nút xem.</p><p class="why">Vì sao: có người đã mất cha mẹ, không sale, có lối tắt nhẹ (occasions.md); bông hồng cài áo thay cho hình ảnh tiệc. Vu Lan nằm trong tháng cô hồn nên không đùa ma.</p></div>
+</article>
+
+<article class="wcard" data-id="N-trungthu-01" data-occ="trungthu" data-surface="Mở rộng · trăng và đèn">
+  <div class="wstage nx-wall nx-dim" style="--wp:url(../../../public/photos/optimized/DSCF7597.webp);padding:26px 14px"><div class="nx-in">
+    <div class="nx-exp">
+      <div class="md th-trungthu o-surface"><svg viewBox="0 0 370 176"><circle cx="290" cy="64" r="74" fill="#FFD36B" opacity=".12"/><use href="#nx-moon" x="236" y="10" width="108" height="108" style="color:#FFE6A6"/><path d="M64 0v38M141 0v60" stroke="#FFD36B" stroke-width="1.2" opacity=".6"/><use href="#nx-star" x="26" y="34" width="76" height="76" style="color:#F59E2E"/><use href="#nx-star" x="112" y="56" width="58" height="58" style="color:#E23B3B"/><g fill="#FFF1D0"><circle cx="190" cy="30" r="1.4"/><circle cx="214" cy="140" r="1.2"/><circle cx="24" cy="130" r="1.3"/><circle cx="350" cy="150" r="1.2"/></g><text x="26" y="158" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="30" fill="#FFF1D0">Rằm tháng Tám</text></svg></div>
+      <div class="tx"><i></i><b>Phá cỗ ở Nhà Chung (mẫu)</b><small>12:00</small><p>Trà, bánh nướng và trăng tối T4 15.9. Rủ cả nhà hay nhóm bạn đều vừa một bàn.</p></div>
+    </div>
+  </div></div>
+  <div class="wmeta"><h3>Trung Thu · phá cỗ</h3><p>Gửi T2 13.9 lúc 12:00. Bản mở rộng xanh đêm với trăng và đèn ông sao, banner ngoài màn khoá dùng ngôi sao vàng làm ảnh thu nhỏ.</p><p class="why">Vì sao: Trung Thu là dịp A, ấm và hợp gia đình (occasions.md); SEA Games khai mạc 18.9 nên tách hai đợt push cách nhau ít nhất 3 ngày.</p></div>
+</article>
+
+<article class="wcard" data-id="N-halloween-01" data-occ="halloween" data-surface="Banner · ảnh chủ đề">
+  <div class="wstage dark nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF7597.webp)"><div class="nx-in">
+    <div class="notif dark nx-th"><div class="ico"></div><div class="ttl">Hoá trang đêm Halloween (mẫu)</div><div class="time">19:45</div><div class="body">CN 31.10, một bữa tối hoá trang nhẹ nhàng ở Nhà Chung. Không cần đồ cầu kỳ, một chiếc mũ là đủ.</div><div class="thumb" style="background:#16121C;color:#F2711C"><svg viewBox="0 0 40 40"><use href="#nx-pump" x="5" y="5" width="30" height="30"/></svg></div></div>
+  </div></div>
+  <div class="wmeta"><h3>Halloween · vui, không máu me</h3><p>Gửi T5 28.10 lúc 19:45. Bí ngô cam trên nền tím đen, câu chữ hạ rào cản ("một chiếc mũ là đủ").</p><p class="why">Vì sao: Halloween mạnh ở Sài Gòn và Hà Nội nhưng giữ nhẹ, không máu me; nằm ngoài tháng cô hồn nên an toàn (occasions.md).</p></div>
+</article>
+
+<article class="wcard" data-id="N-noel-01" data-occ="noel" data-surface="Mở rộng · Giáng sinh">
+  <div class="wstage nx-wall nx-dim" style="--wp:url(../../../public/photos/optimized/DSCF2128.webp);padding:26px 14px"><div class="nx-in">
+    <div class="nx-exp">
+      <div class="md th-noel o-surface"><svg viewBox="0 0 370 176"><use href="#nx-tree" x="250" y="20" width="120" height="150" style="color:#17503F"/><use href="#nx-tree" x="300" y="70" width="70" height="96" style="color:#2E6B55"/><path d="M0 22q46 22 92 0t92 0 92 0 92 0" fill="none" stroke="#E9C46A" stroke-width="1.2"/><g fill="#D2453A"><circle cx="46" cy="33" r="4"/><circle cx="138" cy="33" r="4"/><circle cx="230" cy="33" r="4"/></g><text x="26" y="104" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="32" fill="#FBF4E6">Bữa tối</text><text x="26" y="138" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="32" font-style="italic" fill="#E9C46A">Giáng sinh</text></svg></div>
+      <div class="tx"><i></i><b>Noel này ăn tối cùng nhau (mẫu)</b><small>19:45</small><p>T5 24.12 ở Nhà Chung. Một bàn dài, đèn vàng và món chay ấm, không cần quà to.</p></div>
+    </div>
+  </div></div>
+  <div class="wmeta"><h3>Noel · chân thành</h3><p>Gửi T6 18.12 lúc 19:45, gần một tuần trước để kịp hẹn. Cây thông xanh đậm, dây đèn vàng, chữ serif của banbe.</p><p class="why">Vì sao: Noel là dịp A cho 18–35 ở thành phố, chân thành, không sến (occasions.md); không phải ngày nghỉ nên mời từ sớm.</p></div>
+</article>
+
+<article class="wcard" data-id="N-newyear-01" data-occ="newyear" data-surface="Banner · pháo hoa">
+  <div class="wstage dark nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF7597.webp)"><div class="nx-in">
+    <div class="notif dark nx-th"><div class="ico"></div><div class="ttl">Còn vài giờ nữa là 2027</div><div class="time">12:00</div><div class="body">Countdown năm mới dương lịch trên sân thượng Nhà Chung, cho ai ở lại thành phố tối nay (mẫu).</div><div class="thumb" style="background:#0E1328;color:#E9C46A"><svg viewBox="0 0 40 40"><use href="#nx-burst" x="1" y="1" width="24" height="24"/><use href="#nx-burst" x="17" y="15" width="22" height="22" style="color:#C9D3FF"/></svg></div></div>
+  </div></div>
+  <div class="wmeta"><h3>Countdown 31/12</h3><p>Gửi T5 31.12 lúc 12:00, không gửi gần nửa đêm. Ghi rõ "năm mới dương lịch".</p><p class="why">Vì sao: Tết mới là năm mới thật với người Việt, tránh nhầm (occasions.md); 23:00 là khung mở thấp nhất trong ngày (vn-market §4).</p></div>
+</article>
+
+<article class="wcard" data-id="N-football-01" data-occ="football" data-surface="Banner · đêm bóng đá">
+  <div class="wstage nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF6107.webp)"><div class="nx-in">
+    <div class="notif nx-th"><div class="ico"></div><div class="ttl">Đêm nay Việt Nam đá</div><div class="time">11:30</div><div class="body">Xem cùng nhau ở Nhà Chung, màn chiếu lớn và đồ ăn nhẹ (mẫu). Cố lên Việt Nam!</div><div class="thumb" style="background:linear-gradient(#14472B,#0C2A1A)"><svg viewBox="0 0 40 40"><path d="M0 30h40" stroke="#fff" stroke-width=".8" opacity=".5"/><use href="#nx-ball" x="7" y="6" width="26" height="26"/></svg></div></div>
+  </div></div>
+  <div class="wmeta"><h3>Bóng đá · SEA Games</h3><p>Chỉ gửi trong ngày Việt Nam thật sự có trận (18–29.9, Malaysia), lúc 11:30. Không gửi khi chưa có lịch thi đấu xác nhận.</p><p class="why">Vì sao: cổ vũ, không mỉa đội bạn; lịch Asian Cup/AFF chưa xác minh (occasions.md), nên gắn với lịch trận thật.</p></div>
+</article>
+
+<article class="wcard" data-id="N-teacher-01" data-occ="teacher" data-surface="Banner · tri ân">
+  <div class="wstage nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF4039.webp)"><div class="nx-in">
+    <div class="notif nx-th"><div class="ico"></div><div class="ttl">Tri ân thầy cô 20/11</div><div class="time">19:45</div><div class="body">Lâu rồi chưa gặp thầy cô cũ? Nhà Chung có bàn 6 người tối T7 này, vừa một nhóm lớp (mẫu).</div><div class="thumb" style="background:#EEF3EA;color:#4F6B45"><svg viewBox="0 0 40 40"><use href="#nx-book" x="3" y="3" width="34" height="34"/></svg></div></div>
+  </div></div>
+  <div class="wmeta"><h3>20/11 · Nhà giáo</h3><p>Gửi T4 17.11 lúc 19:45. Sách mở và viên phấn, giọng ấm, gợi một bữa họp lớp.</p><p class="why">Vì sao: 20/11/2027 rơi vào T7, hợp một bữa tối (occasions.md); "bàn 6 người" khớp giới hạn 6 vé/người của banbe.</p></div>
+</article>
+
+<article class="wcard" data-id="N-sale-01" data-occ="sale" data-surface="Banner · chỉ khi ưu đãi thật">
+  <div class="wstage dark nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF2060.webp)"><div class="nx-in">
+    <div class="nx-cap">Chỉ gửi khi mã giảm giá đang chạy thật</div>
+    <div class="notif dark nx-th"><div class="ico"></div><div class="ttl">Nhà Chung giảm 20% tuần này (mẫu)</div><div class="time">12:15</div><div class="body">Áp dụng cho 3 bữa tối đến hết CN 28.11, tự trừ khi thanh toán.</div><div class="thumb" style="background:#0B0B0C;color:#FF5A36"><svg viewBox="0 0 40 40"><use href="#nx-tag" x="2" y="2" width="36" height="36"/></svg></div></div>
+  </div></div>
+  <div class="wmeta"><h3>11.11 · Black Friday · 12.12</h3><p>Không có ưu đãi thật thì không gửi. Có thì nói con số, phạm vi, hạn, không viết hoa, không "SIÊU SALE".</p><p class="why">Vì sao: bắt chước spam thương mại điện tử làm mất giọng banbe (occasions.md); người dùng VN đã quen đếm ngược kiểu Shopee và đọc nó là nhiễu (vn-market §3).</p></div>
+</article>
+
+</div>
+
+<!-- ═════════════ 4. Ngân hàng câu chữ ═════════════ -->
+<h3 class="wsub">Ngân hàng câu chữ</h3>
+<div class="wgrid" style="grid-template-columns:1fr">
+
+<article class="wcard" data-id="N-any-18" data-occ="any" data-surface="Bảng câu chữ push">
+  <div class="wstage" style="display:block;padding:18px">
+    <div class="nx-rule"><span><b>Giờ vàng</b> 11:30–13:30 · 19:30–21:00</span><span><b>Im lặng</b> sau 22:00 (theo múi giờ sự kiện)</span><span><b>Tiêu đề</b> ≤ 48 ký tự, không dấu chấm cuối</span><span><b>Thân</b> ≤ 100 ký tự, câu đầu tự đứng được</span><span><b>Emoji</b> 0–1, chỉ chức năng</span></div>
+    <div class="nx-bank"><table class="nx-tbl">
+      <thead><tr><th>Dịp</th><th>Tiêu đề</th><th>Nội dung</th><th>Gửi lúc</th><th>Mức</th><th>Đừng</th></tr></thead>
+      <tbody>
+        <tr><td>Giữ chỗ sắp hết</td><td>Còn 5 phút giữ chỗ</td><td>2 chỗ ở Bữa Chay Sân Gạch hết giữ lúc 12:40.</td><td>hạn −5 phút</td><td><span class="nx-lv lv-t">Nhạy thời gian</span></td><td class="nx-no">Không số tiền trên màn khoá. Không gửi nếu Live Activity đang chạy.</td></tr>
+        <tr><td>Vé sẵn sàng</td><td>Vé đã sẵn sàng</td><td>Nhà Chung đã xác nhận 2 vé. Mở khoá để xem mã QR.</td><td>ngay khi xác nhận</td><td><span class="nx-lv lv-a">Chủ động</span></td><td class="nx-no">Không đính kèm ảnh QR.</td></tr>
+        <tr><td>Cửa mở</td><td>Cửa mở lúc 18:30</td><td>📍 Khu phố 4, Quận 10. Chạm để xem chỉ đường.</td><td>giờ mở −45 phút</td><td><span class="nx-lv lv-t">Nhạy thời gian</span></td><td class="nx-no">Không gửi lại nếu đã check-in.</td></tr>
+        <tr><td>Mọi ngày</td><td>Cuối tuần ở Quận 10</td><td>Bữa Chay Sân Gạch, T7 28.11 lúc 18:30.</td><td>T5 19:45</td><td><span class="nx-lv lv-p">Thụ động</span></td><td class="nx-no">Tối đa 1 gợi ý/tuần. Không "còn N chỗ" khi chưa kiểm chứng.</td></tr>
+        <tr><td>Trước Tết</td><td>Tất niên ở Nhà Chung</td><td>Một bữa tối nhỏ trước khi về quê.</td><td>27.1 · 12:00</td><td><span class="nx-lv lv-a">Chủ động</span></td><td class="nx-no">Dừng sự kiện thành phố từ 3.2.</td></tr>
+        <tr><td>Giao thừa</td><td>Giao thừa Đinh Mùi</td><td>Chúc bạn và gia đình một năm mới bình an, ấm áp.</td><td>6.2 · 00:01</td><td><span class="nx-lv lv-p">Thụ động</span></td><td class="nx-no">Không bán vé, không link sự kiện.</td></tr>
+        <tr><td>Mùng 1</td><td>Chúc mừng năm mới</td><td>An khang thịnh vượng, vạn sự như ý.</td><td>6.2 · 08:30</td><td><span class="nx-lv lv-p">Thụ động</span></td><td class="nx-no">Không tiệc, không "quẩy". Mùng 2–3 im lặng.</td></tr>
+        <tr><td>Khai xuân</td><td>Khai xuân rồi</td><td>Thành phố đông vui trở lại, hẹn bạn một bữa tối.</td><td>11.2 · 11:45</td><td><span class="nx-lv lv-a">Chủ động</span></td><td class="nx-no">Không "khai trương, hên".</td></tr>
+        <tr><td>Valentine</td><td>Valentine rơi vào mùng 9</td><td>Hẹn một người hay rủ cả nhóm bạn.</td><td>12.2 · 19:45</td><td><span class="nx-lv lv-a">Chủ động</span></td><td class="nx-no">Không mặc định ai cũng có đôi.</td></tr>
+        <tr><td>8/3 · 20/10</td><td>Bữa tối 20/10</td><td>Một tối để cảm ơn những người phụ nữ của bạn.</td><td>3 ngày trước · 19:45</td><td><span class="nx-lv lv-a">Chủ động</span></td><td class="nx-no">Không "phái yếu", không "quà cho chị em".</td></tr>
+        <tr><td>30/4 · 2/9</td><td>Cuối tuần dài 30/4</td><td>Nếu bạn ở lại thành phố, có vài bữa tối yên tĩnh.</td><td>hôm trước · 12:00</td><td><span class="nx-lv lv-p">Thụ động</span></td><td class="nx-no">Không gửi sáng ngày lễ. Không cờ làm trang trí.</td></tr>
+        <tr class="nx-q"><td>27/7</td><td colspan="4">Không gửi push. Widget chuyển sang bản tĩnh.</td><td class="nx-no">Không quảng cáo, không tiệc.</td></tr>
+        <tr class="nx-q"><td>Tháng cô hồn</td><td colspan="4">Chỉ đổi giọng: bữa tối trong nhà, đèn vàng, nấu cùng nhau.</td><td class="nx-no">Không đùa ma, không "khai trương".</td></tr>
+        <tr><td>Vu Lan</td><td>Vu Lan tuần này</td><td>Một bữa cơm chay cùng ba mẹ, hay chỉ một cuộc gọi về nhà.</td><td>T6 trước · 12:00</td><td><span class="nx-lv lv-p">Thụ động</span></td><td class="nx-no">Không sale. Luôn có nút "Không nhắc dịp này".</td></tr>
+        <tr><td>Trung Thu</td><td>Phá cỗ ở Nhà Chung</td><td>Trà, bánh nướng và trăng tối T4 15.9.</td><td>13.9 · 12:00</td><td><span class="nx-lv lv-a">Chủ động</span></td><td class="nx-no">Cách push SEA Games ≥ 3 ngày.</td></tr>
+        <tr><td>Bóng đá</td><td>Đêm nay Việt Nam đá</td><td>Xem cùng nhau, màn chiếu lớn và đồ ăn nhẹ.</td><td>ngày thi đấu · 11:30</td><td><span class="nx-lv lv-a">Chủ động</span></td><td class="nx-no">Không mỉa đội bạn. Chỉ khi có lịch trận thật.</td></tr>
+        <tr><td>Halloween</td><td>Hoá trang đêm Halloween</td><td>Không cần đồ cầu kỳ, một chiếc mũ là đủ.</td><td>T5 trước · 19:45</td><td><span class="nx-lv lv-a">Chủ động</span></td><td class="nx-no">Không máu me, không "thử thách nửa đêm".</td></tr>
+        <tr><td>20/11</td><td>Tri ân thầy cô 20/11</td><td>Lâu rồi chưa gặp thầy cô cũ?</td><td>3 ngày trước · 19:45</td><td><span class="nx-lv lv-a">Chủ động</span></td><td class="nx-no">Không nhắm học sinh tuần thi.</td></tr>
+        <tr><td>Noel</td><td>Noel này ăn tối cùng nhau</td><td>Một bàn dài, đèn vàng và món chay ấm.</td><td>~1 tuần trước · 19:45</td><td><span class="nx-lv lv-a">Chủ động</span></td><td class="nx-no">Không sến, không "ông già Noel tặng quà".</td></tr>
+        <tr><td>31/12</td><td>Còn vài giờ nữa là 2027</td><td>Countdown năm mới dương lịch.</td><td>31.12 · 12:00</td><td><span class="nx-lv lv-a">Chủ động</span></td><td class="nx-no">Không gửi sau 22:00. Ghi "dương lịch".</td></tr>
+        <tr><td>11.11 · 12.12</td><td>Nhà Chung giảm 20% tuần này</td><td>Áp dụng cho 3 bữa tối đến hết CN, tự trừ khi thanh toán.</td><td>12:15</td><td><span class="nx-lv lv-n">Chỉ khi có thật</span></td><td class="nx-no">Không có mã thật thì bỏ. Không viết hoa, không đếm ngược giả.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="wmeta"><h3>Bảng câu chữ push theo dịp</h3><p>Một nguồn duy nhất cho người viết và người lập lịch: tiêu đề, nội dung, giờ gửi, mức ngắt và điều cấm cho từng dịp. Các dòng xám là ngày không gửi push.</p><p class="why">Vì sao: giờ vàng và giờ im lặng theo vn-market §4; mức ngắt theo UNNotificationInterruptionLevel (ios-specs §6); điều cấm theo occasions.md. Mọi con số là giả thuyết, cần đo lại bằng dữ liệu banbe.</p></div>
+</article>
+
+<article class="wcard" data-id="N-any-19" data-occ="any" data-surface="Không nên">
+  <div class="wstage nx-wall" style="--wp:url(../../../public/photos/optimized/DSCF1683.webp);padding:22px 14px"><div class="nx-in">
+    <div class="nx-bad"><div class="notif"><div class="ico"></div><div class="ttl">🔥🔥 SIÊU HOT!!! ĐẶT NGAY</div><div class="time">23:40</div><div class="body">NHANH TAY KẺO LỠ!!! 🎉🎉 Tối nay quẩy hết mình cùng banbe!!!</div></div></div>
+    <div class="nx-why">Viết hoa, 4 emoji, gửi 23:40: đọc như spam, phá giờ im lặng.</div>
+    <div class="nx-bad"><div class="notif"><div class="ico"></div><div class="ttl">Chỉ còn 2 chỗ cuối!</div><div class="time">12:00</div><div class="body">Bữa Chay Sân Gạch sắp hết chỗ, giữ ngay trong 2 phút tới.</div></div></div>
+    <div class="nx-why">Khan hiếm giả: seats_remaining chưa được trừ đúng (note 50), hạn giữ thật là 30 phút.</div>
+    <div class="nx-bad"><div class="notif"><div class="ico"></div><div class="ttl">Mùng 1 đi tiệc thôi</div><div class="time">09:00</div><div class="body">Tiệc đầu năm ở Nhà Chung, đặt vé ngay hôm nay.</div></div></div>
+    <div class="nx-why">Bán tiệc ngày mùng 1: chỉ được chúc, không bán.</div>
+  </div></div>
+  <div class="wmeta"><h3>Không nên · 3 lỗi thường gặp</h3><p>Ba mẫu bị gạch: viết hoa nhiều emoji lúc khuya, khan hiếm bịa ra, và đẩy tiệc vào mùng 1.</p><p class="why">Vì sao: khan hiếm giả bị người dùng VN đọc là nhiễu (vn-market §3); giờ im lặng sau 22:00 (§4); mùng 1 chỉ chúc (occasions.md).</p></div>
+</article>
+
+</div>
+</section>

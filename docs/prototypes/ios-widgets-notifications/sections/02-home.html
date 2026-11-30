@@ -1,0 +1,848 @@
+<section class="wsec" id="sec-home">
+<style>
+#sec-home .ser{font-family:var(--serif);font-weight:400}
+#sec-home .hd{display:flex;align-items:center;gap:6px;font:600 11px/1 var(--ios);letter-spacing:.06em;text-transform:uppercase}
+#sec-home .hd .bb-mark{width:16px;height:16px;border-radius:4px}
+#sec-home .k{font:600 11px/1.2 var(--ios);letter-spacing:.05em;text-transform:uppercase}
+#sec-home .mu{opacity:.64}
+#sec-home .t12{font:500 12px/1.25 var(--ios)}
+#sec-home .t13{font:500 13px/1.25 var(--ios)}
+#sec-home .t15{font:600 15px/1.2 var(--ios)}
+#sec-home .row{display:flex;align-items:center;gap:8px}
+#sec-home .col{display:flex;flex-direction:column}
+#sec-home .grow{flex:1;min-width:0}
+#sec-home .ab{position:absolute}
+#sec-home .ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sec-home .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 13px;border-radius:99px;font:600 13px/1 var(--ios);background:var(--ink);color:var(--paper);white-space:nowrap}
+#sec-home .btn.gh{background:rgba(27,25,22,.08);color:var(--ink)}
+#sec-home .tap{outline:2px dashed var(--clay);outline-offset:3px}
+#sec-home .cap{font:600 10.5px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:rgba(27,25,22,.6);text-align:center}
+#sec-home .dark .cap,#sec-home .wp .cap{color:rgba(255,255,255,.85)}
+#sec-home .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 28%,rgba(0,0,0,.78))}
+#sec-home .th{border-radius:10px;background:center/cover;flex:none}
+#sec-home .wp{background:#3a332b center/cover;position:relative}
+#sec-home .wp::before{content:"";position:absolute;inset:0;background:rgba(10,8,6,.25)}
+#sec-home .wp>*{position:relative}
+#sec-home .duo{display:grid;grid-template-columns:auto auto;gap:10px 16px;align-items:end;justify-items:center}
+#sec-home .tn{background:linear-gradient(160deg,#2b2318,#15110c);color:#EBD3A4}
+#sec-home .tn .ac{color:#FFC35C}
+#sec-home .ad{aspect-ratio:1.35;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.07);opacity:.5}
+#sec-home .dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+#sec-home .home{grid-auto-rows:80px;row-gap:24px;padding-top:70px}
+#sec-home .home>.w-s,#sec-home .home>.w-m,#sec-home .home>.w-l{display:grid;place-items:center}
+#sec-home .home .app i{font-family:var(--ios);font-weight:600;color:#fff}
+#sec-home .stk{position:relative}
+#sec-home .stk::before,#sec-home .stk::after{content:"";position:absolute;left:12px;right:12px;top:-7px;height:30px;border-radius:14px;background:rgba(255,255,255,.32)}
+#sec-home .stk::after{left:22px;right:22px;top:-13px;background:rgba(255,255,255,.18)}
+#sec-home .dots{position:absolute;right:-14px;top:50%;transform:translateY(-50%);display:grid;gap:4px}
+#sec-home .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.4)}
+#sec-home .dots i.on{background:#fff}
+#sec-home .stl{display:grid;grid-template-columns:96px auto;gap:18px;align-items:center}
+#sec-home .stl b{display:block;font:700 15px/1.2 var(--ios);color:#fff}
+#sec-home .stl span{font:500 12px/1.3 var(--sans);color:rgba(255,255,255,.75)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="hm-mai" viewBox="-10 -10 20 20"><g fill="currentColor"><ellipse cy="-5" rx="3.3" ry="4.7"/><ellipse cy="-5" rx="3.3" ry="4.7" transform="rotate(72)"/><ellipse cy="-5" rx="3.3" ry="4.7" transform="rotate(144)"/><ellipse cy="-5" rx="3.3" ry="4.7" transform="rotate(216)"/><ellipse cy="-5" rx="3.3" ry="4.7" transform="rotate(288)"/></g><circle r="2.3" style="fill:var(--mc,#B8452B)"/></symbol>
+<symbol id="hm-branch" viewBox="0 0 200 120"><g fill="none" stroke="#4a2e1c" stroke-linecap="round"><path d="M204 6C160 18 128 38 98 66S44 108 0 118" stroke-width="3.2"/><path d="M134 34C124 20 112 12 96 9" stroke-width="2"/><path d="M76 84C70 70 58 62 44 60" stroke-width="1.8"/></g><g style="color:var(--pc,#F2C14E)"><use href="#hm-mai" x="160" y="6" width="22" height="22"/><use href="#hm-mai" x="120" y="30" width="18" height="18"/><use href="#hm-mai" x="88" y="0" width="20" height="20"/><use href="#hm-mai" x="84" y="56" width="22" height="22"/><use href="#hm-mai" x="36" y="50" width="16" height="16"/><use href="#hm-mai" x="40" y="92" width="20" height="20"/><circle cx="108" cy="22" r="3"/><circle cx="62" cy="74" r="2.6"/><circle cx="18" cy="108" r="2.6"/></g></symbol>
+<symbol id="hm-star" viewBox="-12 -12 24 24"><polygon points="0,-11 2.7,-3.72 10.46,-3.4 4.37,1.42 6.47,8.9 0,4.6 -6.47,8.9 -4.37,1.42 -10.46,-3.4 -2.7,-3.72" fill="currentColor"/></symbol>
+<symbol id="hm-burst" viewBox="-20 -20 40 40"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M0-6V-17"/><path d="M0-6V-17" transform="rotate(45)"/><path d="M0-6V-17" transform="rotate(90)"/><path d="M0-6V-17" transform="rotate(135)"/><path d="M0-6V-17" transform="rotate(180)"/><path d="M0-6V-17" transform="rotate(225)"/><path d="M0-6V-17" transform="rotate(270)"/><path d="M0-6V-17" transform="rotate(315)"/></g><g fill="currentColor"><circle cx="0" cy="-19" r="1.2" transform="rotate(22)"/><circle cx="0" cy="-19" r="1.2" transform="rotate(112)"/><circle cx="0" cy="-19" r="1.2" transform="rotate(202)"/><circle cx="0" cy="-19" r="1.2" transform="rotate(292)"/></g></symbol>
+<symbol id="hm-tree" viewBox="0 0 40 52"><g fill="currentColor"><polygon points="20,6 31,20 9,20"/><polygon points="20,13 35,32 5,32"/><polygon points="20,22 39,46 1,46"/><rect x="17" y="46" width="6" height="6"/></g><use href="#hm-star" x="15" y="0" width="10" height="10" style="color:var(--sc,#E9C46A)"/></symbol>
+<symbol id="hm-rose" viewBox="0 0 40 64"><path d="M20 30C21 42 19 52 21 64" stroke="#4F6B45" stroke-width="2" fill="none"/><path d="M20 46C12 44 8 38 8 34C15 34 19 39 20 46Z" fill="#4F6B45"/><path d="M21 52C28 50 32 45 33 41C26 41 22 46 21 52Z" fill="#4F6B45"/><path d="M20 32C9 32 6 22 9 12C13 15 15 14 20 8C25 14 27 15 31 12C34 22 31 32 20 32Z" fill="currentColor"/><path d="M14 17C17 21 23 21 26 17M16 23C19 26 22 26 25 22" stroke="rgba(0,0,0,.22)" stroke-width="1.4" fill="none"/></symbol>
+<symbol id="hm-env" viewBox="0 0 60 84"><rect width="60" height="84" rx="7" fill="currentColor"/><path d="M0 7Q0 0 7 0H53Q60 0 60 7V22L30 40L0 22Z" fill="rgba(0,0,0,.14)"/><circle cx="30" cy="40" r="9" style="fill:var(--sc,#F2C14E)"/><path d="M26 40H34M30 36V44" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="hm-carp" viewBox="0 0 64 32"><path d="M4 16C14 4 34 2 46 12L60 4L56 16L60 28L46 20C34 30 14 28 4 16Z" fill="currentColor"/><circle cx="14" cy="14" r="2" fill="#3A2A12"/><path d="M24 9C27 13 27 19 24 23M32 9C35 13 35 19 32 23" stroke="rgba(255,255,255,.45)" stroke-width="1.4" fill="none"/></symbol>
+<symbol id="hm-ball" viewBox="-12 -12 24 24"><circle r="11" fill="#fff" stroke="currentColor" stroke-width="1.2"/><polygon points="0,-4.5 4.3,-1.4 2.6,3.6 -2.6,3.6 -4.3,-1.4" fill="currentColor"/><path d="M0-4.5V-11M4.3-1.4L10.4-3.4M2.6 3.6L6.5 8.9M-2.6 3.6L-6.5 8.9M-4.3-1.4L-10.4-3.4" stroke="currentColor" stroke-width="1.1"/></symbol>
+<symbol id="hm-pump" viewBox="0 0 44 38"><path d="M22 8V2" stroke="#4F6B45" stroke-width="3" stroke-linecap="round"/><g fill="currentColor"><ellipse cx="13" cy="23" rx="11" ry="14"/><ellipse cx="31" cy="23" rx="11" ry="14"/><ellipse cx="22" cy="23" rx="10" ry="15"/></g><path d="M14 20L18 24H10ZM30 20L34 24H26ZM14 30Q22 34 30 30" fill="#16121C" stroke="#16121C" stroke-width="1.4"/></symbol>
+<symbol id="hm-cap" viewBox="0 0 44 32"><polygon points="22,2 43,11 22,20 1,11" fill="currentColor"/><path d="M10 15V24Q22 31 34 24V15L22 20Z" fill="currentColor" opacity=".8"/><path d="M38 13V25" stroke="var(--sc,#E9C46A)" stroke-width="1.6"/><circle cx="38" cy="26" r="2" style="fill:var(--sc,#E9C46A)"/></symbol>
+<symbol id="hm-heart" viewBox="0 0 24 22"><path d="M12 21C5 15 1 11 1 6.5A5.5 5.5 0 0 1 12 4A5.5 5.5 0 0 1 23 6.5C23 11 19 15 12 21Z" fill="currentColor"/></symbol>
+<symbol id="hm-lotus" viewBox="0 0 48 26"><g fill="currentColor"><path d="M24 2C30 8 30 18 24 25C18 18 18 8 24 2Z"/><path d="M24 25C14 24 8 16 8 8C16 10 22 16 24 25Z" opacity=".8"/><path d="M24 25C34 24 40 16 40 8C32 10 26 16 24 25Z" opacity=".8"/><path d="M24 25C14 26 4 22 1 16C10 15 18 19 24 25Z" opacity=".55"/><path d="M24 25C34 26 44 22 47 16C38 15 30 19 24 25Z" opacity=".55"/></g></symbol>
+<symbol id="hm-lamp" viewBox="0 0 24 40"><path d="M12 0V6" stroke="currentColor" stroke-width="1.2"/><rect x="7" y="5" width="10" height="3" rx="1" fill="currentColor"/><ellipse cx="12" cy="20" rx="11" ry="12" style="fill:var(--lc,#C6372B)"/><path d="M12 8C6 12 6 28 12 32M12 8C18 12 18 28 12 32" stroke="rgba(0,0,0,.2)" fill="none"/><rect x="7" y="31" width="10" height="3" rx="1" fill="currentColor"/><path d="M10 34V40M14 34V40M12 34V40" stroke="var(--sc,#F2C14E)" stroke-width="1"/></symbol>
+</defs></svg>
+
+<header class="wsec-head">
+  <h2>Widget màn hình chính</h2>
+  <p>Widget là lý do để mở banbe mà không cần thông báo: một con số đếm ngược, một tấm ảnh thật của tối nay, một lời chúc đúng dịp. Kích thước theo iPhone 17 Pro (nhỏ 162, vừa 346×162, lớn 346×366). Mọi sự kiện là sự kiện thật của Nhà Chung trong catalogue (Bữa Chay Sân Gạch, Chợ Phiên Sân Thượng, Phim Cũ Ảnh Mới, Một Buổi May Đo, Gốm Xanh Biên Hoà, Sax Buổi Sáng, Trăng Tối Acoustic); buổi theo dịp ghi rõ “(mẫu)”.</p>
+</header>
+
+<!-- ══════════════════ 1 · HẰNG NGÀY ══════════════════ -->
+<h3 class="wsub">Widget hằng ngày</h3>
+<div class="wgrid wide">
+
+  <article class="wcard" data-id="H-any-01" data-occ="any" data-surface="Home · nhỏ">
+    <div class="wstage">
+      <div class="wdg s" style="background:var(--paper)">
+        <div class="pad">
+          <div class="hd" style="color:var(--clay)"><span class="bb-mark"></span>Vé của bạn</div>
+          <div class="row" style="margin-top:10px;align-items:flex-end;gap:7px"><span class="ser" style="font-size:66px;line-height:.78;letter-spacing:-3px">2</span><span class="t13" style="font-weight:600;line-height:1.1">ngày<br>nữa</span></div>
+          <div style="margin-top:auto;border-top:1.5px dashed rgba(27,25,22,.28);padding-top:8px">
+            <div class="ser ell" style="font-size:16px;line-height:1.15">Bữa Chay Sân Gạch</div>
+            <div class="t12 mu">T7 28.11 · 18:30</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Đếm ngược vé tiếp theo</h3>
+      <p>Một con số lớn, tên buổi, giờ và quận. Đổi sang “Tối nay 18:30” trong ngày diễn ra, rồi “Mở vé” 3 giờ trước giờ bắt đầu. Chạm mở đúng vé.</p>
+      <p class="why">Vì sao: widget đếm ngược (Tết, TheDayBefore, Lịch Việt 15M+ tải) là thói quen sẵn có ở VN (vn-market §2); không hiện QR hay tiền trên widget (§5).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-any-02" data-occ="any" data-surface="Home · vừa">
+    <div class="wstage">
+      <div class="wdg m" style="color:#fff">
+        <div class="ph" style="background-image:url(../../../public/photos/optimized/DSCF6107.webp)"></div>
+        <div class="fade"></div>
+        <div class="pad">
+          <div class="row"><span class="k" style="padding:5px 9px;border-radius:99px;background:rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)">Tối nay · gần bạn</span><span class="grow"></span><span class="bb-mark"></span></div>
+          <div style="margin-top:auto">
+            <div class="ser" style="font-size:25px;line-height:1.05">Bữa Chay Sân Gạch</div>
+            <div class="row t13" style="margin-top:5px;opacity:.92"><span class="grow ell">18:30 – 21:00 · Quận 10 · Nhà Chung</span><span style="font-weight:600">380.000₫</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Tối nay gần bạn (ảnh thật)</h3>
+      <p>Ảnh của chính buổi đó, tên in serif, giờ đầu và giờ cuối theo giờ địa điểm. Chỉ hiện từ trưa; sáng thì hiện buổi cuối tuần.</p>
+      <p class="why">Vì sao: ảnh thật của bàn ăn kéo người mở hơn chữ; khung 11:30–13:30 là lúc người VN lướt điện thoại nhiều (vn-market §4). Không có ảnh thì dùng bản giấy H-any-07.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-any-03" data-occ="any" data-surface="Home · lớn">
+    <div class="wstage">
+      <div class="wdg l" style="background:var(--paper)">
+        <div class="pad" style="gap:10px">
+          <div class="row"><span class="ser" style="font-size:22px">Dành cho bạn</span><span class="grow"></span><span class="bb-mark"></span></div>
+          <div style="position:relative;height:132px;border-radius:14px;overflow:hidden;color:#fff;flex:none">
+            <div class="ph" style="background-image:url(../../../public/photos/optimized/DSCF2023.webp)"></div><div class="fade"></div>
+            <div class="ab" style="left:12px;right:12px;bottom:10px"><div class="k" style="opacity:.85">Gallery · Quận 5</div><div class="ser" style="font-size:20px">Phim Cũ, Ảnh Mới</div><div class="t12" style="opacity:.9">T4 2.12 · 17:00 · 90.000₫</div></div>
+          </div>
+          <div class="row"><div class="th" style="width:48px;height:48px;background-image:url(../../../public/photos/optimized/DSCF4254.webp)"></div><div class="grow"><div class="t15 ell">Một Buổi May Đo</div><div class="t12 mu">T5 3.12 · 15:00 · Bình Thạnh</div></div><span class="t12" style="font-weight:600">650.000₫</span></div>
+          <div class="row"><div class="th" style="width:48px;height:48px;background-image:url(../../../public/photos/optimized/DSCF7597.webp)"></div><div class="grow"><div class="t15 ell">Chợ Phiên Sân Thượng</div><div class="t12 mu">T7 28.11 · 16:00 · Quận 1</div></div><span class="t12" style="font-weight:600;color:var(--moss)">Miễn phí</span></div>
+          <div class="t12 mu" style="margin-top:auto;border-top:1px solid var(--rule);padding-top:8px">Theo 3 sở thích bạn chọn · cập nhật lúc 11:30</div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Dành cho bạn · 3 gợi ý</h3>
+      <p>Một buổi nổi bật có ảnh, hai buổi dạng dòng. Mỗi dòng là một Link mở thẳng trang sự kiện; dòng cuối nói rõ vì sao gợi ý.</p>
+      <p class="why">Vì sao: HIG gợi ý 3–4 mục cho widget lớn; nói lý do gợi ý (“theo sở thích”) giữ niềm tin, đúng luật For You của note 34.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-any-04" data-occ="any" data-surface="Home · vừa">
+    <div class="wstage">
+      <div class="wdg m" style="background:linear-gradient(160deg,#F7F4EC,#EFE0D2)">
+        <div class="pad" style="flex-direction:row;gap:14px">
+          <div class="col" style="width:126px">
+            <div class="th" style="width:46px;height:46px;border-radius:50%;background-image:url(../../../public/photos/optimized/DSCF2128.webp);box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--clay)"></div>
+            <div class="ser" style="font-size:22px;margin-top:8px;line-height:1">Nhà Chung</div>
+            <div class="t12 mu" style="margin-top:4px">7 buổi đang mở<br>tuần này</div>
+            <div class="k" style="margin-top:auto;color:var(--clay)">Bạn theo dõi</div>
+          </div>
+          <div class="grow" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+            <div class="col" style="gap:4px"><div class="th" style="height:88px;background-image:url(../../../public/photos/optimized/DSCF7597.webp)"></div><span class="t12" style="font-weight:600">T7 28</span><span class="t12 mu ell">Chợ Phiên</span></div>
+            <div class="col" style="gap:4px"><div class="th" style="height:88px;background-image:url(../../../public/photos/optimized/DSCF6107.webp)"></div><span class="t12" style="font-weight:600">T7 28</span><span class="t12 mu ell">Bữa Chay</span></div>
+            <div class="col" style="gap:4px"><div class="th" style="height:88px;background-image:url(../../../public/photos/optimized/DSCF2023.webp)"></div><span class="t12" style="font-weight:600">T4 2</span><span class="t12 mu ell">Phim Cũ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Host nổi bật · Nhà Chung</h3>
+      <p>Người dùng chọn một host đang theo dõi; widget hiện ảnh đại diện, số buổi đang mở và 3 buổi gần nhất. Bên trái mở trang host, mỗi ảnh mở buổi đó.</p>
+      <p class="why">Vì sao: Gen Z VN tin cộng đồng thật hơn quảng cáo (vn-market §3); một gương mặt host quen gợi “đi lại chỗ quen” như Locket gợi bạn bè.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-any-05" data-occ="any" data-surface="Home · nhỏ">
+    <div class="wstage row">
+      <div class="col" style="gap:8px;align-items:center">
+        <div class="wdg s" style="background:var(--ink);color:var(--paper)">
+          <div class="pad">
+            <div class="k" style="color:#E39A6F">Sắp đầy</div>
+            <div class="row" style="margin-top:6px;align-items:baseline;gap:5px"><span class="ser" style="font-size:52px;line-height:.85">3</span><span class="t13" style="font-weight:600">/ 10 chỗ<br>còn lại</span></div>
+            <div class="row" style="gap:3px;margin-top:9px"><i class="dot" style="width:10px;height:10px;opacity:.25"></i><i class="dot" style="width:10px;height:10px;opacity:.25"></i><i class="dot" style="width:10px;height:10px;opacity:.25"></i><i class="dot" style="width:10px;height:10px;opacity:.25"></i><i class="dot" style="width:10px;height:10px;opacity:.25"></i><i class="dot" style="width:10px;height:10px;opacity:.25"></i><i class="dot" style="width:10px;height:10px;opacity:.25"></i><i class="dot" style="width:10px;height:10px;background:#E39A6F"></i><i class="dot" style="width:10px;height:10px;background:#E39A6F"></i><i class="dot" style="width:10px;height:10px;background:#E39A6F"></i></div>
+            <div style="margin-top:auto"><div class="t13 ell" style="font-weight:600">Bữa Chay Sân Gạch</div><div class="t12" style="opacity:.6">T7 28.11 · 18:30</div></div>
+          </div>
+        </div>
+        <span class="cap">Có số đã xác minh</span>
+      </div>
+      <div class="col" style="gap:8px;align-items:center">
+        <div class="wdg s" style="background:var(--ink);color:var(--paper)">
+          <div class="pad">
+            <div class="k" style="color:#E39A6F">Bàn nhỏ</div>
+            <div class="ser" style="font-size:40px;line-height:.95;margin-top:6px">10 chỗ</div>
+            <div class="t12" style="opacity:.7;margin-top:4px">tối đa 6 vé / người</div>
+            <div style="margin-top:auto"><div class="t13 ell" style="font-weight:600">Bữa Chay Sân Gạch</div><div class="t12" style="opacity:.6">T7 28.11 · 18:30</div></div>
+          </div>
+        </div>
+        <span class="cap">Chưa xác minh số</span>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Còn bao nhiêu chỗ (chỉ số thật)</h3>
+      <p>10 chấm = 10 chỗ thật của buổi; chấm sáng là chỗ còn trống (số 3 ở đây là ví dụ). Khi số chỗ còn lại chưa xác minh, widget tự đổi sang bản phải: chỉ nói sức chứa.</p>
+      <p class="why">Vì sao: khan hiếm giả bị đọc là spam kiểu Shopee; note 50 ghi `seats_remaining` không luôn được trừ, nên chưa xác minh thì không đếm (vn-market §3, §7). Không dùng số 4 làm số lớn (§4).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-any-06" data-occ="any" data-surface="Home · vừa">
+    <div class="wstage">
+      <div class="wdg m" style="background:var(--paper)">
+        <div class="pad" style="gap:10px">
+          <div class="row"><span class="ser" style="font-size:18px">Tuần này</span><span class="t12 mu">28.11 – 4.12</span><span class="grow"></span><span class="bb-mark"></span></div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center">
+            <div class="col" style="gap:3px;padding:6px 0;border-radius:12px;background:var(--ink);color:var(--paper)"><span class="t12" style="opacity:.7">T7</span><span class="t15">28</span><span class="row" style="justify-content:center;gap:2px"><i class="dot" style="background:#E39A6F"></i><i class="dot" style="opacity:.6"></i></span></div>
+            <div class="col" style="gap:3px;padding:6px 0"><span class="t12 mu">CN</span><span class="t15">29</span><span class="row" style="justify-content:center"><i class="dot" style="opacity:.35"></i></span></div>
+            <div class="col" style="gap:3px;padding:6px 0"><span class="t12 mu">T2</span><span class="t15">30</span><span class="row" style="justify-content:center"><i class="dot" style="opacity:.35"></i></span></div>
+            <div class="col" style="gap:3px;padding:6px 0"><span class="t12 mu">T3</span><span class="t15">1</span><span class="row" style="justify-content:center"><i class="dot" style="color:var(--clay)"></i></span></div>
+            <div class="col" style="gap:3px;padding:6px 0"><span class="t12 mu">T4</span><span class="t15">2</span><span class="row" style="justify-content:center"><i class="dot" style="opacity:.35"></i></span></div>
+            <div class="col" style="gap:3px;padding:6px 0"><span class="t12 mu">T5</span><span class="t15">3</span><span class="row" style="justify-content:center"><i class="dot" style="opacity:.35"></i></span></div>
+            <div class="col" style="gap:3px;padding:6px 0"><span class="t12 mu">T6</span><span class="t15">4</span><span class="row" style="justify-content:center;height:6px"></span></div>
+          </div>
+          <div class="row" style="margin-top:auto;border-top:1px solid var(--rule);padding-top:8px"><span class="dot" style="color:var(--clay)"></span><span class="t13 grow ell"><b>18:30</b> Bữa Chay Sân Gạch</span><span class="t12" style="font-weight:600;color:var(--clay)">Có vé</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Dải lịch tuần</h3>
+      <p>7 ngày, chấm clay = buổi bạn có vé hoặc đã lưu, chấm mờ = buổi đang mở của host bạn theo dõi. Dòng dưới là việc gần nhất. Chạm một ngày mở Lịch ở ngày đó.</p>
+      <p class="why">Vì sao: nối với tab Lịch (note 44, 99) nên widget và app nói cùng một điều; dấu chấm + chữ không phụ thuộc màu, còn đọc được ở chế độ tinted.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-any-07" data-occ="any" data-surface="Home · vừa · tương tác">
+    <div class="wstage" style="gap:10px">
+      <div class="wdg m" style="background:var(--paper)">
+        <div class="pad" style="flex-direction:row;gap:12px">
+          <div class="th" style="width:118px;height:130px;border-radius:14px;background-image:url(../../../public/photos/optimized/DSCF7597.webp)"></div>
+          <div class="col grow">
+            <div class="k" style="color:var(--clay)">Chiều nay · Quận 1</div>
+            <div class="ser" style="font-size:21px;line-height:1.05;margin-top:4px">Chợ Phiên Sân Thượng</div>
+            <div class="t12 mu" style="margin-top:4px">16:00 · Miễn phí · Nhà Chung</div>
+            <div class="row" style="margin-top:auto;gap:8px"><span class="btn gh tap">♡ Lưu</span><span class="btn">Giữ chỗ</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="fit" style="--w:346;--h:162;--s:.62">
+        <div class="wdg m" style="background:var(--paper)">
+          <div class="pad" style="flex-direction:row;gap:12px">
+            <div class="th" style="width:118px;height:130px;border-radius:14px;background-image:url(../../../public/photos/optimized/DSCF7597.webp)"></div>
+            <div class="col grow">
+              <div class="k" style="color:var(--clay)">Chiều nay · Quận 1</div>
+              <div class="ser" style="font-size:21px;line-height:1.05;margin-top:4px">Chợ Phiên Sân Thượng</div>
+              <div class="t12 mu" style="margin-top:4px">Đã thêm vào Lịch của bạn</div>
+              <div class="row" style="margin-top:auto;gap:8px"><span class="btn gh" style="background:var(--clay-bg);color:var(--clay)">♥ Đã lưu</span><span class="btn">Giữ chỗ</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="cap">Trên: trước khi chạm · Dưới: sau khi chạm ♡ (không mở app)</span>
+    </div>
+    <div class="wmeta">
+      <h3>Widget tương tác: ♡ Lưu / Giữ chỗ</h3>
+      <p><b>♡ Lưu</b> (viền nét đứt) là Button(intent) iOS 17: chạy ngay trên màn chính, ghi vào danh sách Đã lưu (= Lịch, note 99). <b>Giữ chỗ</b> là Link: mở app ở bảng chọn vé, vì giữ 30 phút cần đăng nhập và chọn số vé.</p>
+      <p class="why">Vì sao: HIG chỉ cho một hành động chính, không nhập liệu trong widget; lưu là việc nhỏ làm được tại chỗ, còn đặt chỗ phải qua luồng thật (ios-specs §7).</p>
+    </div>
+  </article>
+</div>
+
+<!-- ══════════════════ 2 · THEO DỊP ══════════════════ -->
+<h3 class="wsub">Widget theo dịp</h3>
+<div class="wgrid wide">
+
+  <article class="wcard" data-id="H-noel-01" data-occ="noel" data-surface="Home · lớn">
+    <div class="wstage">
+      <div class="wdg l th-noel o-surface">
+        <svg class="ab" style="right:-18px;top:-8px;width:110px;height:140px;color:#17503F;opacity:.7" aria-hidden="true"><use href="#hm-tree"/></svg>
+        <div class="pad" style="gap:10px">
+          <div><div class="k o-acc" style="color:var(--o-acc2)">Lịch chờ Noel · tháng 12</div><div class="ser" style="font-size:28px;line-height:1.05;margin-top:4px">Còn 3 đêm<br>tới Giáng sinh</div></div>
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:auto">
+            <span class="t12 ad">1</span><span class="t12 ad">2</span><span class="t12 ad">3</span><span class="t12 ad">4</span><span class="t12 ad">5</span><span class="t12 ad">6</span>
+            <span class="t12 ad">7</span><span class="t12 ad">8</span><span class="t12 ad">9</span><span class="t12 ad">10</span><span class="t12 ad">11</span><span class="t12" style="aspect-ratio:1.35;border-radius:9px;display:grid;place-items:center;background:var(--o-soft);border:1px solid var(--o-acc2)">12</span>
+            <span class="t12 ad">13</span><span class="t12 ad">14</span><span class="t12 ad">15</span><span class="t12 ad">16</span><span class="t12 ad">17</span><span class="t12 ad">18</span>
+            <span class="t12" style="aspect-ratio:1.35;border-radius:9px;display:grid;place-items:center;background:var(--o-soft);border:1px solid var(--o-acc2)">19</span><span class="t12 ad">20</span><span class="t15" style="aspect-ratio:1.35;border-radius:9px;display:grid;place-items:center;background:var(--o-ink);color:var(--o-bg)">21</span><span class="t12" style="aspect-ratio:1.35;border-radius:9px;display:grid;place-items:center;border:1px dashed rgba(251,244,230,.4)">22</span><span class="t12" style="aspect-ratio:1.35;border-radius:9px;display:grid;place-items:center;border:1px dashed rgba(251,244,230,.4)">23</span><span style="aspect-ratio:1.35;border-radius:9px;display:grid;place-items:center;background:var(--o-acc)"><svg width="20" height="20" style="color:var(--o-acc2)"><use href="#hm-star"/></svg></span>
+          </div>
+          <div class="row" style="border-top:1px solid rgba(251,244,230,.18);padding-top:9px"><span class="grow"><span class="t15">Bữa tối Giáng sinh ở Nhà Chung</span> <span class="t12" style="opacity:.6">(mẫu)</span><br><span class="t12" style="opacity:.75">T5 24.12 · 18:30 · ô ngôi sao</span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Lịch chờ Noel (advent)</h3>
+      <p>24 ô ngày tháng 12. Ô viền vàng là ngày đã có buổi bạn đi, ô sáng là hôm nay, ô ngôi sao là đêm 24. Mỗi ngày mở một ô; chạm ô có buổi mở đúng buổi đó.</p>
+      <p class="why">Vì sao: Noel ở VN là dịp đi chơi, hẹn ăn tối (occasions: A); lịch chờ tạo lý do quay lại mỗi ngày mà không cần push. Giọng chân thành, không sến.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-noel-02" data-occ="noel" data-surface="Home · nhỏ">
+    <div class="wstage dark">
+      <div class="wdg s" style="background:radial-gradient(120% 90% at 50% 100%,#17503F,#0A2A21);color:#FBF4E6">
+        <svg class="ab" style="left:50%;top:14px;width:70px;height:90px;transform:translateX(-50%);color:#D2453A;--sc:#E9C46A" aria-hidden="true"><use href="#hm-tree"/></svg>
+        <div class="ab" style="left:0;right:0;bottom:14px;text-align:center">
+          <div class="ser" style="font-size:19px;line-height:1.1">Giáng sinh vui vẻ</div>
+          <div class="t12" style="opacity:.7;margin-top:2px">Bạn có 1 vé đêm 24.12</div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Cây thông len đỏ</h3>
+      <p>Bản nhỏ, ấm, gần như chỉ là lời chúc; dòng dưới chỉ hiện khi bạn thật sự có vé đêm Noel, nếu không thì “Noel này ăn tối cùng nhau nhé?”.</p>
+      <p class="why">Vì sao: widget nhỏ = 1 ý chính (ios-specs §8); một hình rõ ràng dễ nhận ra giữa màn chính đông Zalo/Shopee (vn-market §2).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-newyear-01" data-occ="newyear" data-surface="Home · vừa">
+    <div class="wstage dark">
+      <div class="wdg m th-newyear o-surface">
+        <svg class="ab" style="right:6px;top:-10px;width:90px;height:90px;color:var(--o-acc)" aria-hidden="true"><use href="#hm-burst"/></svg>
+        <svg class="ab" style="right:84px;top:30px;width:44px;height:44px;color:var(--o-acc2);opacity:.7" aria-hidden="true"><use href="#hm-burst"/></svg>
+        <div class="pad">
+          <div class="k" style="color:var(--o-acc)">Năm mới dương lịch · 31.12</div>
+          <div class="row" style="gap:6px;margin-top:10px">
+            <span style="font:600 44px/1 var(--ios-round);padding:6px 8px;border-radius:10px;background:var(--o-soft);font-variant-numeric:tabular-nums">03</span><span class="ser" style="font-size:34px;opacity:.6">:</span>
+            <span style="font:600 44px/1 var(--ios-round);padding:6px 8px;border-radius:10px;background:var(--o-soft);font-variant-numeric:tabular-nums">42</span><span class="ser" style="font-size:34px;opacity:.6">:</span>
+            <span style="font:600 44px/1 var(--ios-round);padding:6px 8px;border-radius:10px;background:var(--o-soft);font-variant-numeric:tabular-nums;color:var(--o-acc)">18</span>
+          </div>
+          <div class="row" style="margin-top:auto"><span class="t13 grow">tới <b class="ser" style="font-size:17px">2027</b> · Countdown sân thượng (mẫu) 22:00</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Đồng hồ đếm ngược 31/12</h3>
+      <p>Giờ : phút : giây tới nửa đêm (Text với style .timer, hệ thống tự chạy, không tốn lượt cập nhật). Sau 00:00 đổi thành “Chúc mừng năm mới 2027”.</p>
+      <p class="why">Vì sao: ghi rõ “dương lịch” vì Tết mới là năm mới thật với người Việt (occasions: newyear); pháo hoa vàng trên nền đêm là motif quen của countdown Nguyễn Huệ.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-tet-runup-01" data-occ="tet-runup" data-surface="Home · vừa">
+    <div class="wstage">
+      <div class="wdg m" style="background:linear-gradient(150deg,#FFF6E4,#F6E2BE);color:#5A1410">
+        <svg class="ab" style="right:-8px;top:-6px;width:190px;height:114px;--pc:#E8A817;--mc:#B8452B" aria-hidden="true"><use href="#hm-branch"/></svg>
+        <div class="pad">
+          <div class="k" style="color:#A8201A">Tết Đinh Mùi 2027</div>
+          <div class="row" style="align-items:flex-end;gap:8px;margin-top:2px"><span class="ser" style="font-size:72px;line-height:.82;letter-spacing:-3px;color:#A8201A">11</span><span class="ser" style="font-size:20px;line-height:1.1">ngày<br>nữa là Tết</span></div>
+          <div class="row" style="margin-top:auto;gap:10px"><span class="t13" style="font-weight:600">T3 26.1</span><span style="width:1px;height:14px;background:rgba(90,20,16,.3)"></span><span class="t13">19 tháng Chạp</span><span style="width:1px;height:14px;background:rgba(90,20,16,.3)"></span><span class="t13">Mùng 1: T7 6.2</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Đếm ngược Tết + ngày âm + cành mai</h3>
+      <p>Số ngày lớn đỏ son, dòng dưới có ngày dương, ngày âm và ngày mùng 1. Cành mai cho máy ở miền Nam, đổi sang hoa đào khi khu vực là Hà Nội.</p>
+      <p class="why">Vì sao: widget đếm ngược Tết và lịch âm là thói quen có thật (CellphoneS, Lịch Việt; vn-market §2); dòng âm lịch là gợi ý “optional âm lịch line” (§4 điểm 9).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-tet-runup-02" data-occ="tet-runup" data-surface="Home · lớn">
+    <div class="wstage">
+      <div class="wdg l th-tet o-surface">
+        <svg class="ab" style="right:-26px;bottom:-14px;width:150px;height:90px;opacity:.6;--pc:#F2C14E;--mc:#7A120E" aria-hidden="true"><use href="#hm-branch"/></svg>
+        <div class="pad" style="gap:12px">
+          <div class="row"><span class="ser" style="font-size:26px;line-height:1">Tất niên<br>trước khi về quê</span><span class="grow"></span><span class="o-pill">còn 8 ngày</span></div>
+          <div class="col" style="gap:0;background:rgba(0,0,0,.16);border-radius:14px;padding:4px 12px">
+            <div class="row" style="padding:9px 0;border-bottom:1px solid rgba(255,244,214,.15)"><span class="ser" style="width:44px;font-size:22px;color:var(--o-acc)">30</span><span class="grow"><span class="t15">Tất niên ở Nhà Chung</span> <span class="t12" style="opacity:.6">(mẫu)</span><br><span class="t12" style="opacity:.75">T7 · 18:30 · 23 tháng Chạp</span></span></div>
+            <div class="row" style="padding:9px 0;border-bottom:1px solid rgba(255,244,214,.15)"><span class="ser" style="width:44px;font-size:22px;color:var(--o-acc)">31</span><span class="grow"><span class="t15">Gói bánh tét cùng nhau</span> <span class="t12" style="opacity:.6">(mẫu)</span><br><span class="t12" style="opacity:.75">CN · 15:00 · Quận 10</span></span></div>
+            <div class="row" style="padding:9px 0"><span class="ser" style="width:44px;font-size:22px;color:var(--o-acc)">2</span><span class="grow"><span class="t15">Viết câu đối đầu xuân</span> <span class="t12" style="opacity:.6">(mẫu)</span><br><span class="t12" style="opacity:.75">T3 2.2 · 19:00 · Quận 1</span></span></div>
+          </div>
+          <div class="t12" style="margin-top:auto;opacity:.8;max-width:200px">Từ 3.2 chỉ còn lời chúc: về quê bình an nhé.</div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Tất niên trước khi về quê</h3>
+      <p>Danh sách buổi tất niên trong thành phố, có ngày âm. Ngày cuối có buổi là 2.2; từ 3.2 widget tự đổi sang lời chúc về quê.</p>
+      <p class="why">Vì sao: người dùng rời Sài Gòn, Hà Nội từ khoảng 28 Tết nên ngừng đẩy sự kiện thành phố từ 3/2 (occasions.js tet-runup); giọng “trước khi đi” thay cho “đừng bỏ lỡ”.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-taoquan-01" data-occ="taoquan" data-surface="Home · nhỏ">
+    <div class="wstage">
+      <div class="wdg s th-tao" style="background:linear-gradient(180deg,#F3E6C8 66%,#9CC3C4 66%,#6FA3A6)">
+        <svg class="ab" style="left:18px;bottom:12px;width:64px;height:32px;color:#D9612B" aria-hidden="true"><use href="#hm-carp"/></svg>
+        <svg class="ab" style="left:86px;bottom:20px;width:46px;height:23px;color:#E8A43B;transform:scaleX(-1)" aria-hidden="true"><use href="#hm-carp"/></svg>
+        <div class="pad" style="color:#3A2A12">
+          <div class="k" style="color:#B8452B">23 tháng Chạp</div>
+          <div class="ser" style="font-size:20px;line-height:1.1;margin-top:4px">Tiễn ông Táo<br>về trời</div>
+          <div class="t12" style="opacity:.7;margin-top:3px">T7 30.1</div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Ông Công ông Táo · cá chép</h3>
+      <p>Hai con cá chép trên mặt nước, chỉ có lời tiễn. Chạm mở danh sách bữa cơm nhỏ cuối năm (nếu có), không có nút mua.</p>
+      <p class="why">Vì sao: ngày gia đình, tín ngưỡng: ấm, không hype tiệc (occasions.js taoquan); cá chép là motif ai cũng nhận ra.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-giaothua-01" data-occ="giaothua" data-surface="Home · vừa">
+    <div class="wstage dark">
+      <div class="wdg m" style="background:radial-gradient(90% 120% at 50% 110%,#5A140F,#120A0A 70%);color:#FFF4D6">
+        <svg class="ab" style="left:24px;top:14px;width:56px;height:56px;color:#F2C14E;opacity:.55" aria-hidden="true"><use href="#hm-burst"/></svg>
+        <svg class="ab" style="right:30px;top:6px;width:80px;height:80px;color:#E9C46A;opacity:.4" aria-hidden="true"><use href="#hm-burst"/></svg>
+        <div class="pad" style="align-items:center;justify-content:center;text-align:center">
+          <div style="font:300 38px/1 var(--ios-round);letter-spacing:2px;color:#F2C14E">00:00</div>
+          <div class="ser" style="font-size:22px;margin-top:8px">Giao thừa Đinh Mùi</div>
+          <div class="t13" style="opacity:.8;margin-top:4px">Chúc bạn và gia đình một năm mới bình an</div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Giao thừa · chỉ lời chúc</h3>
+      <p>Đêm 5.2: không sự kiện, không nút, không số vé. Chạm chỉ mở Home của app. Sau mùng 3 widget trở về bản thường.</p>
+      <p class="why">Vì sao: tối giao thừa là bữa cơm gia đình, banbe chỉ chúc, không bán vé (CONTRACT, occasions.js giaothua).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-tet-01" data-occ="tet" data-surface="Home · vừa">
+    <div class="wstage">
+      <div class="wdg m th-tet" style="background:#A8201A;color:#FFF4D6">
+        <div class="ab" style="left:14px;top:14px;bottom:14px;width:34px;border-radius:6px;background:#7A120E;border:1px solid rgba(242,193,78,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 14px/1 var(--serif);color:#F2C14E">An<span>Khang</span></div>
+        <div class="ab" style="right:14px;top:14px;bottom:14px;width:34px;border-radius:6px;background:#7A120E;border:1px solid rgba(242,193,78,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 14px/1 var(--serif);color:#F2C14E">Thịnh<span>Vượng</span></div>
+        <svg class="ab" style="left:58px;top:-6px;width:40px;height:40px;color:#F6B4C0;--mc:#A8201A" aria-hidden="true"><use href="#hm-mai"/></svg>
+        <svg class="ab" style="right:60px;bottom:-4px;width:30px;height:30px;color:#F6B4C0;--mc:#A8201A" aria-hidden="true"><use href="#hm-mai"/></svg>
+        <div class="pad" style="left:60px;right:60px;align-items:center;justify-content:center;text-align:center">
+          <div class="k" style="color:#F2C14E">Mùng 1 Tết · T7 6.2.2027</div>
+          <div class="ser" style="font-size:28px;line-height:1.05;margin-top:6px">Chúc mừng<br>năm mới</div>
+          <div class="t12" style="opacity:.85;margin-top:6px">Xuân Đinh Mùi, vạn sự như ý</div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Mùng 1 · câu đối</h3>
+      <p>Hai dải câu đối vàng trên nền đỏ, lời chúc ở giữa, hoa đào hồng. Mùng 1–3 không có sự kiện nào trong widget.</p>
+      <p class="why">Vì sao: mùng 1 không đẩy tiệc, chỉ chúc (occasions.js tet); câu đối và “An khang thịnh vượng” là ngôn ngữ Tết ai cũng đọc được trong một giây.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-khaixuan-01" data-occ="khaixuan tet" data-surface="Home · nhỏ · tương tác">
+    <div class="wstage row">
+      <div class="col" style="gap:8px;align-items:center">
+        <div class="wdg s" style="background:radial-gradient(circle at 50% 40%,#FFE7A8,#F2C14E);color:#7A120E">
+          <svg class="ab" style="left:51px;top:16px;width:60px;height:84px;color:#C6372B;--sc:#F2C14E" aria-hidden="true"><use href="#hm-env"/></svg>
+          <div class="ab" style="left:0;right:0;bottom:14px;text-align:center"><span class="btn tap" style="background:#7A120E;color:#FFE7A8;height:30px">Mở lì xì</span></div>
+        </div>
+        <span class="cap">Mùng 4 · phong bao đóng</span>
+      </div>
+      <div class="col" style="gap:8px;align-items:center">
+        <div class="wdg s" style="background:#C6372B;color:#FFF4D6">
+          <div class="pad">
+            <div class="k" style="color:#F2C14E">Lì xì của bạn</div>
+            <div class="ser" style="font-size:18px;line-height:1.1;margin-top:6px">Khai xuân ở Nhà Chung <span class="t12" style="opacity:.7">(mẫu)</span></div>
+            <div class="t13" style="margin-top:auto;font-weight:600">T5 11.2 · 18:30</div>
+          </div>
+        </div>
+        <span class="cap">Sau khi chạm</span>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Lì xì mở ra một buổi khai xuân</h3>
+      <p>Từ mùng 4, phong bao đỏ có nút “Mở lì xì” (Button intent, đổi trạng thái tại chỗ). Bên trong là một buổi khai xuân hợp sở thích, không phải tiền hay mã giảm giá.</p>
+      <p class="why">Vì sao: lì xì là cử chỉ quen của Tết; đặt sau mùng 3 để không bán gì trong mùng 1–3 (occasions.js tet, khaixuan). Nút tương tác theo iOS 17 (ios-specs §7).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-valentine-01" data-occ="valentine" data-surface="Home · nhỏ">
+    <div class="wstage">
+      <div class="wdg s" style="background:linear-gradient(160deg,#F9E4E6,#F2C3C8);color:#4A1621">
+        <svg class="ab" style="right:-12px;top:-6px;width:78px;height:72px;color:#C2324A;opacity:.9" aria-hidden="true"><use href="#hm-heart"/></svg>
+        <svg class="ab" style="right:52px;top:52px;width:22px;height:20px;color:#E78A9A" aria-hidden="true"><use href="#hm-heart"/></svg>
+        <div class="pad">
+          <div class="k" style="color:#A8201A;max-width:84px">CN 14.2<br>mùng 9 Tết</div>
+          <div class="ser" style="font-size:20px;line-height:1.1;margin-top:auto">Tối nay<br>hẹn ai?</div>
+          <div class="t12" style="opacity:.75;margin-top:4px">Bàn hai người (mẫu) · hoặc rủ cả nhóm</div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Valentine giữa Tết</h3>
+      <p>Hồng pha đỏ Tết, hai trái tim. Câu hỏi mở và lựa chọn “rủ cả nhóm” cho người đang độc thân.</p>
+      <p class="why">Vì sao: Valentine 2027 trùng mùng 9 Tết nên năng lượng thấp, cần lối cho người độc thân (occasions: Valentine, judgement).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-ramgieng-01" data-occ="ramgieng" data-surface="Home · nhỏ">
+    <div class="wstage dark">
+      <div class="wdg s" style="background:linear-gradient(180deg,#141A3A,#243063);color:#FFF1D0">
+        <div class="ab" style="right:18px;top:18px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF4D6,#FFD36B);box-shadow:0 0 30px rgba(255,211,107,.5)"></div>
+        <svg class="ab" style="left:16px;top:8px;width:22px;height:38px;color:#F2C14E;--lc:#C6372B" aria-hidden="true"><use href="#hm-lamp"/></svg>
+        <svg class="ab" style="left:42px;top:2px;width:18px;height:30px;color:#F2C14E;--lc:#F59E2E" aria-hidden="true"><use href="#hm-lamp"/></svg>
+        <div class="pad" style="justify-content:flex-end">
+          <div class="ser" style="font-size:19px;line-height:1.1">Rằm tháng Giêng</div>
+          <div class="t12" style="opacity:.75;margin-top:3px">T7 20.2 · trà và trăng (mẫu)</div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Rằm tháng Giêng · trăng và đèn lồng</h3>
+      <p>Trăng tròn đầu năm, hai đèn lồng. Một dòng nhẹ về buổi trà tối nay; không đếm chỗ, không giá.</p>
+      <p class="why">Vì sao: ngày đi chùa, cầu bình an: giọng tôn trọng, nhẹ (occasions: Rằm tháng Giêng).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-women-01" data-occ="women" data-surface="Home · vừa">
+    <div class="wstage">
+      <div class="wdg m th-women" style="background:linear-gradient(120deg,#FDF3F7,#F5D0DF)">
+        <svg class="ab" style="right:22px;top:12px;width:62px;height:100px;color:#C04C7E" aria-hidden="true"><use href="#hm-rose"/></svg>
+        <svg class="ab" style="right:70px;top:34px;width:48px;height:78px;color:#E9A23B;transform:rotate(-14deg)" aria-hidden="true"><use href="#hm-rose"/></svg>
+        <div class="pad" style="color:#4B1830">
+          <div class="row" style="align-items:baseline;gap:8px"><span class="ser" style="font-size:52px;line-height:.9;color:#C04C7E">20.10</span><span class="k">T4</span></div>
+          <div class="ser" style="font-size:18px;line-height:1.15;margin-top:6px">Ngày Phụ nữ Việt Nam</div>
+          <div class="t12" style="margin-top:auto;opacity:.78">Bữa tối tri ân do các host nữ tổ chức (mẫu)</div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>20/10 và 8/3 · hoa hồng</h3>
+      <p>Ngày lớn bằng serif hồng ruby, hai bông hồng. Bản 8/3 thay bằng mimosa vàng. Nói về tri ân và người tổ chức, không “quà cho phái yếu”.</p>
+      <p class="why">Vì sao: tránh giọng kẻ cả (occasions.js women); nhấn host nữ là câu chuyện thật của cộng đồng banbe.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-reunify-01" data-occ="reunify" data-surface="Home · vừa">
+    <div class="wstage">
+      <div class="wdg m th-reunify" style="background:#F5EFE3;color:#2A1C14">
+        <div class="ab" style="left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#B42318 50%,#D4A017 50%)"></div>
+        <svg class="ab" style="right:16px;top:16px;width:56px;height:30px;color:#B42318;opacity:.85" aria-hidden="true"><use href="#hm-lotus"/></svg>
+        <div class="pad" style="left:24px">
+          <div class="k" style="color:#B42318">Kỳ nghỉ 30.4 – 1.5</div>
+          <div class="ser" style="font-size:24px;line-height:1.1;margin-top:6px">Ở lại thành phố<br>dịp lễ?</div>
+          <div class="t13" style="margin-top:auto;opacity:.8">Từ chiều 30.4: 3 buổi tối nhẹ nhàng ở Quận 1 và Quận 10 (mẫu)</div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>30/4 · 2/9 · trang trọng</h3>
+      <p>Nền giấy, một dải đỏ vàng mảnh, bông sen. Gợi ý buổi tối cho người ở lại, chỉ từ chiều; sáng 30/4 và 2/9 widget chỉ hiện ngày lễ.</p>
+      <p class="why">Vì sao: không dùng cờ làm trang trí bán hàng, không giọng nhí nhố (occasions.js reunify, notes 3); kỳ nghỉ dài là lúc người ở lại tìm việc để làm.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-vulan-01" data-occ="vulan" data-surface="Home · nhỏ">
+    <div class="wstage">
+      <div class="wdg s th-vulan" style="background:#FBF7F6;color:#3A2628">
+        <svg class="ab" style="left:30px;top:10px;width:34px;height:54px;color:#D9879A" aria-hidden="true"><use href="#hm-rose"/></svg>
+        <svg class="ab" style="left:60px;top:16px;width:30px;height:48px;color:#E4DAD5" aria-hidden="true"><use href="#hm-rose"/></svg>
+        <div class="pad" style="justify-content:flex-end">
+          <div class="ser" style="font-size:20px;line-height:1.1">Vu Lan</div>
+          <div class="t12" style="opacity:.7;margin-top:2px">Rằm tháng Bảy · 16.8</div>
+          <div class="t12" style="margin-top:4px">Tối nay gọi cho ba mẹ nhé.</div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Vu Lan · bông hồng lặng</h3>
+      <p>Một bông hồng hồng và một bông trắng, cùng một câu nhắc gọi điện. Không sự kiện, không giá, không nút.</p>
+      <p class="why">Vì sao: hồng = còn mẹ, trắng = mất mẹ; có người đã mất cha mẹ nên không bán, chỉ nhẹ nhàng (occasions: Vu Lan, CONTRACT).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-cohon-01" data-occ="cohon" data-surface="Home · nhỏ">
+    <div class="wstage dark">
+      <div class="wdg s th-night" style="background:radial-gradient(circle at 70% 25%,#4a3520,#14120E 70%);color:#F2EDE1">
+        <div class="ab" style="right:26px;top:0;width:2px;height:34px;background:#8a7a60"></div>
+        <div class="ab" style="right:12px;top:32px;width:30px;height:18px;border-radius:15px 15px 4px 4px;background:#F0C46A;box-shadow:0 10px 40px 12px rgba(240,196,106,.35)"></div>
+        <div class="pad" style="justify-content:flex-end">
+          <div class="k" style="color:#F0C46A">Tối thứ Bảy</div>
+          <div class="ser" style="font-size:19px;line-height:1.12;margin-top:4px">Ở trong nhà,<br>nấu cùng nhau</div>
+          <div class="t12" style="opacity:.65;margin-top:3px">Bữa cơm nhà (mẫu) · Quận 10</div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Tháng cô hồn · đèn vàng trong nhà</h3>
+      <p>Chỉ đổi giọng: một ngọn đèn vàng, bữa cơm trong nhà. Không chữ “khai trương”, không đùa ma.</p>
+      <p class="why">Vì sao: tháng 7 âm nhiều người tránh ra ngoài khuya và mua sắm lớn (vnexpress, vn-market §4); trong nhà, ấm là lựa chọn an toàn.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-trungthu-01" data-occ="trungthu" data-surface="Home · lớn">
+    <div class="wstage dark">
+      <div class="wdg l th-trungthu o-surface">
+        <svg class="ab" style="left:50%;top:22px;width:150px;height:150px;transform:translateX(-50%)" viewBox="-50 -50 100 100" aria-hidden="true">
+          <circle r="49" fill="#FFD36B" opacity=".12"/><circle r="40" fill="#2B356B"/>
+          <path d="M0-40A40 40 0 0 1 0 40A28 40 0 0 1 0-40Z" fill="#FFE3A0"/>
+        </svg>
+        <svg class="ab" style="left:22px;top:20px;width:34px;height:34px;color:#F59E2E" aria-hidden="true"><use href="#hm-star"/></svg>
+        <div class="ab" style="left:38px;top:0;width:1px;height:22px;background:rgba(255,241,208,.4)"></div>
+        <div class="pad" style="top:188px;gap:8px">
+          <div style="text-align:center"><div class="ser" style="font-size:24px;line-height:1.05">Còn 5 ngày tới rằm</div><div class="t12" style="opacity:.7;margin-top:3px">Mùng 10 tháng Tám · Trung Thu T4 15.9</div></div>
+          <div class="row" style="justify-content:center;gap:5px">
+            <i class="dot" style="background:#FFE3A0;opacity:.15"></i><i class="dot" style="background:#FFE3A0;opacity:.2"></i><i class="dot" style="background:#FFE3A0;opacity:.25"></i><i class="dot" style="background:#FFE3A0;opacity:.3"></i><i class="dot" style="background:#FFE3A0;opacity:.35"></i><i class="dot" style="background:#FFE3A0;opacity:.4"></i><i class="dot" style="background:#FFE3A0;opacity:.48"></i><i class="dot" style="background:#FFE3A0;opacity:.56"></i><i class="dot" style="background:#FFE3A0;opacity:.66"></i><i class="dot" style="background:#FFE3A0;width:9px;height:9px"></i><i class="dot" style="border:1px solid rgba(255,227,160,.5);background:none"></i><i class="dot" style="border:1px solid rgba(255,227,160,.5);background:none"></i><i class="dot" style="border:1px solid rgba(255,227,160,.5);background:none"></i><i class="dot" style="border:1px solid rgba(255,227,160,.5);background:none"></i><i class="dot" style="border:1px solid #F59E2E;background:none;width:9px;height:9px"></i>
+          </div>
+          <div class="row" style="margin-top:auto;border-top:1px solid rgba(255,241,208,.16);padding-top:9px"><span class="grow"><span class="t15">Làm đèn ông sao</span> <span class="t12" style="opacity:.6">(mẫu)</span><br><span class="t12" style="opacity:.7">CN 12.9 · 15:00 · Nhà Chung</span></span><span class="t12" style="color:var(--o-acc2);font-weight:600">Xem</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Trăng đầy dần tới rằm</h3>
+      <p>Mặt trăng vẽ đúng pha của ngày âm (mùng 10 ≈ khuyết gần tròn), 15 chấm từ mùng 1 tới rằm. Đêm 15.9 trăng tròn hẳn và đèn ông sao sáng lên.</p>
+      <p class="why">Vì sao: mỗi ngày widget thay đổi thật nên có lý do nhìn lại; trăng và đèn ông sao hợp cả gia đình (occasions: Trung Thu, A).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-trungthu-02" data-occ="trungthu" data-surface="Home · nhỏ">
+    <div class="wstage dark">
+      <div class="wdg s" style="background:linear-gradient(170deg,#F59E2E,#C2410C);color:#FFF1D0">
+        <div class="ab" style="left:50%;top:0;width:1px;height:20px;background:rgba(255,241,208,.7)"></div>
+        <svg class="ab" style="left:36px;top:14px;width:90px;height:90px;color:#FFD36B;filter:drop-shadow(0 4px 12px rgba(122,18,14,.5))" aria-hidden="true"><use href="#hm-star"/></svg>
+        <div class="ab" style="left:0;right:0;bottom:14px;text-align:center">
+          <div class="ser" style="font-size:19px">Trung Thu</div>
+          <div class="t12" style="opacity:.85">Phá cỗ tối nay · T4 15.9</div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Đèn ông sao · đêm rằm</h3>
+      <p>Bản nhỏ cho đúng đêm 15.9: một ngôi sao lớn treo dây, câu “Phá cỗ tối nay”. Chạm mở danh sách buổi tối nay.</p>
+      <p class="why">Vì sao: Trung Thu rơi vào tối thứ Tư nên sự kiện diễn ra ngay đêm đó (occasions); hình đèn ông sao nhận ra được ở mọi chế độ hiển thị.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-football-01" data-occ="football" data-surface="Home · vừa">
+    <div class="wstage dark">
+      <div class="wdg m th-football" style="background:repeating-linear-gradient(90deg,#14472B 0 38px,#0C2A1A 38px 76px);color:#fff">
+        <div class="ab" style="left:50%;top:-30px;width:110px;height:110px;margin-left:-55px;border:2px solid rgba(255,255,255,.18);border-radius:50%"></div>
+        <div class="ab" style="left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.18)"></div>
+        <svg class="ab" style="right:14px;top:14px;width:34px;height:34px;color:#0C2A1A" aria-hidden="true"><use href="#hm-ball"/></svg>
+        <div class="pad">
+          <div class="k" style="color:#FFD23F">SEA Games 2027 · Malaysia</div>
+          <div class="ser" style="font-size:25px;line-height:1.05;margin-top:6px">Đêm nay<br>Việt Nam đá</div>
+          <div class="row" style="margin-top:auto"><span style="padding:5px 10px;border-radius:8px;background:#E63B2E;font:700 13px/1 var(--ios)">19:30 (mẫu)</span><span class="t13 grow ell">Xem màn chiếu lớn ở Nhà Chung (mẫu)</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Đêm bóng đá · xem chung</h3>
+      <p>Mặt sân kẻ sọc, giờ bóng lăn trong ô đỏ, nơi xem chung. Chỉ hiện khi có lịch thi đấu chính thức và có buổi xem thật.</p>
+      <p class="why">Vì sao: xem chung ở quán là cách 18–35 cổ vũ; lịch SEA Games 18–29.9 đã xác minh, giờ từng trận thì chưa (occasions: Football) nên ghi (mẫu). Không chê đội bạn.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-halloween-01" data-occ="halloween" data-surface="Home · nhỏ">
+    <div class="wstage dark">
+      <div class="wdg s th-halloween" style="background:radial-gradient(circle at 50% 30%,#2A1F35,#16121C);color:#F4E9D8">
+        <svg class="ab" style="left:44px;top:16px;width:76px;height:66px;color:#F2711C" aria-hidden="true"><use href="#hm-pump"/></svg>
+        <div class="ab" style="left:0;right:0;bottom:14px;text-align:center">
+          <div class="ser" style="font-size:19px">Hoá trang</div>
+          <div class="t12" style="opacity:.75">đêm CN 31.10 · <span style="color:#9B7BD4">3 buổi (mẫu)</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Halloween · bí ngô cười</h3>
+      <p>Bí ngô cười, nền tím đêm, không máu me. Đếm số buổi hoá trang có thật quanh bạn.</p>
+      <p class="why">Vì sao: Halloween mạnh ở Sài Gòn và Hà Nội; cuối tháng 10 đã qua tháng cô hồn nên không đụng tín ngưỡng (occasions: Halloween).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-teacher-01" data-occ="teacher" data-surface="Home · nhỏ">
+    <div class="wstage">
+      <div class="wdg s" style="background:#2F4A3A;color:#F1EEE4;box-shadow:inset 0 0 0 6px #7A5A3A,0 8px 24px rgba(0,0,0,.12)">
+        <div class="pad" style="inset:20px">
+          <div style="font:400 14px/1.3 'Bradley Hand','Segoe Print',cursive;opacity:.85">Tri ân thầy cô</div>
+          <div class="ser" style="font-size:40px;line-height:1;margin-top:6px">20.11</div>
+          <div class="t12" style="margin-top:auto;opacity:.75">Gặp lại lớp cũ (mẫu) · T7</div>
+        </div>
+        <div class="ab" style="right:18px;bottom:12px;width:22px;height:5px;border-radius:2px;background:#F1EEE4;transform:rotate(-10deg)"></div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>20/11 · bảng đen</h3>
+      <p>Bảng đen khung gỗ, chữ phấn “Tri ân thầy cô”, gợi ý buổi gặp lại lớp cũ.</p>
+      <p class="why">Vì sao: 20/11/2027 là thứ Bảy, hợp họp lớp và bữa tối với thầy cô (occasions: 20/11); hình bảng đen gợi nhớ ngay.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-grad-01" data-occ="grad" data-surface="Home · nhỏ">
+    <div class="wstage">
+      <div class="wdg s" style="background:linear-gradient(160deg,#1F2E4A,#13203A);color:#F6F1E3">
+        <svg class="ab" style="right:12px;top:14px;width:62px;height:46px;color:#F6F1E3;--sc:#E9C46A" aria-hidden="true"><use href="#hm-cap"/></svg>
+        <div class="pad" style="justify-content:flex-end">
+          <div class="k" style="color:#E9C46A">Mùa tốt nghiệp</div>
+          <div class="ser" style="font-size:18px;line-height:1.12;margin-top:4px">Tốt nghiệp rồi,<br>ăn mừng một bữa?</div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Mũ cử nhân · ăn mừng</h3>
+      <p>Mũ cử nhân với tua vàng, câu hỏi mời. Tắt trong tuần thi THPT cuối tháng 6.</p>
+      <p class="why">Vì sao: tháng 5–7 là mùa kỷ yếu và tiệc chia tay; không đẩy sự kiện ồn vào tuần thi (occasions: Graduation).</p>
+    </div>
+  </article>
+</div>
+
+<!-- ══════════════════ 3 · CHẾ ĐỘ HIỂN THỊ ══════════════════ -->
+<h3 class="wsub">Chế độ hiển thị iOS 18/26</h3>
+<div class="wgrid wide">
+
+  <article class="wcard" data-id="H-any-mode-01" data-occ="any" data-surface="Home · nhỏ · 4 chế độ">
+    <div class="wstage wp" style="background-image:url(../../../public/photos/optimized/DSCF4039.webp)">
+      <div class="duo">
+        <div class="col" style="gap:6px;align-items:center">
+          <div class="fit" style="--w:162;--h:162;--s:.9"><div class="wdg s" style="background:var(--paper)"><div class="pad"><div class="hd" style="color:var(--clay)"><span class="bb-mark"></span>Vé của bạn</div><div class="row" style="margin-top:10px;align-items:flex-end;gap:7px"><span class="ser" style="font-size:66px;line-height:.78">2</span><span class="t13" style="font-weight:600">ngày<br>nữa</span></div><div style="margin-top:auto;border-top:1.5px dashed rgba(27,25,22,.28);padding-top:8px"><div class="ser ell" style="font-size:16px">Bữa Chay Sân Gạch</div><div class="t12 mu">T7 28.11 · 18:30</div></div></div></div></div>
+          <span class="cap">Màu đầy đủ</span>
+        </div>
+        <div class="col" style="gap:6px;align-items:center">
+          <div class="fit" style="--w:162;--h:162;--s:.9"><div class="wdg s" style="background:#1E1B17;color:#F2EDE1"><div class="pad"><div class="hd" style="color:#E39A6F"><span class="bb-mark"></span>Vé của bạn</div><div class="row" style="margin-top:10px;align-items:flex-end;gap:7px"><span class="ser" style="font-size:66px;line-height:.78">2</span><span class="t13" style="font-weight:600">ngày<br>nữa</span></div><div style="margin-top:auto;border-top:1.5px dashed rgba(242,237,225,.3);padding-top:8px"><div class="ser ell" style="font-size:16px">Bữa Chay Sân Gạch</div><div class="t12" style="opacity:.6">T7 28.11 · 18:30</div></div></div></div></div>
+          <span class="cap">Tối (dark)</span>
+        </div>
+        <div class="col" style="gap:6px;align-items:center">
+          <div class="fit" style="--w:162;--h:162;--s:.9"><div class="wdg s tn tinted" style="box-shadow:inset 0 0 0 1px rgba(255,195,92,.18)"><div class="pad"><div class="hd ac"><svg width="14" height="14" style="color:#FFC35C"><use href="#hm-star"/></svg>Vé của bạn</div><div class="row" style="margin-top:10px;align-items:flex-end;gap:7px"><span class="ser ac" style="font-size:66px;line-height:.78">2</span><span class="t13" style="font-weight:600">ngày<br>nữa</span></div><div style="margin-top:auto;border-top:1.5px dashed rgba(235,211,164,.3);padding-top:8px"><div class="ser ell" style="font-size:16px">Bữa Chay Sân Gạch</div><div class="t12" style="opacity:.65">T7 28.11 · 18:30</div></div></div></div></div>
+          <span class="cap">Tinted (iOS 18)</span>
+        </div>
+        <div class="col" style="gap:6px;align-items:center">
+          <div class="fit" style="--w:162;--h:162;--s:.9"><div class="wdg s clear"><div class="pad"><div class="hd"><svg width="14" height="14" style="color:#fff"><use href="#hm-star"/></svg>Vé của bạn</div><div class="row" style="margin-top:10px;align-items:flex-end;gap:7px"><span style="font:700 64px/.8 var(--ios-round)">2</span><span class="t13" style="font-weight:600">ngày<br>nữa</span></div><div style="margin-top:auto;border-top:1.5px solid rgba(255,255,255,.35);padding-top:8px"><div class="t15 ell">Bữa Chay Sân Gạch</div><div class="t12" style="opacity:.75">T7 28.11 · 18:30</div></div></div></div></div>
+          <span class="cap">Clear Liquid Glass (iOS 26)</span>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Vé đếm ngược · 4 chế độ</h3>
+      <p>Tinted: nền tối, số và biểu tượng là nhóm accent (widgetAccentable), chữ là nhóm chính; logo ảnh thay bằng ngôi sao vẽ nét. Clear: số chuyển sang SF Rounded đậm, gạch nét liền vì nét đứt mảnh mất trên kính.</p>
+      <p class="why">Vì sao: hệ thống khử màu ảnh ở tinted/clear, nên nghĩa phải nằm ở chữ và hình, không ở màu (ios-specs §2).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-any-mode-02" data-occ="any" data-surface="Home · vừa · 4 chế độ">
+    <div class="wstage wp" style="background-image:url(../../../public/photos/optimized/DSCF1683.webp)">
+      <div class="col" style="gap:10px;align-items:center">
+        <div class="duo">
+          <div class="col" style="gap:5px;align-items:center"><div class="fit" style="--w:346;--h:162;--s:.62"><div class="wdg m" style="color:#fff"><div class="ph" style="background-image:url(../../../public/photos/optimized/DSCF6107.webp)"></div><div class="fade"></div><div class="pad"><span class="k">Tối nay · gần bạn</span><div style="margin-top:auto"><div class="ser" style="font-size:25px">Bữa Chay Sân Gạch</div><div class="t13" style="opacity:.9">18:30 · Quận 10 · Nhà Chung</div></div></div></div></div><span class="cap">Màu đầy đủ</span></div>
+          <div class="col" style="gap:5px;align-items:center"><div class="fit" style="--w:346;--h:162;--s:.62"><div class="wdg m" style="background:#1E1B17;color:#F2EDE1"><div class="pad" style="flex-direction:row;gap:12px"><div class="th" style="width:110px;height:130px;border-radius:14px;background-image:url(../../../public/photos/optimized/DSCF6107.webp);filter:brightness(.85)"></div><div class="col grow"><span class="k" style="color:#E39A6F">Tối nay · gần bạn</span><div class="ser" style="font-size:22px;margin-top:6px;line-height:1.05">Bữa Chay Sân Gạch</div><div class="t13" style="opacity:.65;margin-top:auto">18:30 · Quận 10<br>Nhà Chung</div></div></div></div></div><span class="cap">Tối (dark)</span></div>
+          <div class="col" style="gap:5px;align-items:center"><div class="fit" style="--w:346;--h:162;--s:.62"><div class="wdg m tn tinted"><div class="pad" style="flex-direction:row;gap:14px"><div class="col" style="width:96px;align-items:center;justify-content:center;border-radius:14px;border:1.5px solid rgba(255,195,92,.35)"><span class="ser ac" style="font-size:40px;line-height:1">18:30</span><span class="k ac" style="margin-top:4px">tối nay</span></div><div class="col grow"><span class="k ac">Gần bạn · Quận 10</span><div class="ser" style="font-size:22px;margin-top:6px;line-height:1.05">Bữa Chay Sân Gạch</div><div class="t13" style="opacity:.65;margin-top:auto">Supper club · Nhà Chung</div></div></div></div></div><span class="cap">Tinted · không ảnh</span></div>
+          <div class="col" style="gap:5px;align-items:center"><div class="fit" style="--w:346;--h:162;--s:.62"><div class="wdg m clear"><div class="pad" style="flex-direction:row;gap:14px"><div class="col" style="width:96px;align-items:center;justify-content:center;border-radius:14px;background:rgba(255,255,255,.14)"><span style="font:700 34px/1 var(--ios-round)">18:30</span><span class="k" style="margin-top:4px;opacity:.8">tối nay</span></div><div class="col grow"><span class="k" style="opacity:.8">Gần bạn · Quận 10</span><div class="t15" style="font-size:20px;margin-top:6px">Bữa Chay Sân Gạch</div><div class="t13" style="opacity:.75;margin-top:auto">Supper club · Nhà Chung</div></div></div></div></div><span class="cap">Clear · không ảnh</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Tối nay gần bạn · ảnh chỉ ở chế độ màu</h3>
+      <p>Bản màu dùng ảnh tràn; bản tối co ảnh lại thành ô bên trái để chữ sáng dễ đọc; tinted và clear bỏ ảnh, thay bằng giờ bắt đầu cỡ lớn làm “hình”.</p>
+      <p class="why">Vì sao: ảnh bị khử màu thành mảng xám đục ở tinted/clear (ios-specs §2, CONTRACT); giờ là thông tin quyết định đi hay không.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-tet-mode-03" data-occ="tet-runup tet" data-surface="Home · nhỏ · 4 chế độ">
+    <div class="wstage wp" style="background-image:url(../../../public/photos/optimized/DSCF2060.webp)">
+      <div class="duo">
+        <div class="col" style="gap:6px;align-items:center"><div class="fit" style="--w:162;--h:162;--s:.9"><div class="wdg s" style="background:linear-gradient(150deg,#FFF6E4,#F6E2BE);color:#5A1410"><svg class="ab" style="right:-30px;top:-14px;width:130px;height:78px;--pc:#E8A817" aria-hidden="true"><use href="#hm-branch"/></svg><div class="pad"><div class="ser" style="font-size:64px;line-height:.8;color:#A8201A;margin-top:30px">11</div><div class="ser" style="font-size:16px">ngày nữa là Tết</div><div class="t12" style="margin-top:auto;opacity:.75">19 tháng Chạp</div></div></div></div><span class="cap">Màu đầy đủ</span></div>
+        <div class="col" style="gap:6px;align-items:center"><div class="fit" style="--w:162;--h:162;--s:.9"><div class="wdg s" style="background:linear-gradient(160deg,#3A0E0B,#1A0706);color:#FFF4D6"><svg class="ab" style="right:-30px;top:-14px;width:130px;height:78px;--pc:#F2C14E;--mc:#7A120E" aria-hidden="true"><use href="#hm-branch"/></svg><div class="pad"><div class="ser" style="font-size:64px;line-height:.8;color:#F2C14E;margin-top:30px">11</div><div class="ser" style="font-size:16px">ngày nữa là Tết</div><div class="t12" style="margin-top:auto;opacity:.7">19 tháng Chạp</div></div></div></div><span class="cap">Tối (dark)</span></div>
+        <div class="col" style="gap:6px;align-items:center"><div class="fit" style="--w:162;--h:162;--s:.9"><div class="wdg s tn tinted"><svg class="ab ac" style="right:14px;top:14px;width:34px;height:34px;--mc:#2b2318" aria-hidden="true"><use href="#hm-mai"/></svg><div class="pad"><div class="ser ac" style="font-size:64px;line-height:.8;margin-top:30px">11</div><div class="ser" style="font-size:16px">ngày nữa là Tết</div><div class="t12" style="margin-top:auto;opacity:.65">19 tháng Chạp</div></div></div></div><span class="cap">Tinted · một bông mai</span></div>
+        <div class="col" style="gap:6px;align-items:center"><div class="fit" style="--w:162;--h:162;--s:.9"><div class="wdg s clear"><svg class="ab" style="right:14px;top:14px;width:34px;height:34px;color:#fff;--mc:rgba(0,0,0,.25)" aria-hidden="true"><use href="#hm-mai"/></svg><div class="pad"><div style="font:700 60px/.8 var(--ios-round);margin-top:30px">11</div><div class="t15">ngày nữa là Tết</div><div class="t12" style="margin-top:auto;opacity:.8">19 tháng Chạp</div></div></div></div><span class="cap">Clear Liquid Glass</span></div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Đếm ngược Tết · 4 chế độ</h3>
+      <p>Cành mai nhiều chi tiết chỉ có ở bản màu và bản tối; tinted và clear thu về một bông mai đơn làm nhóm accent, con số giữ nguyên chỗ để người dùng nhận ra cùng một widget.</p>
+      <p class="why">Vì sao: hình đơn, tương phản cao, không dựa vào màu đỏ (ios-specs §2, §8); bản tối dùng vàng trên nâu đỏ sẫm thay vì đỏ tươi đọc như cảnh báo (vn-market §4).</p>
+    </div>
+  </article>
+</div>
+
+<!-- ══════════════════ 4 · TRONG MÀN HÌNH CHÍNH ══════════════════ -->
+<h3 class="wsub">Trong màn hình chính</h3>
+<div class="wgrid wide">
+
+  <article class="wcard" data-id="H-any-home-01" data-occ="any" data-surface="Home · iPhone">
+    <div class="wstage dark">
+      <div class="dev" style="--s:.62"><div class="iphone">
+        <div class="wall" style="background-image:linear-gradient(rgba(20,16,12,.35),rgba(20,16,12,.35)),url(../../../public/photos/optimized/DSCF4039.webp)"></div>
+        <div class="di"></div><div class="status"><span>12:10</span><span class="icons">5G <span class="bat"></span></span></div>
+        <div class="home">
+          <div class="w-m"><div class="wdg m" style="color:#fff"><div class="ph" style="background-image:url(../../../public/photos/optimized/DSCF6107.webp)"></div><div class="fade"></div><div class="pad"><span class="k" style="padding:5px 9px;border-radius:99px;background:rgba(255,255,255,.2);align-self:flex-start">Tối nay · gần bạn</span><div style="margin-top:auto"><div class="ser" style="font-size:25px">Bữa Chay Sân Gạch</div><div class="t13" style="opacity:.9">18:30 – 21:00 · Quận 10 · 380.000₫</div></div></div></div></div>
+          <div class="app"><i style="background:linear-gradient(#5fd068,#28a745)">✆︎</i>Điện thoại</div>
+          <div class="app"><i style="background:linear-gradient(#69d36f,#2fb345)">✉︎</i>Tin nhắn</div>
+          <div class="app"><i style="background:#fff;color:#1B1916;display:grid;place-content:center;gap:2px;line-height:1"><span style="font:600 9px var(--ios);color:#e5362b">THỨ BẢY</span><span style="font:300 30px var(--ios)">28</span></i>Lịch</div>
+          <div class="app"><i style="background:conic-gradient(#f9c74f,#f9844a,#f94144,#577590,#43aa8b,#f9c74f)"></i>Ảnh</div>
+          <div class="app"><i style="background:linear-gradient(#8fd3ff,#3b8fe0)">◎</i>Bản đồ</div>
+          <div class="app"><i style="background:#2b2b2e">◉</i>Camera</div>
+          <div class="app"><i style="background:linear-gradient(#ffe27a,#f6c540);color:#5a4500">✎︎</i>Ghi chú</div>
+          <div class="app"><i style="background:linear-gradient(#a7a7ad,#6d6d72)">⚙︎</i>Cài đặt</div>
+          <div class="w-s"><div class="wdg s" style="background:var(--paper)"><div class="pad"><div class="hd" style="color:var(--clay)"><span class="bb-mark"></span>Vé của bạn</div><div class="row" style="margin-top:10px;align-items:flex-end;gap:7px"><span class="ser" style="font-size:52px;line-height:.8">6</span><span class="t13" style="font-weight:600">giờ<br>nữa</span></div><div style="margin-top:auto;border-top:1.5px dashed rgba(27,25,22,.28);padding-top:8px"><div class="ser ell" style="font-size:16px">Bữa Chay Sân Gạch</div><div class="t12 mu">Hôm nay · 18:30</div></div></div></div></div>
+          <div class="app"><i style="background:var(--paper) url(../../../public/banbe-mark.png) center/cover"></i>banbe</div>
+          <div class="app"><i style="background:linear-gradient(#fc6c85,#e1306c)">♪</i>Nhạc</div>
+          <div class="app"><i style="background:linear-gradient(#5ac8fa,#007aff)">☁︎</i>Thời tiết</div>
+          <div class="app"><i style="background:linear-gradient(#34c759,#248a3d)">$</i>Ví</div>
+        </div>
+        <div class="dock"><i style="background:linear-gradient(#5fd068,#28a745)">✆︎</i><i style="background:linear-gradient(#69d36f,#2fb345)">✉︎</i><i style="background:linear-gradient(#5ac8fa,#007aff)">◐</i><i style="background:var(--paper) url(../../../public/banbe-mark.png) center/cover"></i></div>
+        <div class="home-ind"></div>
+      </div></div>
+    </div>
+    <div class="wmeta">
+      <h3>Một ngày thường · 12:10</h3>
+      <p>Widget vừa “Tối nay gần bạn” ở hàng đầu (vùng ngón cái chạm ít, mắt nhìn nhiều), widget nhỏ đếm “6 giờ nữa” cạnh icon banbe.</p>
+      <p class="why">Vì sao: ảnh thật nổi bật giữa nền ảnh tối; giờ trưa là khung lướt nhiều nhất (vn-market §4). Widget nhỏ đổi từ “ngày” sang “giờ” trong ngày diễn ra.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-tet-home-02" data-occ="tet-runup tet" data-surface="Home · iPhone">
+    <div class="wstage dark">
+      <div class="dev" style="--s:.62"><div class="iphone">
+        <div class="wall" style="background:radial-gradient(120% 70% at 80% 10%,#D0412E,#7A120E 60%,#3E0806)"></div>
+        <svg class="ab" style="right:-40px;top:420px;width:330px;height:198px;transform:scaleX(-1);opacity:.45;z-index:1;--pc:#F2C14E;--mc:#7A120E" aria-hidden="true"><use href="#hm-branch"/></svg>
+        <div class="di"></div><div class="status"><span>20:05</span><span class="icons">5G <span class="bat"></span></span></div>
+        <div class="home">
+          <div class="w-m"><div class="wdg m" style="background:linear-gradient(150deg,#FFF6E4,#F6E2BE);color:#5A1410"><svg class="ab" style="right:-8px;top:-6px;width:190px;height:114px;--pc:#E8A817" aria-hidden="true"><use href="#hm-branch"/></svg><div class="pad"><div class="k" style="color:#A8201A">Tết Đinh Mùi 2027</div><div class="row" style="align-items:flex-end;gap:8px;margin-top:2px"><span class="ser" style="font-size:72px;line-height:.82;color:#A8201A">11</span><span class="ser" style="font-size:20px;line-height:1.1">ngày<br>nữa là Tết</span></div><div class="t13" style="margin-top:auto">T3 26.1 · 19 tháng Chạp · Mùng 1: T7 6.2</div></div></div></div>
+          <div class="w-s"><div class="wdg s" style="background:radial-gradient(circle at 50% 40%,#FFE7A8,#F2C14E)"><svg class="ab" style="left:51px;top:16px;width:60px;height:84px;color:#C6372B" aria-hidden="true"><use href="#hm-env"/></svg><div class="ab" style="left:0;right:0;bottom:14px;text-align:center"><span class="btn" style="background:#7A120E;color:#FFE7A8;height:30px">Mở từ mùng 4</span></div></div></div>
+          <div class="app"><i style="background:var(--paper) url(../../../public/banbe-mark.png) center/cover"></i>banbe</div>
+          <div class="app"><i style="background:#fff;color:#1B1916;display:grid;place-content:center;gap:2px;line-height:1"><span style="font:600 9px var(--ios);color:#e5362b">THỨ BA</span><span style="font:300 30px var(--ios)">26</span></i>Lịch</div>
+          <div class="app"><i style="background:conic-gradient(#f9c74f,#f9844a,#f94144,#577590,#43aa8b,#f9c74f)"></i>Ảnh</div>
+          <div class="app"><i style="background:linear-gradient(#8fd3ff,#3b8fe0)">◎</i>Bản đồ</div>
+          <div class="app"><i style="background:linear-gradient(#ffe27a,#f6c540);color:#5a4500">✎︎</i>Ghi chú</div>
+          <div class="app"><i style="background:#2b2b2e">◉</i>Camera</div>
+          <div class="app"><i style="background:linear-gradient(#5ac8fa,#007aff)">☁︎</i>Thời tiết</div>
+          <div class="app"><i style="background:linear-gradient(#a7a7ad,#6d6d72)">⚙︎</i>Cài đặt</div>
+        </div>
+        <div class="dock"><i style="background:linear-gradient(#5fd068,#28a745)">✆︎</i><i style="background:linear-gradient(#69d36f,#2fb345)">✉︎</i><i style="background:linear-gradient(#5ac8fa,#007aff)">◐</i><i style="background:linear-gradient(#fc6c85,#e1306c)">♪</i></div>
+        <div class="home-ind"></div>
+      </div></div>
+    </div>
+    <div class="wmeta">
+      <h3>Màn chính dịp Tết · 19 tháng Chạp</h3>
+      <p>Hình nền đỏ của người dùng, widget đếm ngược nền giấy kem nổi lên; phong bao lì xì nhỏ báo trước “Mở từ mùng 4”.</p>
+      <p class="why">Vì sao: nền giấy kem giữ widget tách khỏi hình nền đỏ phổ biến dịp Tết; lì xì khoá tới mùng 4 để không bán gì trong mùng 1–3 (occasions.js tet).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-trungthu-home-03" data-occ="trungthu" data-surface="Home · iPhone">
+    <div class="wstage dark">
+      <div class="dev" style="--s:.62"><div class="iphone">
+        <div class="wall" style="background:radial-gradient(60% 40% at 20% 85%,rgba(245,158,46,.35),transparent),linear-gradient(180deg,#0B0F26,#1B2350 70%,#2B356B)"></div>
+        <div class="di"></div><div class="status"><span>19:20</span><span class="icons">5G <span class="bat"></span></span></div>
+        <div class="home">
+          <div class="w-l" style="grid-row:span 4"><div class="wdg l th-trungthu o-surface"><svg class="ab" style="left:50%;top:22px;width:150px;height:150px;transform:translateX(-50%)" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="49" fill="#FFD36B" opacity=".2"/><circle r="40" fill="#FFE3A0"/></svg><svg class="ab" style="left:22px;top:20px;width:34px;height:34px;color:#F59E2E" aria-hidden="true"><use href="#hm-star"/></svg><svg class="ab" style="right:24px;top:40px;width:26px;height:26px;color:#FFD36B" aria-hidden="true"><use href="#hm-star"/></svg><div class="pad" style="top:188px;gap:8px;text-align:center"><div class="ser" style="font-size:26px;line-height:1.05">Rằm tháng Tám</div><div class="t12" style="opacity:.75">Trăng tròn tối nay · T4 15.9</div><div style="margin-top:auto;border-top:1px solid rgba(255,241,208,.16);padding-top:9px;text-align:left"><span class="t15">Trà và trăng ở Nhà Chung</span> <span class="t12" style="opacity:.6">(mẫu)</span><br><span class="t12" style="opacity:.7">20:00 · Quận 10 · phá cỗ cùng nhau</span></div></div></div></div>
+          <div class="app"><i style="background:var(--paper) url(../../../public/banbe-mark.png) center/cover"></i>banbe</div>
+          <div class="app"><i style="background:#fff;color:#1B1916;display:grid;place-content:center;gap:2px;line-height:1"><span style="font:600 9px var(--ios);color:#e5362b">THỨ TƯ</span><span style="font:300 30px var(--ios)">15</span></i>Lịch</div>
+          <div class="app"><i style="background:conic-gradient(#f9c74f,#f9844a,#f94144,#577590,#43aa8b,#f9c74f)"></i>Ảnh</div>
+          <div class="app"><i style="background:linear-gradient(#8fd3ff,#3b8fe0)">◎</i>Bản đồ</div>
+        </div>
+        <div class="dock"><i style="background:linear-gradient(#5fd068,#28a745)">✆︎</i><i style="background:linear-gradient(#69d36f,#2fb345)">✉︎</i><i style="background:linear-gradient(#5ac8fa,#007aff)">◐</i><i style="background:#2b2b2e">◉</i></div>
+        <div class="home-ind"></div>
+      </div></div>
+    </div>
+    <div class="wmeta">
+      <h3>Màn chính đêm Trung Thu</h3>
+      <p>Widget lớn chiếm nửa trên: trăng đã tròn hẳn (so với mùng 10 ở H-trungthu-01), hai ngôi sao đèn, một buổi phá cỗ tối nay.</p>
+      <p class="why">Vì sao: đêm rằm là đỉnh của chuỗi “trăng đầy dần”, phần thưởng cho người đã giữ widget suốt 15 ngày; buổi tối thứ Tư nên sự kiện đúng đêm (occasions).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="H-any-stack-04" data-occ="any" data-surface="Home · Smart Stack">
+    <div class="wstage wp" style="background-image:url(../../../public/photos/optimized/DSCF2128.webp);padding:30px 26px">
+      <div class="col" style="gap:30px">
+        <div class="stl"><div><b>09:00</b><span>Chưa có gì hôm nay: gợi ý</span></div>
+          <div class="stk"><div class="fit" style="--w:346;--h:162;--s:.62"><div class="wdg m" style="background:var(--paper)"><div class="pad" style="flex-direction:row;gap:12px"><div class="th" style="width:110px;height:130px;border-radius:14px;background-image:url(../../../public/photos/optimized/DSCF2023.webp)"></div><div class="col grow"><span class="k" style="color:var(--clay)">Dành cho bạn</span><div class="ser" style="font-size:22px;margin-top:6px">Phim Cũ, Ảnh Mới</div><div class="t13 mu" style="margin-top:auto">T4 2.12 · 17:00 · Quận 5</div></div></div></div></div><div class="dots"><i class="on"></i><i></i><i></i></div></div></div>
+        <div class="stl"><div><b>12:00</b><span>Buổi bạn có vé là hôm nay: nổi lên đầu</span></div>
+          <div class="stk"><div class="fit" style="--w:346;--h:162;--s:.62"><div class="wdg m" style="color:#fff"><div class="ph" style="background-image:url(../../../public/photos/optimized/DSCF6107.webp)"></div><div class="fade"></div><div class="pad"><span class="k">Hôm nay · vé của bạn</span><div style="margin-top:auto"><div class="ser" style="font-size:25px">Bữa Chay Sân Gạch</div><div class="t13" style="opacity:.9">18:30 · Quận 10 · còn 6 giờ</div></div></div></div></div><div class="dots"><i></i><i class="on"></i><i></i></div></div></div>
+        <div class="stl"><div><b>17:30</b><span>1 giờ trước giờ mở cửa: đường đi + vé</span></div>
+          <div class="stk"><div class="fit" style="--w:346;--h:162;--s:.62"><div class="wdg m" style="background:var(--ink);color:var(--paper)"><div class="pad"><div class="row"><span class="k" style="color:#E39A6F">Sắp bắt đầu</span><span class="grow"></span><span class="bb-mark"></span></div><div class="row" style="align-items:flex-end;gap:8px;margin-top:6px"><span class="ser" style="font-size:56px;line-height:.85">60</span><span class="t13" style="font-weight:600">phút nữa<br>Bữa Chay Sân Gạch</span></div><div class="row" style="margin-top:auto;gap:8px"><span class="btn" style="background:var(--paper);color:var(--ink)">Mở vé</span><span class="btn" style="background:rgba(255,255,255,.12);color:var(--paper)">Chỉ đường · Khu phố 4</span></div></div></div></div><div class="dots"><i></i><i></i><i class="on"></i></div></div></div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Smart Stack · buổi hôm nay tự nổi lên</h3>
+      <p>Một ngăn xếp ba widget cùng cỡ vừa (chấm bên phải = trang). Sáng: gợi ý. Ngày có vé: “Hôm nay” lên đầu. 1 giờ trước: thẻ “Mở vé / Chỉ đường” (nút là Link, mở QR trong app sau Face ID).</p>
+      <p class="why">Vì sao: cung cấp TimelineEntryRelevance cao vào giờ của vé để iOS xoay đúng widget lên đầu (ios-specs §7); thông báo kích hoạt đúng ngữ cảnh mở nhiều gấp ~3 lần (vn-market điểm 4).</p>
+    </div>
+  </article>
+</div>
+</section>

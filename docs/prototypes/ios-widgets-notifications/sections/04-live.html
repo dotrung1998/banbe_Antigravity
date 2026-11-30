@@ -1,0 +1,646 @@
+<section class="wsec" id="sec-live">
+<style>
+#sec-live .wp { background: linear-gradient(180deg, rgba(18,14,10,.18), rgba(18,14,10,.5)), url(../../../public/photos/optimized/DSCF6107.webp) center/cover; }
+#sec-live .wp2 { background: linear-gradient(180deg, rgba(10,12,24,.25), rgba(10,12,24,.6)), url(../../../public/photos/optimized/DSCF4254.webp) center/cover; }
+#sec-live .col { display: grid; gap: 10px; justify-items: center; width: 100%; }
+#sec-live .w370 { width: 370px; max-width: 100%; }
+#sec-live .cap { font: 600 10.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+#sec-live .g { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#sec-live .mk { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; }
+#sec-live .row { display: flex; align-items: center; gap: 10px; }
+#sec-live .sp { flex: 1; min-width: 0; }
+/* Live Activity parts */
+#sec-live .la { display: flex; flex-direction: column; gap: 8px; }
+#sec-live .hd { display: flex; align-items: center; gap: 7px; font: 600 13px/1.2 var(--ios); color: rgba(255,255,255,.75); }
+#sec-live .hd .end { margin-left: auto; }
+#sec-live .num { font: 700 36px/1 var(--ios-round); font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+#sec-live .t { font: 600 17px/1.2 var(--ios); }
+#sec-live .s { font: 500 13px/1.25 var(--ios); color: rgba(255,255,255,.72); }
+#sec-live .bar { height: 6px; border-radius: 9px; background: rgba(255,255,255,.2); overflow: hidden; }
+#sec-live .bar i { display: block; height: 100%; border-radius: inherit; background: #E39A6F; }
+#sec-live .btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 15px; border-radius: 99px;
+  background: #9C5B3B; color: #fff; font: 600 15px/1 var(--ios); white-space: nowrap; flex: none; }
+#sec-live .btn.glass { background: rgba(255,255,255,.2); }
+#sec-live .btn.ink { background: #1B1916; }
+#sec-live .la.paper { background: rgba(247,244,236,.94); color: #1B1916; }
+#sec-live .la.paper .hd, #sec-live .la.paper .s { color: rgba(27,25,22,.62); }
+#sec-live .live { width: 8px; height: 8px; border-radius: 50%; background: #6FD38A; box-shadow: 0 0 0 3px rgba(111,211,138,.25); }
+/* ticket stub (event day) */
+#sec-live .stub { display: grid; grid-template-columns: 64px 1fr; gap: 0 14px; align-items: center; }
+#sec-live .stub .dt { border-right: 1.5px dashed rgba(27,25,22,.25); padding-right: 12px; text-align: center; color: #9C5B3B; }
+#sec-live .stub .dt b { display: block; font: 400 30px/1 var(--serif); }
+#sec-live .stub .dt span { font: 700 11px/1.2 var(--ios); letter-spacing: .04em; white-space: nowrap; }
+#sec-live .serif { font-family: var(--serif); font-weight: 400; }
+/* QR */
+#sec-live .qr { background: #fff; border-radius: 12px; padding: 6px; flex: none; color: #111; }
+#sec-live .qr svg { display: block; width: 100%; height: 100%; }
+#sec-live .qr.locked { position: relative; overflow: hidden; background: rgba(255,255,255,.14); }
+#sec-live .qr.locked svg { filter: blur(5px); opacity: .35; color: #fff; }
+#sec-live .qr.locked .g { position: absolute; inset: 0; margin: auto; font-size: 24px; color: #fff; }
+/* dots */
+#sec-live .dots { display: flex; gap: 5px; }
+#sec-live .dots i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); }
+#sec-live .dots i.on { background: #F0C46A; border-color: #F0C46A; }
+/* Dynamic Island */
+#sec-live .isl { display: grid; gap: 8px; justify-items: center; }
+#sec-live .island { font-size: 14px; font-weight: 600; }
+#sec-live .island .v { font: 700 15px/1 var(--ios-round); font-variant-numeric: tabular-nums; }
+#sec-live .pair { display: flex; gap: 6px; align-items: center; }
+#sec-live .pill126 { width: 126px; }
+#sec-live .island.exp .xt { display: flex; align-items: center; gap: 8px; font: 600 13px/1.2 var(--ios); color: rgba(255,255,255,.7); }
+#sec-live .island.exp .xt .end { margin-left: auto; }
+#sec-live .island.exp .mid { margin: 8px 0 10px; }
+#sec-live .ring { display: block; }
+#sec-live .crop { overflow: hidden; border-radius: 40px 40px 0 0; position: relative; flex: none; }
+#sec-live .iphone > .island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); z-index: 21; }
+/* occasions */
+#sec-live .la.o-surface .hd, #sec-live .la.o-surface .s { color: var(--o-ink); opacity: .78; }
+#sec-live .la.o-surface { position: relative; }
+#sec-live .la .art { position: absolute; pointer-events: none; }
+#sec-live .la .fw { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+#sec-live .flip { display: flex; gap: 4px; align-items: center; }
+#sec-live .flip b { font: 700 30px/1 var(--ios-round); font-variant-numeric: tabular-nums; background: linear-gradient(#26262b 50%, #1c1c20 50%);
+  color: #F2D58A; padding: 7px 7px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+#sec-live .flip em { font: 700 24px/1 var(--ios); color: rgba(242,213,138,.6); font-style: normal; }
+#sec-live .sample { display: inline-block; font: 700 10px/1 var(--ios); letter-spacing: .06em; padding: 3px 6px; border-radius: 5px;
+  background: rgba(255,255,255,.18); color: inherit; }
+#sec-live .score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; text-align: center; }
+#sec-live .score .tm { font: 700 13px/1.2 var(--ios); letter-spacing: .04em; }
+#sec-live .score .sc { font: 800 38px/1 var(--ios-round); font-variant-numeric: tabular-nums; }
+#sec-live .knit { height: 12px; margin: -14px -16px 2px; background:
+  linear-gradient(135deg, #D2453A 25%, transparent 25%) -6px 0/12px 12px, linear-gradient(225deg, #D2453A 25%, transparent 25%) -6px 0/12px 12px, #FBF4E6; }
+/* StandBy */
+#sec-live .sb-w { display: flex; flex-direction: column; justify-content: center; padding: 26px 30px; color: #fff; font-family: var(--ios); }
+#sec-live .sb-big { font: 400 150px/.9 var(--serif); letter-spacing: -4px; color: #E39A6F; }
+#sec-live .sb-ph { background-size: cover; background-position: center; justify-content: flex-end; }
+#sec-live .sb-ph::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(0,0,0,.72)); }
+#sec-live .sb-ph > * { position: relative; }
+#sec-live .tetsb { background: radial-gradient(90% 120% at 30% 40%, #B3261E, #6E0F0B); color: #FFF4D6; }
+/* Controls */
+#sec-live .cc { width: 330px; padding: 22px 20px; border-radius: 36px; background: rgba(40,36,32,.42); backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px); display: grid; grid-template-columns: repeat(4, 64px); gap: 14px 14px; justify-content: center; font-family: var(--ios); }
+#sec-live .tile { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.16); display: grid; place-items: center; color: #fff; font-size: 26px; position: relative; }
+#sec-live .tile.sq { border-radius: 22px; }
+#sec-live .tile.on { background: #F7F4EC; color: #9C5B3B; }
+#sec-live .tile.dim { opacity: .4; }
+#sec-live .tile.w2 { grid-column: span 2; width: 142px; border-radius: 22px; display: flex; gap: 10px; padding: 0 14px; justify-content: flex-start; font-size: 24px; }
+#sec-live .tile.w2 b { font: 600 14px/1.15 var(--ios); display: block; }
+#sec-live .tile.w2 div { line-height: 1.2; white-space: nowrap; text-align: left; }
+#sec-live .tile.w2 span { display: block; font: 500 12px/1.2 var(--ios); opacity: .7; }
+#sec-live .tl { font: 500 11px/1.2 var(--ios); color: rgba(255,255,255,.8); text-align: center; margin-top: -8px; }
+#sec-live .lk-buttons span { color: #fff; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="a-mark" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx=".8" stroke-width="1.7"/><g fill="currentColor" stroke="none"><circle cx="8" cy="11.4" r="1.7"/><circle cx="11.8" cy="7.6" r="1.7"/></g><path d="M8.6 15.6 16 8.2" stroke-width="1.9" stroke-linecap="round"/><circle cx="13.4" cy="14.4" r="3" stroke-width="1.8"/></symbol>
+  <symbol id="a-qr" viewBox="0 0 25 25"><path fill="currentColor" d="M0 0h7v1h-7zM10 0h2v1h-2zM13 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM14 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h5v1h-5zM14 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h3v1h-3zM14 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM18 6h7v1h-7zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM0 8h2v1h-2zM6 8h1v1h-1zM8 8h6v1h-6zM15 8h2v1h-2zM19 8h3v1h-3zM23 8h1v1h-1zM0 9h5v1h-5zM8 9h3v1h-3zM12 9h2v1h-2zM15 9h1v1h-1zM18 9h2v1h-2zM21 9h3v1h-3zM1 10h1v1h-1zM4 10h1v1h-1zM6 10h7v1h-7zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM0 11h3v1h-3zM9 11h2v1h-2zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h3v1h-3zM21 11h3v1h-3zM3 12h3v1h-3zM8 12h1v1h-1zM10 12h1v1h-1zM15 12h1v1h-1zM19 12h3v1h-3zM23 12h2v1h-2zM0 13h3v1h-3zM4 13h1v1h-1zM7 13h2v1h-2zM12 13h1v1h-1zM14 13h1v1h-1zM18 13h2v1h-2zM23 13h2v1h-2zM0 14h4v1h-4zM5 14h1v1h-1zM8 14h1v1h-1zM13 14h2v1h-2zM17 14h1v1h-1zM20 14h3v1h-3zM24 14h1v1h-1zM2 15h2v1h-2zM5 15h3v1h-3zM10 15h2v1h-2zM13 15h4v1h-4zM18 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h3v1h-3zM8 16h1v1h-1zM10 16h2v1h-2zM14 16h1v1h-1zM18 16h4v1h-4zM24 16h1v1h-1zM8 17h1v1h-1zM10 17h3v1h-3zM17 17h5v1h-5zM23 17h1v1h-1zM0 18h7v1h-7zM9 18h2v1h-2zM12 18h3v1h-3zM21 18h4v1h-4zM0 19h1v1h-1zM6 19h1v1h-1zM10 19h1v1h-1zM12 19h6v1h-6zM21 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM12 20h3v1h-3zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h2v1h-2zM23 20h2v1h-2zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM11 21h2v1h-2zM15 21h2v1h-2zM19 21h2v1h-2zM23 21h2v1h-2zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h2v1h-2zM14 22h3v1h-3zM19 22h1v1h-1zM22 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM13 23h2v1h-2zM16 23h2v1h-2zM20 23h5v1h-5zM0 24h7v1h-7zM8 24h3v1h-3zM16 24h7v1h-7zM24 24h1v1h-1z"/></symbol>
+  <symbol id="a-ticket" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="M15 6.5v11" stroke-dasharray="2 2.4"/></symbol>
+  <symbol id="a-scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M6 12h12"/></symbol>
+  <symbol id="a-dir" viewBox="0 0 24 24"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path d="M9 15v-3.5h6M12.5 8.5l2.5 3-2.5 3"/></symbol>
+  <symbol id="a-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+  <symbol id="a-fw" viewBox="0 0 24 24"><path d="M12 1v6M12 17v6M1 12h6M17 12h6M4.2 4.2l4.2 4.2M15.6 15.6l4.2 4.2M4.2 19.8l4.2-4.2M15.6 8.4l4.2-4.2"/></symbol>
+  <symbol id="a-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.3l7.1-.7z"/></symbol>
+  <symbol id="a-pine" viewBox="0 0 24 24"><path d="M12 2 6 10h3.5L5 16.5h14L14.5 10H18z"/><path d="M12 16.5V22"/></symbol>
+  <symbol id="a-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 8l3.3 2.4-1.3 3.9h-4l-1.3-3.9zM12 8V3M15.3 10.4l4.5-1.5M14 14.3l2.8 4M10 14.3l-2.8 4M8.7 10.4 4.2 8.9"/></symbol>
+  <symbol id="a-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="a-car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4zM4 16v3M20 16v3M7 13h.01M17 13h.01"/></symbol>
+  <symbol id="a-mai" viewBox="-12 -12 24 24"><g fill="currentColor" stroke="none"><circle cx="0" cy="-5.6" r="4.3"/><circle cx="5.3" cy="-1.7" r="4.3"/><circle cx="3.3" cy="4.5" r="4.3"/><circle cx="-3.3" cy="4.5" r="4.3"/><circle cx="-5.3" cy="-1.7" r="4.3"/></g><circle cx="0" cy="0" r="2.2" fill="#B3261E" stroke="none"/></symbol>
+</svg>
+
+<header class="wsec-head">
+  <h2>Live Activity, Dynamic Island, StandBy và điều khiển nhanh</h2>
+  <p>Những thứ "đang diễn ra" trên iPhone: 30 phút giữ chỗ, ngày sự kiện, lúc đưa vé ở cửa, lúc tiệc đang chạy và phía chủ nhà đếm khách check-in. Mỗi Live Activity chỉ sống trong khung việc thật (giới hạn 8 giờ của iOS), có tối đa một nút, và thay cho push cùng nội dung chứ không gửi trùng.</p>
+</header>
+
+<!-- ───────────── 1 · Lock screen Live Activities ───────────── -->
+<h3 class="wsub">Live Activity trên màn khoá</h3>
+<div class="wgrid wide">
+
+  <article class="wcard" data-id="A-any-01" data-occ="any" data-surface="Lock · Live Activity">
+    <div class="wstage dark">
+      <div class="dev" style="--s:.62"><div class="iphone">
+        <div class="wall" style="background-image:url(../../../public/photos/optimized/DSCF2023.webp)"></div>
+        <div class="di"></div>
+        <div class="lock">
+          <div class="lk-inline">Thứ Bảy, 28 tháng 11</div>
+          <div class="lk-clock">12:06</div>
+          <div class="lk-bottom">
+            <div class="la">
+              <div class="hd"><svg class="mk"><use href="#a-mark"/></svg>Giữ chỗ<span class="end">Bữa Chay Sân Gạch</span></div>
+              <div class="row">
+                <div class="sp"><div class="num">24:12</div><div class="s">Giữ đến 12:30</div></div>
+                <span class="btn">Thanh toán</span>
+              </div>
+              <div class="bar"><i style="width:81%"></i></div>
+            </div>
+          </div>
+          <div class="lk-buttons"><span>⚡︎</span><span>◉</span></div>
+        </div>
+        <div class="home-ind"></div>
+      </div></div>
+    </div>
+    <div class="wmeta">
+      <h3>Đồng hồ giữ chỗ 30 phút</h3>
+      <p>Bật ngay khi bấm "Giữ chỗ": số phút còn lại đếm lùi, thanh tiến độ ngắn dần, một nút "Thanh toán" mở thẳng màn chuyển khoản. Không hiện số tiền khi đang khoá.</p>
+      <p class="why">Vì sao: việc có giờ hết hạn rõ ràng là đúng chỗ của Live Activity (ios-specs §5). Một nút duy nhất theo HIG. Đếm lùi chạy trên máy nên không cần push mỗi phút, và thay cho push "sắp hết giờ giữ chỗ".</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-any-02" data-occ="any" data-surface="Lock · Live Activity">
+    <div class="wstage wp">
+      <div class="la paper w370" style="gap:6px;padding-top:12px;padding-bottom:12px">
+        <div class="stub">
+          <div class="dt"><b>28</b><span>TH 11</span></div>
+          <div>
+            <div class="row" style="align-items:flex-end;gap:6px"><span class="serif" style="font-size:30px;line-height:1">45 phút</span><span class="s" style="padding-bottom:3px">nữa bắt đầu · hôm nay</span></div>
+            <div class="s" style="margin-top:2px">18:30 · Khu phố 4 · Quận 10</div>
+          </div>
+        </div>
+        <div class="row"><svg class="mk"><use href="#a-mark"/></svg><span class="t sp" style="font-size:15px">Bữa Chay Sân Gạch</span><span class="btn ink"><svg class="g"><use href="#a-dir"/></svg>Chỉ đường</span></div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Ngày sự kiện · cuống vé giấy</h3>
+      <p>Bắt đầu 2 giờ trước giờ mở cửa: ô ngày kiểu cuống vé, "45 phút nữa bắt đầu", địa điểm theo khu phố, nút "Chỉ đường" mở Bản đồ.</p>
+      <p class="why">Vì sao: nền giấy banbe nổi trên mọi hình nền, khác hẳn banner thông báo. Chỉ tên, giờ, đếm ngược trên màn khoá (vn-market §5). Thay cho push "sắp bắt đầu", không gửi cả hai.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-any-03" data-occ="any" data-surface="Lock · Live Activity · khoá / mở khoá">
+    <div class="wstage dark wp">
+      <div class="col">
+        <span class="cap">Đang khoá</span>
+        <div class="la w370">
+          <div class="hd"><svg class="mk"><use href="#a-mark"/></svg>Vé · Bữa Chay Sân Gạch<span class="end">18:30</span></div>
+          <div class="row">
+            <div class="qr locked" style="width:64px;height:64px"><svg><use href="#a-qr"/></svg><svg class="g"><use href="#a-lock"/></svg></div>
+            <div class="sp"><div class="t">Đưa mã ở cửa</div><div class="s">Mở khoá để hiện mã QR</div></div>
+          </div>
+        </div>
+        <span class="cap" style="margin-top:6px">Đã mở khoá bằng Face ID</span>
+        <div class="la w370">
+          <div class="row" style="align-items:stretch">
+            <div class="qr" style="width:104px;height:104px"><svg><use href="#a-qr"/></svg></div>
+            <div class="sp" style="display:flex;flex-direction:column;gap:4px">
+              <div class="hd"><svg class="mk"><use href="#a-mark"/></svg>Vé của Minh Anh</div>
+              <div class="t">Đưa mã ở cửa</div>
+              <div class="s">Bữa Chay Sân Gạch · 18:30<br>Tăng độ sáng khi quét</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Ở cửa · mã chỉ hiện sau khi mở khoá</h3>
+      <p>Khi tới gần giờ mở cửa: lúc khoá chỉ có mã mờ và ổ khoá, nhìn vào Face ID là mã QR và tên hiện ra ngay trên màn khoá, không cần mở app.</p>
+      <p class="why">Vì sao: mã QR là vé vào cửa, tên người tham dự là dữ liệu cá nhân (note 27). Dùng privacySensitive để iOS tự che khi khoá (vn-market §5, ios-specs §8).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-any-04" data-occ="any" data-surface="Lock · Live Activity">
+    <div class="wstage wp">
+      <div class="la w370" style="background:rgba(27,25,22,.62)">
+        <div class="hd"><span class="live"></span>Đang diễn ra<span class="end">kết thúc 21:00</span></div>
+        <div class="t" style="font-size:20px"><span class="serif" style="font-size:24px">Bữa Chay Sân Gạch</span></div>
+        <div>
+          <div class="bar" style="height:4px;position:relative;overflow:visible"><i style="width:58%;background:#F0C46A"></i><b style="position:absolute;left:58%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#F0C46A;box-shadow:0 0 0 4px rgba(240,196,106,.25)"></b></div>
+          <div class="row s" style="margin-top:7px"><span>18:30</span><span class="sp" style="text-align:center">còn 1 giờ 03 phút</span><span>21:00</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Đang diễn ra · dải thời gian</h3>
+      <p>Từ 18:30: chấm vàng chạy trên dải 18:30 đến 21:00. Không có nút, không rung, chỉ để liếc xem còn bao lâu.</p>
+      <p class="why">Vì sao: đang ở tiệc thì không cần thêm gì để bấm. Kết thúc lúc 21:00 và tự gỡ sau 15 đến 30 phút, không để treo đủ 4 giờ sau khi xong (ios-specs §5).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-any-05" data-occ="any" data-surface="Lock · Live Activity · chủ nhà">
+    <div class="wstage dark wp">
+      <div class="la w370">
+        <div class="hd"><svg class="g" style="font-size:16px"><use href="#a-user"/></svg>Chủ nhà · Nhà Chung<span class="end">Đang mở cửa</span></div>
+        <div class="row">
+          <div class="sp">
+            <div class="row" style="gap:8px;align-items:baseline"><span class="num">6/10</span><span class="s">khách đã check-in</span></div>
+            <div class="dots" style="margin-top:8px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <span class="btn"><svg class="g"><use href="#a-scan"/></svg>Quét vé</span>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Chủ nhà đếm khách ở cửa</h3>
+      <p>Mở 30 phút trước giờ bắt đầu cho Nhà Chung: 6/10 khách đã vào, mười chấm cho mười chỗ, nút "Quét vé" mở thẳng máy quét. Không hiện tên khách.</p>
+      <p class="why">Vì sao: chủ nhà đứng cửa một tay cầm máy, cần đếm và quét nhanh. Mỗi lần quét chỉ cập nhật số, không phát âm báo (chỉ báo khi có việc quan trọng, ios-specs §5).</p>
+    </div>
+  </article>
+</div>
+
+<!-- ───────────── 2 · Dynamic Island ───────────── -->
+<h3 class="wsub">Dynamic Island</h3>
+<div class="wgrid wide">
+
+  <article class="wcard" data-id="A-any-06" data-occ="any" data-surface="Dynamic Island · giữ chỗ">
+    <div class="wstage dark">
+      <div class="isl">
+        <span class="cap">Compact</span>
+        <div class="island compact"><svg class="mk"><use href="#a-mark"/></svg><span class="v" style="color:#E39A6F">24:12</span></div>
+        <span class="cap">Minimal</span>
+        <div class="pair"><div class="island pill126"></div><div class="island min"><svg class="ring" width="27" height="27" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#E39A6F" stroke-width="4" stroke-linecap="round" stroke-dasharray="76 95" transform="rotate(-90 18 18)"/></svg></div></div>
+        <span class="cap">Mở rộng</span>
+        <div class="island exp">
+          <div class="xt"><svg class="mk"><use href="#a-mark"/></svg>Giữ chỗ<span class="end v" style="color:#E39A6F;font-size:22px">24:12</span></div>
+          <div class="mid"><div class="t">Bữa Chay Sân Gạch</div><div class="s">Giữ đến 12:30 · rồi chỗ sẽ trả lại</div></div>
+          <div class="row"><div class="bar sp"><i style="width:81%"></i></div><span class="btn">Thanh toán</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Giữ chỗ · ba trạng thái đảo</h3>
+      <p>Compact: dấu banbe và số phút màu clay. Minimal: vòng tiến độ khi có app khác chiếm đảo. Mở rộng (nhấn giữ): tên, giờ trả chỗ, nút "Thanh toán".</p>
+      <p class="why">Vì sao: compact chỉ đủ một con số nên chọn thời gian còn lại. Màu clay là màu duy nhất trên đảo đen, đủ nhận ra banbe mà không cần logo to (HIG: dấu logo, không dùng icon app).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-any-07" data-occ="any" data-surface="Dynamic Island · ngày sự kiện">
+    <div class="wstage dark">
+      <div class="isl">
+        <span class="cap">Compact</span>
+        <div class="island compact"><span class="row" style="gap:6px"><svg class="mk"><use href="#a-mark"/></svg><span>18:30</span></span><span class="v" style="color:#F0C46A">45ph</span></div>
+        <span class="cap">Minimal</span>
+        <div class="pair"><div class="island pill126"></div><div class="island min" style="width:45px"><span class="v" style="color:#F0C46A;font-size:13px">45′</span></div></div>
+        <span class="cap">Mở rộng</span>
+        <div class="island exp">
+          <div class="xt"><svg class="mk"><use href="#a-mark"/></svg>Hôm nay · 18:30<span class="end">Quận 10</span></div>
+          <div class="mid row" style="align-items:flex-end"><div class="sp"><div class="serif" style="font-size:30px;line-height:1;color:#F0C46A">45 phút nữa</div><div class="s" style="margin-top:4px">Bữa Chay Sân Gạch · Khu phố 4</div></div><span class="btn glass"><svg class="g"><use href="#a-dir"/></svg>Chỉ đường</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Ngày sự kiện · đảo</h3>
+      <p>Compact: giờ bắt đầu bên trái, phút còn lại bên phải. Minimal: "45′" trong hình bầu dục (iOS cho phép rộng tới 45 pt). Mở rộng: số phút bằng chữ serif và nút "Chỉ đường".</p>
+      <p class="why">Vì sao: lúc đang di chuyển người dùng mở app gọi xe, nên banbe thường ở dạng minimal. Giữ con số dễ đọc nhất ở dạng nhỏ nhất.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-any-08" data-occ="any" data-surface="Dynamic Island · ở cửa">
+    <div class="wstage dark">
+      <div class="isl">
+        <span class="cap">Compact</span>
+        <div class="island compact"><span class="row" style="gap:6px"><svg class="g" style="font-size:18px;color:#E39A6F"><use href="#a-ticket"/></svg>Vé</span><span style="color:#E39A6F">Ở cửa</span></div>
+        <span class="cap">Minimal</span>
+        <div class="pair"><div class="island pill126"></div><div class="island min"><svg class="g" style="font-size:18px;color:#E39A6F"><use href="#a-ticket"/></svg></div></div>
+        <span class="cap">Mở rộng</span>
+        <div class="island exp">
+          <div class="row" style="align-items:center">
+            <div class="qr" style="width:92px;height:92px"><svg><use href="#a-qr"/></svg></div>
+            <div class="sp"><div class="xt"><svg class="mk"><use href="#a-mark"/></svg>Vé của Minh Anh</div><div class="t" style="margin-top:6px">Đưa mã ở cửa</div><div class="s">Bữa Chay Sân Gạch · 18:30</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Ở cửa · mã trong đảo</h3>
+      <p>Compact và minimal chỉ là biểu tượng vé. Nhấn giữ đảo là mã QR hiện đủ lớn để quét, không phải mở app khi đang xếp hàng.</p>
+      <p class="why">Vì sao: Dynamic Island chỉ hiện khi máy đã mở khoá, nên đây là chỗ an toàn cho mã. Dạng nhỏ không có mã vì quá bé để quét và dễ bị nhìn trộm.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-any-09" data-occ="any" data-surface="Dynamic Island · đang diễn ra">
+    <div class="wstage dark">
+      <div class="isl">
+        <span class="cap">Compact</span>
+        <div class="island compact"><span class="row" style="gap:7px"><span class="live"></span>Đang diễn ra</span><span class="v">21:00</span></div>
+        <span class="cap">Minimal</span>
+        <div class="pair"><div class="island pill126"></div><div class="island min"><svg class="ring" width="27" height="27" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#6FD38A" stroke-width="4" stroke-linecap="round" stroke-dasharray="55 95" transform="rotate(-90 18 18)"/></svg></div></div>
+        <span class="cap">Mở rộng</span>
+        <div class="island exp">
+          <div class="xt"><span class="live"></span>Đang diễn ra<span class="end">kết thúc 21:00</span></div>
+          <div class="mid"><div class="serif" style="font-size:24px">Bữa Chay Sân Gạch</div></div>
+          <div class="bar" style="height:4px"><i style="width:58%;background:#6FD38A"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Đang diễn ra · đảo yên lặng</h3>
+      <p>Compact ghi giờ kết thúc, minimal là vòng xanh lấp dần tới 21:00, mở rộng chỉ có tên và dải thời gian.</p>
+      <p class="why">Vì sao: trong lúc tiệc không có thao tác nào cần làm, nên đảo không có nút (ios-specs §5: một nút tối đa, không bắt buộc). Tự kết thúc khi tiệc xong.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-any-10" data-occ="any" data-surface="Dynamic Island · chủ nhà">
+    <div class="wstage dark">
+      <div class="isl">
+        <span class="cap">Compact</span>
+        <div class="island compact"><svg class="g" style="font-size:18px;color:#F0C46A"><use href="#a-scan"/></svg><span class="v" style="color:#F0C46A">6/10</span></div>
+        <span class="cap">Minimal</span>
+        <div class="pair"><div class="island pill126"></div><div class="island min" style="width:45px"><span class="v" style="color:#F0C46A;font-size:13px">6/10</span></div></div>
+        <span class="cap">Mở rộng</span>
+        <div class="island exp">
+          <div class="xt"><svg class="mk"><use href="#a-mark"/></svg>Check-in · Bữa Chay Sân Gạch<span class="end v" style="color:#F0C46A;font-size:22px">6/10</span></div>
+          <div class="row" style="margin-top:12px"><div class="dots sp"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><span class="btn"><svg class="g"><use href="#a-scan"/></svg>Quét vé</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Chủ nhà · số khách trong đảo</h3>
+      <p>Compact: biểu tượng quét và "6/10" màu mật ong. Mở rộng: mười chấm và nút "Quét vé".</p>
+      <p class="why">Vì sao: chủ nhà vừa nhắn khách vừa đón cửa; con số luôn nằm cạnh camera nên không cần mở app để biết còn ai chưa tới. Màu mật ong tách vai chủ nhà khỏi màu clay của khách.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-any-11" data-occ="any" data-surface="Dynamic Island · trong máy">
+    <div class="wstage dark">
+      <div class="crop" style="width:322px;height:250px">
+        <div class="dev" style="--s:.8"><div class="iphone">
+          <div class="wall" style="background-image:url(../../../public/photos/optimized/DSCF7597.webp)"></div>
+          <div class="island exp">
+            <div class="xt"><svg class="mk"><use href="#a-mark"/></svg>Giữ chỗ<span class="end v" style="color:#E39A6F;font-size:22px">24:12</span></div>
+            <div class="mid"><div class="t">Bữa Chay Sân Gạch</div><div class="s">Giữ đến 12:30</div></div>
+            <div class="row"><div class="bar sp"><i style="width:81%"></i></div><span class="btn">Thanh toán</span></div>
+          </div>
+          <div class="home" style="padding-top:200px"><div class="app"><i></i>Ảnh</div><div class="app"><i></i>Bản đồ</div><div class="app"><i></i>Zalo</div><div class="app"><i></i>banbe</div></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Trong máy · đảo mở rộng lúc còn 5 phút</h3>
+      <p>Khi giữ chỗ còn 5 phút, iOS tự bung đảo một lần (cảnh báo của Live Activity) rồi thu về compact.</p>
+      <p class="why">Vì sao: chỉ một lần cảnh báo cho mốc thật sự quan trọng, thay hẳn cho push "sắp hết giờ giữ chỗ" (ios-specs §5: không gửi push trùng nội dung cập nhật).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-any-12" data-occ="any" data-surface="Dynamic Island · trong máy · 2 hoạt động">
+    <div class="wstage dark">
+      <div class="crop" style="width:322px;height:250px">
+        <div class="dev" style="--s:.8"><div class="iphone">
+          <div class="wall" style="background-image:url(../../../public/photos/optimized/DSCF2060.webp)"></div>
+          <div class="island" style="width:330px;background:transparent;padding:0;justify-content:center;gap:6px">
+            <div class="island compact" style="width:250px"><span class="row" style="gap:6px"><svg class="mk"><use href="#a-mark"/></svg><span>18:30</span></span><span class="v" style="color:#F0C46A">45ph</span></div>
+            <div class="island min"><svg class="g" style="font-size:18px;color:#7FB3FF"><use href="#a-car"/></svg></div>
+          </div>
+          <div class="home" style="padding-top:200px"><div class="app"><i></i>Ảnh</div><div class="app"><i></i>Bản đồ</div><div class="app"><i></i>Zalo</div><div class="app"><i></i>banbe</div></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Trong máy · đi cùng app gọi xe</h3>
+      <p>Trên đường tới Quận 10: banbe giữ dạng compact (giờ và phút còn lại), app gọi xe thành vòng tròn tách rời bên phải. Khi banbe là hoạt động thứ hai, nó dùng dạng minimal "45′".</p>
+      <p class="why">Vì sao: khi có từ hai hoạt động, iOS chỉ giữ một bản compact, các bản còn lại thu về minimal (ios-specs §5). Thiết kế cả hai dạng để không lúc nào mất thông tin chính.</p>
+    </div>
+  </article>
+</div>
+
+<!-- ───────────── 3 · Occasions ───────────── -->
+<h3 class="wsub">Live Activity theo dịp</h3>
+<div class="wgrid wide">
+
+  <article class="wcard" data-id="A-giaothua-01" data-occ="giaothua" data-surface="Lock · Live Activity · chỉ lời chúc">
+    <div class="wstage wp2">
+      <div class="la o-surface th-newyear w370" style="min-height:128px">
+        <svg class="art fw" style="right:-6px;top:-10px;width:92px;height:92px;color:#E9C46A;opacity:.9"><use href="#a-fw"/></svg>
+        <svg class="art fw" style="right:70px;top:28px;width:44px;height:44px;color:#E7584A;opacity:.85"><use href="#a-fw"/></svg>
+        <svg class="art fw" style="right:28px;top:78px;width:30px;height:30px;color:#C9D3FF;opacity:.7"><use href="#a-fw"/></svg>
+        <div class="hd"><svg class="mk"><use href="#a-mark"/></svg>Giao thừa Đinh Mùi</div>
+        <div class="row" style="align-items:baseline;gap:8px"><span class="num" style="font-size:44px;color:var(--o-acc)">12</span><span class="t">phút nữa tới 00:00</span></div>
+        <div class="serif" style="font-size:17px">Chúc cả nhà năm mới bình an, sum vầy</div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Giao thừa · đếm tới 00:00, chỉ lời chúc</h3>
+      <p>Chỉ bật khi người dùng tự chọn "Đếm ngược giao thừa" từ widget banbe. Pháo hoa vàng đỏ, số phút lớn, một câu chúc. Không nút, không sự kiện, không bán vé.</p>
+      <p class="why">Vì sao: giao thừa là tối gia đình (occasions.js: chỉ lời chúc). HIG cấm quảng cáo trong Live Activity. Kết thúc 00:05, không để lại trên màn khoá cả đêm. Pháo hoa tĩnh vì AOD không chạy hiệu ứng.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-newyear-01" data-occ="newyear" data-surface="Lock · Live Activity">
+    <div class="wstage wp2">
+      <div class="la w370" style="background:linear-gradient(160deg,#111114,#24232a);position:relative">
+        <svg class="art" viewBox="0 0 370 130" style="inset:0;width:100%;height:100%" aria-hidden="true"><g fill="#F2D58A" opacity=".55"><circle cx="300" cy="20" r="2"/><circle cx="330" cy="48" r="1.5"/><circle cx="280" cy="64" r="1.2"/><circle cx="352" cy="90" r="2"/><rect x="316" y="16" width="5" height="2" transform="rotate(30 318 17)"/><rect x="262" y="34" width="5" height="2" transform="rotate(-25 264 35)"/></g><g fill="#C9CDD6" opacity=".5"><circle cx="246" cy="14" r="1.5"/><circle cx="340" cy="116" r="1.4"/><rect x="292" y="100" width="5" height="2" transform="rotate(60 294 101)"/></g></svg>
+        <div class="hd"><svg class="mk"><use href="#a-mark"/></svg>Tạm biệt 2026<span class="end">31.12</span></div>
+        <div class="flip"><b>02</b><em>:</em><b>14</b><em>:</em><b>36</b><span class="s" style="margin-left:8px">tới năm mới<br>dương lịch</span></div>
+        <div class="row"><span class="s sp">Countdown ở Nhà Chung <span class="sample">MẪU</span> · Quận 10</span></div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Countdown 31/12 · số lật đen vàng</h3>
+      <p>Người đã có vé một buổi countdown (ví dụ mẫu của Nhà Chung) thấy đồng hồ lật giờ:phút:giây tới 00:00 ngày 1/1. Ghi rõ "năm mới dương lịch".</p>
+      <p class="why">Vì sao: Tết âm mới là năm mới thật với người Việt (occasions.md). Giây đếm trên máy bằng timer của hệ thống, không tốn lượt cập nhật. Dừng lúc 00:15, trong giới hạn 8 giờ.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-trungthu-01" data-occ="trungthu" data-surface="Lock · Live Activity">
+    <div class="wstage wp2">
+      <div class="la o-surface th-trungthu w370" style="min-height:140px">
+        <svg class="art" style="right:16px;top:12px;width:46px;height:46px" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="#FFD36B" opacity=".95"/><circle cx="16" cy="18" r="3" fill="#F1BD4D"/><circle cx="28" cy="29" r="4" fill="#F1BD4D"/></svg>
+        <div class="hd"><svg class="mk"><use href="#a-mark"/></svg>Rằm tháng Tám</div>
+        <div class="t">Rước đèn bắt đầu 19:00</div>
+        <div class="s">Trung Thu ở Nhà Chung <span class="sample">MẪU</span> · còn 30 phút</div>
+        <svg viewBox="0 0 338 46" style="width:100%;height:46px;overflow:visible" aria-hidden="true">
+          <path d="M4 8 Q169 30 334 8" fill="none" stroke="rgba(255,241,208,.45)" stroke-width="1.5"/>
+          <g color="#F59E2E"><line x1="40" y1="14" x2="40" y2="20" stroke="#FFF1D0" opacity=".5"/><svg x="27" y="18" width="26" height="26" fill="#F59E2E"><use href="#a-star"/></svg>
+          <line x1="104" y1="19" x2="104" y2="25" stroke="#FFF1D0" opacity=".5"/><svg x="91" y="23" width="26" height="26" fill="#F59E2E"><use href="#a-star"/></svg>
+          <line x1="169" y1="20" x2="169" y2="26" stroke="#FFF1D0" opacity=".5"/><svg x="156" y="24" width="26" height="26" fill="#FFD36B"><use href="#a-star"/></svg></g>
+          <line x1="234" y1="19" x2="234" y2="25" stroke="#FFF1D0" opacity=".3"/><svg x="221" y="23" width="26" height="26" fill="none" stroke="rgba(255,241,208,.45)"><use href="#a-star"/></svg>
+          <line x1="298" y1="14" x2="298" y2="20" stroke="#FFF1D0" opacity=".3"/><svg x="285" y="18" width="26" height="26" fill="none" stroke="rgba(255,241,208,.45)"><use href="#a-star"/></svg>
+        </svg>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Trung Thu · dây đèn ông sao sáng dần</h3>
+      <p>Năm đèn ông sao treo trên một sợi dây, mỗi 15 phút thêm một đèn sáng, đủ năm đèn là 19:00 rước đèn. Trăng rằm góc phải.</p>
+      <p class="why">Vì sao: thanh tiến độ bằng hình đèn là motif quen của Trung Thu (occasions.md), ấm và hợp gia đình. Chỉ cập nhật khi đổi đèn (4 lần), đúng nguyên tắc "cập nhật khi nội dung thay đổi".</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-football-01" data-occ="football" data-surface="Lock · Live Activity · mẫu">
+    <div class="wstage wp2">
+      <div class="la o-surface th-football w370" style="position:relative">
+        <svg class="art" viewBox="0 0 370 140" style="inset:0;width:100%;height:100%" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"><line x1="185" y1="0" x2="185" y2="140"/><circle cx="185" cy="70" r="34"/><rect x="-1" y="35" width="40" height="70"/><rect x="331" y="35" width="40" height="70"/></g></svg>
+        <div class="hd"><svg class="mk"><use href="#a-mark"/></svg>Đêm chiếu bóng đá <span class="sample">MẪU</span><span class="end" style="color:var(--o-acc2)">67′ · Hiệp 2</span></div>
+        <div class="score">
+          <div><div class="tm">VIỆT NAM</div><div style="height:4px;width:34px;margin:6px auto 0;border-radius:2px;background:linear-gradient(90deg,#E63B2E 60%,#FFD23F 60%)"></div></div>
+          <div class="sc">1 <span style="opacity:.5">:</span> 0</div>
+          <div><div class="tm">ĐỘI BẠN</div><div style="height:4px;width:34px;margin:6px auto 0;border-radius:2px;background:rgba(255,255,255,.4)"></div></div>
+        </div>
+        <div class="s" style="text-align:center">Nhà Chung · Quận 10 · tỉ số do chủ nhà cập nhật</div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Đêm bóng đá · bảng tỉ số (mẫu)</h3>
+      <p>Cho một buổi chiếu bóng đá mẫu của Nhà Chung: kiểu bảng tỉ số, phút thi đấu, vạch sân mờ. Đội bên kia ghi trung tính "Đội bạn".</p>
+      <p class="why">Vì sao: banbe không có nguồn tỉ số, chỉ chủ nhà gõ vào, nên ghi rõ nguồn. Cổ vũ, không mỉa đội bạn (occasions.md). Bàn thắng chỉ đổi số, không bật âm báo mỗi lần.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-noel-01" data-occ="noel" data-surface="Lock · Live Activity · mẫu">
+    <div class="wstage wp2">
+      <div class="la o-surface th-noel w370">
+        <div class="knit"></div>
+        <div class="row">
+          <svg class="g" style="font-size:44px;color:#E9C46A;stroke-width:1.5"><use href="#a-pine"/></svg>
+          <div class="sp">
+            <div class="hd"><svg class="mk"><use href="#a-mark"/></svg>Đêm Noel</div>
+            <div class="serif" style="font-size:19px;line-height:1.15">Bữa tối Noel ở Nhà Chung <span class="sample">MẪU</span></div>
+            <div class="s">Sau 1 giờ · 19:00 · Quận 10</div>
+          </div>
+          <span class="btn" style="background:var(--o-acc)">Mở vé</span>
+        </div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Noel · viền len đỏ</h3>
+      <p>Bản ngày sự kiện cho một bữa tối Noel mẫu: viền len đỏ trắng, cây thông nét vàng, tên bằng chữ serif, nút "Mở vé".</p>
+      <p class="why">Vì sao: chân thành, không sến (occasions.js). Nền tối màu thông giữ chữ kem đủ tương phản, kể cả khi AOD làm tối nền. Dùng cùng khuôn của bản ngày thường, chỉ đổi bộ màu.</p>
+    </div>
+  </article>
+</div>
+
+<!-- ───────────── 4 · StandBy ───────────── -->
+<h3 class="wsub">StandBy (sạc pin, ngang)</h3>
+<div class="wgrid wide">
+
+  <article class="wcard" data-id="A-any-13" data-occ="any" data-surface="StandBy · 2 widget">
+    <div class="wstage dark">
+      <div class="dev land" style="--s:.5"><div class="iphone land">
+        <div class="standby">
+          <div class="sb-w">
+            <div style="font:600 22px/1.2 var(--ios);opacity:.7">Bữa Chay Sân Gạch</div>
+            <div class="sb-big">45</div>
+            <div style="font:600 26px/1.2 var(--ios)">phút nữa · 18:30</div>
+          </div>
+          <div class="sb-w sb-ph" style="background-image:url(../../../public/photos/optimized/DSCF4039.webp)">
+            <div style="font:700 15px/1 var(--ios);letter-spacing:.08em;opacity:.85">TIẾP THEO · T7 28.11</div>
+            <div class="serif" style="font-size:38px;line-height:1.05;margin-top:6px">Bữa Chay Sân Gạch</div>
+            <div style="font:500 20px/1.3 var(--ios);opacity:.85">Nhà Chung · Quận 10</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+    <div class="wmeta">
+      <h3>Hai widget: đếm ngược và ảnh sự kiện</h3>
+      <p>Đặt máy sạc trên bàn chiều thứ Bảy: bên trái số phút cực lớn màu clay, bên phải ảnh thật của buổi tiệc với tên và chủ nhà.</p>
+      <p class="why">Vì sao: StandBy phóng hai widget nhỏ lên cỡ nửa màn hình và bỏ nền (ios-specs §4), nên số phải lớn và nền phải bỏ được. Nhìn từ xa một mét vẫn đọc được.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-tet-01" data-occ="tet" data-surface="StandBy · đồng hồ Tết">
+    <div class="wstage dark">
+      <div class="dev land" style="--s:.5"><div class="iphone land">
+        <div class="standby">
+          <div class="sb-w tetsb" style="flex:1.25;position:relative">
+            <svg class="g" style="position:absolute;right:-30px;top:-30px;font-size:150px;color:#F2C14E;opacity:.9"><use href="#a-mai"/></svg>
+            <svg class="g" style="position:absolute;right:90px;top:70px;font-size:60px;color:#FFD98A;opacity:.8"><use href="#a-mai"/></svg>
+            <div class="serif" style="font-size:150px;line-height:.9;letter-spacing:-4px;color:#FFD98A">09:41</div>
+          </div>
+          <div class="sb-w tetsb" style="flex:.75">
+            <div style="font:700 16px/1 var(--ios);letter-spacing:.1em;opacity:.8">ÂM LỊCH</div>
+            <div class="serif" style="font-size:54px;line-height:1;margin-top:8px;color:#F2C14E">Mùng 1</div>
+            <div class="serif" style="font-size:30px;line-height:1.1">Tết Đinh Mùi</div>
+            <div style="font:500 18px/1.3 var(--ios);opacity:.8;margin-top:10px">Thứ Bảy, 6/2/2027</div>
+            <div class="serif" style="font-size:20px;margin-top:12px;color:#FFD98A">An khang thịnh vượng</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+    <div class="wmeta">
+      <h3>Đồng hồ Tết kèm ngày âm</h3>
+      <p>Mùng 1 đến mùng 3: giờ chữ serif vàng, hoa mai, bên phải "Mùng 1 Tết Đinh Mùi" và một câu chúc. Không sự kiện, không nút.</p>
+      <p class="why">Vì sao: app bên thứ ba không vẽ được trang đồng hồ toàn màn hình, nên đây là hai widget nhỏ cùng tông đỏ đặt cạnh nhau (giờ tự chạy bằng Text kiểu .time). Mùng 1 chỉ chúc (occasions.js). Người Việt quen widget lịch âm (vn-market §2).</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-any-14" data-occ="any" data-surface="StandBy · chế độ đêm">
+    <div class="wstage dark">
+      <div class="dev land" style="--s:.5"><div class="iphone land">
+        <div class="standby night">
+          <div class="sb-w">
+            <div style="font:600 22px/1.2 var(--ios);opacity:.6">Bữa Chay Sân Gạch</div>
+            <div class="sb-big" style="color:#fff">45</div>
+            <div style="font:600 26px/1.2 var(--ios);opacity:.8">phút nữa · 18:30</div>
+          </div>
+          <div class="sb-w">
+            <svg class="g" style="font-size:54px;opacity:.75"><use href="#a-ticket"/></svg>
+            <div style="font:700 40px/1.1 var(--ios);margin-top:14px">Vé sẵn sàng</div>
+            <div style="font:500 22px/1.3 var(--ios);opacity:.65">Mở khoá để hiện mã</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+    <div class="wmeta">
+      <h3>StandBy ban đêm · đỏ đơn sắc</h3>
+      <p>Phòng tối: iOS nhuộm cả màn thành đỏ đơn sắc. Ảnh được thay bằng biểu tượng vé, số phút giữ nét trắng để sau khi nhuộm vẫn rõ.</p>
+      <p class="why">Vì sao: chế độ đêm dùng render vibrant, không có ảnh hay mảng màu (ios-specs §2, §4). Mã vé vẫn ẩn vì máy đang khoá.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-any-15" data-occ="any" data-surface="StandBy · Live Activity 2x">
+    <div class="wstage dark">
+      <div class="dev land" style="--s:.5"><div class="iphone land">
+        <div class="standby" style="background:#9C5B3B;padding:44px 60px;flex-direction:column;gap:18px;font-family:var(--ios);color:#fff">
+          <div class="row" style="gap:14px;font:600 26px/1.2 var(--ios);opacity:.85"><svg class="mk" style="width:40px;height:40px"><use href="#a-mark"/></svg>Giữ chỗ<span style="margin-left:auto">Bữa Chay Sân Gạch</span></div>
+          <div class="row" style="gap:20px">
+            <div class="sp"><div style="font:700 104px/1 var(--ios-round);font-variant-numeric:tabular-nums;letter-spacing:-2px">24:12</div><div style="font:500 26px/1.3 var(--ios);opacity:.8">Giữ đến 12:30</div></div>
+            <span class="btn" style="height:72px;padding:0 32px;font-size:30px;background:#F7F4EC;color:#9C5B3B">Thanh toán</span>
+          </div>
+          <div class="bar" style="height:12px;background:rgba(255,255,255,.25)"><i style="width:81%;background:#F7F4EC"></i></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="wmeta">
+      <h3>Live Activity phóng 2x trong StandBy</h3>
+      <p>Chạm vào hoạt động khi máy đang sạc ngang: bản màn khoá phóng gấp đôi, nền clay trải kín màn hình, số phút cao 104 pt.</p>
+      <p class="why">Vì sao: HIG: StandBy mặc định dạng minimal, chạm vào thì hiện bản màn khoá 2x và màu nền tự chọn kéo ra toàn màn. Nền clay đặc để không lẫn với viền máy.</p>
+    </div>
+  </article>
+</div>
+
+<!-- ───────────── 5 · Controls ───────────── -->
+<h3 class="wsub">Điều khiển nhanh (iOS 18)</h3>
+<div class="wgrid wide">
+
+  <article class="wcard" data-id="A-any-16" data-occ="any" data-surface="Control Center">
+    <div class="wstage wp">
+      <div class="cc">
+        <div class="tile dim"></div><div class="tile dim"></div><div class="tile dim"></div><div class="tile dim"></div>
+        <div class="tile on"><svg class="g"><use href="#a-ticket"/></svg></div>
+        <div class="tile"><svg class="g"><use href="#a-scan"/></svg></div>
+        <div class="tile w2 sq on"><svg class="g"><use href="#a-ticket"/></svg><div><b>Vé tối nay</b><span>18:30 · Q.10</span></div></div>
+        <div class="tl">Mở vé</div><div class="tl">Quét vé</div><div class="tl" style="grid-column:span 2">Mở vé · cỡ 2×1</div>
+        <div class="tile dim sq"></div><div class="tile dim sq"></div><div class="tile dim sq"></div><div class="tile dim sq"></div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Trung tâm điều khiển · Mở vé, Quét vé</h3>
+      <p>Hai control của banbe giữa các nút hệ thống: "Mở vé" (nền giấy, biểu tượng clay) mở thẳng vé gần nhất, "Quét vé" cho chủ nhà mở máy quét. Bản 2×1 ghi thêm giờ của vé tối nay.</p>
+      <p class="why">Vì sao: ControlWidgetButton của iOS 18 là một biểu tượng và một nhãn, cỡ 1×1 hoặc 2×1 (ios-specs §7). Vuốt một lần là có vé, nhanh hơn tìm app lúc đứng ở cửa.</p>
+    </div>
+  </article>
+
+  <article class="wcard" data-id="A-any-17" data-occ="any" data-surface="Lock · nút điều khiển">
+    <div class="wstage dark">
+      <div class="col" style="grid-auto-flow:column;gap:18px;justify-content:center">
+        <div class="dev" style="--s:.42"><div class="iphone">
+          <div class="wall" style="background-image:url(../../../public/photos/optimized/DSCF2128.webp)"></div>
+          <div class="di"></div>
+          <div class="lock"><div class="lk-inline">Thứ Bảy, 28 tháng 11</div><div class="lk-clock">17:45</div>
+            <div class="lk-buttons"><span><svg class="g"><use href="#a-ticket"/></svg></span><span>◉</span></div></div>
+          <div class="home-ind"></div>
+        </div></div>
+        <div class="dev" style="--s:.42"><div class="iphone">
+          <div class="wall" style="background-image:url(../../../public/photos/optimized/DSCF1683.webp)"></div>
+          <div class="di"></div>
+          <div class="lock"><div class="lk-inline">Thứ Bảy, 28 tháng 11</div><div class="lk-clock">18:10</div>
+            <div class="lk-buttons"><span>⚡︎</span><span><svg class="g"><use href="#a-scan"/></svg></span></div></div>
+          <div class="home-ind"></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="wmeta">
+      <h3>Nút trên màn khoá · khách và chủ nhà</h3>
+      <p>Khách đặt "Mở vé" thay cho đèn pin ở góc trái. Chủ nhà đặt "Quét vé" ở góc phải thay camera. Nhấn khi đang khoá thì iOS hỏi Face ID trước, rồi mới mở vé hoặc máy quét.</p>
+      <p class="why">Vì sao: hai ô dưới màn khoá nhận control của iOS 18 (ios-specs §7). Mở vé cần mở khoá vì mã là vé vào cửa (vn-market §5), nên control chỉ là lối tắt, không hiện mã trên màn khoá.</p>
+    </div>
+  </article>
+</div>
+</section>

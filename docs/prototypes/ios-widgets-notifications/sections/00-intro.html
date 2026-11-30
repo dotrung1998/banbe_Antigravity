@@ -1,0 +1,65 @@
+<section class="intro">
+  <h2>Widget, màn khoá và thông báo cho banbe trên iOS</h2>
+  <p>Mỗi thẻ là một design. Bấm <b>☆ Chọn</b> trên thẻ bạn thích và ghi chú nếu cần. Dùng hàng chip phía trên để lọc theo dịp. Nút <b>Lựa chọn</b> xuất danh sách đã chọn ra JSON để dán vào chat.</p>
+  <p>Mọi kích thước tính bằng point của iPhone 17 Pro (402 × 874). Dữ liệu mẫu là sự kiện thật <i>Bữa Chay Sân Gạch</i> của Nhà Chung. Sự kiện theo dịp đều ghi rõ là mẫu.</p>
+</section>
+
+<section class="wsec" id="sec-calendar">
+  <style>
+    #sec-calendar .facts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-bottom: 28px; }
+    #sec-calendar .fact { background: var(--mat); border: 1px solid var(--rule); border-radius: 16px; padding: 14px 16px; }
+    #sec-calendar .fact b { display: block; font: 600 15px/1.3 var(--sans); margin-bottom: 4px; }
+    #sec-calendar .fact span { font-size: 13px; color: rgba(27,25,22,.72); }
+    #sec-calendar .cal { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+    #sec-calendar .occ { border-radius: 16px; overflow: hidden; border: 1px solid var(--rule); background: var(--mat); display: flex; flex-direction: column; }
+    #sec-calendar .occ .band { padding: 14px 14px 12px; min-height: 96px; display: flex; flex-direction: column; gap: 4px; }
+    #sec-calendar .occ .band .d { font: 600 11.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
+    #sec-calendar .occ .band h4 { margin: 0; font: 600 21px/1.15 var(--serif); }
+    #sec-calendar .occ .band q { font-size: 13px; opacity: .9; quotes: "“" "”"; }
+    #sec-calendar .occ .sw { display: flex; height: 8px; }
+    #sec-calendar .occ .sw i { flex: 1; }
+    #sec-calendar .occ .info { padding: 10px 14px 12px; font-size: 12.5px; display: grid; gap: 4px; color: rgba(27,25,22,.78); }
+    #sec-calendar .occ .pri { font: 700 11px/1 var(--sans); padding: 3px 7px; border-radius: 99px; background: var(--ink); color: var(--paper); align-self: start; }
+    #sec-calendar .occ .pri.B { background: var(--clay); } #sec-calendar .occ .pri.C { background: var(--field); color: var(--ink); }
+    #sec-calendar .occ button { justify-self: start; margin-top: 4px; }
+  </style>
+  <header class="wsec-head">
+    <h2>Nghiên cứu nhanh và lịch dịp lễ 12/2026 → 12/2027</h2>
+    <p>Chi tiết và nguồn nằm trong <code>research/vn-market.md</code>, <code>research/occasions.md</code> và <code>research/ios-specs.md</code>.</p>
+  </header>
+
+  <h3 class="wsub">Điều rút ra cho thiết kế</h3>
+  <div class="facts">
+    <div class="fact"><b>Đếm ngược và lịch âm là thói quen</b><span>Widget lịch vạn niên và đếm ngược Tết rất phổ biến (Lịch Việt hơn 15 triệu lượt tải). Nên mở bằng widget "còn N ngày" và có thêm một dòng âm lịch.</span></div>
+    <div class="fact"><b>Màn hình chính đã chật</b><span>Ở VN, Zalo, Facebook, TikTok, Shopee và app ngân hàng chiếm chỗ. Widget phải có một thông tin chính và một chỗ bấm, chỉ hiện khi có vé, có giữ chỗ hoặc có sự kiện gần.</span></div>
+    <div class="fact"><b>Thông báo theo ngữ cảnh mở gấp ~3 lần</b><span>Push có ngữ cảnh đạt 14,4% lượt mở, push chung chung 4,2%. Ưu tiên hết giờ giữ chỗ, mở cửa và vé sẵn sàng. Push theo dịp chỉ gửi khi có sự kiện thật.</span></div>
+    <div class="fact"><b>Giờ gửi</b><span>11:30–13:30 và 19:30–21:00. Im lặng sau 22:00, theo múi giờ của sự kiện (người dùng ở Mỹ).</span></div>
+    <div class="fact"><b>Giọng văn</b><span>Có dấu, ấm, rõ, tối đa 1 emoji. Không cố dùng tiếng lóng Gen Z trong push giao dịch. Chỉ nói "còn N chỗ" khi số đó là thật.</span></div>
+    <div class="fact"><b>Riêng tư khi khoá</b><span>Khi máy đang khoá chỉ hiện tên, giờ và đếm ngược. Mã QR, số tiền và tên khách chỉ hiện sau khi mở khoá.</span></div>
+    <div class="fact"><b>Tắt máy (AOD) và StandBy</b><span>Hai chế độ này hiện đơn sắc, mờ và không chuyển động, nên không dùng ảnh. Thông tin phải đọc được ở độ sáng 55–70%.</span></div>
+    <div class="fact"><b>Ngày cần nhẹ giọng</b><span>Mùng 1, giao thừa, 27/7 và Vu Lan chỉ gửi lời chúc, không bán vé. Tháng cô hồn không đùa chuyện ma. 30/4 và 2/9 giữ giọng trang trọng.</span></div>
+  </div>
+
+  <h3 class="wsub">Lịch dịp lễ · bấm để lọc design</h3>
+  <div class="cal" id="occ-cal"></div>
+  <script>
+    (() => {
+      const cal = document.getElementById('occ-cal');
+      (window.BB_OCCASIONS || []).forEach((o) => {
+        const el = document.createElement('div');
+        el.className = 'occ ' + o.theme;
+        el.innerHTML = `
+          <div class="band o-surface"><span class="d">${o.date}</span><h4>${o.label}</h4><q>${o.line}</q></div>
+          <div class="sw"><i style="background:var(--o-bg)"></i><i style="background:var(--o-bg2)"></i><i style="background:var(--o-acc)"></i><i style="background:var(--o-acc2)"></i><i style="background:var(--o-ink)"></i></div>
+          <div class="info"><span class="pri ${o.pri}">Ưu tiên ${o.pri}</span><span><b>Hình ảnh:</b> ${o.motifs}</span><span><b>Lưu ý:</b> ${o.note}</span>
+          <button class="chip" type="button">Xem design →</button></div>`;
+        el.querySelector('button').onclick = () => {
+          const chip = document.querySelector(`.occ-row .chip[data-o="${o.id}"]`);
+          if (chip) { chip.click(); document.getElementById('sec-lock')?.scrollIntoView({ behavior: 'smooth' }); }
+          else alert('Chưa có design cho dịp này.');
+        };
+        cal.append(el);
+      });
+    })();
+  </script>
+</section>

@@ -1,0 +1,262 @@
+/* banbe · iOS widgets & notifications — shared shell
+   One stylesheet for every section. Builders only write section HTML (+ an optional
+   <style> scoped under their section id); device chrome, occasion themes and the
+   review UI live here so the 5 sections look like one system.
+
+   Units: every device is drawn in real iOS points (iPhone 17 Pro: 402 × 874 pt),
+   then scaled with --s. 1 CSS px = 1 pt at --s:1. */
+
+:root {
+  /* banbe brand (src/index.css) */
+  --paper: #F7F4EC; --ink: #1B1916; --field: #EEE8DA; --mat: #FBF8F1;
+  --clay: #9C5B3B; --clay-bg: #EFE0D2; --honey: #7F560F; --honey-bg: #F0E2BE;
+  --plum: #6B4E7C; --alert: #9A3E2D; --moss: #4F6B45;
+  --rule: rgba(27,25,22,.16);
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  --ios: -apple-system, 'SF Pro Text', 'SF Pro Display', system-ui, 'Be Vietnam Pro', sans-serif;
+  --ios-round: ui-rounded, 'SF Pro Rounded', -apple-system, system-ui, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--sans);
+  -webkit-font-smoothing: antialiased; line-height: 1.45;
+}
+img { display: block; max-width: 100%; }
+
+/* ───────────────────────── page chrome / review UI ───────────────────────── */
+.top {
+  position: sticky; top: 0; z-index: 50; background: rgba(247,244,236,.92);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule);
+}
+.top-row { display: flex; gap: 12px; align-items: center; padding: 10px 20px; flex-wrap: wrap; }
+.top h1 { font: 600 18px/1.1 var(--serif); margin: 0 12px 0 0; }
+.top nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.top nav a, .chip {
+  font: 500 12.5px/1 var(--sans); color: var(--ink); text-decoration: none;
+  padding: 7px 11px; border-radius: 99px; border: 1px solid var(--rule); background: var(--mat);
+  cursor: pointer; white-space: nowrap;
+}
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.occ-row { display: flex; gap: 6px; padding: 0 20px 10px; overflow-x: auto; scrollbar-width: none; }
+.picks-btn { margin-left: auto; font: 600 13px/1 var(--sans); padding: 9px 14px; border-radius: 99px;
+  border: 0; background: var(--clay); color: #fff; cursor: pointer; }
+
+main { max-width: 1480px; margin: 0 auto; padding: 24px 20px 120px; }
+.intro { max-width: 860px; margin: 8px 0 32px; }
+.intro h2 { font: 600 34px/1.1 var(--serif); margin: 0 0 10px; text-wrap: balance; }
+.intro p { margin: 0 0 8px; color: rgba(27,25,22,.78); }
+
+.wsec { margin: 56px 0; scroll-margin-top: 110px; }
+.wsec-head { max-width: 900px; margin-bottom: 20px; }
+.wsec-head h2 { font: 600 28px/1.15 var(--serif); margin: 0 0 6px; }
+.wsec-head p { margin: 0; color: rgba(27,25,22,.72); }
+.wsub { font: 600 13px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--clay);
+  margin: 34px 0 12px; }
+
+.wgrid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: start; }
+.wgrid.wide { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); }
+.wcard {
+  background: var(--mat); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden;
+  display: flex; flex-direction: column; position: relative;
+}
+.wcard[hidden] { display: none; }
+.wcard.picked { outline: 3px solid var(--clay); outline-offset: -1px; }
+.wstage {
+  display: grid; place-items: center; padding: 22px 14px; min-height: 220px; gap: 14px;
+  background: radial-gradient(120% 90% at 50% 0%, #fff 0%, var(--field) 100%);
+}
+.wstage.dark { background: radial-gradient(120% 90% at 50% 0%, #2b2924 0%, #0d0c0a 100%); }
+.wstage.row { grid-auto-flow: column; }
+.wmeta { padding: 12px 14px 14px; border-top: 1px solid var(--rule); display: grid; gap: 6px; }
+.wmeta h3 { margin: 0; font: 600 15px/1.25 var(--sans); }
+.wmeta p { margin: 0; font-size: 13px; color: rgba(27,25,22,.75); }
+.wmeta .why { font-size: 12.5px; color: rgba(27,25,22,.62); }
+.wid { font: 600 11px/1 ui-monospace, Menlo, monospace; color: var(--clay); letter-spacing: .02em; }
+.wtags { display: flex; gap: 4px; flex-wrap: wrap; }
+.wtag { font: 500 11px/1 var(--sans); padding: 4px 7px; border-radius: 99px; background: var(--field); }
+.wpick { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+.wpick button { font: 600 12.5px/1 var(--sans); padding: 8px 12px; border-radius: 99px; cursor: pointer;
+  border: 1px solid var(--ink); background: transparent; color: var(--ink); }
+.wcard.picked .wpick button { background: var(--clay); border-color: var(--clay); color: #fff; }
+.wpick input { flex: 1; min-width: 0; font: 13px var(--sans); padding: 7px 10px; border-radius: 10px;
+  border: 1px solid var(--rule); background: #fff; }
+
+dialog.picks { width: min(640px, 92vw); border: 0; border-radius: 20px; padding: 22px; background: var(--paper); }
+dialog.picks::backdrop { background: rgba(0,0,0,.4); }
+dialog.picks pre { background: var(--field); padding: 12px; border-radius: 12px; max-height: 50vh; overflow: auto;
+  font-size: 12px; white-space: pre-wrap; }
+
+/* ───────────────────────── device: scale wrapper ───────────────────────── */
+/* <div class="dev" style="--s:.62"><div class="iphone">…</div></div> */
+.dev { --s: .6; --w: 402; --h: 874; width: calc(var(--w) * var(--s) * 1px); height: calc(var(--h) * var(--s) * 1px);
+  position: relative; flex: none; }
+.dev > * { transform: scale(var(--s)); transform-origin: 0 0; position: absolute; top: 0; left: 0; }
+.dev.land { --w: 874; --h: 402; }
+/* free-size scaler for loose parts (a widget, a banner) */
+.fit { --s: 1; width: calc(var(--w) * var(--s) * 1px); height: calc(var(--h) * var(--s) * 1px); position: relative; flex: none; }
+.fit > * { transform: scale(var(--s)); transform-origin: 0 0; position: absolute; top: 0; left: 0; }
+
+/* ───────────────────────── device: iPhone frame ───────────────────────── */
+.iphone {
+  width: 402px; height: 874px; border-radius: 62px; overflow: hidden; position: relative;
+  background: #000; color: #fff; font-family: var(--ios);
+  box-shadow: 0 0 0 10px #1c1c1e, 0 0 0 11px #3a3a3c, 0 30px 60px rgba(0,0,0,.35);
+}
+.land .iphone, .iphone.land { width: 874px; height: 402px; }
+.wall { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.wall::after { content: ""; position: absolute; inset: 0; } /* builders may tint */
+.di { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 126px; height: 37px;
+  border-radius: 99px; background: #000; z-index: 20; }
+.status { position: absolute; top: 0; left: 0; right: 0; height: 54px; display: flex; justify-content: space-between;
+  align-items: center; padding: 6px 34px 0 46px; font: 600 17px/1 var(--ios); z-index: 19; }
+.status .icons { display: flex; gap: 6px; align-items: center; font-size: 13px; letter-spacing: -.5px; }
+.status .bat { width: 26px; height: 12px; border-radius: 4px; border: 1.5px solid currentColor; opacity: .9; position: relative; }
+.status .bat::after { content: ""; position: absolute; inset: 1.5px; right: 5px; background: currentColor; border-radius: 2px; }
+.home-ind { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 140px; height: 5px;
+  border-radius: 99px; background: rgba(255,255,255,.85); z-index: 20; }
+
+/* ───────────────────────── lock screen ───────────────────────── */
+/* .lock contains: .lk-inline (date / inline widget), .lk-clock, .lk-acc (row of accessory widgets),
+   .lk-bottom (notifications / live activity stack), .lk-buttons */
+.lock { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+.lk-inline { margin-top: 70px; font: 600 19px/1.2 var(--ios); display: flex; gap: 6px; align-items: center;
+  text-shadow: 0 1px 8px rgba(0,0,0,.15); }
+.lk-clock { font: 700 104px/1 var(--ios-round); letter-spacing: -2px; margin-top: 2px;
+  text-shadow: 0 2px 20px rgba(0,0,0,.12); }
+.lk-clock.serif { font: 400 108px/1 var(--serif); letter-spacing: -3px; }
+.lk-acc { display: flex; gap: 12px; margin-top: 12px; align-items: center; justify-content: center; }
+.lk-bottom { margin-top: auto; width: 100%; padding: 0 16px 110px; display: flex; flex-direction: column; gap: 8px; }
+.lk-buttons { position: absolute; bottom: 44px; left: 46px; right: 46px; display: flex; justify-content: space-between; }
+.lk-buttons span { width: 50px; height: 50px; border-radius: 50%; background: rgba(0,0,0,.28);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: grid; place-items: center; font-size: 20px; }
+
+/* Always-On Display: phone "off". Apply .aod on .iphone */
+.iphone.aod .wall { filter: brightness(.32) saturate(.7); }
+.iphone.aod .lock { color: rgba(255,255,255,.88); }
+.iphone.aod .lk-buttons, .iphone.aod .home-ind { opacity: 0; }
+.iphone.aod .acc, .iphone.aod .notif, .iphone.aod .la { filter: brightness(.82); }
+/* fully dark AOD (wallpaper off) */
+.iphone.aod.black .wall { opacity: 0; }
+
+/* accessory widgets (lock screen, vibrant = white on blur) */
+.acc { color: #fff; font-family: var(--ios); position: relative; }
+.acc.circ { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,.18);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: grid; place-items: center; text-align: center; }
+.acc.rect { width: 160px; height: 72px; border-radius: 18px; padding: 8px 10px; display: flex; flex-direction: column;
+  justify-content: center; gap: 1px; }
+.acc.rect.bg { background: rgba(255,255,255,.18); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.acc .t1 { font: 600 13px/1.15 var(--ios); }
+.acc .t2 { font: 700 17px/1.15 var(--ios); }
+.acc .t3 { font: 500 12px/1.2 var(--ios); opacity: .78; }
+
+/* ───────────────────────── home screen ───────────────────────── */
+/* grid of 4 columns × 6 rows; 1 cell = 64pt icon; widget slots below */
+.home { position: absolute; inset: 0; padding: 66px 28px 0; z-index: 2; display: grid;
+  grid-template-columns: repeat(4, 64px); column-gap: 30px; row-gap: 34px; align-content: start; justify-content: center; }
+.home .app { width: 64px; display: grid; justify-items: center; gap: 5px; font: 500 11.5px/1 var(--ios); color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.home .app i { width: 64px; height: 64px; border-radius: 15px; display: block; background: rgba(255,255,255,.25);
+  font-style: normal; display: grid; place-items: center; font-size: 28px; }
+.home .w-s { grid-column: span 2; grid-row: span 2; }
+.home .w-m { grid-column: span 4; grid-row: span 2; }
+.home .w-l { grid-column: span 4; grid-row: span 4; }
+.dock { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 92px; border-radius: 38px; z-index: 2;
+  background: rgba(255,255,255,.22); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  display: flex; justify-content: space-around; align-items: center; }
+.dock i { width: 64px; height: 64px; border-radius: 15px; background: rgba(255,255,255,.3); display: grid; place-items: center;
+  font-style: normal; font-size: 28px; }
+
+/* ───────────────────────── widgets (system families, iPhone 17 Pro) ───────────────────────── */
+/* iPhone 17 Pro (402 wide, HIG-estimated): .wdg.s 162×162 · .wdg.m 346×162 · .wdg.l 346×366 ; radius 22 ; margin 16 */
+.wdg { position: relative; overflow: hidden; border-radius: 22px; font-family: var(--ios); color: var(--ink);
+  background: var(--mat); box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.12); }
+.wdg.s { width: 162px; height: 162px; }
+.wdg.m { width: 346px; height: 162px; }
+.wdg.l { width: 346px; height: 366px; }
+.wdg .pad { position: absolute; inset: 16px; display: flex; flex-direction: column; }
+.wdg .ph { position: absolute; inset: 0; background-size: cover; background-position: center; }
+/* iOS 18 tinted mode and iOS 26 clear glass looks */
+.wdg.tinted { filter: grayscale(1) sepia(.6) hue-rotate(-12deg) saturate(1.6) brightness(.9); }
+.wdg.clear { background: rgba(255,255,255,.12); color: #fff; backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), inset 0 1px 1px rgba(255,255,255,.5); }
+.wdg.clear .ph { opacity: .0; }
+
+/* brand micro-parts reused inside widgets */
+.bb-mark { width: 18px; height: 18px; border-radius: 5px; background: url(../../../../public/banbe-mark.png) center/cover; flex: none; }
+.bb-word { font: 700 12px/1 var(--sans); letter-spacing: -.01em; }
+
+/* ───────────────────────── notifications ───────────────────────── */
+/* .notif: iOS 26 glass banner, width fills its parent (370 inside a phone) */
+.notif { width: 100%; border-radius: 26px; padding: 12px 14px; display: grid; grid-template-columns: 38px 1fr auto;
+  gap: 2px 10px; align-items: start; color: #000; font-family: var(--ios);
+  background: rgba(245,245,245,.72); backdrop-filter: blur(30px) saturate(1.8); -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  box-shadow: inset 0 0 0 .5px rgba(255,255,255,.6), 0 6px 20px rgba(0,0,0,.12); }
+.notif.dark { background: rgba(30,30,30,.62); color: #fff; }
+.notif .ico { width: 38px; height: 38px; border-radius: 9px; grid-row: span 3; background: url(../../../../public/banbe-mark.png) center/cover, var(--paper); position: relative; }
+.notif .ico.avatar { border-radius: 50%; background-size: cover; }
+.notif .ico.avatar::after { /* small app badge on communication notifications */
+  content: ""; position: absolute; right: -3px; bottom: -3px; width: 17px; height: 17px; border-radius: 5px;
+  background: url(../../../../public/banbe-mark.png) center/cover, var(--paper); box-shadow: 0 0 0 2px rgba(245,245,245,.9); }
+.notif .ttl { font: 600 15px/1.25 var(--ios); }
+.notif .time { font: 400 13px/1.25 var(--ios); opacity: .55; grid-column: 3; grid-row: 1; }
+.notif .sub { font: 600 15px/1.3 var(--ios); grid-column: 2 / 4; }
+.notif .body { font: 400 15px/1.3 var(--ios); grid-column: 2 / 4; }
+.notif .thumb { grid-column: 3; grid-row: 2 / 4; width: 38px; height: 38px; border-radius: 8px; background-size: cover; background-position: center; }
+.notif-stack { position: relative; }
+.notif-stack::after, .notif-stack::before { content: ""; position: absolute; left: 12px; right: 12px; bottom: -7px; height: 20px;
+  border-radius: 0 0 22px 22px; background: rgba(245,245,245,.45); z-index: -1; }
+.notif-stack::before { left: 22px; right: 22px; bottom: -13px; background: rgba(245,245,245,.28); }
+.time-sens { font: 600 12px/1 var(--ios); letter-spacing: .02em; text-transform: uppercase; opacity: .6; grid-column: 2 / 4; }
+
+/* ───────────────────────── Live Activity + Dynamic Island ───────────────────────── */
+.la { width: 100%; border-radius: 26px; padding: 14px 16px; color: #fff; background: rgba(0,0,0,.55);
+  backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); font-family: var(--ios); max-height: 160px; overflow: hidden; }
+.island { background: #000; color: #fff; border-radius: 99px; font-family: var(--ios); display: flex; align-items: center;
+  justify-content: space-between; height: 37px; padding: 0 12px; gap: 8px; }
+.island.compact { width: 250px; }
+.island.min { width: 37px; padding: 0; justify-content: center; }
+.island.exp { width: 371px; height: auto; min-height: 84px; max-height: 160px; border-radius: 44px; padding: 16px 20px;
+  display: block; }
+
+/* ───────────────────────── StandBy (landscape, charging) ───────────────────────── */
+.standby { position: absolute; inset: 0; background: #000; display: flex; gap: 16px; padding: 22px 30px; }
+.standby .sb-w { flex: 1; border-radius: 34px; overflow: hidden; position: relative; }
+.standby.night { filter: sepia(1) saturate(6) hue-rotate(-40deg) brightness(.55); }
+
+/* ───────────────────────── occasion themes ───────────────────────── */
+/* Each theme sets: --o-bg (surface), --o-bg2 (gradient end), --o-ink (text), --o-acc (accent), --o-acc2, --o-soft.
+   Use them inside widgets: background: var(--o-bg); color: var(--o-ink) … Pattern helpers below. */
+.th-daily   { --o-bg:#F7F4EC; --o-bg2:#EEE8DA; --o-ink:#1B1916; --o-acc:#9C5B3B; --o-acc2:#7F560F; --o-soft:#EFE0D2; }
+.th-night   { --o-bg:#14120E; --o-bg2:#24211C; --o-ink:#F2EDE1; --o-acc:#E39A6F; --o-acc2:#F0C46A; --o-soft:#2E2A23; }
+.th-newyear { --o-bg:#0E1328; --o-bg2:#1F2A55; --o-ink:#F6F1E3; --o-acc:#E9C46A; --o-acc2:#C9D3FF; --o-soft:#26305F; }
+.th-tet     { --o-bg:#A8201A; --o-bg2:#7A120E; --o-ink:#FFF4D6; --o-acc:#F2C14E; --o-acc2:#FFD98A; --o-soft:#C6372B; }
+.th-tao     { --o-bg:#F3E6C8; --o-bg2:#E4C98F; --o-ink:#3A2A12; --o-acc:#B8452B; --o-acc2:#D99A2B; --o-soft:#EBD7A8; }
+.th-valentine { --o-bg:#F9E4E6; --o-bg2:#F2C3C8; --o-ink:#4A1621; --o-acc:#C2324A; --o-acc2:#E78A9A; --o-soft:#FBEFF0; }
+.th-women   { --o-bg:#FBEAF0; --o-bg2:#F5D0DF; --o-ink:#4B1830; --o-acc:#C04C7E; --o-acc2:#E9A23B; --o-soft:#FDF3F7; } /* 8/3, 20/10 */
+.th-reunify { --o-bg:#F5EFE3; --o-bg2:#E8DCC4; --o-ink:#2A1C14; --o-acc:#B42318; --o-acc2:#D4A017; --o-soft:#FBF6EC; } /* 30/4, 2/9 – respectful */
+.th-kids    { --o-bg:#E9F4FB; --o-bg2:#CDE7F6; --o-ink:#0F2C44; --o-acc:#F08A24; --o-acc2:#3BA55D; --o-soft:#F6FBFE; }
+.th-summer  { --o-bg:#FFF3D6; --o-bg2:#FFD98F; --o-ink:#3B2A07; --o-acc:#0E8A8A; --o-acc2:#F06D3D; --o-soft:#FFF9EA; }
+.th-vulan   { --o-bg:#F6EEEE; --o-bg2:#EAD9DA; --o-ink:#3A2628; --o-acc:#B5566A; --o-acc2:#8C7A5B; --o-soft:#FBF7F6; } /* calm */
+.th-trungthu{ --o-bg:#141A3A; --o-bg2:#243063; --o-ink:#FFF1D0; --o-acc:#F59E2E; --o-acc2:#FFD36B; --o-soft:#2B356B; }
+.th-halloween { --o-bg:#16121C; --o-bg2:#2A1F35; --o-ink:#F4E9D8; --o-acc:#F2711C; --o-acc2:#9B7BD4; --o-soft:#241C2C; }
+.th-teacher { --o-bg:#EEF3EA; --o-bg2:#D7E4CF; --o-ink:#1F2E1A; --o-acc:#4F6B45; --o-acc2:#C2803B; --o-soft:#F7FAF5; }
+.th-sale    { --o-bg:#0B0B0C; --o-bg2:#1C1C20; --o-ink:#FFFFFF; --o-acc:#FF5A36; --o-acc2:#FFE14D; --o-soft:#26262B; } /* 11.11, 12.12, Black Friday */
+.th-noel    { --o-bg:#0F3B2E; --o-bg2:#0A2A21; --o-ink:#FBF4E6; --o-acc:#D2453A; --o-acc2:#E9C46A; --o-soft:#17503F; }
+.th-football{ --o-bg:#0C2A1A; --o-bg2:#14472B; --o-ink:#FFFFFF; --o-acc:#E63B2E; --o-acc2:#FFD23F; --o-soft:#1A5636; }
+.th-pride   { --o-bg:#FFFFFF; --o-bg2:#F4F4F4; --o-ink:#1B1916; --o-acc:#E2403A; --o-acc2:#3A6FE2; --o-soft:#FAFAFA; }
+
+.o-surface { background: linear-gradient(160deg, var(--o-bg) 0%, var(--o-bg2) 100%); color: var(--o-ink); }
+.o-acc { color: var(--o-acc); }
+.o-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 99px;
+  background: var(--o-acc); color: var(--o-bg); font: 700 11px/1.2 var(--ios); }
+
+@media (max-width: 640px) {
+  main { padding: 16px 16px 100px; }
+  .wgrid, .wgrid.wide { grid-template-columns: 1fr; }
+  .intro h2 { font-size: 26px; }
+}
