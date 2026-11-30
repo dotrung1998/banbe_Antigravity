@@ -28,7 +28,7 @@ Trên bảng Glance thì mỗi cụm vẫn có câu hỏi riêng.
 | --- | --- | --- | --- |
 | 1 | `day-01-baseline/` | Bản lớn đầu tiên cho cả 5 cụm, dựng từ `archive/` + ảnh thật | Cụm này có mở được một mình trên màn lớn không? |
 | 2 | `day-02-shell/` | Một vỏ chung: rail/sidebar, dock, header, khoảng cách | Cụm này sống trong vỏ, hay cố ý đứng ngoài — vì sao? |
-| 3 | `day-03-states/` | Dữ liệu thật, trạng thái xấu (trống, hết vé, huỷ, hết hạn, guest) | Màn này có đứng được khi mọi thứ không như ý? |
+| 3 | `day-03-states_V3/` | Dữ liệu thật, trạng thái xấu (trống, hết vé, huỷ, hết hạn, guest, tiền/hoàn tiền) | Màn này có đứng được khi mọi thứ không như ý? |
 | 4 | `day-04-motion/` | Nhịp: vào, phản hồi bấm, chuyển màn; rig cho onboarding | Nhịp này nhanh hay chậm, và tại sao đúng con số đó? |
 | 5 | `day-05-roles/` | Guest / member / host / team / admin trên cùng một màn | Khác quyền có **nhìn thấy được** không? |
 | 6 | `day-06-devices/` | 834×1194, 1194×834, 1440×900, split view, bàn phím | Vỡ ở khung nào, sửa thế nào? |
@@ -38,6 +38,11 @@ Trên bảng Glance thì mỗi cụm vẫn có câu hỏi riêng.
 Mỗi ngày có 5 folder cụm (`onboarding/ discover/ event/ me/ host/`) + `research/` + `frames/`, và một file tổng hợp
 (`shell.md`, `states.md`, `motion.md`, `roles.md`, `devices.md`, `continuity.md`) để ngày sau đọc nhanh. Mỗi cụm
 copy `shared/template/` — stage, rail 4 khung, nút Làm lại, deep link, thanh chuyển cụm — và chỉ viết phần màn hình.
+
+**Từ ngày 4, V3 của ngày 3 là chuẩn.** `day-03-states_V3/` có 51 state trên 5 cụm (onboarding 9 · discover 7 ·
+event 17 · me 9 · host 9), cùng một bộ type/spacing/icon, fixture và dock. Ngày 4 copy nguyên 5 cụm V3 rồi mới thêm
+nhịp; ngày 5–7 copy bản ngày trước. V1 (`day-03-states/`) và V2 (`day-03-states_V2/`) chỉ còn là lịch sử để so,
+không dùng làm baseline mới.
 
 ## 6 luật
 
@@ -126,7 +131,7 @@ git, còn `decisions/*.json` thì có (quyết định là lịch sử).
 
 | Path | Là gì |
 | --- | --- |
-| `missions/plan.json` | **Ma trận** 7 lăng kính × 5 cụm — nguồn duy nhất của mission; sửa ở đây, không sửa script |
+| `missions/plan.json` | **Ma trận** 7 lăng kính × 5 cụm — nguồn duy nhất của mission; `from` ở ngày 4 trỏ baseline V3; sửa nội dung ở đây, script chỉ đọc plan |
 | `missions/STANDARD.md` | Hợp đồng của mỗi cụm: nghiên cứu trước, 4 khung, Làm lại, deep link, dữ liệu, 8 mục definition of done, 20 phút |
 | `RESEARCH-SOURCES.md` | **Nguồn nghiên cứu**: 2 nguồn ngoài + 1 nguồn trong cho mỗi cụm, và skill/MCP đã cài dùng vào việc gì |
 | `shared/` | Vỏ dùng chung: stage 4 khung + Làm lại + capture; `template/` để copy cho mỗi cụm |
@@ -148,3 +153,4 @@ git, còn `decisions/*.json` thì có (quyết định là lịch sử).
 | 2026-11-27 | Đổi `Done/` → `archive/`, thêm `done/`; thang thành 7 lăng kính × 5 cụm (một mission tổng hợp/ngày), ngày 8 review + APPLY |
 | 2026-11-27 | Tách thành **5 mission/ngày** (mỗi cụm một tin), thêm `STANDARD.md` + `shared/` (stage 4 khung, Làm lại, deep link, capture); mỗi tin có việc riêng của cụm |
 | 2026-11-27 | Thêm `RESEARCH-SOURCES.md`: mỗi cụm 2 nguồn ngoài + 1 trong, và 8 skill đã cài dùng đúng việc; STANDARD §0 bắt buộc ghi nguồn. Glance: nút **↺ Hỏi lại**, tab “Đã cài” mở file local (không 404). Bản ngày 1 cũ bị bỏ, ngày 1 làm lại từ mission mới |
+| 2026-11-30 | Chốt **V3 của ngày 3** (`day-03-states_V3/`, 51 state) làm baseline; mission ngày 4–8 đọc/copy V3 thay V1/V2, câu hỏi Glance ngày 4–8 cập nhật theo state V3 |

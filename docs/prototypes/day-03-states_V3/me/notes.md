@@ -80,11 +80,8 @@ Cũng sửa một lỗi thật của ngày 2: công tắc đặt `aria-checked` 
 `.me-switch[aria-checked]`, nên mọi công tắc trông như đang tắt. Ngày 3 thêm
 `[role="switch"][aria-checked="true"] .me-switch` — chế độ tổ chức ở b9 và bốn công tắc thông báo giờ đọc đúng.
 
-**Cụm Host ngày 3 chưa có trên đĩa** (kiểm lúc nộp: `day-03-states/host/index.html` → 404). Vì vậy mọi lối
-“Host” (thanh 5 cụm, dock/rail, thẻ b7/b9) **không trỏ vào trang không tồn tại**: chúng mở
-`https://www.banbe.app/projects` và mang nhãn `app thật` (thanh cụm + link trong màn; dock/rail ghi trong
-`title`/`aria-label` để không đổi nhịp thị giác). Nhờ vậy trang không còn một phản hồi 404 nào, đúng
-STANDARD §1 “cụm đích chưa có thì rơi về app thật kèm nhãn `app thật`”.
+**Cụm Host V3 có 9 state** (`../host/index.html`). Mọi lối “Host” (thanh 5 cụm, dock/rail, thẻ b7/b9)
+mở đúng cụm Host; không còn rơi về app thật hay phản hồi 404.
 
 ## 4. Bốn khung
 
@@ -154,12 +151,12 @@ hai chữ đầu “CĐ”, tên rơi về “Chưa đặt tên” (đúng cách
 
 | Tệp | Trạng thái trên đĩa (2026-11-29) |
 | --- | --- |
-| `day-03-states/me/index.html`, `screen.css`, `screen.js` | mở được qua server tĩnh; chỉ tham chiếu tệp tương đối; `photos/` 4 ảnh copy từ ngày 2 |
-| `day-03-states/me/notes.md` | tệp này |
-| `day-03-states/me/research/sources.md` | 3 nguồn của ngày 3 (2 ngoài + 1 trong), URL + ngày |
-| `day-03-states/frames/me-01…09-{390,834,1194,1440}.png` | **36 ảnh**, đúng 390×844 · 834×1194 · 1194×834 · 1440×900 |
-| `day-03-states/frames/me-overview-1440.png` | **1440×900**, cả stage + 4 khung ở `#b1`, có thanh chuyển trạng thái |
-| `day-03-states/frames/capture.md` | đúng **một** mục `## me — 2026-11-29`, 37 dòng |
+| `day-03-states_V3/me/index.html`, `screen.css`, `screen.js` | mở được qua server tĩnh; chỉ tham chiếu tệp tương đối; `photos/` 4 ảnh copy từ ngày 2 |
+| `day-03-states_V3/me/notes.md` | tệp này |
+| `day-03-states_V3/me/research/sources.md` | 3 nguồn của ngày 3 (2 ngoài + 1 trong), URL + ngày |
+| `day-03-states_V3/frames/me-01…09-{390,834,1194,1440}.png` | **36 ảnh**, đúng 390×844 · 834×1194 · 1194×834 · 1440×900 |
+| `day-03-states_V3/frames/me-overview-1440.png` | **1440×900**, cả stage + 4 khung ở `#b1`, có thanh chuyển trạng thái |
+| `day-03-states_V3/frames/capture.md` | đúng **một** mục `## me — 2026-11-29`, 37 dòng |
 
 `frames/` là thư mục dùng chung của 5 cụm: lượt này chỉ ghi/xoá các tệp `me-*` và mục `## me — `, không đụng
 ảnh của cụm khác (trong lúc chụp, cụm `event` cũng đang ghi `event-*` vào cùng thư mục).
@@ -207,7 +204,7 @@ hai chữ đầu “CĐ”, tên rơi về “Chưa đặt tên” (đúng cách
   `0 px` ở cả `documentElement` và `.bb-screen`, chiều cao khung đúng **844 / 1194 / 834 / 900**.
 - **Liên kết**: 5 URL duy nhất trong màn + thanh cụm — **4 tệp cục bộ trả 200** (`me/`, `discover/`,
   `event/`, `onboarding/`) và **1 link app thật** (`/projects`). Bấm thật: “Tìm sự kiện ↗” ở b3 mở
-  `day-03-states/discover/index.html#b1`; “Mở sự kiện ↗” ở b5 mở `day-03-states/event/index.html#b1` — hai
+  `day-03-states_V3/discover/index.html#b1`; “Mở sự kiện ↗” ở b5 mở `day-03-states_V3/event/index.html#b1` — hai
   cụm khác đều mở được, không phải `href="#"`.
 - **Làm lại** từ b7 → `#b1`, thanh trạng thái về “1 · Lịch trống”.
 - **Back**: b5 → b4 (focus `maydo`, `aria-pressed`), b7 prefs → focus `prefs`, Esc ở b5 → b4.

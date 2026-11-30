@@ -535,6 +535,9 @@ function prototypePlan() {
 
 function clusterMissionText(day, lens, cluster, plan, index, total) {
   const previous = plan.days.find((entry) => entry.day === day - 1);
+  // Day 4 can point at a different baseline than the previous day when the
+  // day-3 result was rebuilt as a new folder (V3). The plan owns that path.
+  const previousFolder = lens.from || (previous ? `day-${pad2(previous.day)}-${previous.slug}` : '');
   const per = lens.clusters?.[cluster.id];
   if (!per || !Array.isArray(per.tasks) || !per.tasks.length) {
     throw new Error(`prototype: plan.json day ${day} is missing clusters.${cluster.id}.tasks`);
@@ -547,8 +550,8 @@ function clusterMissionText(day, lens, cluster, plan, index, total) {
     `Đọc: docs/prototypes/missions/STANDARD.md · docs/prototypes/decisions/day-${pad2(day)}.json (${cluster.question || cluster.id})`,
   ];
   lines.push(
-    previous
-      ? `  · bản trước: docs/prototypes/day-${pad2(previous.day)}-${previous.slug}/${cluster.id}/index.html`
+    previousFolder
+      ? `  · bản trước: docs/prototypes/${previousFolder}/${cluster.id}/index.html`
       : '  · bản trước: không có — đây là bản đầu tiên'
   );
   const refs = (cluster.ref || []).filter(Boolean);

@@ -2,12 +2,12 @@
 
 **Ngày 3/8 · dựng 29–30.11.2026 · đứng riêng, toàn màn**
 
-Một lần đầu có thể bị bỏ dở ở bất kỳ đâu: chưa trả lời, trả lời một phần, bỏ qua cả ba câu, quay lại sau khi đã xem Dành cho bạn, hoặc dừng ở consent / đăng nhập. Prototype này giữ đủ bốn trạng thái first-run, thêm hai trạng thái Login, và không tự tạo phiên đăng nhập.
+Một lần đầu có thể bị bỏ dở ở bất kỳ đâu: chưa trả lời, trả lời một phần, bỏ qua cả ba câu, quay lại sau khi đã xem Gợi ý, hoặc dừng ở consent / đăng nhập. **V3 có 9 màn** (Chào · Sở thích · Thời gian · Ngân sách · Gợi ý · Tổng hợp · Host · Đăng nhập · Xong); bốn seed first-run bên dưới là cách xem các nhánh, không phải tổng số state. Không tự tạo phiên đăng nhập.
 
-- Mở stage: `http://127.0.0.1:4174/day-03-states/onboarding/index.html`
+- Mở stage: `http://127.0.0.1:4174/day-03-states_V3/onboarding/index.html`
 - Mở thẳng một trạng thái: `?state=new|two|skipped|return|login-empty|login-bad`
 - Ảnh chụp dùng `?embed=1&state=…&step=…&capture=1` (ẩn thanh stage).
-- Nộp: `index.html`, `notes.md`, `frames/onboarding-*.png` (32 ảnh bước + 1 overview), `frames/capture.md`.
+- Nộp: `index.html`, `notes.md`, `frames/onboarding-*.png` (bộ frame cũ 32 ảnh bước + 1 overview), `frames/capture.md`.
 
 ## 1 · Đã dựng gì
 
@@ -17,9 +17,9 @@ Một lần đầu có thể bị bỏ dở ở bất kỳ đâu: chưa trả l�
 | 2 | Sở thích | `QUESTIONS[0]`, type có sự kiện thật | 3 loại đang mở: Nhạc, Phòng tranh, Thời trang |
 | 3 | Thời gian | `AVAILABILITY` | Ngày thường / Cuối tuần / Ban ngày / Buổi tối |
 | 4 | Ngân sách | `BUDGET_TIERS` | 4 mức thật: 0 / 200k / 600k / không giới hạn |
-| 5 | Dành cho bạn | `revealPlan`, không bao giờ trống | Có banner “quay lại sau reveal” — xem mục 6 |
-| 6 | Consent · bản tin | `CONSENTS` (web) | Thứ Năm 18:00; mặc định tắt |
-| 7 | Consent · tổ chức | `CONSENTS` (web) | Mặc định tắt; không tạo sự kiện nào |
+| 5 | Gợi ý | `revealPlan`, không bao giờ trống | Có banner “quay lại sau reveal” — xem mục 6 |
+| 6 | Tổng hợp | `CONSENTS` (web) | Consent bản tin thứ Năm 18:00; mặc định tắt |
+| 7 | Host | `CONSENTS` (web) | Consent tổ chức; mặc định tắt; không tạo sự kiện nào |
 | 8 | Đăng nhập | `Login.jsx` + luồng khách | Trống / sai định dạng; không gửi, không phiên |
 | 9 | Xong | Điểm kết thúc của `skipAll` | App thật về Home; màn Xong là đề xuất hiển thị |
 
@@ -27,14 +27,14 @@ Một lần đầu có thể bị bỏ dở ở bất kỳ đâu: chưa trả l�
 
 `docs/prototypes/decisions/day-03.json` **chưa có** vào lúc dựng. Câu `onb-state` trong `docs/prototypes/questions/day-03.json` (consent xuất hiện lúc nào) cũng chưa được owner trả lời. Bản này đặt consent **sau reveal, trước Login**, đúng câu “consent + đăng nhập sau giá trị” trong brief; không coi đó là quyết định đã chốt.
 
-## 2 · Bốn trạng thái first-run
+## 2 · Bốn seed first-run trong 9 màn V3
 
 | Trạng thái | Seed | Mở ở | Dữ liệu | Ảnh |
 | --- | --- | --- | --- | --- |
 | Mới | `new` | 1 · Chào | Không câu trả lời, không consent | `onboarding-01-*` |
 | Đã chọn 2 loại | `two` | 2 · Sở thích | `interests = ['music','gallery']`; thời gian/ngân sách chưa | `onboarding-02-*` |
 | Bỏ qua cả 3 câu | `skipped` | 9 · Xong | `skippedAll = true`; mọi câu trả lời bị xoá; consent không hỏi | `onboarding-09-*` |
-| Quay lại sau reveal | `return` | 5 · Dành cho bạn | 2 loại + buổi tối + trung bình; `digest = true`; `seenReveal = true` | `onboarding-05-*` |
+| Quay lại sau reveal | `return` | 5 · Gợi ý | 2 loại + buổi tối + trung bình; `digest = true`; `seenReveal = true` | `onboarding-05-*` |
 
 Hai trạng thái Login đi kèm:
 
@@ -106,7 +106,7 @@ Kiểm **30.11.2026 00:45 +07** bằng `GET https://www.banbe.app/api/photo-shar
 | Consent push | Web **chưa có** system prompt | Không vẽ |
 | Phiên đăng nhập / đăng nhập thành công | Có thật, qua Supabase/OAuth | **Chưa vẽ**; vẽ sẽ là bịa phiên |
 | Quên mật khẩu, đăng ký, policy consent | Có ở Login | Ngoài cụm này; không dựng |
-| `saveFailed`, `settingsFailed` | Có stage trong flow | **Chưa dựng**; ngoài 4 trạng thái first-run |
+| `saveFailed`, `settingsFailed` | Có stage trong flow | **Chưa dựng**; ngoài bốn seed first-run |
 | Hết vé / huỷ / giữ chỗ hết hạn / host | Thuộc Event / Host / Me | **Chưa có trong cụm onboarding**; không bịa. Link sang cụm Event ở docket |
 | For You rỗng | **Chưa có** — `revealPlan` không bao giờ trống; tối đa 5, cố đủ 3 khi có đủ sự kiện | Đã kiểm nhánh không khớp: vẫn 1 lead + 3 row + câu “Không có buổi nào khớp…” |
 | Bản tin cuối tuần | Copy thật nói cuối tuần | Bốn sự kiện mở không có cuối tuần; ví dụ ghi “Tuần này” (đề xuất copy). Đây là ảnh dựng, không phải email sẽ gửi đúng tuần |
@@ -144,8 +144,8 @@ Một nguồn trong nhà:
 
 ## 9 · Kiểm
 
-- `node docs/prototypes/day-03-states/onboarding/check-states.mjs` → **743 pass · 0 fail**.
-  - 10 tổ hợp trạng thái × 4 khung (đủ 9 bước, Login trống và Login sai): đúng một section, không lỗi console/page, không tràn ngang, không ảnh gãy, không dock/rail, `hidden` đúng.
+- `node docs/prototypes/day-03-states_V3/onboarding/check-states.mjs` → **743 pass · 0 fail** cho **bộ seed cũ**.
+  - 10 tổ hợp seed cũ × 4 khung (9 bước + Login trống + Login sai): đúng một section, không lỗi console/page, không tràn ngang, không ảnh gãy, không dock/rail, `hidden` đúng. **V3 9 màn chưa chạy lại toàn bộ matrix sau khi đổi nhãn step 5–7.**
   - Mỗi tổ hợp có 6 assertion chống cuộn/cắt: paper, screen, main, evidence, body và không phần tử nào dưới đáy frame. Đây là kiểm tra mới bắt lỗi 75px ở 834, 84px ở welcome 1194, 30px ở Xong 1194 và 414px ở reveal 1440.
   - 390: mọi control ≥44px; docket ẩn; dải trạng thái hiện đúng bước.
   - 1194/1440: docket 190/210; dải ẩn.
@@ -155,10 +155,10 @@ Một nguồn trong nhà:
   - Deep link `?state=return#b5` mở đúng reveal + banner; “Làm lại” xoá seed; các nút seed ghi `?state=`.
   - For You không khớp: vẫn 1 lead + 3 row, câu “Không có buổi nào khớp…”.
   - Cụm khác: ít nhất một cluster day-3 trả HTML thật (không phải directory listing); link `../event/index.html` trong docket trả 200; 4 link cluster trong stage đều 200.
-- Ảnh: **32 frame bước + 1 overview = 33 PNG**. Kích thước đúng 390×844, 834×1194, 1194×834, 1440×900; overview 1440×1352.
+- Ảnh: **32 frame bước + 1 overview = 33 PNG** của bộ seed cũ. Kích thước đúng 390×844, 834×1194, 1194×834, 1440×900; overview 1440×1352. Đây không phải bộ frame 9 màn V3.
 - Mtime (giờ máy +01): source mới nhất `screen.css` **19:21:39**; frame sớm nhất **19:22:44**; overview **19:22:51**; `capture.md` **19:22:52**. Mọi frame đều sau source.
-- Đã mở **33/33 ảnh onboarding** (7 bước × 4 + 4 login trống + overview): không ảnh nào mất CTA, không chữ chồng, không ô ảnh trống; overview hiện đủ 16 frame. Các ảnh cụm khác trong `frames/` không bị script này ghi đè.
-- Link đã kiểm: `day-03-states/event` 45.434 B, `discover` 4.709 B, `me` 3.837 B — tất cả 200, không có “Directory listing”.
+- Đã mở **33/33 ảnh onboarding cũ** (bộ frame cũ + 4 login trống + overview): không ảnh nào mất CTA, không chữ chồng, không ô ảnh trống; overview hiện đủ 16 frame. Các ảnh cụm khác trong `frames/` không bị script này ghi đè.
+- Link đã kiểm: `day-03-states_V3/event` 45.434 B, `discover` 4.709 B, `me` 3.837 B — tất cả 200, không có “Directory listing”.
 - Không sửa `src/`, `ios/`, `supabase/` (git diff rỗng cho ba thư mục này). Không deploy, không commit.
 
 **Chưa kiểm**: iPhone/Safari thật, VoiceOver, bàn phím ảo, Supabase/OAuth thật, nội dung bên trong các cụm khác, scrollbar trên macOS. Ảnh chụp chỉ là Chromium headless, `prefers-reduced-motion: reduce`; đã xem từng ảnh onboarding nhưng không đo pixel từng ảnh.
@@ -166,7 +166,7 @@ Một nguồn trong nhà:
 ## 10 · Tệp
 
 ```
-docs/prototypes/day-03-states/onboarding/
+docs/prototypes/day-03-states_V3/onboarding/
   index.html            505 dòng
   screen.css            2.221 dòng (nền day-2 + override day-3 + fit pass)
   screen.js             1.286 dòng
@@ -174,8 +174,8 @@ docs/prototypes/day-03-states/onboarding/
   photos/               4 ảnh dùng thật: DSCF2023, 2539, 4212, 4254
   capture-states.mjs    tái lập 32 frame + overview + capture.md
   check-states.mjs      743 assertion (gồm 6 assertion chống cuộn mỗi tổ hợp)
-docs/prototypes/day-03-states/frames/
-  onboarding-01..09-{390,834,1194,1440}.png  (7 bước × 4)
+docs/prototypes/day-03-states_V3/frames/
+  onboarding-01..09-{390,834,1194,1440}.png  (frame cũ; V3 9 màn chưa chụp lại)
   onboarding-08-empty-{390,834,1194,1440}.png (4 frame Login trống)
   onboarding-overview-1440.png
   capture.md

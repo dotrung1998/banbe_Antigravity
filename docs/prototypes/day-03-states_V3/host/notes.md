@@ -1,4 +1,4 @@
-# Cụm 5/5 · Host — bảy trạng thái xấu · Ngày 3/8
+# Cụm 5/5 · Host — chín trạng thái xấu · Ngày 3/8
 
 Prototype, không phải sản phẩm. Không sửa `src/`, `ios/`, migration; không deploy.
 Bản trước: `day-02-shell/host/` — chép nguyên thư mục rồi mới sửa, vỏ giữ nguyên.
@@ -8,12 +8,12 @@ Bản trước: `day-02-shell/host/` — chép nguyên thư mục rồi mới s�
 - `docs/prototypes/decisions/day-03.json` **không có** trong workspace lúc làm. Không bịa câu trả lời:
   dùng câu trả lời đã có của owner cho cụm này (`decisions/day-02.json` → `host-shell = split-steps`,
   “cột bước + preview”) và `host-base = code`. Ghi ở đây để người review biết vì sao không có mục “theo day-03”.
-- Bảy bước thay vì mười của Ngày 2: mỗi bước là **một trạng thái xấu**, không phải một bước của form.
+- Chín bước V3 thay vì mười của Ngày 2: mỗi bước là **một trạng thái xấu**, không phải một bước của form.
   Form Create vẫn còn nguyên trong `day-02-shell/host/` khi cần xem lại.
 - Mỗi màn có một khối **“Ai đang chờ ai”** (hai tên + mũi tên + tem trạng thái) và một khối **“Bước tiếp theo”**.
   Đây là yêu cầu chính của Ngày 3, không phải trang trí: cùng một sự kiện, ba trạng thái, ba người chờ khác nhau.
 
-## 1. Bảy trạng thái
+## 1. Chín trạng thái
 
 | # | URL | Trạng thái | Ai đang chờ ai | Bước tiếp theo | Lấy từ (code/schema) |
 | --- | --- | --- | --- | --- | --- |
@@ -24,6 +24,20 @@ Bản trước: `day-02-shell/host/` — chép nguyên thư mục rồi mới s�
 | 5 | `#b5` | Đã gỡ | Host → Banbe | Banbe khôi phục về trạng thái trước, hoặc giữ | `status='removed'`, `removal_reason`, `removed_from_status`, `removed_at/by` (188); `purgeable` (189) |
 | 6 | `#b6` | Đội & quyền | Helper/Lane lead → Manager; Finance → Host; khách → Host | xem bảng 19 hàng, chọn vai | `src/lib/projectRoleMatrix.js` + `canProject()`; `read_only_at`; quyền tiền hết sau ngày diễn ra + 7 ngày |
 | 7 | `#b7` | Trống | không ai | chia sẻ trang sự kiện để có đơn đầu | `moneySummary()` = 0 mọi khoá; `readiness()` 0/0 |
+| 8 | `#b8` | Xác nhận tiền vào | Khách D → Host | khớp một khoản 760.000₫; khách thấy “đã nhờ kiểm tra”; không ảnh chụp | `mx` bank match; V3 mới |
+| 9 | `#b9` | Hoàn tiền quá hạn | Khách E → Host; banbe → Host | chuyển 380.000₫; khoá đăng sự kiện mới tới khi xong | `refund_claims` + `needsDestination`; V3 mới |
+
+### 8 · Xác nhận tiền vào (`#b8`)
+
+- Khách D báo đã chuyển **760.000₫** nhưng nội dung không khớp; host thấy một khoản cùng số tiền và bấm **Đúng, khớp khoản này** hoặc **Không phải**.
+- Không có ảnh chụp chuyển khoản: chỉ đọc sao kê/app ngân hàng; khách thấy “đã nhờ kiểm tra”, chỗ vẫn giữ trong lúc host xem.
+- Đây là **state V3 mới**, chưa có frame/kiểm riêng.
+
+### 9 · Hoàn tiền quá hạn (`#b9`)
+
+- Khách E huỷ 2 vé, được hoàn **50% = 380.000₫**; quá hạn 3 ngày, banbe đã nhắc và khách nhờ banbe vào cuộc.
+- Khoản này **khoá đăng sự kiện mới** cho tới khi chuyển; 7 sự kiện đang mở và vé đã bán không bị ảnh hưởng.
+- Đây là **state V3 mới**, chưa có frame/kiểm riêng.
 
 **Mỗi màn có một câu “ai chờ ai” đọc được mà không cần mở gì thêm.** Ở 390 nó nằm ngay dưới nội dung chính;
 từ 834 nó là panel phải (gập được bằng `▤`); từ 1194 nó đứng cạnh rail.
@@ -131,7 +145,7 @@ nút nhẹ không mở khối nào. Số bấm ở bảng 4 khớp với lần b
 ### Link sang cụm khác — đo bằng trình duyệt thật
 
 - Trong màn nháp (#b1) có 1 link `../event/index.html` (“Xem trước trang sự kiện”).
-  Bấm thật → `…/day-03-states/event/index.html`, **HTTP 200**, `document.title` = “banbe prototype · Sự kiện · Ngày 3/8”,
+  Bấm thật → `…/day-03-states_V3/event/index.html`, **HTTP 200**, `document.title` = “banbe prototype · Sự kiện · Ngày 3/8”,
   `[data-stage][data-cluster="event"]` (`data-steps="13"`, 3 khung trạng thái trong DOM) — đúng cụm Sự kiện,
   không phải file nội bộ host.
 - Tab cụm trên vỏ stage (`a[data-cluster="event"]`) cũng mở đúng đích đó, **HTTP 200**.
@@ -174,9 +188,9 @@ Trong:
 
 ## 10. Đã kiểm
 
-`node docs/prototypes/day-03-states/host/check-states.mjs` → **exit 0**. Nó kiểm:
+`node docs/prototypes/day-03-states_V3/host/check-states.mjs` → **exit 0** cho **state 1–7**. V3 thêm `#b8`/`#b9` nhưng chưa có frame/kiểm riêng cho hai state này. Nó kiểm:
 
-- 7 màn × 4 khung: đúng một màn hiện, không tràn ngang (kể cả `.st-scroll`), header đúng 56/60/60/64,
+- Màn 1–7 × 4 khung: đúng một màn hiện, không tràn ngang (kể cả `.st-scroll`), header đúng 56/60/60/64,
   dock 58/45 và rail 232 đúng khung, không phần tử nào lọt ra ngoài, mọi điểm chạm ≥ 44 px (đo theo pixel
   thiết bị, đã bỏ scale của stage).
 - Chữ bắt buộc từng màn (status, mã `PHOTO_COUNT_INVALID`, `needsDestination`, “7 ngày”, `purgeable`,
@@ -190,13 +204,13 @@ Trong:
   “Xoá vĩnh viễn…”, “Khôi phục” đều **chỉ mở khối xác nhận** ở bấm đầu (trang vẫn cùng bước, trạng thái chưa đổi);
   “Giữ lại”/“Giữ nguyên” đóng khối; nút nhẹ (“Gửi Banbe duyệt”, “Nhắc Banbe duyệt”, “Thêm việc đầu tiên”,
   “Tài lại”, “Xin Banbe xem lại”) không mở khối nào. Bảng kết quả: mục 7.
-- **Link sang cụm khác**: bấm thật link trong màn nháp và tab cụm trên vỏ → `…/day-03-states/event/index.html`,
+- **Link sang cụm khác**: bấm thật link trong màn nháp và tab cụm trên vỏ → `…/day-03-states_V3/event/index.html`,
   HTTP 200, tiêu đề “Sự kiện · Ngày 3/8”, `[data-stage][data-cluster="event"]`. `../me/index.html` cũng 200.
 - Deep link `#b5` mở đúng bước, Back rời được; không lỗi console.
-- Đĩa: **29/29 PNG**, `capture.md` **29 dòng host**, đúng **1 mục host**, 158 dòng của cụm khác còn nguyên.
+- Đĩa: **29/29 PNG cho state 1–7**, `capture.md` **29 dòng host**, đúng **1 mục host**, 158 dòng của cụm khác còn nguyên; chưa có frame 8–9.
 
-Chụp: `node docs/prototypes/shared/capture-stage.mjs --url http://127.0.0.1:4175/day-03-states/host/index.html
---out docs/prototypes/day-03-states/frames --cluster host --steps 1,2,3,4,5,6,7`
+Chụp: `node docs/prototypes/shared/capture-stage.mjs --url http://127.0.0.1:4175/day-03-states_V3/host/index.html
+--out docs/prototypes/day-03-states_V3/frames --cluster host --steps 1,2,3,4,5,6,7`
 → `frames/host-{01..07}-{390,834,1194,1440}.png` + `host-overview-1440.png`.
 
 ### Soi 29 ảnh (2026-11-29)

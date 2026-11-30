@@ -225,13 +225,13 @@ asset trả phí.
 
 ```sh
 # server tĩnh phục vụ docs/prototypes (lượt này dùng Bun.serve ở 4194)
-BASE=http://127.0.0.1:4194/day-03-states/discover/index.html \
-  node docs/prototypes/day-03-states/discover/check-states.mjs
+BASE=http://127.0.0.1:4194/day-03-states_V3/discover/index.html \
+  node docs/prototypes/day-03-states_V3/discover/check-states.mjs
 # 280/280 kiểm tra đạt
 
-node docs/prototypes/day-03-states/discover/capture-discover.mjs \
+node docs/prototypes/day-03-states_V3/discover/capture-discover.mjs \
   --url http://127.0.0.1:4194
-# capture-discover: 35 image(s) → day-03-states/frames
+# capture-discover: 35 image(s) → day-03-states_V3/frames
 ```
 
 ## Tệp

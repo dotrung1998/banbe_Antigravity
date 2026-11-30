@@ -3,7 +3,11 @@
 **Lăng kính:** chỉ review bản **đã chốt trong `../done/`** — không review bản nháp. Bản nháp là để thử; `done/` mới là
 thứ đáng đưa vào app.
 
+**Baseline review:** V3 của ngày 3 (`../day-03-states_V3/`, 51 state). Một cụm `done/` chỉ được coi là sẵn sàng khi
+đã port đủ state V3 của cụm đó; nếu chưa, ghi rõ **cần port V3 trước** thay vì đánh giá bản cũ.
+
 **Đọc trước:** `../decisions/day-08.json` (3 câu: `pick` · `apply` · `cadence`) · `../done/*/DECISION.md` ·
+`../day-03-states_V3/README.md` + `<cụm>/notes.md` (baseline 51 state) ·
 `../day-07-continuity/continuity.md` · `shell.md`, `states.md`, `motion.md`, `roles.md`, `devices.md` của các ngày ·
 code thật (chỉ đọc) `src/`, `ios/`.
 

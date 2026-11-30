@@ -25,6 +25,7 @@ Không có 3 dòng này trong `notes.md` thì bản nộp **chưa xong**, kể c
 | Nguồn | Dùng cho | Cách dùng |
 | --- | --- | --- |
 | `archive/` — 15 bản đã chốt (Home v3.2, onboarding v5, map v5, schedule v5, ticket v2, refund…) | ngữ pháp cũ, thứ owner đã thấy và chốt | đọc trước, ghi 3 điều giữ / 3 điều đổi; **không copy pixel** |
+| `day-03-states_V3/` — 51 state, 5 cụm | **baseline chuẩn từ ngày 4**: type/spacing/icon, state xấu, tiền/hoàn tiền, guest/host | đọc `README.md` + `<cụm>/notes.md`; copy nguyên cụm, không dựng lại; ghi giữ/đổi |
 | `Samples Onboarding/` — 12 ảnh owner (XING carousel, openGym pre-permission…) | nhịp onboarding, cách hỏi quyền, cách khoe giá trị | nêu đúng tên ảnh đã học, không coi là màn của banbe |
 | `frames/app-*.png` — ảnh chụp production/simulator | dữ liệu thật, chỗ app đang dở | chụp mới khi app đổi; ghi ngày |
 | `RESEARCH-video-repos.md` — 10 repo motion + nguồn ảnh miễn phí | nhịp, shot, caption, asset | chỉ dùng repo đã đánh giá "dùng được" |

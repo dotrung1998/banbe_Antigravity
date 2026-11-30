@@ -1,14 +1,14 @@
 {
   "day": 6,
-  "title": "Ngày 6 · Thiết bị — iPad, browser, bàn phím",
-  "helper": "Mỗi cụm một câu về khung hình. Bấm là ghi vào decisions/day-06.json và vault.",
+  "title": "Ngày 6 · Thiết bị trên V3 — iPad, browser, bàn phím",
+  "helper": "Mỗi cụm một câu về khung hình, giữ 51 state V3. Bấm là ghi vào decisions/day-06.json và vault.",
   "questions": [
     {
       "id": "onb-device",
       "cluster": "onboarding",
       "cluster_title": "Cụm 1 · Onboarding & first-run",
-      "q": "Onboarding trên iPad: bố cục nào?",
-      "helper": "Một bản chạy cả ba khung là rẻ nhất; hai bản thì phải bảo trì gấp đôi.",
+      "q": "V3 onboarding 9 state trên iPad: bố cục nào?",
+      "helper": "V3 đã có 9 state; giữ nguyên, chọn cách đặt trên màn lớn.",
       "options": [
         { "id": "same", "label": "Cùng bố cục, giãn ra", "detail": "Một bản, ít lỗi, hơi trống ở 1440" },
         { "id": "wide", "label": "Bố cục ngang hai cột", "detail": "Tận dụng chỗ, thêm việc và thêm lỗi" },
@@ -19,8 +19,8 @@
       "id": "dis-device",
       "cluster": "discover",
       "cluster_title": "Cụm 2 · Home + Browse/Search + Map",
-      "q": "Split view trên iPad: giữ cột nào?",
-      "helper": "Split view hẹp còn ~320–500px; phải chọn cột sống sót.",
+      "q": "V3 Discover 7 state: split view giữ cột nào?",
+      "helper": "V3 đã có map+list; split hẹp còn ~320–500px, phải chọn cột sống sót.",
       "options": [
         { "id": "list", "label": "Danh sách + chi tiết", "detail": "Chuẩn iPad, dùng được một tay" },
         { "id": "map", "label": "Map + danh sách", "detail": "Đúng chất khám phá, nặng hơn" },
@@ -31,8 +31,8 @@
       "id": "evt-device",
       "cluster": "event",
       "cluster_title": "Cụm 3 · Event Detail + Reserve/Hold + Ticket",
-      "q": "Browser: URL mang gì?",
-      "helper": "Back/refresh trên browser là chuyện thật; mất bước chọn vé là mất đơn.",
+      "q": "V3 Event 17 state: URL mang gì?",
+      "helper": "V3 dùng #bN, gồm tiền/hoàn tiền; Back/refresh không được mất bước chọn vé.",
       "options": [
         { "id": "url-state", "label": "URL mang trạng thái chọn vé", "detail": "Back/refresh không mất gì" },
         { "id": "memory", "label": "Chỉ trong bộ nhớ", "detail": "Nhanh làm, dễ mất khi refresh" },
@@ -43,8 +43,8 @@
       "id": "me-device",
       "cluster": "me",
       "cluster_title": "Cụm 4 · Schedule + Inbox/Account",
-      "q": "Schedule trên iPad ngang?",
-      "helper": "1194×834 là khung thật của iPad nằm ngang — đừng thiết kế cho nó sau cùng.",
+      "q": "V3 Me 9 state trên iPad ngang?",
+      "helper": "1194×834 là khung thật của iPad nằm ngang; giữ 9 state và chỗ đang đọc.",
       "options": [
         { "id": "month-side", "label": "Lịch tháng + danh sách bên cạnh", "detail": "Thấy cả tháng và chi tiết" },
         { "id": "week", "label": "Tuần + danh sách", "detail": "Gần gũi hơn, ít toàn cảnh" },
@@ -55,8 +55,8 @@
       "id": "host-device",
       "cluster": "host",
       "cluster_title": "Cụm 5 · Host: Create + Hub + Admin",
-      "q": "Preview khi tạo event ở đâu?",
-      "helper": "Preview là lý do chính để host dùng iPad thay vì điện thoại.",
+      "q": "V3 Host 9 state: preview khi tạo event ở đâu?",
+      "helper": "Preview là lý do chính để host dùng iPad; giữ 9 state, gồm tiền/hoàn tiền.",
       "options": [
         { "id": "side", "label": "Bên phải, cập nhật live", "detail": "Đúng thế mạnh màn lớn" },
         { "id": "toggle", "label": "Nút xem trước", "detail": "Không chiếm chỗ, thêm một bước" },

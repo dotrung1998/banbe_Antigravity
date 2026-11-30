@@ -25,6 +25,10 @@ Không có mục này thì bản nộp **chưa xong**, kể cả khi màn đã �
 khác vào làm màn của banbe: chỉ học cách họ giải quyết **cùng một việc**. Nguồn ngoài phải áp được cho cả
 834/1194/1440, không chỉ 390.
 
+**V3 của ngày 3 là baseline từ ngày 4.** Đọc `../day-03-states_V3/README.md` + `../day-03-states_V3/<cụm>/notes.md` trước;
+V3 có 51 state (onboarding 9 · discover 7 · event 17 · me 9 · host 9) và đã chốt type/spacing/icon/dock. Không copy
+V1/V2 làm bản mới; chúng chỉ là lịch sử để so. `README` V3 là nguồn chuẩn; nếu notes cụm còn số cũ, README thắng.
+
 ## 1. Bắt buộc
 
 - **Copy vỏ dùng chung**, không dựng lại:
@@ -38,6 +42,11 @@ khác vào làm màn của banbe: chỉ học cách họ giải quyết **cùng 
   ```bash
   mkdir -p docs/prototypes/day-0N-<slug>/<cụm>
   cp -R docs/prototypes/day-0(N-1)-<slug-cũ>/<cụm>/. docs/prototypes/day-0N-<slug>/<cụm>/
+  ```
+  **Ngày 4** copy V3 của ngày 3, không copy V1/V2:
+  ```bash
+  mkdir -p docs/prototypes/day-04-motion/<cụm>
+  cp -R docs/prototypes/day-03-states_V3/<cụm>/. docs/prototypes/day-04-motion/<cụm>/
   ```
   Giữ `screen.css`/`screen.js`/`frames/` cũ; chỉ thêm phần của lăng kính hôm nay.
 - **Bốn khung trong một stage**: 390×844 · 834×1194 · 1194×834 · 1440×900, cộng nút **Cả 4**.
@@ -111,7 +120,7 @@ Chụp **3 bước quan trọng nhất** ở cả 4 khung + 1 overview; không c
 
 ## 6. Definition of done — 8 mục
 
-1. Mở được ở cả 4 khung, không tràn ngang (`scrollWidth === clientWidth`).
+1. Mở được ở cả 4 khung, không tràn ngang (`scrollWidth === clientWidth`); với ngày 4–7, giữ đủ state V3 của cụm.
 2. `Làm lại` về bước 1 và xoá lựa chọn; `#b1`/`#b2` mở thẳng; Back đi lại được.
 3. Thanh 5 cụm có ít nhất 1 link sống; link chưa có hiện `app thật`, không 404.
 4. Ít nhất 3 dữ liệu thật kèm id/ngày trong `notes.md`.

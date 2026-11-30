@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "start": "2026-11-27",
   "clusters": [
     {
@@ -318,147 +318,151 @@
     {
       "day": 4,
       "slug": "motion",
-      "title": "Chuyển động & nhịp",
-      "lens": "Nhịp: vào màn, chuyển bước, phản hồi bấm. Onboarding chốt timing bằng rig/ trước khi dựng CSS.",
-      "rule": "Mọi chuyển động có bản tĩnh dùng được với prefers-reduced-motion; không animation nào là điều kiện để hiểu màn.",
+      "title": "Chuyển động & nhịp trên nền V3",
+      "lens": "Nhịp V3 (51 state): vào màn, chuyển state, phản hồi bấm; onboarding chốt timing bằng rig/ trước CSS.",
+      "rule": "V3 là chuẩn: copy nguyên cụm V3, giữ đủ state/URL/type/spacing/icon; không dựng lại V1/V2. Chuyển động có bản tĩnh prefers-reduced-motion; không animation chặn hiểu.",
       "clusters": {
         "onboarding": {
-          "focus": "Nhịp first-run: vào Welcome, chuyển 3 câu, reveal, consent; đây là cụm dùng rig/ để chốt số.",
+          "focus": "Nhịp first-run V3 9 state; đây là cụm dùng rig/ để chốt số.",
           "tasks": [
-            "Chốt 3 nhịp: vào 0–400ms, phản hồi bấm <150ms, chuyển bước 300–500ms.",
-            "Dựng bằng CSS; onboarding dùng rig/ (Remotion, ảnh thật) để so nhịp trước khi chốt.",
-            "Reduce Motion: tắt hết vẫn dùng được; chụp trạng thái tĩnh."
+            "Copy `day-03-states_V3/onboarding/` sang `day-04-motion/onboarding/`; giữ đủ 9 state/URL #bN, kiểu ô và tiến độ V3; chỉ thêm nhịp.",
+            "Chốt 3 nhịp: vào 0–400ms, phản hồi bấm <150ms, chuyển bước 300–500ms; onboarding dùng rig/ (Remotion, ảnh thật) để so nhịp trước khi chốt.",
+            "Reduce Motion: tắt hết vẫn dùng được; chụp trạng thái tĩnh; không animation nào chặn hiểu bước."
           ],
           "check": [
             "3 số có lý do",
             "reduce motion dùng được",
-            "không animation chặn hiểu"
+            "đủ 9 state V3"
           ]
         },
         "discover": {
-          "focus": "Nhịp của discovery: đổi tab, mở card, mở sheet, map pan/zoom; phải nhanh và không giật.",
+          "focus": "Nhịp discovery V3 7 state: tab/card/sheet/map phải nhanh, không giật.",
           "tasks": [
-            "Chốt nhịp tab/card/sheet; ghi số ms.",
-            "Map: pan/zoom mượt, pin không nhảy; sheet mở/đóng không che CTA.",
-            "Reduce Motion: bỏ parallax/slide, vẫn hiểu."
+            "Copy `day-03-states_V3/discover/` sang day-04; giữ đủ 7 state, panel Home và dock V3; chỉ thêm nhịp.",
+            "Chốt nhịp tab/card/sheet; ghi số ms; map pan/zoom mượt, pin không nhảy; sheet mở/đóng không che CTA.",
+            "Thử state 1, 5–7; Reduce Motion: bỏ parallax/slide, vẫn hiểu."
           ],
           "check": [
             "tab <150ms",
             "sheet không che CTA",
+            "đủ 7 state V3",
             "reduce motion"
           ]
         },
         "event": {
-          "focus": "Event Detail là màn cinematic nhất: hero, stub, reserve bar, QR; nhịp phải phục vụ việc mua.",
+          "focus": "Event V3 17 state: hero, stub, reserve bar, QR; state 14–17 là tiền/hoàn tiền.",
           "tasks": [
-            "Chốt nhịp hero (parallax nhẹ), stub rise, reserve bar, QR reveal.",
-            "Không để animation làm chậm CTA; CTA có mặt trước khi hero chạy xong.",
-            "Reduce Motion: bản tĩnh vẫn đẹp và đủ."
+            "Copy `day-03-states_V3/event/` sang day-04; giữ đủ 17 state, gồm 14–17 khớp/sai/trễ/hai lần.",
+            "Chốt nhịp hero (parallax nhẹ), stub, reserve bar, QR; CTA trước khi hero xong; state 14–17 tĩnh, không animate số.",
+            "Reduce Motion: bản tĩnh vẫn đủ; QR reveal không chặn."
           ],
           "check": [
             "CTA trước animation",
-            "QR reveal không chặn",
-            "bản tĩnh đủ"
+            "QR không chặn",
+            "đủ 17 state V3"
           ]
         },
         "me": {
-          "focus": "Nhịp của Schedule/Inbox: mở thread, back, chuyển tab; ưu tiên cảm giác nhanh.",
+          "focus": "Nhịp của Schedule/Inbox/Account V3 9 state: mở thread, back, chuyển tab/tuần; ưu tiên cảm giác nhanh, không mất state nav.",
           "tasks": [
-            "Chốt nhịp mở thread, back, chuyển tab; ghi ms.",
-            "Schedule: vuốt/chuyển tuần không giật; Inbox: mở thread không nhảy scroll.",
-            "Reduce Motion: bỏ slide, vẫn đúng chỗ."
+            "Copy `day-03-states_V3/me/` sang `day-04-motion/me/`; giữ đủ 9 state (lịch/thread/account/guest/host).",
+            "Chốt nhịp mở thread, back, chuyển tab, chuyển tuần; ghi ms; không nhảy scroll; state nav V3 còn nguyên.",
+            "Reduce Motion: bỏ slide, vẫn đúng chỗ và đúng state."
           ],
           "check": [
             "back đúng",
             "không nhảy scroll",
+            "đủ 9 state V3",
             "reduce motion"
           ]
         },
         "host": {
-          "focus": "Nhịp của form và bảng tiền: bước Create, tab Hub, mở Money; không được làm chậm việc thật.",
+          "focus": "Nhịp form và bảng tiền V3 9 state: bước Create, tab Hub, mở Money; giữ #b8 xác nhận tiền và #b9 hoàn tiền quá hạn.",
           "tasks": [
-            "Chốt nhịp chuyển bước Create, mở tab Hub, mở Money.",
-            "Form dài: focus/scroll không nhảy; bảng tiền: mở chi tiết không che số.",
-            "Reduce Motion: bỏ slide, vẫn thấy bước."
+            "Copy `day-03-states_V3/host/` sang `day-04-motion/host/`; giữ đủ 9 state, gồm xác nhận tiền (#b8) và hoàn tiền quá hạn (#b9).",
+            "Chốt nhịp chuyển bước Create, mở tab Hub, mở Money; focus/scroll không nhảy; số tiền đứng yên.",
+            "Reduce Motion: bỏ slide, vẫn thấy bước; bảng tiền không cắt số."
           ],
           "check": [
             "chuyển bước rõ",
             "không nhảy focus",
-            "reduce motion"
+            "đủ 9 state V3",
+            "bảng tiền không cắt"
           ]
         }
-      }
+      },
+      "from": "day-03-states_V3"
     },
     {
       "day": 5,
       "slug": "roles",
       "title": "Vai: guest, member, host, team, admin",
-      "lens": "Cùng một màn, khác quyền: guest, member, host, team (Manager/Finance/Lane lead/Helper), admin. Khác quyền phải nhìn thấy được.",
-      "rule": "Khác quyền thể hiện bằng chữ/trạng thái, không chỉ màu; không nút nào dẫn tới hành động bị chặn mà không nói vì sao.",
+      "lens": "Trên nền V3/day-04 (51 state): cùng một màn, khác quyền guest, member, host, team (Manager/Finance/Lane lead/Helper), admin. Khác quyền phải nhìn thấy được.",
+      "rule": "Giữ nguyên 51 state, URL và grammar V3; chỉ thêm lớp vai. Khác quyền thể hiện bằng chữ/trạng thái, không chỉ màu; không nút nào dẫn tới hành động bị chặn mà không nói vì sao.",
       "clusters": {
         "onboarding": {
-          "focus": "Guest/member/host/admin đi qua first-run khác nhau; thử 3 vai tối thiểu.",
+          "focus": "Guest/member/host đi qua first-run V3 9 state khác nhau; thử 3 vai tối thiểu, không dựng lại state.",
           "tasks": [
-            "Dựng guest first-run, member đã có tài khoản, host được mời làm host.",
-            "Khác biệt: chữ chào, quyền bỏ qua, CTA cuối; không chỉ đổi màu.",
-            "Admin: chỉ thấy nếu có lý do; ghi bảng vai."
+            "Giữ 9 state V3 đã copy; thêm lens guest/member/host vào đúng state Host/Đăng nhập/Xong.",
+            "Khác biệt: chữ chào, quyền bỏ qua, CTA cuối; admin chỉ thấy nếu có lý do.",
+            "Ghi bảng vai + chỗ app chưa có."
           ],
           "check": [
             "3 vai nhìn thấy được",
             "gate nói vì sao",
-            "không chỉ màu"
+            "đủ 9 state V3"
           ]
         },
         "discover": {
-          "focus": "Home/Browse/Map là nơi guest bị chặn nhiều nhất; thử guest/member/host/admin.",
+          "focus": "Home/Browse/Map V3 7 state là nơi guest bị chặn nhiều nhất; giữ guest #b1, saved #b6, host #b7.",
           "tasks": [
-            "Dựng guest (xem được, nhắc đăng nhập), member (đã lưu), host (event của mình), admin (remove).",
+            "Giữ 7 state V3; thêm admin remove và bảng quyền, không đổi dải state.",
             "Gate: không nút nào dẫn tới hành động bị chặn mà không nói vì sao.",
             "Bảng quyền: xem, lưu, mua, sửa, remove."
           ],
           "check": [
             "guest vẫn xem",
             "gate nói lý do",
-            "bảng quyền đủ"
+            "đủ 7 state V3"
           ]
         },
         "event": {
-          "focus": "Event Detail đổi theo vai: guest, member, host, team check-in, admin.",
+          "focus": "Event V3 17 state đổi theo vai: guest #b9, invite #b10, host #b11; thêm team check-in và admin.",
           "tasks": [
-            "Dựng 4 vai; host thấy quản lý, team thấy check-in, admin thấy remove.",
+            "Giữ 17 state V3; thêm team check-in/admin remove vào đúng state.",
             "Không lộ dữ liệu owner cho guest; CTA đổi theo quyền.",
             "Ghi bảng quyền + chỗ nào app chưa có."
           ],
           "check": [
             "không lộ dữ liệu",
             "CTA đúng vai",
-            "team check-in rõ"
+            "đủ 17 state V3"
           ]
         },
         "me": {
-          "focus": "Schedule/Inbox/Account là nơi vai hiện rõ nhất; thử guest/member/host/team/admin.",
+          "focus": "Schedule/Inbox/Account V3 9 state là nơi vai hiện rõ nhất; giữ guest #b8 và host #b9.",
           "tasks": [
-            "Dựng guest (màn chào), member, host mode, team, admin.",
+            "Giữ 9 state V3; thêm team/admin vào đúng mục.",
             "Khác biệt: mục Hosting, team channels, admin rows; không chỉ badge.",
             "Bảng quyền + chỗ nào chỉ là ẩn UI."
           ],
           "check": [
             "5 vai",
             "khác biệt thấy được",
-            "không chỉ ẩn UI"
+            "đủ 9 state V3"
           ]
         },
         "host": {
-          "focus": "Host/team/admin trên cùng một cụm; đây là chỗ dễ lộ quyền sai nhất.",
+          "focus": "Host/team/admin trên V3 9 state; giữ team #b6, xác nhận tiền #b8, hoàn tiền quá hạn #b9.",
           "tasks": [
-            "Dựng host, Manager, Finance, Lane lead, Helper, admin.",
-            "Mỗi vai thấy đúng tab/hành động; hành động tiền và check-in phải khác.",
+            "Giữ 9 state V3; thêm Manager/Finance/Lane lead/Helper/admin.",
+            "Mỗi vai thấy đúng tab/hành động; tiền và check-in phải khác.",
             "Ghi bảng quyền; chỗ nào app chưa có thì ghi rõ."
           ],
           "check": [
             "6 vai",
             "tiền/check-in đúng",
-            "không lộ quyền"
+            "đủ 9 state V3"
           ]
         }
       }
@@ -467,72 +471,72 @@
       "day": 6,
       "slug": "devices",
       "title": "Thiết bị: iPad dọc/ngang, browser, bàn phím",
-      "lens": "Cùng cụm ở 834×1194, 1194×834, 1440×900, split 50/50 và bàn phím. Không phóng to màn điện thoại.",
-      "rule": "Kiểm bằng bàn phím thật: Tab, Enter, Esc. Không hành động nào chỉ dùng được bằng hover.",
+      "lens": "V3/day-05 ở 834×1194, 1194×834, 1440×900, split 50/50 và bàn phím; 51 state không được vỡ, không phóng to màn điện thoại.",
+      "rule": "Giữ 51 state V3 và 4 khung; không phóng to màn 390. Kiểm bằng bàn phím thật: Tab, Enter, Esc; không hành động nào chỉ dùng được bằng hover.",
       "clusters": {
         "onboarding": {
-          "focus": "First-run ở iPad dọc/ngang, split 50/50 và bàn phím; đây là chỗ dễ vỡ nhất.",
+          "focus": "First-run V3 9 state ở iPad dọc/ngang, split 50/50 và bàn phím; đây là chỗ dễ vỡ nhất.",
           "tasks": [
-            "Dựng 834×1194, 1194×834, split 50/50, 1440×900; 390 có bàn phím.",
+            "Giữ 9 state V3; dựng 834×1194, 1194×834, split 50/50, 1440×900; 390 có bàn phím.",
             "Bàn phím: Tab qua từng tile/ô, Enter chọn, Esc đóng Loại khác.",
-            "Không phóng to màn 390; nội dung max width, không kéo giãn tile."
+            "Không phóng to màn 390; giữ type/spacing V3, không kéo giãn tile."
           ],
           "check": [
             "split không vỡ",
             "Tab/Enter/Esc",
-            "không phóng to 390"
+            "đủ 9 state V3"
           ]
         },
         "discover": {
-          "focus": "Map + list ở split và bàn phím; đây là cụm dễ mất ngữ cảnh nhất.",
+          "focus": "Map + list V3 7 state ở split và bàn phím; đây là cụm dễ mất ngữ cảnh nhất.",
           "tasks": [
-            "Dựng 1194×834 split map + list; 834 dọc map + sheet; 1440 map + panel.",
+            "Giữ 7 state V3; 1194×834 split map + list; 834 dọc map + sheet; 1440 map + panel; 390 một cột.",
             "Bàn phím: Tab vào search/filter, Enter chọn, Esc đóng sheet.",
             "Không hover-only; chạm 44pt; không che CTA."
           ],
           "check": [
             "split giữ ngữ cảnh",
             "bàn phím đủ",
-            "không hover-only"
+            "đủ 7 state V3"
           ]
         },
         "event": {
-          "focus": "Event Detail ở 1194/1440 và bàn phím; cột mua phải luôn thấy.",
+          "focus": "Event V3 17 state ở 1194/1440 và bàn phím; cột mua và CTA tiền phải luôn thấy.",
           "tasks": [
-            "Dựng 1194×834 hai cột; 1440 max 1200; 834 dọc; 390 bar dưới.",
-            "Bàn phím: Tab tới Reserve/stepper/QR; Enter/Esc.",
-            "Không để cột mua trôi khỏi tầm mắt; kiểm ảnh lớn."
+            "Giữ 17 state V3; 1194×834 hai cột; 1440 max 1200; 834 dọc; 390 bar dưới.",
+            "Bàn phím: Tab tới Reserve/stepper/QR; Enter/Esc; state tiền 14–17 vẫn thao tác được.",
+            "Cột mua luôn thấy; kiểm ảnh lớn; không phóng 390."
           ],
           "check": [
             "cột mua luôn thấy",
             "bàn phím tới CTA",
-            "ảnh không vỡ"
+            "đủ 17 state V3"
           ]
         },
         "me": {
-          "focus": "Master–detail ở 1194, split 50/50, chat có bàn phím; đây là chỗ dễ mất chỗ đang đọc.",
+          "focus": "Master–detail V3 9 state ở 1194, split 50/50, chat có bàn phím; giữ đúng chỗ đang đọc.",
           "tasks": [
-            "Dựng 1194 master–detail; split 50/50; 1440 thêm cột ngữ cảnh.",
+            "Giữ 9 state V3; 1194 master–detail; split 50/50; 1440 thêm cột ngữ cảnh.",
             "Chat: bàn phím không che ô nhập; Tab/Esc đóng thread.",
             "Back giữ đúng dòng đang đọc; ghi vào notes.md."
           ],
           "check": [
             "split giữ chỗ đọc",
             "bàn phím không che",
-            "Back đúng dòng"
+            "đủ 9 state V3"
           ]
         },
         "host": {
-          "focus": "Form dài và bảng tiền ở 1194/1440; bàn phím là đường chính.",
+          "focus": "Form dài và bảng tiền V3 9 state ở 1194/1440; bàn phím là đường chính, tiền không cắt số.",
           "tasks": [
-            "Dựng 1194 form + preview; 1440 bảng tiền rộng; split 50/50.",
+            "Giữ 9 state V3; 1194 form + preview; 1440 bảng tiền rộng; split 50/50.",
             "Bàn phím: Tab qua trường, Enter submit, Esc đóng sheet; focus không nhảy.",
             "Bảng tiền không cắt số; hàng dài cuộn được."
           ],
           "check": [
             "bảng tiền không cắt",
             "focus không nhảy",
-            "split dùng được"
+            "đủ 9 state V3"
           ]
         }
       }
@@ -540,76 +544,89 @@
     {
       "day": 7,
       "slug": "continuity",
-      "title": "Nối liền: 5 cụm, một app",
-      "lens": "Nối 5 cụm của 7 ngày: mọi nút chính dẫn sang cụm tương ứng, Back trả đúng chỗ, cùng một từ cho cùng một khái niệm.",
-      "rule": "Link chết là lỗi; cụm đích chưa có thì rơi về app thật kèm nhãn “app thật”.",
+      "title": "Nối liền 51 state V3: 5 cụm, một app",
+      "lens": "Nối 51 state V3: mọi nút chính dẫn sang cụm tương ứng, Back trả đúng chỗ/state, cùng một từ cho cùng một khái niệm.",
+      "rule": "Link chết là lỗi; giữ nguyên hash #bN của V3. Cụm đích chưa có thì rơi về app thật kèm nhãn “app thật”; không tạo màn giả.",
       "clusters": {
         "onboarding": {
-          "focus": "Đây là cửa vào của cả app: Welcome → Home guest → Event → Login; Back phải kín.",
+          "focus": "Cửa vào V3 9 state: Welcome → Home guest → Event → Login; Back phải kín.",
           "tasks": [
-            "Nối Welcome → Home guest → Event thật → Login; mỗi bước Back đúng.",
+            "Giữ 9 state V3; nối Welcome → Home guest → Event thật → Login; mỗi bước Back đúng.",
             "Link sang 4 cụm khác; nếu chưa có thì app thật + nhãn.",
             "Ghi bảng từ → đến; sửa chỗ hụt ngay."
           ],
           "check": [
             "12 bước không cụt",
             "Back kín",
-            "link cụm sống"
+            "đủ 9 state V3"
           ]
         },
         "discover": {
-          "focus": "Home/Browse/Map/Event là chuỗi chính; thử 12 bước ngẫu nhiên.",
+          "focus": "Home/Browse/Map/Event V3 7 state là chuỗi chính; thử 12 bước ngẫu nhiên.",
           "tasks": [
-            "Nối Home → Event → Back; Map → Event → Back; Browse → Event; Search → Event.",
+            "Giữ 7 state V3; nối Home → Event → Back; Map → Event → Back; Browse/Search → Event.",
             "Back trả đúng tab/scroll; link sang me/event/host.",
             "Ghi bảng từ → đến."
           ],
           "check": [
             "12 bước không cụt",
             "Back đúng scroll",
-            "link cụm"
+            "đủ 7 state V3"
           ]
         },
         "event": {
-          "focus": "Event → Reserve → Ticket → Schedule/Event; đây là chuỗi tiền, không được mất vé.",
+          "focus": "Event V3 17 state → Reserve → Ticket → Schedule/Event; đây là chuỗi tiền, gồm state 14–17.",
           "tasks": [
-            "Nối Event → Reserve → Confirmed → Schedule/Event; Back đúng.",
+            "Giữ 17 state V3; nối Event → Reserve → Confirmed → Schedule/Event; state 14–17 → host/hoàn tiền.",
             "Ticket → Event details → Back về đúng vé; host → Hub.",
             "Ghi bảng từ → đến."
           ],
           "check": [
             "không mất vé",
             "Back đúng vé",
-            "link host"
+            "đủ 17 state V3"
           ]
         },
         "me": {
-          "focus": "Schedule/Inbox/Account là bản đồ quay về; mọi màn phải có đường về.",
+          "focus": "Schedule/Inbox/Account V3 9 state là bản đồ quay về; mọi màn phải có đường về.",
           "tasks": [
-            "Nối Schedule → Event/Ticket; Inbox → Event; Account → Rewards/Settings.",
+            "Giữ 9 state V3; nối Schedule → Event/Ticket; Inbox → Event; Account → Rewards/Settings.",
             "Back về đúng mục; link sang discover/event/host.",
             "Ghi bảng từ → đến."
           ],
           "check": [
             "mọi màn có đường về",
             "Back đúng",
-            "link cụm"
+            "đủ 9 state V3"
           ]
         },
         "host": {
-          "focus": "Host Home → Create → Hub → Money & door → admin; chuỗi dài, phải không cụt.",
+          "focus": "Host V3 9 state: Home → Create → Hub → Money & door → admin; chuỗi dài, phải không cụt.",
           "tasks": [
-            "Nối Host Home → Create → Hub → Money; admin entry.",
+            "Giữ 9 state V3; nối Host Home → Create → Hub → Money; admin entry.",
             "Back về đúng project/event; link sang me/event.",
             "Ghi bảng từ → đến."
           ],
           "check": [
             "chuỗi dài không cụt",
             "Back đúng project",
-            "link cụm"
+            "đủ 9 state V3"
           ]
         }
       }
     }
-  ]
+  ],
+  "baseline": {
+    "day": 3,
+    "folder": "day-03-states_V3",
+    "states": 51,
+    "clusters": {
+      "onboarding": 9,
+      "discover": 7,
+      "event": 17,
+      "me": 9,
+      "host": 9
+    },
+    "design": "type 11·12·13·15·17·22·30·40·48; spacing bội 4; lề 16/24/32; 34 icon nét 1.8; Newsreader serif; fixture/dock dùng chung"
+  }
 }

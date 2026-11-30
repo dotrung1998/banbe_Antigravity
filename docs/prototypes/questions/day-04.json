@@ -1,14 +1,14 @@
 {
   "day": 4,
-  "title": "Ngày 4 · Chuyển động — nhịp nào?",
-  "helper": "Mỗi cụm một câu về nhịp. Bấm là ghi vào decisions/day-04.json và vault.",
+  "title": "Ngày 4 · Chuyển động trên V3 — nhịp nào?",
+  "helper": "Mỗi cụm một câu về nhịp, trên nền V3 51 state. Bấm là ghi vào decisions/day-04.json và vault.",
   "questions": [
     {
       "id": "onb-motion",
       "cluster": "onboarding",
       "cluster_title": "Cụm 1 · Onboarding & first-run",
-      "q": "Onboarding chuyển động ở mức nào?",
-      "helper": "Đây là chỗ duy nhất đáng chậm; phần còn lại của app thì không.",
+      "q": "V3 onboarding 9 state chuyển động ở mức nào?",
+      "helper": "V3 đã chốt kiểu ô/tiến độ; chỉ chốt nhịp. Đây là chỗ duy nhất đáng chậm.",
       "options": [
         { "id": "cinematic", "label": "Cinematic 600–900ms", "detail": "Đẹp, phải chờ — chỉ ở bước đầu" },
         { "id": "mid", "label": "Vừa 300–500ms", "detail": "Nhanh mà vẫn có nhịp" },
@@ -19,8 +19,8 @@
       "id": "dis-motion",
       "cluster": "discover",
       "cluster_title": "Cụm 2 · Home + Browse/Search + Map",
-      "q": "Home: card vào và đổi tab thế nào?",
-      "helper": "Card hiện so le tạo nhịp nhưng không được chặn bấm.",
+      "q": "V3 Discover 7 state: card vào và đổi tab thế nào?",
+      "helper": "Giữ 7 state V3; card so le tạo nhịp nhưng không được chặn bấm.",
       "options": [
         { "id": "stagger", "label": "So le 40ms", "detail": "Có nhịp, vẫn bấm được ngay" },
         { "id": "fade", "label": "Mờ cả khối", "detail": "Rẻ, ít cảm giác chuyển" },
@@ -31,20 +31,20 @@
       "id": "evt-motion",
       "cluster": "event",
       "cluster_title": "Cụm 3 · Event Detail + Reserve/Hold + Ticket",
-      "q": "Hero của Event có parallax?",
-      "helper": "v2.3 đã thử; bài học là parallax phải tắt khi Reduce Motion.",
+      "q": "V3 Event 17 state: nhịp ở đâu?",
+      "helper": "State 14–17 là tiền/hoàn tiền; số tiền và QR phải tĩnh. Parallax tắt khi Reduce Motion.",
       "options": [
         { "id": "subtle", "label": "Parallax nhẹ + tắt khi Reduce Motion", "detail": "Sâu mà an toàn" },
         { "id": "none", "label": "Ảnh tĩnh", "detail": "Nhanh, ổn định, không rủi ro" },
-        { "id": "full", "label": "Parallax mạnh", "detail": "Ấn tượng, dễ gây mỏi và lỗi iOS" }
+        { "id": "full", "label": "Parallax mạnh", "detail": "Ấn tượng, dễ mỏi; không dùng cho state tiền" }
       ]
     },
     {
       "id": "me-motion",
       "cluster": "me",
       "cluster_title": "Cụm 4 · Schedule + Inbox/Account",
-      "q": "Chuyển tuần/tháng trong Schedule?",
-      "helper": "Hướng trượt chính là thứ dạy người dùng thời gian đang đi đâu.",
+      "q": "V3 Me 9 state: chuyển tuần/thread thế nào?",
+      "helper": "Giữ 9 state V3; hướng trượt dạy người dùng thời gian đang đi đâu.",
       "options": [
         { "id": "slide", "label": "Trượt ngang 300ms", "detail": "Đúng hướng thời gian" },
         { "id": "crossfade", "label": "Mờ dần", "detail": "Không chỉ được hướng" },
@@ -55,8 +55,8 @@
       "id": "host-motion",
       "cluster": "host",
       "cluster_title": "Cụm 5 · Host: Create + Hub + Admin",
-      "q": "Chuyển bước trong Create?",
-      "helper": "Host phải luôn biết mình đang ở đâu và còn mấy bước.",
+      "q": "V3 Host 9 state: chuyển bước/tab thế nào?",
+      "helper": "Giữ 9 state, gồm xác nhận tiền (#b8) và hoàn tiền quá hạn (#b9).",
       "options": [
         { "id": "push", "label": "Đẩy ngang + giữ tiến độ", "detail": "Thấy mình đang ở đâu" },
         { "id": "expand", "label": "Mở rộng tại chỗ", "detail": "Không mất ngữ cảnh, khó thấy tiến độ" },

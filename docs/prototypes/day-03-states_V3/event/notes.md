@@ -1,6 +1,6 @@
 # Event Detail · Reserve/Hold · Ticket — Ngày 3/8 · Cụm 3/5
 
-Bản **nâng từ** `docs/prototypes/day-02-shell/event/`, không dựng lại: giữ sự kiện thật, ảnh, vỏ day-2, luồng giữ chỗ 30 phút và tờ vé. Ngày 3 thêm **lớp trạng thái**: 5 trạng thái xấu, 3 vai và 3 kiểu vé chết. Mỗi trạng thái có một URL `#bN` và một nút trong thanh trạng thái ngoài thiết bị.
+Bản **nâng từ** `docs/prototypes/day-02-shell/event/`, không dựng lại: giữ sự kiện thật, ảnh, vỏ day-2, luồng giữ chỗ 30 phút và tờ vé. Ngày 3 thêm **lớp trạng thái**: 5 trạng thái xấu, 3 vai và 3 kiểu vé chết. **V3 bổ sung bốn state tiền 14–17** (khớp, sai số, trả trễ, trả hai lần), nâng cụm lên **17 state**. Mỗi trạng thái có một URL `#bN` và một nút trong thanh trạng thái ngoài thiết bị.
 
 **Một sự kiện thật:** `bunchay` — **Bữa Chay Sân Gạch**, Thứ Bảy **28.11.2026**, 18:30–21:00 `Asia/Ho_Chi_Minh`, **380.000₫** một vé, **10 chỗ**, **0 booked**, dữ liệu đọc ngày **2026-11-27**. Frame chụp ngày **2026-11-29**. Ảnh bìa/gallery là ảnh thật của sự kiện, chép local. Vé, mã, QR, người tham dự và giờ xác nhận là **mẫu thiết kế**, ghi rõ trên màn.
 
@@ -16,20 +16,20 @@ Vì frame chụp **sau** ngày diễn ra: **“còn vé / đang giữ / vé số
 | Giữ 30 phút giữ ghế | `HOLD_MS = 30 * 60 * 1000` (`screen.js:9`); đồng hồ 30:00 → 00:00; `#b8` seed 31 phút trước để thấy hết hạn; không gọi backend |
 | QR mẫu phải ghi rõ | chỉ `#b4`; watermark **`MẪU`**, mã **`-MẪU`**, dòng “QR mẫu · không dùng để vào cửa” |
 | Ít nhất một link sang cụm khác | Onboarding, Discover, Của tôi (lịch/hộp thư) — bảng “Liên kết cụm”, đều **HTTP 200** khi kiểm |
-| Không bịa trạng thái | 13 bước lấy từ `event_status`, `event_visibility`, `payment_state`, `TICKET_CASES`; mục “Kiểm kê chưa có” nói rõ phần đề xuất |
+| Không bịa trạng thái | 17 bước lấy từ `event_status`, `event_visibility`, `payment_state`, `TICKET_CASES`; mục “Kiểm kê chưa có” nói rõ phần đề xuất |
 
 ## Chạy
 
 ```bash
 python3 -m http.server 4395 --bind 127.0.0.1 --directory docs/prototypes
-# http://127.0.0.1:4395/day-03-states/event/index.html
+# http://127.0.0.1:4395/day-03-states_V3/event/index.html
 ```
 
 Frame được chụp ngày 29.11 qua cổng **4390** (xem `capture.md`); nội dung tĩnh nên cổng chỉ là nguồn chụp, không phải một phần của màn. Preview hiện tại ở **4395**.
 
-`#b1`…`#b13` mở thẳng từng trạng thái (không embed); embed dùng `?embed=1&step=N`. `Làm lại` xoá `bb:event:state`, đóng lời nhắc đăng nhập, về bước 1 và `#b1`. Thanh trạng thái nằm trong caption của stage — **không có trong frame** (frame là `embed=1`), nhưng có trong **overview** để thấy đủ 13 nút.
+`#b1`…`#b17` mở thẳng từng trạng thái (không embed); embed dùng `?embed=1&step=N`. `Làm lại` xoá `bb:event:state`, đóng lời nhắc đăng nhập, về bước 1 và `#b1`. Thanh trạng thái nằm trong caption của stage — **không có trong frame** (frame là `embed=1`), nhưng có trong **overview** để thấy đủ 17 nút.
 
-## 13 bước
+## 17 bước
 
 | # | URL | Màn | Trạng thái | Nguồn trong code / schema | App có? |
 | --- | --- | --- | --- | --- | --- |
@@ -46,6 +46,10 @@ Frame được chụp ngày 29.11 qua cổng **4390** (xem `capture.md`); nội 
 | 11 | `#b11` | Event Detail | **Host** | `s.myOrgEventKeys`; menu chỉ có “Chia sẻ lên Story” | **Có một phần**; nút quản lý là **đề xuất** |
 | 12 | `#b12` | Ticket | **Vé huỷ** | `ticketCase='cancelled'` (eventCancelled) → `qr:'void'` | **Có** |
 | 13 | `#b13` | Ticket | **Vé đã qua** | `ticketCase='ended'` → `qr:'past'` | **Có** |
+| 14 | `#b14` | Bank sheet | **Khớp tiền** | `bank:'matched'`; V3 mới | **Đề xuất** |
+| 15 | `#b15` | Bank sheet | **Sai số tiền** | `bank:'mismatch'`; V3 mới | **Đề xuất** |
+| 16 | `#b16` | Bank sheet | **Trả trễ** | `bank:'late'`; V3 mới | **Đề xuất** |
+| 17 | `#b17` | Bank sheet | **Trả hai lần** | `bank:'duplicate'`; V3 mới | **Đề xuất** |
 
 `event_status` trong schema chỉ có **`draft · review · live · cancelled · ended`**; **không có `sold_out`**. “Hết vé” là trạng thái UI dẫn từ số chỗ/flag, đúng như `reserveBarState` xử lý. `event_visibility` chỉ có **`public · invite`**.
 
@@ -78,6 +82,19 @@ Frame được chụp ngày 29.11 qua cổng **4390** (xem `capture.md`); nội 
 - Panel vé: **“Chỗ đã được nhả.”** + câu đúng `ticketCopy('expired')`: *“Bạn chưa chuyển khoản trước khi hết giờ giữ chỗ, nên chỗ đã được mở lại cho người khác. Bạn có thể giữ chỗ lại nếu vẫn còn chỗ trống.”*
 - Lối ra: **Giữ lại chỗ** → `#b2` (form thật, đồng hồ bắt đầu lại) + **Về sự kiện**. Ở 390 nút “Mô phỏng chủ nhà xác nhận” bị khoá; side card ở 834+ thay bằng “Giữ lại chỗ”.
 
+## Bốn state tiền V3 (14–17)
+
+V3 thêm bốn kết quả thanh toán, cùng một tờ bank sheet; mỗi state là một kết quả, không phải một màn mới:
+
+| # | URL | Kết quả | Copy chính |
+| --- | --- | --- | --- |
+| 14 | `#b14` | Khớp tiền | “Đã nhận … Vé của bạn đã mở.” |
+| 15 | `#b15` | Sai số tiền | Chuyển thừa → “Bạn chuyển thừa …”; chuyển thiếu → “Mới nhận … trên …” |
+| 16 | `#b16` | Trả trễ | “Tiền về trễ nhưng chỗ vẫn còn” hoặc “Tiền về sau khi hết giờ giữ” |
+| 17 | `#b17` | Trả hai lần | “Bạn đã chuyển hai lần” |
+
+Đây là **state V3 mới**, chưa có trong bộ frame 1–13; app thật chưa có màn tương ứng nên bảng ghi **Đề xuất**.
+
 ## Ba vai
 
 ### Khách (`#b9`)
@@ -98,7 +115,7 @@ Frame được chụp ngày 29.11 qua cổng **4390** (xem `capture.md`); nội 
 ### Host (`#b11`)
 - Strip **“Bạn là chủ nhà”**, **“Nhà Chung · sự kiện của bạn”**, CTA **Quản lý sự kiện**; panel host nói rõ **10 chỗ · 0 đã đặt** (dữ liệu 27.11) và **“Bạn không giữ chỗ cho chính mình.”**
 - App thật: Event Detail của `myOrgEventKeys` chỉ thêm menu **“Chia sẻ lên Story”**; **không có nút “Quản lý sự kiện”** trên Event Detail. Nút này là **đề xuất**, ghi rõ trong UI.
-- Cụm **Host chưa dựng ở ngày 3** (`day-03-states/host/` chỉ có `.gitkeep`), nên link mở **trang quản lý thật** `https://www.banbe.app/projects` và thanh cụm hiện nhãn **`app thật`**. Không tạo màn host giả.
+- Cụm **Host V3 có 9 state** (`../host/index.html`); link mở đúng cụm Host, không còn rơi về app thật.
 
 ## QR chỉ khi vé sống
 
@@ -197,9 +214,9 @@ Giữ nguyên CSS vỏ day-2, không sửa số đo: header **54/64/68**, rail m
 - **390:** một cột; docket + strip + thanh đáy 68; panel ẩn (đúng day-2), nên trạng thái phải đọc được từ docket/thanh đáy. Đã kiểm frame 05/06: CTA một dòng, không tràn.
 - **834:** hai cột, không rail; docket chạy hết chiều rộng, panel 318 ở phải. `#b6/#b7` đặt copy dài trong panel, vẫn thấy CTA.
 - **1194/1440:** rail + page; docket full-bleed theo page, panel 326/352. Invite card full width nhưng prose giới hạn ~62ch; panel vẫn ở phải.
-- **Nút thử vỏ A/B của day-2 đã bỏ** ở ngày 3: day-2 đã chốt A (rail mỏng), và caption cần chỗ cho 13 nút trạng thái. Không phải thay đổi bố cục màn; chỉ bỏ control thử nghiệm.
+- **Nút thử vỏ A/B của day-2 đã bỏ** ở ngày 3: day-2 đã chốt A (rail mỏng), và caption cần chỗ cho 17 nút trạng thái. Không phải thay đổi bố cục màn; chỉ bỏ control thử nghiệm.
 
-Thanh trạng thái chia 4 nhóm — **Sự kiện** (1·5·6·7), **Luồng** (2·3·4), **Vé xấu** (8·12·13), **Vai** (9·10·11) — mỗi nút mang số bước để đối chiếu URL. Ở 1440 thanh nằm một hàng; hẹp hơn thì tự wrap; overview cho thấy toàn bộ.
+Thanh trạng thái chia 5 nhóm — **Sự kiện** (1·5·6·7), **Luồng** (2·3·4), **Vé xấu** (8·12·13), **Vai** (9·10·11), **Tiền** (14·15·16·17) — mỗi nút mang số bước để đối chiếu URL. Ở 1440 thanh nằm một hàng; hẹp hơn thì tự wrap; overview cho thấy toàn bộ.
 
 ## Giữ chỗ 30 phút
 
@@ -277,7 +294,7 @@ Giá là VND, **không chia 100**; sự kiện không có giá USD nên không h
 
 | Yêu cầu | Ở đâu trong bản này |
 | --- | --- |
-| 5 trạng thái: còn vé, hết vé, huỷ, kết thúc, hết hạn | “13 bước” + “Năm trạng thái xấu” (`#b1`, `#b5`, `#b6`, `#b7`, `#b8`) |
+| 5 trạng thái: còn vé, hết vé, huỷ, kết thúc, hết hạn | “17 bước” + “Năm trạng thái xấu” (`#b1`, `#b5`, `#b6`, `#b7`, `#b8`); 14–17 là bốn state tiền V3 |
 | Invite-only, guest, host, QR chỉ khi vé sống | “Ba vai” + “QR chỉ khi vé sống” + “Kiểm kê chưa có” |
 | Ghi trạng thái chưa có, không vẽ màn không tồn tại | “Kiểm kê chưa có” |
 | 2 nguồn ngoài + 1 trong, URL + ngày | “Nguồn”: 1–2 ngoài, 3–5 trong |
@@ -290,10 +307,11 @@ Giá là VND, **không chia 100**; sự kiện không có giá USD nên không h
 
 | Hạng mục | Cách kiểm | Kết quả |
 | --- | --- | --- |
-| 13 trạng thái × 4 khung | Chromium headless, `?embed=1&step=N&capture=1`, viewport 390×844 / 834×1194 / 1194×834 / 1440×900 | **52/52 render**: `scrollWidth === clientWidth` ở screen/document/detail; 0 console error; 0 page error; 0 request failed |
+| State 1–13 × 4 khung | Chromium headless, `?embed=1&step=N&capture=1`, viewport 390×844 / 834×1194 / 1194×834 / 1440×900 | **52/52 render** cho state 1–13; 0 console error; 0 page error; 0 request failed |
+| 4 state tiền V3 (14–17) | Chưa chụp/kiểm lại | **Chưa kiểm**; V3 mới thêm, không ghi đè kết quả 1–13 |
 | Đúng trạng thái theo bước | Assert visibility: docket 5/6/7; guest 9; invite card 10; host 11; QR live 4; QR lock 3+8; QR void 12; QR past 13 | **Pass** cả 4 khung |
 | Copy trạng thái | Assert text: “10 chỗ” + “danh sách chờ” (5); “trách nhiệm hoàn tiền” (6); “đã xong” (7); `00:00` + “hết 30 phút” (8); mã không `MẪU` + “Đã huỷ” (12); “đã kết thúc” (13); mã `-MẪU` (4) | **Pass** cả 4 khung |
-| State bar + deep link | Bấm **cả 13 nút** → đúng `#bN` + đúng `view/state`; `Làm lại` → `#b1`; mở `#b9`, `#b10`, `#b11`, `#b12`, `#b13` | **Pass 13/13** |
+| State bar + deep link | Bấm **cả 17 nút** → đúng `#bN` + đúng `view/state`; `Làm lại` → `#b1`; mở `#b9`, `#b10`, `#b11`, `#b12`, `#b13` | **Pass 13/13 (1–13)**; 14–17 chưa kiểm |
 | Nút đáy 390 | `#b1` → bấm `Giữ chỗ` → `#b2`, header “Giữ chỗ” | **Pass** |
 | Guest | `#b9` có strip; bấm CTA đáy → lời nhắc “Giữ chỗ của bạn”; Esc đóng | **Pass**; không tạo tài khoản giả |
 | Back | `#b12` → `#b6`; `#b13` → `#b7` | **Pass** |
@@ -333,15 +351,15 @@ Giá là VND, **không chia 100**; sự kiện không có giá USD nên không h
 ## Tệp
 
 ```text
-docs/prototypes/day-03-states/event/
-  index.html              # stage 13 bước + state bar + docket/vai/ticket states
+docs/prototypes/day-03-states_V3/event/
+  index.html              # stage 17 bước + state bar + docket/vai/ticket states
   screen.css              # vỏ day-2 + CSS trạng thái (không sửa số đo vỏ)
-  screen.js               # map 13 bước, 30 phút, QR gate, back, reset, guest gate
+  screen.js               # map 17 bước, 30 phút, QR gate, back, reset, guest gate
   notes.md                # tệp này
   photos/cover.jpg        # ảnh bìa thật
   photos/gallery-1.jpg    # ảnh thật
   photos/gallery-2.jpg    # ảnh thật
-docs/prototypes/day-03-states/frames/
+docs/prototypes/day-03-states_V3/frames/
   event-01-{390,834,1194,1440}.png   # Còn vé
   event-02-…                         # Reserve
   event-03-…                         # Đang giữ (QR khoá)
@@ -357,8 +375,8 @@ docs/prototypes/day-03-states/frames/
   event-13-…                         # Vé đã qua
   event-overview-1440.png            # 4 khung + state bar, 1440×900
   capture.md                         # 53 dòng event, ngày 2026-11-29
-docs/prototypes/day-03-states/states.md  # mục event
+docs/prototypes/day-03-states_V3/states.md  # mục event
 src/, ios/, supabase/migrations          # không sửa
 ```
 
-`capture.md` là log chung của `frames/`; mục `event` có 53 dòng (13 bước × 4 khung + overview), ngày **2026-11-29**; kiểm lại **53/53 file tồn tại**, đủ `event-01…13-{390,834,1194,1440}` + overview. URL trong log là URL lúc chụp (**4390**); preview hiện tại ở **4395**, cùng nội dung tĩnh. Các mục cụm khác trong file do lần chụp khác thêm, không bị sửa. Không commit, không push, không deploy.
+`capture.md` là log chung của `frames/`; mục `event` có 53 dòng cho **state 1–13** (mỗi state × 4 khung + overview), ngày **2026-11-29**; kiểm lại **53/53 file tồn tại**, đủ `event-01…13-{390,834,1194,1440}` + overview. **14–17 chưa có frame** trong lượt đó. URL trong log là URL lúc chụp (**4390**); preview hiện tại ở **4395**, cùng nội dung tĩnh. Các mục cụm khác trong file do lần chụp khác thêm, không bị sửa. Không commit, không push, không deploy.
