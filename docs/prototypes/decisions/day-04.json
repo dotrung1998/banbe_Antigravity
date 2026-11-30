@@ -1,0 +1,36 @@
+{
+  "day": 4,
+  "updated_at": "2026-11-30T22:53:48+07:00",
+  "answers": {
+    "onb-motion": {
+      "choice": "cinematic",
+      "choice_label": "Cinematic 600–900ms",
+      "note": "",
+      "at": "2026-11-30T22:48:12+07:00"
+    },
+    "evt-motion": {
+      "choice": "subtle",
+      "choice_label": "Parallax nhẹ + tắt khi Reduce Motion",
+      "note": "",
+      "at": "2026-11-30T22:50:23+07:00"
+    },
+    "dis-motion": {
+      "choice": "stagger",
+      "choice_label": "So le 40ms",
+      "note": "",
+      "at": "2026-11-30T22:50:33+07:00"
+    },
+    "host-motion": {
+      "choice": "push",
+      "choice_label": "Đẩy ngang + giữ tiến độ",
+      "note": "",
+      "at": "2026-11-30T22:53:40+07:00"
+    },
+    "me-motion": {
+      "choice": "slide",
+      "choice_label": "Trượt ngang 300ms",
+      "note": "",
+      "at": "2026-11-30T22:53:48+07:00"
+    }
+  }
+}

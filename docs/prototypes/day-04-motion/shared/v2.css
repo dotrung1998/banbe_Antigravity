@@ -1,0 +1,305 @@
+/* V2 · lớp ghi đè theo PLAN-WIREFRAME.html
+   Mục tiêu: bỏ chrome review khỏi khung, một nav, đường đặt rõ ở Discover,
+   luật màu đất = đi / đỏ = dừng, và bớt màu trang trí.
+   File này nạp sau screen.css của từng cụm. */
+
+/* ── nhãn V2 trên thanh stage ─────────────────────────────────────── */
+.v2-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--bb-clay-ink, #8a4526);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+}
+.v2-badge:hover { background: rgba(138, 69, 38, 0.08); }
+
+/* ── chrome review ra khỏi khung ─────────────────────────────────── */
+.v2-discover .sh-states,
+.v2-me .me-state { display: none !important; }
+
+/* ── discover · khách, lọc, card, panel ──────────────────────────── */
+.v2-discover .sh-app { grid-template-rows: auto minmax(0, 1fr); }
+.v2-discover .guest-banner { display: none !important; }
+.v2-guestline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 0 2px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+.v2-guestline b { color: var(--ink); font-weight: 600; }
+.v2-guestline a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 32px;
+  color: var(--clay-ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.v2-guestline a:hover { text-decoration: underline; }
+
+.v2-filter { margin: 0 0 2px; }
+.v2-filter > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 2px;
+  color: var(--muted);
+  font-size: 11px;
+  list-style: none;
+  cursor: pointer;
+}
+.v2-filter > summary::-webkit-details-marker { display: none; }
+.v2-filter-k {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.v2-filter > summary b { color: var(--ink); font-weight: 600; }
+.v2-filter-n {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.v2-filter-caret {
+  margin-left: auto;
+  font-size: 12px;
+  transition: transform 160ms ease;
+}
+.v2-filter[open] .v2-filter-caret { transform: rotate(180deg); }
+.v2-filter .chips { padding: 1px 0 8px; }
+
+.lead-cta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.lead-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #fbf7ee;
+  color: #1b1916;
+  font-size: 11px;
+  font-weight: 700;
+}
+.lead-cta-note { font-size: 11px; line-height: 1.3; opacity: 0.8; }
+.row-statusline .row-cta { color: var(--clay-ink); font-weight: 700; }
+
+.v2-discover .pdetail-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #f6f1e6 !important;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.v2-discover .pdetail-primary:hover { background: #000; }
+.v2-discover .pdetail-primary span { font-weight: 500; opacity: 0.82; }
+.pdetail-save { width: auto; align-self: flex-start; padding: 0 16px; }
+
+/* ── host · một nav, không code trong khung ──────────────────────── */
+.v2-host .sh-rail,
+.v2-host .sh-dock { display: none !important; }
+.v2-host .st-src,
+.v2-host .st-note,
+.v2-host .st-event-id,
+.v2-host .st-meta { display: none !important; }
+.v2-host .st-btn-danger {
+  background: transparent !important;
+  border-color: var(--bb-rule) !important;
+  color: var(--bb-alert) !important;
+  font-weight: 600 !important;
+}
+
+@container screen (min-width: 834px) {
+  .v2-host .sh {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--sh-head) minmax(0, 1fr);
+    grid-template-areas: "head" "body";
+  }
+  .v2-host .sh-body { grid-area: body; }
+}
+
+/* Batch 2: Host dùng chung dock (viên ở <1100px, rail ở ≥1100px) như mọi cụm. */
+@container screen (max-width: 1099px) {
+  .v2-host .sh-body { padding-bottom: 78px; }
+}
+
+/* ── event · màn đẩy, một nguồn trạng thái ───────────────────────── */
+.v2-event .dock { display: none !important; }
+.v2-event .proposal,
+.v2-event .demo-note,
+.v2-event .detail-foot,
+.v2-event .ev-note,
+.v2-event .statepanel .fine,
+.v2-event .signgate .fine { display: none !important; }
+
+.v2-event .ev-screen {
+  --ev-moss: var(--ev-ink2);
+  --ev-moss-bg: var(--ev-table);
+}
+
+@container screen (min-width: 1194px) {
+  .v2-event .docket-actions { display: none !important; }
+}
+
+/* ── của tôi · dock chuẩn 5 chỗ ──────────────────────────────────── */
+.v2-me .me-ledger,
+.v2-me .me-aside > .me-note:last-child,
+.v2-me .me-exit-note,
+.v2-me .me-pane > .me-note,
+.v2-me .me-foot { display: none !important; }
+.me-dock-create .me-plus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--me-ink);
+  color: var(--me-paper);
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* ── onboarding · reveal ─────────────────────────────────────────── */
+.v2-onboarding .r-foot .btn-primary { text-decoration: none; }
+.v2-onboarding .idx-exits,
+.v2-onboarding .idx-note { display: none !important; }
+.v2-onboarding .r-title:focus { outline: none; }
+
+/* ── no prototype/review flags anywhere in the V2 frames ──────────── */
+.bb-fallback { display: none !important; }
+
+/* ── me · keep the screen, drop the review chrome ─────────────────── */
+.v2-me .me-state-k,
+.v2-me .me-dialog-k,
+.v2-me .me-welcome-k,
+.v2-me .me-source,
+.v2-me .me-sample,
+.v2-me .me-quiet,
+.v2-me .me-note,
+.v2-me .me-welcome,
+.v2-me .me-app-flag { display: none !important; }
+.v2-me .me-pane[aria-label="Cuộc trò chuyện đã xoá"] .me-dialog,
+.v2-me .me-pane[aria-label="Cuộc trò chuyện đã xoá"] .me-h3,
+.v2-me .me-pane[aria-label="Cuộc trò chuyện đã xoá"] .me-facts { display: none !important; }
+
+/* ── onboarding · no focus ring on the editorial headings ─────────── */
+.v2-onboarding .ob h1:focus,
+.v2-onboarding .ob h1:focus-visible { outline: none !important; }
+.v2-onboarding .ev-note { display: none !important; }
+.v2-onboarding .login-fine,
+.v2-onboarding .login-session { display: none !important; }
+.bb-state-switch button[data-on] {
+  background: var(--bb-ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── host · remove the last code/meta cards ───────────────────────── */
+.v2-host .st-src,
+.v2-host .st-note,
+.v2-host .st-meta,
+.v2-host .st-event-id,
+.v2-host section[aria-labelledby="st-limit"] { display: none !important; }
+
+/* ── discover · leave the empty map visible at 390 ────────────────── */
+@media (max-width: 700px) {
+  .v2-discover .map-stage[data-sheet-open="true"] .map-sheet { max-height: 58%; }
+}
+
+/* Batch 1 · nút giả lập nằm ở caption stage, ngoài khung app */
+.bb-demo-confirm { min-height: 30px; padding: 0 12px; border: 1px dashed currentColor; border-radius: 999px; background: transparent; color: var(--bb-clay-ink, #8a4526); font: inherit; font-size: 12px; cursor: pointer; }
+.bb-demo-confirm:disabled { opacity: 0.4; cursor: default; }
+
+/* Batch 1 · Event: con dấu ngày không bắt click; khách chỉ có một lời nhắc đăng nhập (thanh đáy/thẻ giữ chỗ) */
+.v2-event .hero-seal { pointer-events: none; }
+.v2-event .gueststrip { display: none !important; }
+.v2-event .docket-chip[hidden] { display: none !important; }
+
+/* Batch 1 · Host: phần quản trị của Banbe không nằm trên màn của host; xoá nằm trong ⋯ */
+.v2-host section[aria-labelledby="st-admin-side"] { display: none !important; }
+.v2-host .st-actions [data-menu-item] { display: none !important; }
+.v2-host .sh-menu-pop {
+  position: absolute; z-index: 30; min-width: 200px; padding: 8px;
+  border: 1px solid var(--bb-rule, rgba(27,25,22,.12)); border-radius: 14px;
+  background: var(--bb-paper, #fdfaf3); box-shadow: 0 18px 40px -24px rgba(27,25,22,.55);
+}
+.v2-host .sh-menu-pop[hidden] { display: none; }
+.v2-host .sh-menu-pop button {
+  display: flex; width: 100%; min-height: 44px; align-items: center; padding: 0 12px;
+  border: 0; border-radius: 10px; background: transparent; font: inherit; font-size: 15px; text-align: left; cursor: pointer;
+}
+.v2-host .sh-menu-pop button:hover { background: rgba(27,25,22,.06); }
+.v2-host .sh-menu-pop .is-danger { color: var(--bb-alert, #b4442c); }
+.v2-host .sh-menu-pop .is-empty { padding: 12px 12px; font-size: 13px; color: var(--bb-muted, rgba(27,25,22,.62)); }
+
+/* Batch 1 · Onboarding: ghi chú "bản xem trước" ra khỏi khung */
+.v2-onboarding .ev-note,
+.v2-onboarding .login-fine { display: none !important; }
+.v2-event .hero-badge[hidden] { display: none !important; }
+
+/* ── batch 3 · một thang chữ, một thang khoảng cách cho cả 5 cụm ─────
+   Map sang app: --t-kicker = --bb-text-kicker (11), --t-meta = --bb-text-meta (12),
+   SPACE {xs 4, s 8, m 12, l 16, xl 24} của theme.js / BanbeTheme.swift.
+   Các screen.css đã được quy về thang này (cỡ chữ 11·12·13·15·17·22·30·40·48,
+   weight 400/500/600/700, khoảng cách bội số của 4, kicker viết thường +0.04em). */
+:root {
+  --t-kicker: 600 11px/1.35 var(--bb-sans);
+  --t-meta: 500 12px/1.4 var(--bb-sans);
+  --t-body-s: 400 13px/1.5 var(--bb-sans);
+  --t-body: 400 15px/1.5 var(--bb-sans);
+  --t-label: 600 15px/1.25 var(--bb-sans);
+  --t-title-s: 600 17px/1.3 var(--bb-sans);
+  --t-title: 600 22px/1.25 var(--bb-sans);
+  --space-xs: 4px; --space-s: 8px; --space-m: 12px; --space-l: 16px; --space-xl: 24px; --space-2xl: 32px;
+  --gutter: 16px;
+}
+@container screen (min-width: 700px) { .bb-screen { --gutter: 24px; } }
+@container screen (min-width: 1100px) { .bb-screen { --gutter: 32px; } }
+
+/* Một lề ngang cho khung chính của mỗi cụm (trước: 16/18/20 ở 390, 26–56 ở 1440). */
+.v2-onboarding .ob-main,
+.v2-discover .sh-main,
+.v2-event .detail-body,
+.v2-me .me-pane,
+.v2-host .st-scroll { padding-left: var(--gutter) !important; padding-right: var(--gutter) !important; }
+
+/* ── V3 · serif có đủ dấu tiếng Việt ─────────────────────────────────
+   Iowan Old Style vẽ ơ/ư mất móc ("Chợ" thành "Chỏ") trên Chromium/macOS.
+   Newsreader (Google Fonts, có subset vietnamese) đứng trước; Iowan còn làm dự phòng. */
+:root {
+  --bb-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --me-serif: var(--bb-serif);
+}
+.v2-me { --me-serif: var(--bb-serif); }

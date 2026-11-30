@@ -6,7 +6,9 @@
   "scripts": {
     "studio": "remotion studio src/index.js",
     "still": "remotion still src/index.js OnboardingWide out/frame.png --frame=40",
-    "render": "remotion render src/index.js OnboardingWide out/onboarding.mp4"
+    "render": "remotion render src/index.js OnboardingWide out/onboarding.mp4",
+    "measure:host": "node measure-host-push.mjs",
+    "render:host": "remotion render src/index.js HostPush out/host-push.mp4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.547",

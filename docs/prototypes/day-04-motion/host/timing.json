@@ -1,0 +1,27 @@
+{
+  "cluster": "host",
+  "decision": "host-motion=push",
+  "source": "docs/prototypes/rig · composition HostPush · 390×844 trong khung 720×960 · 30 fps",
+  "stills": {
+    "from": "host/01-nhap-390.png",
+    "to": "host/02-cho-duyet-390.png"
+  },
+  "fps": 30,
+  "pushStartFrame": 6,
+  "designedSettleFrame": 18,
+  "measuredSettleFrame": 18,
+  "pushFrames": 12,
+  "pushMs": 400,
+  "offsetPx": 30,
+  "pixelDiff": {
+    "5": 47348,
+    "6": 47348,
+    "12": 60197,
+    "17": 15142,
+    "18": 0,
+    "24": 0
+  },
+  "rule": "frame 18 = frame 24 = frame 35 (pixel-identical); frame 17 vẫn khác 18",
+  "measuredAt": "2026-11-30",
+  "command": "cd docs/prototypes/rig && npm run measure:host"
+}
