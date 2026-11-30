@@ -3,34 +3,34 @@ tags: [code-graph]
 ---
 # EventDetail.jsx
 
-`code-graph` · area `8` · **218 symbols** across **29 files** · 1.3% of the graph.
+`code-graph` · area `8` · **213 symbols** across **23 files** · 1.1% of the graph.
 
-**Start with:** `src/screens/EventDetail.jsx:124` — `EventDetail()`
+**Start with:** `src/lib/coreLoops.js:59` — `runItAgainDate()`
 
-**Key symbols:** `EventDetail()` · `Confirmed()` · `OrganizerProfileV23()` · `GlassMenu()` · `EventDetailV23View()` · `GiftTicketSheet()` · `GlassMenuItem()` · `HomeShellV5()` · `downloadTicketPdfs()` · `AccountAvatar()` · `eventTotal()` · `maxQty()` · `currencyUnavailable()` · `distanceLabel()`
+**Key symbols:** `EventDetail()` · `EventRecap()` · `EventDetailV23View()` · `Reserve()` · `whenLabel()` · `CountStepper()` · `eventTotal()` · `maxQty()` · `currencyUnavailable()` · `distanceLabel()` · `TicketStub()` · `TicketStubV23()` · `BookingJourneyProgress()` · `Button()`
 
 ## Files
 
 | File | Symbols |
 | --- | ---: |
+| `src/lib/coreLoops.js` | 31 |
 | `src/screens/EventDetail.jsx` | 31 |
 | `src/lib/eventDetailPresentation.js` | 28 |
-| `src/components/profile/OrganizerProfileV23.jsx` | 15 |
+| `src/lib/quickWins.js` | 19 |
 | `src/lib/reserveBar.js` | 14 |
 | `src/components/event/EventDetailV23View.jsx` | 13 |
-| `src/lib/giftTicket.js` | 11 |
-| `src/lib/ticketStatus.js` | 10 |
+| `src/components/ui/FormControls.jsx` | 12 |
 | `src/components/event/TicketStubV23.jsx` | 9 |
-| _+21 more files_ | |
+| _+15 more files_ | |
 
 ## Connected areas
 
-- [[graph/web-app-shell-theme|Web App Shell & Theme]] — 122 edges
-- [[graph/create-event-web|Create event (web)]] — 43 edges
-- [[graph/tour-calendar-sharing-web|Tour, calendar & sharing (web)]] — 25 edges
-- [[graph/banbecontext-jsx|BanBeContext.jsx]] — 22 edges
-- [[graph/event-data-notifications-web|Event data & notifications (web)]] — 18 edges
-- [[graph/mapexplore-jsx|MapExplore.jsx]] — 12 edges
+- [[graph/web-app-shell-theme|Web App Shell & Theme]] — 105 edges
+- [[graph/tour-calendar-sharing-web|Tour, calendar & sharing (web)]] — 48 edges
+- [[graph/banbecontext-jsx|BanBeContext.jsx]] — 37 edges
+- [[graph/ref-node-assert|ref_node_assert]] — 29 edges
+- [[graph/eventonboarding-jsx|EventOnboarding.jsx]] — 27 edges
+- [[graph/account-jsx|Account.jsx]] — 16 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]

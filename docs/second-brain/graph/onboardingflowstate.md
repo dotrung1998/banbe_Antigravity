@@ -3,7 +3,7 @@ tags: [code-graph]
 ---
 # OnboardingFlowState
 
-`code-graph` · area `96` · **140 symbols** across **2 files** · 0.8% of the graph.
+`code-graph` · area `251` · **140 symbols** across **2 files** · 0.7% of the graph.
 
 **Start with:** `apps/ios/BanbeApp/Lib/OnboardingFlow.swift:203` — `.reduce()`
 
@@ -18,9 +18,11 @@ tags: [code-graph]
 
 ## Connected areas
 
-- [[graph/appstate|AppState]] — 44 edges
-- [[graph/app-data-ios|App data (iOS)]] — 1 edges
+- [[graph/browse-rules-ios|Browse rules (iOS)]] — 33 edges
+- [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] — 11 edges
 - [[graph/mapexploreview|MapExploreView]] — 1 edges
+- [[graph/secondary-screens-ios|Secondary screens (iOS)]] — 1 edges
+- [[graph/v23eventrules-swift|V23EventRules.swift]] — 1 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]

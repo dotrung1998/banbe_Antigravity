@@ -3,27 +3,28 @@ tags: [code-graph]
 ---
 # Inbox & notifications (iOS)
 
-`code-graph` · area `99` · **110 symbols** across **3 files** · 0.6% of the graph.
+`code-graph` · area `3` · **391 symbols** across **3 files** · 2.1% of the graph.
 
-**Start with:** `apps/ios/BanbeApp/Views/MessagingViews.swift:1372` — `NotificationsView`
+**Start with:** `apps/ios/BanbeApp/State/AppState+Payments.swift:2821` — `RefundClaim`
 
-**Key symbols:** `NotificationsView` · `ChatView` · `.row()` · `InboxView` · `.bubble()` · `.systemCard()` · `ActivityNotificationFilter` · `ActivityNotificationRow` · `ActivityNotificationsList` · `InboxRow` · `.disputeBlock()` · `.section()` · `ActivityTab` · `avatarSource()`
+**Key symbols:** `Int` · `RefundClaim` · `.openVerifications()` · `.loadPaymentBookings()` · `AccountKpiMetric` · `.loadRefundQueue()` · `KpiJSONValue` · `RefundCenterClaim` · `.loadDisputeChats()` · `.loadRefundDisputeChat()` · `.loadVerifications()` · `.markRefundSent()` · `.sendRefundDisputeAttachment()` · `.livePaymentDisputeBookingID()`
 
 ## Files
 
 | File | Symbols |
 | --- | ---: |
-| `apps/ios/BanbeApp/Views/MessagingViews.swift` | 61 |
-| `apps/ios/BanbeApp/Views/ActivityViews.swift` | 32 |
-| `apps/ios/BanbeApp/Lib/NotificationPresentation.swift` | 17 |
+| `apps/ios/BanbeApp/State/AppState+Payments.swift` | 262 |
+| `apps/ios/BanbeApp/Lib/ReportsPresentation.swift` | 70 |
+| `apps/ios/BanbeApp/State/AppState+Reports.swift` | 59 |
 
 ## Connected areas
 
-- [[graph/appstate|AppState]] — 71 edges
-- [[graph/app-data-ios|App data (iOS)]] — 28 edges
-- [[graph/components-swift|Components.swift]] — 13 edges
-- [[graph/appstate-payments-swift|AppState+Payments.swift]] — 2 edges
-- [[graph/secondary-screens-ios|Secondary screens (iOS)]] — 2 edges
+- [[graph/browse-rules-ios|Browse rules (iOS)]] — 304 edges
+- [[graph/homeview-swift|HomeView.swift]] — 53 edges
+- [[graph/secondary-screens-ios|Secondary screens (iOS)]] — 31 edges
+- [[graph/mapexploreview|MapExploreView]] — 24 edges
+- [[graph/v23eventrules-swift|V23EventRules.swift]] — 23 edges
+- [[graph/appstate-rewards-swift|AppState+Rewards.swift]] — 21 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]

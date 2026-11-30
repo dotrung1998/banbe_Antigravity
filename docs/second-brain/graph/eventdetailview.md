@@ -3,7 +3,7 @@ tags: [code-graph]
 ---
 # EventDetailView
 
-`code-graph` · area `11` · **175 symbols** across **1 files** · 1.0% of the graph.
+`code-graph` · area `11` · **186 symbols** across **2 files** · 1.0% of the graph.
 
 **Start with:** `apps/ios/BanbeApp/Views/EventDetailView.swift:48` — `EventDetailView`
 
@@ -14,15 +14,16 @@ tags: [code-graph]
 | File | Symbols |
 | --- | ---: |
 | `apps/ios/BanbeApp/Views/EventDetailView.swift` | 175 |
+| `apps/ios/BanbeAppTests/ReserveBarTests.swift` | 11 |
 
 ## Connected areas
 
-- [[graph/appstate|AppState]] — 123 edges
+- [[graph/browse-rules-ios|Browse rules (iOS)]] — 112 edges
+- [[graph/v23eventrules-swift|V23EventRules.swift]] — 35 edges
 - [[graph/components-swift|Components.swift]] — 18 edges
-- [[graph/app-data-ios|App data (iOS)]] — 7 edges
+- [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] — 8 edges
 - [[graph/createeventview|CreateEventView]] — 7 edges
-- [[graph/mapexploreview|MapExploreView]] — 4 edges
-- [[graph/secondary-screens-ios|Secondary screens (iOS)]] — 1 edges
+- [[graph/pressablebuttonstyle|PressableButtonStyle]] — 7 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]

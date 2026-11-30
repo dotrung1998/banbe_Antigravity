@@ -17,9 +17,10 @@ tags: [code-graph]
 
 ## Connected areas
 
-- [[graph/appstate|AppState]] — 30 edges
-- [[graph/secondary-screens-ios|Secondary screens (iOS)]] — 18 edges
-- [[graph/components-swift|Components.swift]] — 2 edges
+- [[graph/pressablebuttonstyle|PressableButtonStyle]] — 53 edges
+- [[graph/browse-rules-ios|Browse rules (iOS)]] — 14 edges
+- [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] — 8 edges
+- [[graph/v23eventrules-swift|V23EventRules.swift]] — 1 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]

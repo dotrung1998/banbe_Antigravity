@@ -3,33 +3,34 @@ tags: [code-graph]
 ---
 # Tour, calendar & sharing (web)
 
-`code-graph` · area `173` · **107 symbols** across **10 files** · 0.6% of the graph.
+`code-graph` · area `4` · **367 symbols** across **29 files** · 2.0% of the graph.
 
-**Start with:** `src/screens/sheets/ProfileShareSheet.jsx:279` — `ProfileShareSheet()`
+**Start with:** `src/screens/CreateEvent.jsx:70` — `CreateEvent()`
 
-**Key symbols:** `track()` · `ProfileShareSheet()` · `OnboardingTour()` · `EventPlanButtons()` · `googleCalendarUrl()` · `Schedule()` · `calendarDraft()` · `downloadIcs()` · `drawCard()` · `tourPlan()` · `CalendarExportButtons()` · `loadImage()` · `profileShareLinks()` · `tourDoneKey()`
+**Key symbols:** `CreateEvent()` · `formatMoney()` · `rowTimeZone()` · `ReviewStep()` · `rowCurrency()` · `zonedParts()` · `wallClockToMs()` · `eventEndsAt()` · `formatMoneyShort()` · `cardDateBadge()` · `forYouMatch()` · `recipeChecks()` · `isEventOver()` · `parsePriceInput()`
 
 ## Files
 
 | File | Symbols |
 | --- | ---: |
-| `src/screens/sheets/ProfileShareSheet.jsx` | 26 |
-| `src/lib/analytics.js` | 15 |
-| `src/screens/EventPlanActions.jsx` | 14 |
-| `src/components/tour/OnboardingTour.jsx` | 12 |
-| `src/lib/calendarExport.js` | 11 |
-| `src/data/onboardingTour.js` | 10 |
-| `src/screens/Schedule.jsx` | 7 |
-| `tests/unit/schedule.test.mjs` | 6 |
-| _+2 more files_ | |
+| `docs/prototypes/day-03-states/me/screen.js` | 70 |
+| `docs/prototypes/day-03-states_V2/me/screen.js` | 69 |
+| `src/screens/CreateEvent.jsx` | 39 |
+| `src/lib/eventMarket.js` | 24 |
+| `src/lib/eventRecipe.js` | 24 |
+| `src/lib/eventEnd.js` | 14 |
+| `src/lib/smartDefaults.js` | 14 |
+| `src/lib/forYou.js` | 13 |
+| _+21 more files_ | |
 
 ## Connected areas
 
-- [[graph/web-app-shell-theme|Web App Shell & Theme]] — 60 edges
-- [[graph/banbecontext-jsx|BanBeContext.jsx]] — 32 edges
-- [[graph/eventdetail-jsx|EventDetail.jsx]] — 25 edges
-- [[graph/create-event-web|Create event (web)]] — 3 edges
-- [[graph/home-jsx|Home.jsx]] — 2 edges
+- [[graph/ref-node-assert|ref_node_assert]] — 86 edges
+- [[graph/web-app-shell-theme|Web App Shell & Theme]] — 85 edges
+- [[graph/banbecontext-jsx|BanBeContext.jsx]] — 56 edges
+- [[graph/eventonboarding-jsx|EventOnboarding.jsx]] — 49 edges
+- [[graph/eventdetail-jsx|EventDetail.jsx]] — 48 edges
+- [[graph/mapexplore-jsx|MapExplore.jsx]] — 35 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]
