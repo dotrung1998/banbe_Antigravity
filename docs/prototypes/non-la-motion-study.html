@@ -1,0 +1,1464 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>banbe · nón lá — 12 trạng thái chuyển động</title>
+<meta name="description" content="Một linh vật nón lá, mười hai trạng thái, mỗi trạng thái một chuyển động rõ ràng. File HTML độc lập, không cần mạng.">
+<script>
+  try {
+    var t = localStorage.getItem('banbe.non.theme');
+    document.documentElement.dataset.theme = t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch (e) { /* private mode */ }
+</script>
+<style>
+  :root {
+    --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", ui-sans-serif, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  :root, [data-theme="light"] {
+    --paper: #F7F4EC;
+    --ink: #1B1916;
+    --ink-2: rgba(27, 25, 22, .74);
+    --ink-3: rgba(27, 25, 22, .56);
+    --rule: rgba(27, 25, 22, .16);
+    --rule-2: rgba(27, 25, 22, .09);
+    --field: #EEE8DA;
+    --surface: #FBF8F1;
+    --clay: #9C5B3B;
+    --clay-ink: #854A2C;
+    --clay-bg: #EFE0D2;
+    --honey: #7F560F;
+    --shadow: 0 10px 30px rgba(27, 25, 22, .07), 0 1px 2px rgba(27, 25, 22, .05);
+    --shadow-lift: 0 18px 44px rgba(27, 25, 22, .13), 0 2px 4px rgba(27, 25, 22, .06);
+    --sheen: rgba(255, 255, 255, .7);
+    --stage-bg: radial-gradient(72% 62% at 50% 34%, #F2EADA 0%, rgba(242, 234, 218, 0) 74%);
+  }
+  [data-theme="dark"] {
+    --paper: #14120E;
+    --ink: #F2EDE1;
+    --ink-2: rgba(242, 237, 225, .74);
+    --ink-3: rgba(242, 237, 225, .56);
+    --rule: rgba(242, 237, 225, .18);
+    --rule-2: rgba(242, 237, 225, .10);
+    --field: #201D18;
+    --surface: #1B1815;
+    --clay: #D8926C;
+    --clay-ink: #E8A985;
+    --clay-bg: #33261E;
+    --honey: #E0B96A;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .45), 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow-lift: 0 18px 44px rgba(0, 0, 0, .55), 0 2px 4px rgba(0, 0, 0, .4);
+    --sheen: rgba(255, 255, 255, .07);
+    --stage-bg: radial-gradient(72% 62% at 50% 34%, #241F19 0%, rgba(36, 31, 25, 0) 74%);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 15px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 20px 64px; }
+
+  .top { display: flex; align-items: center; gap: 12px; padding: 6px 2px 18px; }
+  .brand { font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: -.02em; }
+  .brand i { font-style: normal; color: var(--ink-3); font-weight: 400; }
+  .top .sep { width: 1px; height: 18px; background: var(--rule); }
+  .top .what { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  .tools { margin-left: auto; display: flex; gap: 8px; }
+  .tool {
+    height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--rule);
+    background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+    transition: background .18s, color .18s, border-color .18s;
+  }
+  .tool:hover { background: var(--field); color: var(--ink); }
+  .tool[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .tool:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .intro { padding: 4px 2px 26px; max-width: 62ch; }
+  .kicker { margin: 0 0 10px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--clay-ink); font-weight: 700; }
+  h1 { margin: 0; font-family: var(--serif); font-weight: 600; letter-spacing: -.025em; line-height: 1.03; font-size: clamp(32px, 5vw, 50px); }
+  h1 em { font-style: italic; color: var(--clay-ink); }
+  .lede { margin: 14px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.62; max-width: 56ch; }
+  .lede b { color: var(--ink); font-weight: 600; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+
+  .stage {
+    position: sticky; top: 14px;
+    background: var(--surface); border: 1px solid var(--rule-2); border-radius: 26px;
+    padding: 16px; box-shadow: var(--shadow), inset 0 1px 0 var(--sheen);
+  }
+  .fig {
+    position: relative; display: grid; place-items: center; height: 470px;
+    border-radius: 20px; background: var(--stage-bg); cursor: pointer; user-select: none;
+    -webkit-tap-highlight-color: transparent; overflow: hidden;
+  }
+  .fig-svg { display: grid; place-items: center; width: 100%; }
+  .fig svg { width: min(360px, 84%); height: auto; display: block; }
+  .fig:active { transform: scale(.995); }
+  .poke { margin: 8px 0 0; text-align: center; font-size: 11.5px; color: var(--ink-3); }
+
+
+  .panel { display: grid; gap: 14px; }
+  .panel-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .panel-head h2 { margin: 0; font-family: var(--serif); font-size: 30px; font-weight: 600; letter-spacing: -.025em; line-height: 1.05; }
+  .panel-head .en { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .hint-line { margin: 0; font-size: 13.8px; line-height: 1.56; color: var(--ink-2); }
+
+  .field-label { display: block; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; margin-bottom: 7px; }
+  .states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .state-btn {
+    position: relative; height: 46px; padding: 0 8px 0 30px; text-align: left; cursor: pointer;
+    border-radius: 13px; border: 1px solid var(--rule); background: transparent; color: var(--ink-2);
+    font-size: 12.8px; font-weight: 600; line-height: 1.15;
+    transition: background .16s, color .16s, border-color .16s;
+  }
+  .state-btn i {
+    position: absolute; left: 9px; top: 50%; transform: translateY(-50%);
+    font-style: normal; font-family: var(--mono); font-size: 10px; color: var(--ink-3);
+  }
+  .state-btn:hover { background: var(--field); color: var(--ink); }
+  .state-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .state-btn[aria-pressed="true"] i { color: rgba(247, 244, 236, .6); }
+  [data-theme="dark"] .state-btn[aria-pressed="true"] i { color: rgba(20, 18, 14, .55); }
+  .state-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .knobs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 14px; align-items: end; }
+  .seg { display: flex; gap: 4px; padding: 3px; background: var(--field); border-radius: 12px; }
+  .seg button {
+    flex: 1; height: 30px; border: 0; border-radius: 9px; background: transparent; cursor: pointer;
+    font-size: 12px; font-weight: 600; color: var(--ink-2);
+  }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(27, 25, 22, .16); }
+  .seg button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .slider { display: grid; gap: 4px; }
+  .slider input { width: 100%; accent-color: var(--clay); }
+  .slider .row { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); }
+  .slider .row b { color: var(--ink-2); font-weight: 700; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 7px; }
+  .btn {
+    height: 40px; padding: 0 16px; border-radius: 12px; cursor: pointer; border: 1px solid transparent;
+    font-size: 13.5px; font-weight: 600; transition: background .18s, color .18s, transform .15s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { filter: brightness(1.12); }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .wall-head { display: flex; align-items: baseline; gap: 8px; margin: 26px 2px 10px; }
+  .wall-head strong { font-size: 13px; font-weight: 700; }
+  .wall-head span { font-size: 12px; color: var(--ink-3); }
+  .wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .card {
+    display: grid; gap: 2px; text-align: left; cursor: pointer; padding: 8px 9px 10px;
+    background: var(--surface); border: 1px solid var(--rule-2); border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(27, 25, 22, .04);
+    transition: transform .2s cubic-bezier(.2, .9, .2, 1), box-shadow .2s, border-color .2s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .card[aria-pressed="true"] { border-color: color-mix(in srgb, var(--clay) 55%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--clay) 22%, transparent), var(--shadow); }
+  .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .card-fig { display: grid; place-items: center; height: 136px; border-radius: 13px; background: var(--stage-bg); overflow: hidden; }
+  .card-fig svg { width: 120px; height: 120px; display: block; }
+  .card b { margin-top: 4px; font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  .card em { font-style: normal; font-size: 10px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
+  .card span { font-size: 11.4px; line-height: 1.4; color: var(--ink-2); }
+
+  .cast-wrap { margin-top: 26px; }
+  .cast { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 980px) { .cast { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .cast { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cast-btn {
+    position: relative; display: grid; gap: 2px; text-align: left; cursor: pointer; padding: 8px 9px 11px;
+    background: var(--surface); border: 1px solid var(--rule-2); border-radius: 18px; color: var(--ink);
+    transition: transform .2s cubic-bezier(.2, .9, .2, 1), box-shadow .2s, border-color .2s;
+  }
+  .cast-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .cast-btn[aria-checked="true"] { border-color: var(--clay); box-shadow: 0 0 0 2px color-mix(in srgb, var(--clay) 40%, transparent), var(--shadow); }
+  .cast-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .cast-fig { position: relative; display: grid; place-items: center; height: 128px; border-radius: 13px; overflow: hidden;
+    background: radial-gradient(70% 60% at 50% 42%, var(--tint, var(--field)) 0%, transparent 78%); }
+  .cast-fig svg { width: 118px; height: 118px; display: block; }
+  .cast-btn b { margin-top: 4px; font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  .cast-btn em { font-style: normal; font-size: 10px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
+  .cast-btn span { font-size: 11.4px; line-height: 1.4; color: var(--ink-2); }
+  .cast-btn .tick { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--clay); color: #fff; font-size: 12px; display: none; place-items: center; font-weight: 700; }
+  .cast-btn[aria-checked="true"] .tick { display: grid; }
+  .tone-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; padding: 12px 14px;
+    background: var(--surface); border: 1px solid var(--rule-2); border-radius: 18px; }
+  .tone-row .field-label { margin: 0; }
+  .tones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tone {
+    position: relative; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; padding: 0;
+    border: 2px solid var(--surface); background: var(--sw); box-shadow: 0 0 0 1px var(--rule);
+    transition: transform .16s cubic-bezier(.2, .9, .2, 1), box-shadow .16s;
+  }
+  .tone:hover { transform: scale(1.08); }
+  .tone[aria-checked="true"] { box-shadow: 0 0 0 2px var(--ink); }
+  .tone[aria-checked="true"]::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center;
+    color: #fff; font-size: 14px; font-weight: 700; text-shadow: 0 1px 2px rgba(0, 0, 0, .45); }
+  .tone:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .tone-name { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+  @media (max-width: 760px) { .tone { width: 40px; height: 40px; } }
+
+  footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rule-2); }
+  footer p { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--ink-3); }
+
+
+  /* ---------- mascot ---------- */
+  /* The face is drawn on skin, and the skin stays light in both themes — so the
+     features need their own dark ink instead of following --ink, which turns
+     light in dark mode and would leave a white mouth floating on the face. */
+  .mascot { display: block; overflow: visible;
+    --straw: #EDCB86; --straw-hi: #FCEBC0; --straw-2: #B98A45; --straw-line: rgba(125, 82, 28, .26);
+    --band: #FFF5DC;
+    --skin: #F7D4AE; --skin-2: #E7B488; --cheek: #EE8468;
+    --hair: #2F241E;
+    --cloth: #C2623D; --cloth-2: #9B4628; --cloth-hi: #D9845E;
+    --pants: #4A3328; --shoe: #3B2A22;
+    --face: #2A1E17; --tongue: #E07A62; --shade: rgba(27, 25, 22, .18);
+    --glow: #E0A94A; --pop: var(--honey); }
+  [data-theme="dark"] .mascot {
+    --straw: #E6C27E; --straw-hi: #F6E2B2; --straw-2: #A97E3F; --straw-line: rgba(90, 58, 18, .30);
+    --band: #FBEFD2;
+    --skin: #F0CCA4; --skin-2: #DAA77B; --cheek: #E87C60;
+    --hair: #2A201B;
+    --cloth: #D06E48; --cloth-2: #A44F2F; --cloth-hi: #E39370;
+    --pants: #6A4A3A; --shoe: #8A6450;
+    --face: #241A14; --tongue: #E07A62; --shade: rgba(0, 0, 0, .42);
+    --glow: #EBC583; --pop: var(--honey); }
+  .mascot [data-part] { transform-box: view-box; }
+  .mascot [data-part="rig"] { transform-origin: 100px 182px; will-change: transform; }
+  .mascot [data-part="headRig"] { transform-origin: 100px 130px; }
+  .mascot [data-part="hat"] { transform-origin: 100px 78px; will-change: transform; }
+  .mascot [data-part="legL"] { transform-origin: 88px 158px; }
+  .mascot [data-part="legR"] { transform-origin: 112px 158px; }
+  .mascot [data-part="blinkL"] { transform-origin: 88px 106px; }
+  .mascot [data-part="blinkR"] { transform-origin: 112px 106px; }
+  .mascot [data-part="eyeOpen"] { transform-origin: 100px 106px; }
+  .mascot [data-part="mouthOpen"] { transform-origin: 100px 117px; }
+  .mascot [data-part="shadow"] { transform-origin: 100px 186px; }
+  .mascot [data-part^="spark"], .mascot [data-part^="zzz"] { transform-box: fill-box; transform-origin: 50% 50%; }
+
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .stage { position: static; }
+    .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 14px 14px 56px; }
+    .top .what { display: none; }
+    .fig { height: 400px; }
+    .fig svg { width: min(280px, 78%); }
+    .states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .knobs { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="brand">banbe<i>.</i></span>
+    <span class="sep" aria-hidden="true"></span>
+    <span class="what">Nón lá · 12 trạng thái</span>
+    <div class="tools">
+      <button class="tool" id="themeBtn" type="button" aria-pressed="false"><span aria-hidden="true">◐</span><span id="themeLabel">Tối</span></button>
+      <button class="tool" id="pauseBtn" type="button" aria-pressed="false"><span aria-hidden="true">❙❙</span><span id="pauseLabel">Dừng</span></button>
+    </div>
+  </header>
+
+  <section class="intro">
+    <p class="kicker">Nghiên cứu chuyển động · nón lá · 30.11.2026</p>
+    <h1>Một chiếc nón,<br><em>mười hai cách kể</em></h1>
+    <p class="lede">
+      Nón lá giờ đọc như một nhân vật: <b>nón rộng và thấp đúng tỉ lệ nón thật</b> (vành gấp đôi đầu, có
+      vòng tre và vệt sáng), đầu tròn với tóc đen ôm mặt, <b>mắt nhỏ có đốm sáng, má hồng</b>, áo bà ba màu đất
+      nung có nẹp khuy. Bàn tay cùng màu da nên mặt và tay đọc là một cơ thể. Khi nón bật lên sẽ thấy mái tóc.
+      Kéo <b>Độ mạnh</b> và <b>Nhịp</b> để xem nó chịu được tới đâu.
+    </p>
+  </section>
+
+  <div class="layout">
+    <section class="stage" aria-label="Linh vật nón lá">
+      <div class="fig" id="fig" role="img" tabindex="0" aria-label="Nón lá đang chuyển động, chạm hoặc nhấn Enter để trêu">
+        <div class="fig-svg" id="figSvg"></div>
+      </div>
+      <p class="poke">Chạm để trêu · mắt nhìn theo con trỏ · phím 1–9, 0, −, = đổi trạng thái</p>
+    </section>
+
+    <section class="panel" aria-label="Điều khiển">
+      <div class="panel-head">
+        <h2 id="stateName">Chờ</h2>
+        <span class="en" id="stateEn">idle</span>
+      </div>
+      <p class="hint-line" id="stateHint"></p>
+
+      <div>
+        <span class="field-label">Trạng thái</span>
+        <div class="states" id="states" role="group" aria-label="Chọn trạng thái"></div>
+      </div>
+
+      <div class="knobs">
+        <div>
+          <span class="field-label">Độ mạnh</span>
+          <div class="seg" id="ampSeg" role="group" aria-label="Độ mạnh chuyển động">
+            <button type="button" data-amp="0.7">Nhẹ</button>
+            <button type="button" data-amp="1">Vừa</button>
+            <button type="button" data-amp="1.45">Mạnh</button>
+          </div>
+        </div>
+        <div class="slider">
+          <span class="field-label">Nhịp</span>
+          <input id="tempo" type="range" min="0.4" max="1.8" step="0.05" value="1" aria-label="Nhịp chuyển động">
+          <div class="row"><span>chậm</span><b id="tempoVal">1,00×</b><span>nhanh</span></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="replayBtn" type="button">Chạy lại từ đầu</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="cast-wrap" aria-labelledby="castTitle">
+    <div class="wall-head">
+      <strong id="castTitle">Chọn nhân vật của bạn</strong>
+      <span id="castNote">cùng một chiếc nón, mỗi người một kiểu — chọn nhân vật rồi phối màu áo, đổi bất cứ lúc nào</span>
+    </div>
+    <div class="cast" id="cast" role="radiogroup" aria-labelledby="castTitle"></div>
+    <div class="tone-row">
+      <span class="field-label" id="toneTitle">Phối màu áo</span>
+      <div class="tones" id="tones" role="radiogroup" aria-labelledby="toneTitle"></div>
+      <span class="tone-name" id="toneName" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <div class="wall-head">
+    <strong>Cả 12 trạng thái, chạy cùng lúc</strong>
+    <span>bấm một ô để đưa lên bàn lớn</span>
+  </div>
+  <div class="wall" id="wall"></div>
+
+  <footer>
+    <p style="margin-bottom:8px">Chọn nhân vật (30.11.2026), dựa trên ba hướng nghiên cứu thị hiếu Việt Nam. Thứ nhất, giới trẻ thích khối tròn mũm mĩm và mặt hơi “lầy”, kiểu sticker Zalo và Thỏ Bảy Màu. Thứ hai, khoảng một nửa Gen Z muốn thương hiệu mang bản sắc Việt, nhưng gặp nón lá + áo dài + hoa sen cùng lúc thì thấy như bưu thiếp du lịch. Vì vậy nón lá là điểm nhận diện duy nhất, mọi thứ khác lấy từ đời sống: quán cà phê, gig indie Hà Nội, local brand Sài Gòn, hội chạy bộ, ăn vặt vỉa hè. Thứ ba, trang phục vùng miền chỉ dùng của người Kinh (áo dài Huế, áo bà ba và khăn rằn quàng cổ), không biến trang phục dân tộc thiểu số thành “skin”, không có đạo cụ quân sự hay logo thật. Bản Tết và Trung Thu ghi rõ là theo mùa. Về giao diện: lưới hiện hết lựa chọn để so sánh, không dùng carousel; chọn xong nhân vật chào một lần rồi về trạng thái đang xem; nhóm radio đọc được bằng trình đọc màn hình và phím mũi tên.</p>
+    <p>Tham chiếu chuyển động: xAI — “Designing Grok Bot” (chuyển động kể trạng thái, không thêm spinner); Meta Muse (Jolly) và Dots (phụ kiện đổi tính cách). Về hình khối (bản 2): bỏ chóp nón cao nhọn và mắt lồi có viền — nón lá thật rộng và thấp, mắt chibi đặc có đốm sáng đọc rõ ở cỡ nhỏ, tay cùng màu da thay cho viên kem rời; đầu vẫn lớn hơn thân để giữ nét dễ thương. Mã và hình tự dựng.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TAU = Math.PI * 2;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var OPT = { amp: reduce ? 0.7 : 1.45, tempo: 1, paused: false };
+
+  function T(el, s) { if (el) el.style.transform = s; }
+  function O(el, v) { if (el) el.style.opacity = String(v); }
+  function F(m, n) { var a = m.parts[n]; return (a && a[0]) || null; }
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function smooth(v) { v = clamp01(v); return v * v * (3 - 2 * v); }
+  function px(v) { return v.toFixed(2) + 'px'; }
+  function nn(v) { return v.toFixed(2); }
+
+  /* ---------------------------------------------------------------- mascot */
+
+  /* Arms are the shirt's own cloth, tapering from the shoulder, and end in a
+     skin-coloured mitt: one tone for face and hands so the eye reads them as
+     the same body. */
+  function armsSvg() {
+    return '' +
+      '<g data-part="armL">' +
+        '<path data-limb="L" fill="var(--sleeve, var(--cloth))" d=""/>' +
+        '<circle data-hand="L" r="7.8" fill="var(--skin)" stroke="var(--skin-2)" stroke-width="1"/>' +
+      '</g>' +
+      '<g data-part="armR">' +
+        '<path data-limb="R" fill="var(--sleeve, var(--cloth))" d=""/>' +
+        '<circle data-hand="R" r="7.8" fill="var(--skin)" stroke="var(--skin-2)" stroke-width="1"/>' +
+      '</g>';
+  }
+
+  /* Construction (viewBox 200): a real nón lá is wide and shallow — the brim
+     is about twice the head, the crown rises about two thirds of the brim's
+     radius — never the tall witch cone. Under it a big round head with dark
+     hair framing the face, small solid eyes with a catch-light, warm cheeks,
+     a short áo bà ba with a placket, dark trousers and shoes. */
+  /* A variant is a palette (CSS custom properties on the <svg>) plus optional
+     layers dropped into fixed slots, so every variant reuses the same rig and
+     the same twelve states. '{u}' in a layer is this instance's id suffix. */
+  var HAIR_DEFAULT = '<path d="M56 116 C 60 104 63 95 69 90 C 76 92 83 90 87 84 C 92 89 99 90 104 85 C 110 91 121 93 131 90 C 137 95 140 104 144 116 L 144 50 L 56 50 Z" fill="var(--hair)"/>';
+
+  var GARMENT_DEFAULT = '<path d="M100 137 V 166" fill="none" stroke="var(--cloth-2)" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<circle cx="104" cy="147" r="1.7" fill="var(--band)"/><circle cx="104" cy="156" r="1.7" fill="var(--band)"/>';
+  var BODY_D = 'M78 128 C 84 124 116 124 122 128 C 128 140 131 154 129 164 C 112 170 88 170 71 164 C 69 154 72 140 78 128 Z';
+
+  function buildSvg(u, v, pal) {
+    v = v || VARIANTS[DEFAULT_VARIANT];
+    function L(k) { var x = v.layers && v.layers[k]; return x ? x.split('{u}').join(u) : ''; }
+    var vars = paletteVars(v, pal || 'goc');
+    var style = Object.keys(vars).map(function (k) { return '--' + k + ':' + vars[k]; }).join(';');
+    return '' +
+    '<svg class="mascot" viewBox="0 0 200 200" aria-hidden="true" data-variant="' + v.id + '" style="' + style + '">' +
+      '<defs>' +
+        '<linearGradient id="straw-' + u + '" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="var(--straw-hi)"/>' +
+          '<stop offset="52%" stop-color="var(--straw)"/>' +
+          '<stop offset="100%" stop-color="var(--straw-2)"/>' +
+        '</linearGradient>' +
+        '<radialGradient id="halo-' + u + '">' +
+          '<stop offset="0%" stop-color="var(--glow)" stop-opacity=".28"/>' +
+          '<stop offset="72%" stop-color="var(--glow)" stop-opacity=".08"/>' +
+          '<stop offset="100%" stop-color="var(--glow)" stop-opacity="0"/>' +
+        '</radialGradient>' +
+        '<clipPath id="head-' + u + '"><circle cx="100" cy="100" r="37"/></clipPath>' +
+        '<clipPath id="body-' + u + '"><path d="M78 128 C 84 124 116 124 122 128 C 128 140 131 154 129 164 C 112 170 88 170 71 164 C 69 154 72 140 78 128 Z"/></clipPath>' +
+      '</defs>' +
+
+      '<ellipse data-part="shadow" cx="100" cy="184" rx="36" ry="5" fill="var(--shade)"/>' +
+      '<ellipse data-part="glow" cx="100" cy="120" rx="90" ry="80" fill="url(#halo-' + u + ')" opacity="0"/>' +
+
+      '<g data-part="rig">' +
+        L('back') +
+        '<g data-part="legs">' +
+          '<g data-part="legL">' +
+            '<path d="M90 158 v15" fill="none" stroke="var(--pants)" stroke-width="10" stroke-linecap="round"/>' +
+            '<path d="M80 178 a8 5 0 0 1 16 0 z" fill="var(--shoe)"/>' +
+            '<rect x="80" y="177" width="16" height="3" rx="1.5" fill="var(--shoe)"/>' +
+          '</g>' +
+          '<g data-part="legR">' +
+            '<path d="M110 158 v15" fill="none" stroke="var(--pants)" stroke-width="10" stroke-linecap="round"/>' +
+            '<path d="M104 178 a8 5 0 0 1 16 0 z" fill="var(--shoe)"/>' +
+            '<rect x="104" y="177" width="16" height="3" rx="1.5" fill="var(--shoe)"/>' +
+          '</g>' +
+        '</g>' +
+        '<path d="M78 128 C 84 124 116 124 122 128 C 128 140 131 154 129 164 C 112 170 88 170 71 164 C 69 154 72 140 78 128 Z" fill="var(--cloth)"/>' +
+        '<g clip-path="url(#body-' + u + ')">' +
+          '<path d="M112 120 C 126 134 132 152 128 172 L 140 172 L 140 120 Z" fill="var(--cloth-2)" opacity=".45"/>' +
+          '<path d="M80 132 C 76 142 75 152 76 160" fill="none" stroke="var(--cloth-hi)" stroke-width="3" stroke-linecap="round" opacity=".55"/>' +
+          '<path d="M70 163 C 88 169 112 169 130 163" fill="none" stroke="var(--cloth-2)" stroke-width="3"/>' +
+        '</g>' +
+        (v.layers && v.layers.garment != null ? L('garment') : GARMENT_DEFAULT) +
+        L('body') +
+        L('neck') +
+
+        '<g data-part="headRig">' +
+        L('hairBack') +
+        '<g data-part="head">' +
+          '<circle cx="100" cy="100" r="37" fill="var(--skin)"/>' +
+          '<g clip-path="url(#head-' + u + ')">' +
+            '<ellipse cx="100" cy="150" rx="44" ry="18" fill="var(--skin-2)" opacity=".32"/>' +
+            (L('hair') || HAIR_DEFAULT) +
+            '<ellipse cx="100" cy="91" rx="38" ry="5" fill="var(--hair)" opacity=".18"/>' +
+            '<path d="M80 72 C 90 67 104 67 114 70" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>' +
+          '</g>' +
+          '<ellipse cx="78" cy="116" rx="6.4" ry="3.8" fill="var(--cheek)" opacity=".38"/>' +
+          '<ellipse cx="122" cy="116" rx="6.4" ry="3.8" fill="var(--cheek)" opacity=".38"/>' +
+          '<g data-part="blush" opacity="0">' +
+            '<ellipse cx="78" cy="116" rx="7.6" ry="4.4" fill="var(--cheek)" opacity=".6"/>' +
+            '<ellipse cx="122" cy="116" rx="7.6" ry="4.4" fill="var(--cheek)" opacity=".6"/>' +
+          '</g>' +
+          '<g data-part="eyeOpen">' +
+            '<g data-part="blinkL">' +
+              '<ellipse data-pupil cx="88" cy="106" rx="4.5" ry="5.8" fill="var(--face)"/>' +
+              '<circle data-pupil cx="89.6" cy="103.6" r="1.8" fill="#fff"/>' +
+            '</g>' +
+            '<g data-part="blinkR">' +
+              '<ellipse data-pupil cx="112" cy="106" rx="4.5" ry="5.8" fill="var(--face)"/>' +
+              '<circle data-pupil cx="113.6" cy="103.6" r="1.8" fill="#fff"/>' +
+            '</g>' +
+          '</g>' +
+          '<g data-part="eyeArc" opacity="0">' +
+            '<path d="M82 108 q6 -7 12 0" fill="none" stroke="var(--face)" stroke-width="3.2" stroke-linecap="round"/>' +
+            '<path d="M106 108 q6 -7 12 0" fill="none" stroke="var(--face)" stroke-width="3.2" stroke-linecap="round"/>' +
+          '</g>' +
+          '<g data-part="eyeLine" opacity="0">' +
+            '<path d="M82 106 q6 5 12 0" fill="none" stroke="var(--face)" stroke-width="2.8" stroke-linecap="round"/>' +
+            '<path d="M106 106 q6 5 12 0" fill="none" stroke="var(--face)" stroke-width="2.8" stroke-linecap="round"/>' +
+          '</g>' +
+          '<g data-part="eyeSquint" opacity="0">' +
+            '<path d="M83 101 l6 5 -6 5" fill="none" stroke="var(--face)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path d="M117 101 l-6 5 6 5" fill="none" stroke="var(--face)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '</g>' +
+          '<g data-part="mouthSmile"><path d="M95 117 q5 5 10 0" fill="none" stroke="var(--face)" stroke-width="2.6" stroke-linecap="round"/></g>' +
+          '<g data-part="mouthOpen" opacity="0">' +
+            '<path d="M94 116 h12 a6 6 0 0 1 -12 0 z" fill="var(--face)"/>' +
+            '<ellipse cx="100" cy="120.2" rx="3.2" ry="1.7" fill="var(--tongue)"/>' +
+          '</g>' +
+          '<g data-part="mouthO" opacity="0"><ellipse cx="100" cy="119" rx="3" ry="3.6" fill="var(--face)"/></g>' +
+          '<g data-part="mouthFlat" opacity="0"><path d="M95.5 119 h9" fill="none" stroke="var(--face)" stroke-width="2.6" stroke-linecap="round"/></g>' +
+          L('face') +
+        '</g>' +
+
+        '<g data-part="hat">' +
+          '<path d="M26 78 C 64 69 136 69 174 78 C 136 96 64 96 26 78 Z" fill="var(--straw-2)"/>' +
+          '<path d="M100 30 C 82 44 54 64 26 78 C 64 92 136 92 174 78 C 146 64 118 44 100 30 Z" fill="url(#straw-' + u + ')"/>' +
+          '<path d="M77.8 44.4 Q 100 50.7 122.2 44.4" fill="none" stroke="var(--straw-line)" stroke-width="1.3"/>' +
+          '<path d="M61.5 55.0 Q 100 65.9 138.5 55.0" fill="none" stroke="var(--straw-line)" stroke-width="1.3"/>' +
+          '<path d="M45.2 65.5 Q 100 81.1 154.8 65.5" fill="none" stroke="var(--straw-line)" stroke-width="1.3"/>' +
+          '<path d="M100 32 L 62 86 M100 32 V 89 M100 32 L 138 86" fill="none" stroke="var(--straw-line)" stroke-width="1" opacity=".55"/>' +
+          '<path d="M98 33 C 86 44 66 58 46 72 C 56 72 66 70 74 66 C 84 54 92 42 98 33 Z" fill="var(--straw-hi)" opacity=".55"/>' +
+          '<path d="M29 79 C 66 92 134 92 171 79" fill="none" stroke="var(--band)" stroke-width="3.6" stroke-linecap="round"/>' +
+          '<path d="M26 78 C 64 94 136 94 174 78" fill="none" stroke="var(--straw-2)" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<circle cx="100" cy="30.5" r="2.6" fill="var(--straw-2)"/>' +
+          L('hat') +
+        '</g>' +
+        '</g>' +
+        // Above the hat on purpose: when the hands come up to hold the brim the
+        // rim is between the hand and the face, so the hand has to draw on top.
+        armsSvg() +
+        // A held prop rides the right hand; hand() moves it every frame.
+        '<g data-part="prop">' + L('prop') + '</g>' +
+
+        '<g transform="translate(139 98)"><g data-part="sweat" opacity="0">' +
+          '<path d="M0 -10 C 5 -2 8 3 8 7 A 8 8 0 0 1 -8 7 C -8 3 -5 -2 0 -10 Z" fill="#8FB4D6"/>' +
+        '</g></g>' +
+
+        '<g transform="translate(164 42)"><g data-part="bang" opacity="0">' +
+          '<rect x="-4.6" y="-26" width="9.2" height="30" rx="4.6" fill="var(--pop)"/>' +
+          '<circle cx="0" cy="14" r="5.2" fill="var(--pop)"/>' +
+        '</g></g>' +
+
+        '<g transform="translate(42 124)"><g data-part="spark1" opacity="0">' +
+          '<path d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" fill="var(--pop)"/>' +
+        '</g></g>' +
+        '<g transform="translate(160 120)"><g data-part="spark2" opacity="0">' +
+          '<path d="M0 -7 L1.9 -1.9 L7 0 L1.9 1.9 L0 7 L-1.9 1.9 L-7 0 L-1.9 -1.9 Z" fill="var(--pop)"/>' +
+        '</g></g>' +
+        '<g transform="translate(36 96)"><g data-part="spark3" opacity="0">' +
+          '<path d="M0 -7 L1.9 -1.9 L7 0 L1.9 1.9 L0 7 L-1.9 1.9 L-7 0 L-1.9 -1.9 Z" fill="var(--pop)"/>' +
+        '</g></g>' +
+
+        '<g transform="translate(150 54)"><g data-part="zzz1" opacity="0">' +
+          '<path d="M-7 -6 h14 l-14 12 h14" fill="none" stroke="var(--ink-2)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '</g></g>' +
+        '<g transform="translate(150 54)"><g data-part="zzz2" opacity="0">' +
+          '<path d="M-7 -6 h14 l-14 12 h14" fill="none" stroke="var(--ink-2)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '</g></g>' +
+        '<g transform="translate(150 54)"><g data-part="zzz3" opacity="0">' +
+          '<path d="M-7 -6 h14 l-14 12 h14" fill="none" stroke="var(--ink-2)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '</g></g>' +
+      '</g>' +
+    '</svg>';
+  }
+
+  /* -------------------------------------------------------------- helpers */
+
+  function rig(m, o, e) {
+    var A = e.amp;
+    var s = 'translate(' + px((o.dx || 0) * A - m.poke * 6) + ',' + px((o.dy || 0) * A - m.poke * 11) + ')';
+    s += ' rotate(' + ((o.rot || 0) * (0.7 + 0.3 * A) + m.poke * 3).toFixed(2) + 'deg)';
+    if (o.sx != null || o.sy != null) {
+      s += ' scale(' + (o.sx == null ? 1 : o.sx).toFixed(3) + ',' + (o.sy == null ? 1 : o.sy).toFixed(3) + ')';
+    }
+    T(F(m, 'rig'), s);
+  }
+
+  /* The hat is a spring, not a keyframe: it overshoots its target and wobbles
+     back, which is what makes a lift or a knock read as weight. */
+  function hat(m, o, e) {
+    var sp = m.sp, A = e.amp;
+    var ty = (o.dy || 0) * A - m.poke * 16;
+    var tr = (o.rot || 0) * A + m.poke * 4;
+    var tx = (o.dx || 0) * A;
+    var steps = 3, h = Math.min(e.dt, 0.05) / steps;
+    for (var i = 0; i < steps; i++) {
+      sp.yv += ((ty - sp.y) * 210 - sp.yv * 15) * h;
+      sp.y += sp.yv * h;
+      sp.rv += ((tr - sp.r) * 190 - sp.rv * 14) * h;
+      sp.r += sp.rv * h;
+    }
+    T(F(m, 'hat'), 'translate(' + px(tx) + ',' + px(sp.y) + ') rotate(' + sp.r.toFixed(2) + 'deg)');
+  }
+
+  var SHOULDER = { L: { x: 78, y: 138 }, R: { x: 122, y: 138 } };
+
+  /* Hands are placed by coordinate, not by joint angle: “at the mouth” or “on
+     the brim” is something you can reason about and check. Two things keep the
+     arm from reading as a stick: it is never straight (the elbow bows away from
+     the body, further the higher the hand goes), and it eases towards its target
+     instead of snapping, so a state change swings it over and a moving target
+     leaves the limb a frame behind the body. */
+  function hand(m, side, tx, ty, e) {
+    var g = F(m, side === 'L' ? 'armL' : 'armR');
+    if (!g || !g.__refs) return;
+    var refs = g.__refs;
+    var st = m.hand[side];
+    var ease = 1 - Math.exp(-e.dt * 19);
+    st.x += (tx - st.x) * ease;
+    st.y += (ty - st.y) * ease;
+
+    var S = SHOULDER[side];
+    var dx = st.x - S.x, dy = st.y - S.y;
+    var len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var ux = dx / len, uy = dy / len;
+    var nx = -uy, ny = ux;
+    var out = side === 'L' ? -1 : 1;
+    var lift = Math.max(0, S.y - st.y);
+    var bend = 2.2 + Math.min(6, lift * 0.14 + len * 0.04);
+    var cx = (S.x + st.x) / 2 + out * bend;
+    var cy = (S.y + st.y) / 2 + bend * 0.5;
+    var w0 = 5.8, wc = 5.2, w1 = 4.4;
+
+    refs.p.setAttribute('d',
+      'M' + nn(S.x + nx * w0) + ' ' + nn(S.y + ny * w0) +
+      'Q' + nn(cx + nx * wc) + ' ' + nn(cy + ny * wc) + ' ' + nn(st.x + nx * w1) + ' ' + nn(st.y + ny * w1) +
+      'L' + nn(st.x - nx * w1) + ' ' + nn(st.y - ny * w1) +
+      'Q' + nn(cx - nx * wc) + ' ' + nn(cy - ny * wc) + ' ' + nn(S.x - nx * w0) + ' ' + nn(S.y - ny * w0) + 'Z');
+
+    refs.h.setAttribute('cx', nn(st.x));
+    refs.h.setAttribute('cy', nn(st.y));
+    if (side === 'R') T(F(m, 'prop'), 'translate(' + px(st.x) + ',' + px(st.y) + ')');
+  }
+
+  /* Four eye sets instead of two. The reference reads emotion with the eyes
+     first: big cream eyes with a travelling pupil for the calm states, an
+     upward arc for happy, a drooping line for bored and asleep, and the “> <”
+     squint for effort. Blink scales the open eyes only, so the other sets never
+     flicker. */
+  function face(m, o) {
+    var eye = o.eye || 'open';
+    O(F(m, 'eyeOpen'), eye === 'open' || eye === 'wide' ? 1 : 0);
+    O(F(m, 'eyeArc'), eye === 'arc' ? 1 : 0);
+    O(F(m, 'eyeLine'), eye === 'line' ? 1 : 0);
+    O(F(m, 'eyeSquint'), eye === 'squint' ? 1 : 0);
+    var k = Math.max(0, 1 - (o.blink || 0));
+    T(F(m, 'blinkL'), 'scaleY(' + k.toFixed(3) + ')');
+    T(F(m, 'blinkR'), 'scaleY(' + k.toFixed(3) + ')');
+    T(F(m, 'eyeOpen'), 'scale(' + (eye === 'wide' ? 1.12 : 1).toFixed(2) + ')');
+    for (var i = 0; i < m.pupils.length; i++) {
+      var p = m.pupils[i];
+      p.el.setAttribute('cx', nn(p.x + (o.gazeX || 0)));
+      p.el.setAttribute('cy', nn(p.y + (o.gazeY || 0)));
+    }
+    var mouth = o.mouth || 'smile';
+    O(F(m, 'mouthSmile'), mouth === 'smile' ? 1 : 0);
+    O(F(m, 'mouthOpen'), mouth === 'open' ? 1 : 0);
+    O(F(m, 'mouthO'), mouth === 'o' ? 1 : 0);
+    O(F(m, 'mouthFlat'), mouth === 'flat' ? 1 : 0);
+    T(F(m, 'mouthOpen'), 'scale(' + (mouth === 'open' ? (o.mouthScale || 1) : 1).toFixed(2) + ')');
+    O(F(m, 'blush'), o.blush || 0);
+  }
+
+  /* The head turns on the neck, separately from the body, and the feet can
+     swivel at the hip. Both reset in clearFx, so a state that does not use them
+     always starts from zero. */
+  function tilt(m, deg) { T(F(m, 'headRig'), 'rotate(' + deg.toFixed(2) + 'deg)'); }
+  function legs(m, l, r) {
+    T(F(m, 'legL'), 'rotate(' + l.toFixed(2) + 'deg)');
+    T(F(m, 'legR'), 'rotate(' + r.toFixed(2) + 'deg)');
+  }
+
+  function shadow(m, lift) {
+    var k = clamp01(lift / 18);
+    T(F(m, 'shadow'), 'scale(' + (1 + k * 0.2).toFixed(3) + ',' + (1 - k * 0.26).toFixed(3) + ')');
+    O(F(m, 'shadow'), (0.95 - k * 0.45).toFixed(2));
+  }
+
+  function clearFx(m) {
+    T(F(m, 'headRig'), '');
+    T(F(m, 'legL'), '');
+    T(F(m, 'legR'), '');
+    O(F(m, 'glow'), 0);
+    O(F(m, 'sweat'), 0);
+    O(F(m, 'bang'), 0);
+    for (var i = 1; i <= 3; i++) { O(F(m, 'spark' + i), 0); O(F(m, 'zzz' + i), 0); }
+  }
+
+  /* --------------------------------------------------------------- states */
+
+  var STATES = {
+    cho: {
+      key: '1', vi: 'Chờ', en: 'idle',
+      hint: 'Thở 1,6 giây: người nhún 5px, nón nhấp nhô 7px lệch pha, mắt nhìn theo con trỏ, thỉnh thoảng chớp.',
+      short: 'Nhún thở, nón nhấp nhô theo con trỏ.',
+      tick: function (m, e) {
+        var w = e.t * TAU / 1.6, b = Math.sin(w);
+        rig(m, { dy: -2 + b * 5, rot: Math.sin(w * 0.5) * 2, sx: 1 + b * 0.015, sy: 1 - b * 0.025 }, e);
+        hat(m, { dy: -3 + Math.sin(w - 0.7) * 7, rot: Math.sin(w * 0.72) * 3 }, e);
+        tilt(m, Math.sin(w * 0.5) * 1.2);
+        hand(m, 'L', 64 - b * 3, 156 + b * 2, e); hand(m, 'R', 136 + b * 3, 156 - b * 2, e);
+        face(m, { eye: 'open', mouth: 'smile', blink: e.blink, gazeX: e.look.x * 2.6, gazeY: e.look.y * 2 });
+        shadow(m, Math.max(0, -b * 5));
+      }
+    },
+
+    nghi: {
+      key: '2', vi: 'Nghĩ', en: 'think',
+      hint: 'Nghiêng hẳn 6°, đầu và nón lệch thêm 5°, tay phải chống cằm, mắt nhìn lên.',
+      short: 'Nghiêng đầu, nón trượt, tay chống cằm.',
+      tick: function (m, e) {
+        var t = e.t;
+        rig(m, { dy: -2 + Math.sin(t * 1.2) * 2, rot: -6 + Math.sin(t * 0.7) * 2.5 }, e);
+        hat(m, { dy: -6, rot: -11 + Math.sin(t * 0.9) * 5 }, e);
+        tilt(m, -5 + Math.sin(t * 0.8) * 1.5);
+        hand(m, 'R', 113, 128 + Math.sin(t * 2.4) * 1.6, e);
+        hand(m, 'L', 62, 157, e);
+        face(m, { eye: 'open', mouth: 'flat', blink: e.blink, gazeX: 2.4, gazeY: -2.4 });
+        shadow(m, 0);
+      }
+    },
+
+    lam: {
+      key: '3', vi: 'Làm', en: 'work',
+      hint: 'Nhảy liên tục 2,2 nhịp/giây (15px), nón bị gõ theo nhịp, mắt nheo, tay đưa lên hạ xuống, mồ hôi rơi.',
+      short: 'Nhảy theo nhịp, mắt nheo, mồ hôi rơi.',
+      tick: function (m, e) {
+        var beat = (e.t * 2.2) % 1;
+        var hop = Math.sin(Math.PI * beat);
+        rig(m, { dy: -hop * 15, sy: 1 - 0.10 * (1 - hop), sx: 1 + 0.05 * (1 - hop), rot: Math.sin(beat * TAU) * 3 }, e);
+        hat(m, { dy: -5 - Math.abs(Math.sin(beat * TAU * 2)) * 9, rot: Math.sin(beat * TAU * 4) * 7 }, e);
+        tilt(m, Math.sin(beat * TAU) * 2);
+        hand(m, 'L', 62 - hop * 3, 148 - hop * 6, e);
+        hand(m, 'R', 138 + hop * 3, 148 - hop * 6, e);
+        face(m, { eye: 'squint', mouth: 'o' });
+        shadow(m, hop * 15);
+        var sp = (e.t * 1.1) % 1;
+        T(F(m, 'sweat'), 'translate(0,' + px(sp * 18) + ') scale(' + (0.85 + sp * 0.35).toFixed(2) + ')');
+        O(F(m, 'sweat'), sp < 0.84 ? 0.95 : 0);
+      }
+    },
+
+    doi: {
+      key: '4', vi: 'Đợi', en: 'wait',
+      hint: 'Thở dài 4,4 giây, mắt nhắm hờ, nón trễ xuống; cứ hết một vòng lại gật gù một cái thật mạnh.',
+      short: 'Thở dài, nón trễ, gật gù.',
+      tick: function (m, e) {
+        var w = e.t * TAU / 4.4;
+        var breath = Math.sin(w);
+        var nod = Math.pow(Math.max(0, Math.sin(w + 2.2)), 8);
+        rig(m, { dy: 1 - breath * 3 + nod * 7, rot: 6 + breath * 2, sy: 1 + breath * 0.02 }, e);
+        hat(m, { dy: 2 + breath * 3 + nod * 10, rot: 3 + nod * 4 }, e);
+        tilt(m, 4 + nod * 4);
+        hand(m, 'L', 66, 158, e); hand(m, 'R', 134, 158, e);
+        face(m, { eye: 'line', mouth: 'flat', gazeY: 1.2 });
+        shadow(m, 0);
+      }
+    },
+
+    xong: {
+      key: '5', vi: 'Xong', en: 'done',
+      hint: 'Nón bật khỏi đầu khoảng một phần tư thân (lò xo nên vượt đích rồi nảy lại), ba ngôi sao bung, mắt cong, người nhảy nhẹ.',
+      short: 'Nón bật khỏi đầu, sao bung, mắt cong.',
+      tick: function (m, e) {
+        var q = e.t % 2.4;
+        var up = q < 1.7;
+        var hop = Math.sin(Math.PI * Math.min(1, q / 0.8));
+        rig(m, { dy: -hop * 8, sy: 1 + 0.02 * Math.sin(q * 6) }, e);
+        hat(m, { dy: up ? -26 : -4, rot: up ? Math.sin(e.t * 9) * 7 : 0 }, e);
+        tilt(m, Math.sin(e.t * 3) * 2);
+        hand(m, 'L', 58, 112, e); hand(m, 'R', 142, 112, e);
+        face(m, { eye: 'arc', mouth: 'smile', blush: 0.35 });
+        shadow(m, hop * 12);
+        O(F(m, 'glow'), 0.5);
+        var rot = [-18, 22, -8];
+        for (var i = 0; i < 3; i++) {
+          var g = F(m, 'spark' + (i + 1));
+          var p = ((q / 2.4) + i * 0.14) % 1;
+          var k = p < 0.62 ? Math.sin(Math.PI * p / 0.62) : 0;
+          T(g, 'scale(' + (0.2 + k * 1.15).toFixed(2) + ') rotate(' + (rot[i] + p * 90).toFixed(0) + 'deg)');
+          O(g, k.toFixed(2));
+        }
+      }
+    },
+
+    chao: {
+      key: '6', vi: 'Chào', en: 'greet',
+      hint: 'Ba cú nhảy nhỏ, nón nghiêng ±14°, tay phải giơ cao vẫy 6 nhịp/giây, miệng cười mở.',
+      short: 'Nhảy nhẹ, nón nghiêng, tay vẫy.',
+      tick: function (m, e) {
+        var t = e.t, beat = (t * 0.9) % 1;
+        var hop = Math.pow(Math.max(0, Math.sin(beat * TAU)), 2);
+        rig(m, { dy: -hop * 9, rot: Math.sin(beat * TAU) * 3 }, e);
+        hat(m, { dy: -5 - hop * 5, rot: -13 - Math.sin(t * 6) * 8 }, e);
+        tilt(m, -3);
+        hand(m, 'R', 142, 118 + Math.sin(t * 6) * 6, e);
+        hand(m, 'L', 62, 154 - hop * 5, e);
+        face(m, { eye: 'arc', mouth: 'open', mouthScale: 1.05, blush: 0.22 });
+        shadow(m, hop * 9);
+      }
+    },
+
+    nhay: {
+      key: '7', vi: 'Nhảy', en: 'dance',
+      hint: 'Nhún theo bốn phách: người lắc ±13px, xoay ±9°, nón xoay ngược chiều ±20°, hai tay lên xuống so le.',
+      short: 'Lắc người, nón xoay ngược, tay so le.',
+      tick: function (m, e) {
+        var w = (e.t * 1.5) % 1;
+        var side = Math.sin(w * TAU);
+        var up = Math.abs(Math.sin(w * TAU));
+        rig(m, { dx: side * 13, dy: -up * 13, rot: side * 9, sy: 1 - 0.07 * (1 - up), sx: 1 + 0.04 * (1 - up) }, e);
+        hat(m, { dy: -4 - up * 8, rot: -side * 18 }, e);
+        tilt(m, -side * 4);
+        legs(m, side * -7, side * 7);
+        hand(m, 'L', 60 + side * 4, 124 + side * 8, e);
+        hand(m, 'R', 140 + side * 4, 124 - side * 8, e);
+        face(m, { eye: 'open', mouth: 'open', mouthScale: 1.1, blush: 0.2 });
+        shadow(m, up * 13);
+      }
+    },
+
+    ngai: {
+      key: '8', vi: 'Ngại', en: 'shy',
+      hint: 'Nón trễ xuống ngang mắt, hai tay áp lên má, má hồng, người co lại và run rất nhẹ.',
+      short: 'Nón trễ ngang mắt, hai tay áp má.',
+      tick: function (m, e) {
+        var tr = Math.sin(e.t * 15) * 0.9;
+        rig(m, { dy: 3 + tr * 0.6, sx: 0.95, sy: 0.93, rot: tr }, e);
+        hat(m, { dy: 8 + tr, rot: 2 }, e);
+        tilt(m, -3);
+        hand(m, 'L', 85, 126, e); hand(m, 'R', 115, 126, e);
+        face(m, { eye: 'open', mouth: 'flat', blush: 0.8, gazeY: 2.4 });
+        shadow(m, 0);
+      }
+    },
+
+    ngu: {
+      key: '9', vi: 'Ngủ', en: 'sleep',
+      hint: 'Thở 5 giây, nón trùm 14px, mắt nhắm, ba chữ Z trôi lên lệch nhịp nhau, người ngả 9°.',
+      short: 'Thở chậm, nón trùm, ba chữ Z bay lên.',
+      tick: function (m, e) {
+        var w = e.t * TAU / 5, b = Math.sin(w);
+        rig(m, { dy: 2 - b * 3, rot: 9, sy: 1 + b * 0.02 }, e);
+        hat(m, { dy: 8 + b * 2.5, rot: 2 }, e);
+        tilt(m, 9);
+        hand(m, 'L', 68, 160, e); hand(m, 'R', 132, 160, e);
+        face(m, { eye: 'line', mouth: 'flat', blush: 0.18 });
+        shadow(m, 0);
+        for (var i = 0; i < 3; i++) {
+          var z = F(m, 'zzz' + (i + 1));
+          var p = ((e.t / 3) + i * 0.33) % 1;
+          var k = p < 0.92 ? Math.sin(Math.PI * p) : 0;
+          T(z, 'translate(' + px(p * 12) + ',' + px(-p * 44) + ') scale(' + (0.55 + p * 0.5).toFixed(2) + ')');
+          O(z, (k * 0.9).toFixed(2));
+        }
+      }
+    },
+
+    giat: {
+      key: '0', vi: 'Giật mình', en: 'startle',
+      hint: 'Nón văng lên rồi rơi xuống trong 0,4 giây, người nảy và lắc, mắt mở to, dấu ! bật ra.',
+      short: 'Nón văng, người lắc, mắt mở to, dấu !',
+      tick: function (m, e) {
+        var j = e.t % 2.2;
+        var k = Math.exp(-j * 5.2);
+        rig(m, { dy: -12 * k + Math.sin(j * 34) * 4 * k, dx: Math.sin(j * 26) * 5 * k, rot: Math.sin(j * 30) * 4 * k }, e);
+        hat(m, { dy: -20 * k - 2, rot: Math.sin(j * 36) * 13 * k }, e);
+        tilt(m, Math.sin(j * 22) * 4 * k);
+        hand(m, 'L', 60 - 4 * k, 132 - 10 * k, e); hand(m, 'R', 140 + 4 * k, 132 - 10 * k, e);
+        face(m, { eye: 'wide', mouth: 'o', gazeY: -1.5 });
+        shadow(m, 14 * k);
+        T(F(m, 'bang'), 'translate(0,' + px(-6 * k) + ') scale(' + (0.7 + 0.6 * k).toFixed(2) + ')');
+        O(F(m, 'bang'), Math.min(1, k * 1.4).toFixed(2));
+      }
+    },
+
+    cuoi: {
+      key: '-', vi: 'Cười', en: 'laugh',
+      hint: 'Rung 7 nhịp/giây: người nhún 7px, nón nhún ngược pha, mắt cong, miệng mở, má hồng.',
+      short: 'Rung bụng, nón nhún, mắt cong.',
+      tick: function (m, e) {
+        var w = e.t * 9, b = Math.abs(Math.sin(w));
+        rig(m, { dy: -7 * b, sy: 1 - 0.05 * (1 - b), rot: Math.sin(w * 0.5) * 4 }, e);
+        hat(m, { dy: -4 - b * 8, rot: Math.sin(w * 1.4) * 8 }, e);
+        tilt(m, Math.sin(w * 0.5) * 3);
+        hand(m, 'L', 82, 150 - b * 2, e); hand(m, 'R', 118, 150 - b * 2, e);
+        face(m, { eye: 'arc', mouth: 'open', mouthScale: 1.15, blush: 0.42 });
+        shadow(m, b * 7);
+      }
+    },
+
+    cui: {
+      key: '=', vi: 'Cúi chào', en: 'bow',
+      hint: 'Cúi 22% chiều cao trong 0,6 giây, hai tay khép vào trước bụng, giữ một nhịp rồi đứng thẳng lại.',
+      short: 'Cúi 22% chiều cao, tay khép trước bụng.',
+      tick: function (m, e) {
+        var q = (e.t % 3) / 3;
+        var s = q < 0.42 ? smooth(q / 0.42) : 1 - smooth((q - 0.42) / 0.58);
+        rig(m, { dy: 6 * s, sy: 1 - 0.22 * s, sx: 1 + 0.05 * s }, e);
+        hat(m, { dy: 3 * s }, e);
+        tilt(m, 4 * s);
+        hand(m, 'L', 78 + 16 * s, 160, e); hand(m, 'R', 122 - 16 * s, 160, e);
+        face(m, { eye: 'line', mouth: 'flat', gazeY: 2.2 });
+        shadow(m, 0);
+      }
+    }
+  };
+
+  var ORDER = ['cho', 'nghi', 'lam', 'doi', 'xong', 'chao', 'nhay', 'ngai', 'ngu', 'giat', 'cuoi', 'cui'];
+  var HASH = { '-': 'cuoi', '=': 'cui' };
+
+  /* --------------------------------------------------------------- engine */
+
+  /* ------------------------------------------------------------- variants */
+
+  /* Variants come from the 2026-11-30 research pass (Vietnamese youth taste,
+     regional dress, picker UX). Rules it set: everyday personas first, regional
+     dress drawn as Kinh dress only, no ethnic-minority costume, no wartime
+     props, no real brand or band logos, no gender-locked colours; seasonal
+     looks are labelled as such. Every variant keeps the same nón lá, rig and
+     twelve states. */
+  var AODAI_PANEL =
+    '<path d="M84 150 C 85 164 88 175 91 182 L 109 182 C 112 175 115 164 116 150 Z" fill="var(--cloth)"/>' +
+    '<path d="M100 150 V 182" stroke="var(--cloth-2)" stroke-width="1.2" opacity=".5"/>';
+  var AODAI_FRONT =
+    '<path d="M101 138 C 108 141 116 139 121 132" fill="none" stroke="var(--band)" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<circle cx="110" cy="140.2" r="1.3" fill="var(--band)"/><circle cx="117" cy="137" r="1.3" fill="var(--band)"/>';
+  var HAIR_LONG = '<path d="M56 122 C 58 102 62 92 70 88 L 130 88 C 138 92 142 102 144 122 L 144 50 L 56 50 Z" fill="var(--hair)"/>';
+  var HAIR_SHORT = '<path d="M58 100 C 64 86 80 81 100 81 C 120 81 136 86 142 100 L 144 50 L 56 50 Z" fill="var(--hair)"/>';
+  var HAIR_SHAG = '<path d="M56 118 C 59 106 62 96 67 92 C 71 95 75 93 78 87 C 82 92 87 92 91 86 C 95 92 101 92 105 86 C 109 92 114 92 118 87 C 122 93 127 95 133 92 C 138 97 141 106 144 118 L 144 50 L 56 50 Z" fill="var(--hair)"/>';
+
+  var VARIANTS = {
+    co: {
+      vi: 'Bé Nón', tag: 'Cổ điển', blurb: 'Áo bà ba đất nung, linh vật gốc của banbe.',
+      tint: 'color-mix(in srgb, #C2623D 18%, transparent)', vars: {}, layers: {}
+    },
+    caphe: {
+      vi: 'Bé Cà Phê', tag: 'Ngồi quán', blurb: 'Sơ mi linen, búi tóc thấp, ly cà phê sữa đá.',
+      tint: 'color-mix(in srgb, #6B4226 18%, transparent)',
+      vars: { cloth: '#EFE3CE', 'cloth-2': '#C9B48F', 'cloth-hi': '#FFF8EA', pants: '#5A4636', shoe: '#2E2A26', band: '#6B4226' },
+      layers: {
+        hairBack: '<circle cx="133" cy="98" r="9.5" fill="var(--hair)"/><path d="M128 92 q6 -4 11 1" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="2" stroke-linecap="round"/>',
+        garment: '<path d="M91 133 L 100 143 L 109 133" fill="none" stroke="var(--cloth-2)" stroke-width="2" stroke-linejoin="round"/>' +
+          '<path d="M100 143 V 166" stroke="var(--cloth-2)" stroke-width="1.4"/><rect x="104" y="146" width="10" height="8" rx="1.5" fill="none" stroke="var(--cloth-2)" stroke-width="1.4"/>',
+        prop: '<g transform="translate(3 -13)">' +
+          '<path d="M3 -12 l5 -9" stroke="#2E2A26" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<path d="M-6.5 -12 h13 l-1.6 18 h-9.8 z" fill="#FFFFFF" fill-opacity=".72" stroke="#B9A88F" stroke-width="1"/>' +
+          '<path d="M-5.7 -3 h11.4 l-1 9 h-9.4 z" fill="#7A4A2A"/><path d="M-5.9 -5.5 h11.8 v2.5 h-11.8z" fill="#E9D2B0"/>' +
+          '<rect x="-3.6" y="-10" width="3.4" height="3.4" rx=".8" fill="#fff" opacity=".8"/></g>'
+      }
+    },
+    indie: {
+      vi: 'Bé Indie', tag: 'Gig Hà Nội', blurb: 'Tóc tỉa xù, sơ mi flannel, tai nghe và băng cát-xét.',
+      tint: 'color-mix(in srgb, #2F3A4A 22%, transparent)',
+      vars: { cloth: '#B8473A', 'cloth-2': '#7E2C24', 'cloth-hi': '#D46A5C', pants: '#2F3A4A', shoe: '#E8DCC4', hair: '#3A2A22' },
+      layers: {
+        hair: HAIR_SHAG,
+        back: '<path d="M65 108 C 60 124 63 136 70 140 L 130 140 C 137 136 140 124 135 108 Z" fill="var(--hair)"/>',
+        garment: '<defs><pattern id="flan-{u}" width="10" height="10" patternUnits="userSpaceOnUse">' +
+            '<rect width="10" height="10" fill="var(--cloth)"/><rect width="4" height="10" fill="var(--pants)" opacity=".45"/><rect width="10" height="4" fill="var(--pants)" opacity=".45"/>' +
+            '<rect x="7" width="1" height="10" fill="#E8DCC4" opacity=".5"/></pattern></defs>' +
+          '<path d="' + 'M78 128 C 84 124 116 124 122 128 C 128 140 131 154 129 164 C 112 170 88 170 71 164 C 69 154 72 140 78 128 Z' + '" fill="url(#flan-{u})"/>' +
+          '<path d="M92 132 L 100 148 L 108 132 Z" fill="#2B2B2B"/>',
+        neck: '<path d="M80 134 C 84 145 116 145 120 134" fill="none" stroke="#2F3A4A" stroke-width="3"/>' +
+          '<rect x="74" y="130" width="9" height="11" rx="4" fill="#2F3A4A"/><rect x="117" y="130" width="9" height="11" rx="4" fill="#2F3A4A"/>',
+        prop: '<g transform="translate(0 -10) rotate(-12)">' +
+          '<rect x="-10" y="-7" width="20" height="13" rx="2" fill="#E8DCC4" stroke="#2F3A4A" stroke-width="1.2"/>' +
+          '<rect x="-7" y="-4.5" width="14" height="6" rx="1.5" fill="#2F3A4A"/>' +
+          '<circle cx="-3.5" cy="-1.5" r="1.8" fill="#E8DCC4"/><circle cx="3.5" cy="-1.5" r="1.8" fill="#E8DCC4"/></g>'
+      }
+    },
+    street: {
+      vi: 'Bé Local Brand', tag: 'Streetwear Sài Gòn', blurb: 'Hoodie oversize, nón dán sticker, điện thoại trên tay.',
+      tint: 'color-mix(in srgb, #E4572E 18%, transparent)',
+      vars: { cloth: '#26231F', 'cloth-2': '#0F0E0C', 'cloth-hi': '#4A4540', pants: '#5B6470', shoe: '#F2F2F2', hair: '#1E1A17' },
+      layers: {
+        hair: HAIR_SHORT,
+        hairBack: '<path d="M61 130 C 55 112 66 94 100 94 C 134 94 145 112 139 130 Z" fill="#3A3631"/>',
+        garment: '<path d="M95 138 v12 M105 138 v12" stroke="#F2F2F2" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<circle cx="95" cy="151" r="1.6" fill="#F2F2F2"/><circle cx="105" cy="151" r="1.6" fill="#F2F2F2"/>' +
+          '<text x="100" y="161" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="800" font-size="6.5" fill="#F2C14E" letter-spacing=".5">b·b</text>',
+        hat: '<circle cx="78" cy="66" r="4.6" fill="#E4572E"/><path d="M76 66 q2 2 4 0" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round"/>' +
+          '<rect x="114" y="56" width="11" height="7" rx="2" fill="#F2C14E" transform="rotate(14 119 59)"/>' +
+          '<path d="M134 70 l2 -4 2 4 -4 -2.5 h4.5 z" fill="#F2F2F2"/>',
+        prop: '<g transform="translate(1 -12) rotate(8)"><rect x="-5.5" y="-10" width="11" height="19" rx="2.6" fill="#1A1A1A"/>' +
+          '<rect x="-4.2" y="-8.4" width="8.4" height="15" rx="1.4" fill="#E4572E"/><circle cx="0" cy="-1" r="2.2" fill="#F2C14E"/></g>'
+      }
+    },
+    aodai: {
+      vi: 'Bé Áo Dài', tag: 'Cách tân', blurb: 'Áo dài ngắn tay, quần suông, máy ảnh film đi triển lãm.',
+      tint: 'color-mix(in srgb, #A23B4E 18%, transparent)',
+      vars: { cloth: '#A23B4E', 'cloth-2': '#7C2638', 'cloth-hi': '#C45E70', pants: '#F4ECE2', shoe: '#3B3B3B', band: '#D9A441', sleeve: '#A23B4E' },
+      layers: {
+        hairBack: '<circle cx="132" cy="102" r="8.5" fill="var(--hair)"/>',
+        garment: AODAI_FRONT,
+        body: AODAI_PANEL,
+        prop: '<g transform="translate(1 -11) rotate(-6)"><rect x="-10" y="-7" width="20" height="13" rx="2.4" fill="#3B3A36"/>' +
+          '<rect x="-10" y="-4" width="20" height="3" fill="#D9A441"/><rect x="4" y="-10" width="5" height="3.4" rx="1" fill="#3B3A36"/>' +
+          '<circle cx="-1" cy="0" r="5" fill="#EDE6DA"/><circle cx="-1" cy="0" r="3.2" fill="#22211F"/><circle cx="-2.2" cy="-1.2" r="1" fill="#fff" opacity=".7"/></g>'
+      }
+    },
+    hue: {
+      vi: 'Bé Huế', tag: 'Miền Trung', blurb: 'Áo dài tím, tóc thề dài, nón bài thơ có câu thơ ẩn.',
+      tint: 'color-mix(in srgb, #6A4C93 20%, transparent)',
+      vars: { cloth: '#6A4C93', 'cloth-2': '#4E3570', 'cloth-hi': '#8C6FB4', pants: '#F2ECF6', shoe: '#3E3348', band: '#E6D9F2', sleeve: '#6A4C93' },
+      layers: {
+        hair: HAIR_LONG,
+        back: '<path d="M62 96 C 55 122 56 146 64 156 C 76 160 124 160 136 156 C 144 146 145 122 138 96 Z" fill="var(--hair)"/>' +
+          '<path d="M60 118 C 59 134 61 146 66 153" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2" stroke-linecap="round"/>',
+        garment: AODAI_FRONT,
+        body: AODAI_PANEL,
+        hat: '<g fill="none" stroke="#6A4C93" stroke-opacity=".28" stroke-width="1" stroke-linecap="round">' +
+          '<path d="M72 62 q3 -2 6 0 t6 0 t6 0"/><path d="M108 60 q3 -2 6 0 t6 0"/><path d="M60 72 q3 -2 6 0 t6 0 t6 0 t6 0"/><path d="M114 72 q3 -2 6 0 t6 0 t6 0"/></g>' +
+          '<path d="M30 81 C 66 93 134 93 170 81" fill="none" stroke="#8C6FB4" stroke-width="2.2" stroke-linecap="round"/>'
+      }
+    },
+    mientay: {
+      vi: 'Bé Miền Tây', tag: 'Sông nước', blurb: 'Áo bà ba đen, khăn rằn quàng cổ, trái dừa mát lạnh.',
+      tint: 'color-mix(in srgb, #4E8A5B 20%, transparent)',
+      vars: { cloth: '#2E2A27', 'cloth-2': '#171513', 'cloth-hi': '#4A4541', pants: '#2E2A27', shoe: '#7A5A44', band: '#F5F0E6' },
+      layers: {
+        neck: '<defs><pattern id="ran-{u}" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#F5F0E6"/>' +
+            '<rect width="2.5" height="2.5" fill="#1F1F1F"/><rect x="2.5" y="2.5" width="2.5" height="2.5" fill="#1F1F1F"/></pattern></defs>' +
+          '<path d="M73 131 C 86 141 114 141 127 131 L 129 139 C 115 150 85 150 71 139 Z" fill="url(#ran-{u})" stroke="#1F1F1F" stroke-width=".8"/>' +
+          '<path d="M108 143 L 113 160 L 120 157 L 115 141 Z" fill="url(#ran-{u})" stroke="#1F1F1F" stroke-width=".8"/>',
+        prop: '<g transform="translate(0 -12)"><circle cx="0" cy="0" r="9.5" fill="#4E8A5B"/><path d="M-6 -5 a8 8 0 0 1 6 -3" fill="none" stroke="#8CC08F" stroke-width="2" stroke-linecap="round"/>' +
+          '<ellipse cx="0" cy="-8.4" rx="4.4" ry="1.8" fill="#EADFC4"/><path d="M1 -9 l5 -11" stroke="#E4572E" stroke-width="1.8" stroke-linecap="round"/></g>'
+      }
+    },
+    chaybo: {
+      vi: 'Bé Chạy Bộ', tag: 'Hội chạy', blurb: 'Áo ba lỗ có số bib, băng đô, chai nước.',
+      tint: 'color-mix(in srgb, #1E88E5 18%, transparent)',
+      vars: { cloth: '#1E88E5', 'cloth-2': '#1565C0', 'cloth-hi': '#64B5F6', pants: '#263238', shoe: '#FF7043', sleeve: 'var(--skin)' },
+      layers: {
+        hair: HAIR_SHORT,
+        face: '<path d="M63.5 92 C 80 86.5 120 86.5 136.5 92" fill="none" stroke="#FF7043" stroke-width="4.6"/>',
+        garment: '<rect x="87" y="143" width="26" height="15" rx="2" fill="#FFFFFF"/><circle cx="89.5" cy="145.5" r=".9" fill="#90A4AE"/><circle cx="110.5" cy="145.5" r=".9" fill="#90A4AE"/>' +
+          '<text x="100" y="154.6" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="800" font-size="8" fill="#263238">168</text>',
+        prop: '<g transform="translate(1 -12)"><rect x="-4.6" y="-10" width="9.2" height="19" rx="3" fill="#B3E5FC" stroke="#4FC3F7" stroke-width="1"/>' +
+          '<rect x="-3" y="-14" width="6" height="4.4" rx="1.2" fill="#FF7043"/><rect x="-4.6" y="-1" width="9.2" height="4" fill="#4FC3F7" opacity=".7"/></g>'
+      }
+    },
+    anvat: {
+      vi: 'Bé Ăn Vặt', tag: 'Vỉa hè', blurb: 'Áo thun vàng nghệ, ổ bánh mì nóng giòn trên tay.',
+      tint: 'color-mix(in srgb, #E9A23B 22%, transparent)',
+      vars: { cloth: '#E9A23B', 'cloth-2': '#C27F1E', 'cloth-hi': '#F6C76F', pants: '#4A3B2C', shoe: '#C0392B' },
+      layers: {
+        garment: '<path d="M93 131 C 96 136 104 136 107 131" fill="none" stroke="var(--cloth-2)" stroke-width="2"/>' +
+          '<path d="M96 150 c -3 -3 -1 -7 4 -4 c 5 -3 7 1 4 4 l -4 4 z" fill="#C0392B"/>',
+        prop: '<g transform="translate(0 -9) rotate(-28)"><path d="M-17 0 C -17 -6 -8 -8 0 -8 C 8 -8 17 -6 17 0 C 17 5 8 6 0 6 C -8 6 -17 5 -17 0 Z" fill="#E7A04F"/>' +
+          '<path d="M-10 -5 l3 3 M-3 -6 l3 3 M4 -6 l3 3 M11 -5 l3 3" stroke="#B8732E" stroke-width="1.4" stroke-linecap="round"/>' +
+          '<path d="M-14 3 C -6 6 6 6 14 3" fill="none" stroke="#6FA85A" stroke-width="2.2" stroke-linecap="round"/></g>'
+      }
+    },
+    tet: {
+      vi: 'Bé Tết', tag: 'Theo mùa · Tết', blurb: 'Áo dài đỏ viền vàng, nhành mai trên nón, bao lì xì.',
+      tint: 'color-mix(in srgb, #C8102E 18%, transparent)',
+      vars: { cloth: '#C8102E', 'cloth-2': '#930B21', 'cloth-hi': '#E5485F', pants: '#F7E7C1', shoe: '#5A1A1A', band: '#F2C14E', sleeve: '#C8102E' },
+      layers: {
+        garment: AODAI_FRONT,
+        body: AODAI_PANEL + '<path d="M86 164 h28" stroke="#F2C14E" stroke-width="1.4" opacity=".8"/>',
+        hat: '<g transform="translate(140 70)"><path d="M-14 6 C -6 2 2 -4 8 -12" fill="none" stroke="#6B4A2E" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<g fill="#F7C531"><circle cx="-4" cy="0" r="3.4"/><circle cx="5" cy="-8" r="3.4"/><circle cx="-11" cy="5" r="2.6"/></g>' +
+          '<g fill="#E58A00"><circle cx="-4" cy="0" r="1.1"/><circle cx="5" cy="-8" r="1.1"/></g></g>',
+        prop: '<g transform="translate(1 -12) rotate(-8)"><rect x="-7" y="-11" width="14" height="20" rx="2" fill="#D7192F"/>' +
+          '<path d="M-7 -11 L 0 -3 L 7 -11" fill="none" stroke="#F2C14E" stroke-width="1.4"/><circle cx="0" cy="2.5" r="3.2" fill="none" stroke="#F2C14E" stroke-width="1.2"/></g>'
+      }
+    },
+    trungthu: {
+      vi: 'Bé Trung Thu', tag: 'Theo mùa · Trung Thu', blurb: 'Áo bà ba chàm, đèn ông sao năm cánh sáng rực.',
+      tint: 'color-mix(in srgb, #F2C14E 22%, transparent)',
+      vars: { cloth: '#2F4A7A', 'cloth-2': '#1E3256', 'cloth-hi': '#4F6EA6', pants: '#2A2F3A', shoe: '#8A5A3A', band: '#F2C14E' },
+      layers: {
+        prop: '<g><path d="M0 2 L 0 -30" stroke="#8A6A3A" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<circle cx="0" cy="-40" r="15" fill="#F7C531" opacity=".22"/>' +
+          '<path d="M0 -52 L 3.3 -44.5 L 11.4 -43.7 L 5.3 -38.3 L 7 -30.3 L 0 -34.4 L -7 -30.3 L -5.3 -38.3 L -11.4 -43.7 L -3.3 -44.5 Z" fill="#E63B2E" stroke="#F7C531" stroke-width="1.2" stroke-linejoin="round"/>' +
+          '<circle cx="0" cy="-40" r="2.6" fill="#F7C531"/><path d="M0 -30 l-3 7 M0 -30 l3 7" stroke="#F7C531" stroke-width="1" stroke-linecap="round"/></g>'
+      }
+    }
+  };
+  Object.keys(VARIANTS).forEach(function (k) { VARIANTS[k].id = k; });
+  var DEFAULT_VARIANT = 'co';
+
+  /* Phối màu: a second, independent layer over the chosen character. It only
+     recolours the shirt family (cloth, its shade and highlight, and the sleeve
+     when the sleeve is the shirt), so hats, skin, hair and props stay the
+     character's own. 'goc' means "this character's own colours". Each swatch
+     is a mid-tone so the cream buttons and the dark face both still read. */
+  var PALETTES = {
+    goc:     { vi: 'Màu gốc' },
+    datnung: { vi: 'Đất nung', cloth: '#C2623D', shade: '#9B4628', hi: '#D9845E' },
+    cham:    { vi: 'Chàm', cloth: '#2F4A7A', shade: '#1E3256', hi: '#4F6EA6' },
+    reu:     { vi: 'Xanh rêu', cloth: '#5B7A4A', shade: '#425A35', hi: '#7E9C6B' },
+    nghe:    { vi: 'Vàng nghệ', cloth: '#E1A23A', shade: '#B67D1E', hi: '#F2C46E' },
+    sen:     { vi: 'Hồng sen', cloth: '#D9677F', shade: '#B04A61', hi: '#EC8FA2' },
+    tim:     { vi: 'Tím Huế', cloth: '#6A4C93', shade: '#4E3570', hi: '#8C6FB4' },
+    ngoc:    { vi: 'Xanh ngọc', cloth: '#2E8C86', shade: '#1F6A65', hi: '#55AFA9' },
+    than:    { vi: 'Than', cloth: '#34302C', shade: '#1E1B18', hi: '#56504A' }
+  };
+  var DEFAULT_PALETTE = 'goc';
+
+  function paletteVars(v, key) {
+    var out = {}, base = v.vars || {};
+    Object.keys(base).forEach(function (k) { out[k] = base[k]; });
+    var p = PALETTES[key];
+    if (!p || !p.cloth) return out;
+    var sleeveIsShirt = !base.sleeve || base.sleeve === base.cloth;
+    out.cloth = p.cloth; out['cloth-2'] = p.shade; out['cloth-hi'] = p.hi;
+    if (sleeveIsShirt && base.sleeve) out.sleeve = p.cloth;
+    return out;
+  }
+
+
+  var VARIANT = DEFAULT_VARIANT;
+  try { var sv = localStorage.getItem('banbe.non.variant'); if (sv && VARIANTS[sv]) VARIANT = sv; } catch (e) {}
+  var PALETTE = DEFAULT_PALETTE;
+  try { var sp = localStorage.getItem('banbe.non.palette'); if (sp && PALETTES[sp]) PALETTE = sp; } catch (e) {}
+
+  var INST = [];
+  var CLOCK = 0;
+  var UID = 0;
+  var pointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.4 };
+  var PAUSED = false;
+
+  function bind(inst) {
+    UID += 1;
+    // A picker card for another character keeps its own colours, so the grid
+    // still shows eleven different people; only the chosen one is recoloured.
+    var own = inst.variant && inst.variant !== VARIANT;
+    inst.host.innerHTML = buildSvg('m' + UID.toString(36), VARIANTS[inst.variant || VARIANT], own ? 'goc' : PALETTE);
+    var svg = inst.host.querySelector('svg');
+    inst.svg = svg; inst.parts = {};
+    var all = svg.querySelectorAll('[data-part]');
+    for (var i = 0; i < all.length; i++) {
+      var n = all[i].getAttribute('data-part');
+      (inst.parts[n] || (inst.parts[n] = [])).push(all[i]);
+    }
+    ['L', 'R'].forEach(function (side) {
+      var g = inst.parts['arm' + side][0];
+      g.__refs = { p: g.querySelector('[data-limb]'), h: g.querySelector('[data-hand]') };
+    });
+    inst.pupils = [];
+    var pp = svg.querySelectorAll('[data-pupil]');
+    for (var pi = 0; pi < pp.length; pi++) {
+      inst.pupils.push({ el: pp[pi], x: parseFloat(pp[pi].getAttribute('cx')), y: parseFloat(pp[pi].getAttribute('cy')) });
+    }
+    inst.geom = 0;
+    if (inst.state) step(inst, 1 / 60);
+  }
+
+  function mount(host, stateKey) {
+    var inst = {
+      host: host, svg: null, parts: {}, state: stateKey, t: 0,
+      blinkAt: 1 + Math.random() * 3, blinkPhase: -1,
+      look: { x: 0, y: 0 }, poke: 0, sp: { y: 0, yv: 0, r: 0, rv: 0 },
+      hand: { L: { x: 64, y: 156 }, R: { x: 136, y: 156 } },
+      geom: 0, cx: 0, cy: 0, w: 200
+    };
+    bind(inst);
+    INST.push(inst);
+    step(inst, 1 / 60);
+    return inst;
+  }
+
+  function step(inst, dt) {
+    var d = Math.min(0.05, dt);
+    inst.t += d * OPT.tempo;
+
+    inst.geom -= 1;
+    if (inst.geom <= 0) {
+      var r = inst.svg.getBoundingClientRect();
+      if (r.width) {
+        inst.cx = r.left + r.width / 2;
+        inst.cy = r.top + r.height / 2;
+        inst.w = r.width;
+      }
+      inst.geom = 12;
+    }
+
+    var dx = pointer.x - inst.cx, dy = pointer.y - inst.cy;
+    var len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var reach = Math.min(1, len / (inst.w * 1.3 + 90));
+    var ease = 1 - Math.exp(-d * 8);
+    inst.look.x += ((dx / len) * reach - inst.look.x) * ease;
+    inst.look.y += ((dy / len) * reach - inst.look.y) * ease;
+
+    if (inst.blinkPhase < 0) {
+      if (inst.t > inst.blinkAt) inst.blinkPhase = 0;
+    } else {
+      inst.blinkPhase += d / 0.16;
+      if (inst.blinkPhase >= 1) {
+        inst.blinkPhase = -1;
+        inst.blinkAt = inst.t + 2.4 + Math.random() * 4.2;
+      }
+    }
+    var blink = inst.blinkPhase >= 0 ? Math.sin(Math.PI * Math.min(1, inst.blinkPhase)) : 0;
+
+    inst.poke = Math.max(0, inst.poke - d * 2.4);
+
+    // `t` is state-local time (reset when the state changes) so entrance bursts
+    // always start at frame zero; the wall cards are desynced by their starting
+    // `inst.t` instead of by a per-instance clock offset.
+    var env = {
+      t: inst.t, dt: d * OPT.tempo, amp: OPT.amp,
+      look: inst.look, blink: blink
+    };
+
+    clearFx(inst);
+    STATES[inst.state].tick(inst, env);
+  }
+
+  var last = performance.now();
+  function frame(now) {
+    var dt = (now - last) / 1000;
+    last = now;
+    if (!PAUSED && !OPT.paused) {
+      CLOCK += dt;
+      for (var i = 0; i < INST.length; i++) step(INST[i], dt);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  window.addEventListener('pointermove', function (ev) { pointer.x = ev.clientX; pointer.y = ev.clientY; }, { passive: true });
+  window.addEventListener('scroll', function () { for (var i = 0; i < INST.length; i++) INST[i].geom = 0; }, { passive: true });
+  window.addEventListener('resize', function () { for (var i = 0; i < INST.length; i++) INST[i].geom = 0; });
+
+  /* ------------------------------------------------------------------- UI */
+
+  var figEl = document.getElementById('fig');
+  var stageHost = document.getElementById('figSvg');
+  var statesHost = document.getElementById('states');
+  var wallHost = document.getElementById('wall');
+  var el = {
+    name: document.getElementById('stateName'),
+    en: document.getElementById('stateEn'),
+    hint: document.getElementById('stateHint'),
+    themeBtn: document.getElementById('themeBtn'),
+    themeLabel: document.getElementById('themeLabel'),
+    pauseBtn: document.getElementById('pauseBtn'),
+    pauseLabel: document.getElementById('pauseLabel'),
+    tempo: document.getElementById('tempo'),
+    tempoVal: document.getElementById('tempoVal')
+  };
+
+  var current = 'cho';
+  var stageInsts = [];
+  var cards = {};
+
+  function setState(key, replay) {
+    if (!STATES[key]) return;
+    current = key;
+    var d = STATES[key];
+    el.name.textContent = d.vi;
+    el.en.textContent = d.en;
+    el.hint.textContent = d.hint;
+    if (replay) for (var i = 0; i < stageInsts.length; i++) { stageInsts[i].t = 0; stageInsts[i].sp = { y: 0, yv: 0, r: 0, rv: 0 }; }
+    for (var j = 0; j < stageInsts.length; j++) stageInsts[j].state = key;
+    var btns = statesHost.querySelectorAll('.state-btn');
+    for (var k = 0; k < btns.length; k++) btns[k].setAttribute('aria-pressed', btns[k].getAttribute('data-key') === key ? 'true' : 'false');
+    Object.keys(cards).forEach(function (c) {
+      var card = wallHost.querySelector('[data-key="' + c + '"]');
+      if (card) card.setAttribute('aria-pressed', c === key ? 'true' : 'false');
+    });
+    if (history.replaceState) history.replaceState(null, '', '#' + key);
+  }
+
+  function rerenderStage() {
+    for (var i = 0; i < stageInsts.length; i++) {
+      var idx = INST.indexOf(stageInsts[i]);
+      if (idx >= 0) INST.splice(idx, 1);
+      stageInsts[i].host.innerHTML = '';
+    }
+    stageInsts = [];
+    stageHost.innerHTML = '';
+    stageInsts.push(mount(stageHost, current));
+  }
+
+  /* state buttons */
+  statesHost.innerHTML = ORDER.map(function (k) {
+    var d = STATES[k];
+    return '<button class="state-btn" type="button" data-key="' + k + '" aria-pressed="false">' +
+      '<i>' + d.key + '</i>' + d.vi + '</button>';
+  }).join('');
+  statesHost.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.state-btn') : null;
+    if (b) setState(b.getAttribute('data-key'), true);
+  });
+
+  /* the wall of twelve live states */
+  ORDER.forEach(function (k) {
+    var d = STATES[k];
+    var card = document.createElement('button');
+    card.className = 'card';
+    card.type = 'button';
+    card.setAttribute('data-key', k);
+    card.setAttribute('aria-pressed', 'false');
+    card.innerHTML = '<span class="card-fig"></span><b>' + d.vi + '</b><em>' + d.en + '</em><span>' + d.short + '</span>';
+    wallHost.appendChild(card);
+    var inst = mount(card.querySelector('.card-fig'), k);
+    inst.t = Math.random() * 3;
+    cards[k] = inst;
+  });
+  wallHost.addEventListener('click', function (ev) {
+    var card = ev.target.closest ? ev.target.closest('.card') : null;
+    if (!card) return;
+    setState(card.getAttribute('data-key'), true);
+    if (window.matchMedia('(max-width: 980px)').matches) {
+      document.querySelector('.stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  /* poke */
+  function poke() { for (var i = 0; i < stageInsts.length; i++) stageInsts[i].poke = 1; }
+  figEl.addEventListener('pointerdown', poke);
+  figEl.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); poke(); } });
+
+  /* amp + tempo */
+  var ampSeg = document.getElementById('ampSeg');
+  function paintAmp() {
+    var btns = ampSeg.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', Math.abs(parseFloat(btns[i].getAttribute('data-amp')) - OPT.amp) < 0.01 ? 'true' : 'false');
+    }
+  }
+  ampSeg.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('button[data-amp]') : null;
+    if (!b) return;
+    OPT.amp = parseFloat(b.getAttribute('data-amp'));
+    paintAmp();
+  });
+
+  function paintTempo() { el.tempoVal.textContent = OPT.tempo.toFixed(2).replace('.', ',') + '×'; }
+  el.tempo.addEventListener('input', function () {
+    OPT.tempo = parseFloat(el.tempo.value) || 1;
+    paintTempo();
+  });
+
+  /* theme + pause */
+  function setTheme(next) {
+    document.documentElement.dataset.theme = next;
+    el.themeBtn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+    el.themeLabel.textContent = next === 'dark' ? 'Sáng' : 'Tối';
+    try { localStorage.setItem('banbe.non.theme', next); } catch (e) {}
+  }
+  el.themeBtn.addEventListener('click', function () {
+    setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+  el.pauseBtn.addEventListener('click', function () {
+    PAUSED = !PAUSED;
+    el.pauseBtn.setAttribute('aria-pressed', PAUSED ? 'true' : 'false');
+    el.pauseLabel.textContent = PAUSED ? 'Chạy' : 'Dừng';
+    last = performance.now();
+  });
+
+  document.getElementById('replayBtn').addEventListener('click', function () {
+    setState(current, true);
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target && /input|textarea/i.test(ev.target.tagName)) return;
+    var map = { '1': 'cho', '2': 'nghi', '3': 'lam', '4': 'doi', '5': 'xong', '6': 'chao', '7': 'nhay', '8': 'ngai', '9': 'ngu', '0': 'giat', '-': 'cuoi', '=': 'cui' };
+    if (map[ev.key]) { setState(map[ev.key], true); ev.preventDefault(); }
+  });
+
+  /* cast picker: each card is a live instance pinned to its own variant */
+  var castHost = document.getElementById('cast');
+  Object.keys(VARIANTS).forEach(function (k) {
+    var v = VARIANTS[k];
+    var b = document.createElement('button');
+    b.className = 'cast-btn'; b.type = 'button'; b.setAttribute('role', 'radio');
+    b.setAttribute('data-variant', k);
+    b.setAttribute('aria-checked', k === VARIANT ? 'true' : 'false');
+    b.setAttribute('aria-label', v.vi + ', ' + v.tag);
+    b.innerHTML = '<span class="cast-fig" style="--tint:' + (v.tint || 'var(--field)') + '"></span>' +
+      '<b>' + v.vi + '</b><em>' + v.tag + '</em><span>' + v.blurb + '</span>';
+    castHost.appendChild(b);
+    var fig = b.querySelector('.cast-fig');
+    var real = mount(fig, 'cho');
+    real.variant = k; bind(real); real.t = Math.random() * 3;
+    fig.insertAdjacentHTML('beforeend', '<i class="tick" aria-hidden="true">✓</i>');
+  });
+
+  var greetTimer = 0;
+  function pickVariant(k) {
+    if (!VARIANTS[k]) return;
+    VARIANT = k;
+    try { localStorage.setItem('banbe.non.variant', k); } catch (e) {}
+    for (var i = 0; i < INST.length; i++) bind(INST[i]);
+    paintTones();
+    var bs = castHost.querySelectorAll('.cast-btn');
+    for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-checked', bs[j].getAttribute('data-variant') === k ? 'true' : 'false');
+    // the stage says hello in the new look, then goes back to the chosen state
+    for (var s2 = 0; s2 < stageInsts.length; s2++) { stageInsts[s2].state = 'chao'; stageInsts[s2].t = 0; }
+    clearTimeout(greetTimer);
+    greetTimer = setTimeout(function () { setState(current, true); }, reduce ? 0 : 1600);
+  }
+  castHost.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.cast-btn') : null;
+    if (b) pickVariant(b.getAttribute('data-variant'));
+  });
+  castHost.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+    var keys = Object.keys(VARIANTS), i = keys.indexOf(VARIANT);
+    var n = keys[(i + (ev.key === 'ArrowRight' ? 1 : keys.length - 1)) % keys.length];
+    pickVariant(n);
+    var nb = castHost.querySelector('[data-variant="' + n + '"]'); if (nb) nb.focus();
+    ev.preventDefault();
+  });
+
+  /* Phối màu swatches. "Màu gốc" is drawn as a split of the chosen character's
+     own shirt and its highlight, so it always says what it will put back. */
+  var tonesHost = document.getElementById('tones');
+  var toneName = document.getElementById('toneName');
+  function paintTones() {
+    var v = VARIANTS[VARIANT], c = (v.vars && v.vars.cloth) || '#C2623D', hi = (v.vars && v.vars['cloth-hi']) || '#D9845E';
+    tonesHost.innerHTML = Object.keys(PALETTES).map(function (k) {
+      var p = PALETTES[k];
+      var sw = p.cloth ? p.cloth : 'linear-gradient(135deg, ' + c + ' 50%, ' + hi + ' 50%)';
+      return '<button type="button" class="tone" role="radio" data-tone="' + k + '" aria-label="' + p.vi + '" title="' + p.vi + '"' +
+        ' aria-checked="' + (k === PALETTE) + '" tabindex="' + (k === PALETTE ? 0 : -1) + '" style="--sw:' + sw + '"></button>';
+    }).join('');
+    toneName.textContent = PALETTES[PALETTE].vi + (PALETTE === 'goc' ? ' của ' + v.vi : '');
+  }
+  function pickTone(k, focus) {
+    if (!PALETTES[k]) return;
+    PALETTE = k;
+    try { localStorage.setItem('banbe.non.palette', k); } catch (e) {}
+    for (var i = 0; i < INST.length; i++) bind(INST[i]);
+    paintTones();
+    // a small hop says "this is you, recoloured" without replaying a whole state
+    if (!reduce) for (var j = 0; j < stageInsts.length; j++) stageInsts[j].poke = 0.7;
+    if (focus) { var b = tonesHost.querySelector('[data-tone="' + k + '"]'); if (b) b.focus(); }
+  }
+  tonesHost.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.tone') : null;
+    if (b) pickTone(b.getAttribute('data-tone'));
+  });
+  tonesHost.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+    var keys = Object.keys(PALETTES), i = keys.indexOf(PALETTE);
+    pickTone(keys[(i + (ev.key === 'ArrowRight' ? 1 : keys.length - 1)) % keys.length], true);
+    ev.preventDefault();
+  });
+  paintTones();
+
+  /* boot */
+  setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  var fromHash = (location.hash || '').replace('#', '');
+  if (STATES[fromHash]) current = fromHash;
+  else if (HASH[fromHash]) current = HASH[fromHash];
+  rerenderStage();
+  paintAmp();
+  paintTempo();
+  setState(current, false);
+
+  /* A tiny hook so a reviewer (or a screenshot pass) can hold one state at an
+     exact moment instead of trying to catch it live. Not used by the page. */
+  window.__non = {
+    states: ORDER,
+    freeze: function (key, at) {
+      if (!STATES[key]) return false;
+      PAUSED = true;
+      el.pauseBtn.setAttribute('aria-pressed', 'true');
+      el.pauseLabel.textContent = 'Chạy';
+      setState(key, true);
+      var n = Math.max(1, Math.round((at || 0) * 60));
+      for (var i = 0; i < n; i++) for (var j = 0; j < stageInsts.length; j++) step(stageInsts[j], 1 / 60);
+      return true;
+    },
+    resume: function () { PAUSED = false; last = performance.now(); }
+  };
+})();
+</script>
+</body>
+</html>
