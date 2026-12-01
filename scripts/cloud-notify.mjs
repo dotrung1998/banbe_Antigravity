@@ -14,6 +14,7 @@
  *   node scripts/cloud-notify.mjs prompt      # 05:00 daily ICT — copy-paste Mission for a Freebuff session
  *   node scripts/cloud-notify.mjs prototype   # 06:00 daily ICT — that day's prototype Mission (day 1..8)
  *   node scripts/cloud-notify.mjs apply --file docs/audits/<date>/APPLY.discord.md  # one copyable mission message
+ *   node scripts/cloud-notify.mjs share <file|folder> [...]  # multipart upload of a prototype (a folder becomes one zip)
  *   node scripts/cloud-notify.mjs test        # one message, to prove the webhook wiring
  *
  * Flags: --dry-run  print the payload and send nothing
@@ -22,6 +23,7 @@
  *        --day N       prototype: post that day (1..8) instead of the computed one
  *        --cluster ID  prototype: post only that cluster's full mission (onboarding|discover|event|me|host)
  *                      (default: five messages, one per cluster, in ladder order)
+ *        --text        share: the message above the attachments (default: a list of them)
  *
  * Webhooks (repo secrets, one URL per channel):
  *   DISCORD_WEBHOOK_STANDUP, DISCORD_WEBHOOK_ALERTS, DISCORD_WEBHOOK_WEEKLY
@@ -65,6 +67,7 @@ const CHANNEL_OF = {
   prompt: 'weekly',
   apply: 'weekly',
   prototype: 'weekly',
+  share: 'weekly',
   test: 'alerts',
 };
 
@@ -317,6 +320,194 @@ async function postApply() {
   if (!delivered) {
     console.error('apply: webhook missing or Discord refused; the prompt was printed above — add DISCORD_WEBHOOK_WEEKLY to send it');
     process.exitCode = 1;
+  }
+}
+
+/* ----------------------------------------------------------------- share */
+
+// A prototype is usually a folder (index.html + shared/ + sections/ + photos), so a
+// folder travels as ONE zip with the folder name as its root: unzipping it and
+// opening index.html keeps every relative path working. Discord takes files only as
+// multipart, at most ten per message and 10 MB per file (25 MB on boosted servers —
+// the smaller cap keeps one command working everywhere), and message content at 2000.
+
+const SHARE_MAX_FILES = 10;
+const SHARE_MAX_BYTES = 10 * 1024 * 1024;
+const SHARE_ZIP_EXCLUDES = ['*.DS_Store', '__MACOSX/*', '*/node_modules/*'];
+
+const SHARE_MIME = new Map([
+  ['.html', 'text/html; charset=utf-8'],
+  ['.htm', 'text/html; charset=utf-8'],
+  ['.css', 'text/css; charset=utf-8'],
+  ['.js', 'text/javascript; charset=utf-8'],
+  ['.mjs', 'text/javascript; charset=utf-8'],
+  ['.json', 'application/json'],
+  ['.md', 'text/markdown; charset=utf-8'],
+  ['.txt', 'text/plain; charset=utf-8'],
+  ['.csv', 'text/csv; charset=utf-8'],
+  ['.png', 'image/png'],
+  ['.jpg', 'image/jpeg'],
+  ['.jpeg', 'image/jpeg'],
+  ['.webp', 'image/webp'],
+  ['.gif', 'image/gif'],
+  ['.svg', 'image/svg+xml'],
+  ['.pdf', 'application/pdf'],
+  ['.mp4', 'video/mp4'],
+  ['.zip', 'application/zip'],
+]);
+
+const mimeOf = (file) => SHARE_MIME.get(path.extname(file).toLowerCase()) || 'application/octet-stream';
+
+const formatBytes = (bytes) => {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+};
+
+// What the zip will really contain: dotfiles and node_modules are skipped so a
+// stray rig install cannot turn a prototype into a 300 MB upload.
+function shareWalk(dir, found = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) shareWalk(full, found);
+    else if (entry.isFile()) found.push(full);
+  }
+  return found;
+}
+
+function shareInputs() {
+  const argv = process.argv.slice(3);
+  const sources = [];
+  let text = '';
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === '--text') {
+      text = String(argv[i + 1] ?? '');
+      i += 1;
+    } else if (!argv[i].startsWith('--')) {
+      sources.push(argv[i]);
+    }
+  }
+  return { sources, text };
+}
+
+function sharePlan(sources) {
+  if (!sources.length) {
+    throw new Error(
+      'share: give at least one file or folder — node scripts/cloud-notify.mjs share docs/prototypes/non-la-motion-study.html'
+    );
+  }
+  return sources.map((given) => {
+    const full = path.resolve(given);
+    const stat = fs.existsSync(full) ? fs.statSync(full) : null;
+    if (!stat) throw new Error(`share: ${given} does not exist`);
+    if (stat.isDirectory()) {
+      const files = shareWalk(full);
+      if (!files.length) throw new Error(`share: ${given} has no files to send`);
+      return {
+        full,
+        folder: true,
+        name: `${path.basename(full)}.zip`,
+        bytes: files.reduce((sum, file) => sum + fs.statSync(file).size, 0),
+        count: files.length,
+      };
+    }
+    return { full, folder: false, name: path.basename(full), bytes: stat.size, count: 1 };
+  });
+}
+
+// Folders are zipped in a temp dir outside the repo, so sharing never touches the
+// working tree. A dry run still zips: the size it reports is the real one.
+function shareAttachments(plan, workDir) {
+  return plan.map((entry) => {
+    let file = entry.full;
+    if (entry.folder) {
+      file = path.join(workDir, entry.name);
+      const args = ['-q', '-r', '-X', file, path.basename(entry.full), '-x', ...SHARE_ZIP_EXCLUDES];
+      try {
+        execFileSync('zip', args, { cwd: path.dirname(entry.full), stdio: ['ignore', 'pipe', 'pipe'] });
+      } catch (error) {
+        throw new Error(`share: cannot zip ${entry.full} — is the "zip" command installed? (${String(error.message).split('\n')[0]})`);
+      }
+    }
+    const bytes = fs.statSync(file).size;
+    if (bytes > SHARE_MAX_BYTES) {
+      throw new Error(
+        `share: ${entry.name} is ${formatBytes(bytes)} — Discord takes at most ${formatBytes(SHARE_MAX_BYTES)} per file`
+      );
+    }
+    return { name: entry.name, type: entry.folder ? 'application/zip' : mimeOf(file), bytes, path: file };
+  });
+}
+
+function shareMessage(attachments, page) {
+  const lines = [
+    `**banbe · share — ${attachments.length} file${attachments.length === 1 ? '' : 's'}**${page ? ` (${page})` : ''}`,
+    ...attachments.map((file) => `\`${file.name}\` · ${formatBytes(file.bytes)}`),
+  ];
+  return clip(lines.join('\n'), 1900);
+}
+
+// Multipart upload: payload_json carries the text, files[0..9] the attachments. The
+// created message is returned so a caller can delete it again.
+async function postFiles(channel, content, attachments) {
+  const payload = { username: 'banbe cloud', allowed_mentions: { parse: [] }, content };
+  if (DRY_RUN) {
+    console.log(`dry run — would post ${attachments.length} file(s) to ${channel}:`);
+    for (const file of attachments) console.log(`  ${file.name} · ${file.type} · ${formatBytes(file.bytes)}`);
+    console.log(JSON.stringify(payload, null, 2));
+    return { sent: false, dryRun: true, message: null };
+  }
+  const url = process.env[`DISCORD_WEBHOOK_${channel.toUpperCase()}`] || process.env.DISCORD_WEBHOOK;
+  if (!url) {
+    console.warn(`no webhook configured for "${channel}" — set DISCORD_WEBHOOK_${channel.toUpperCase()} in repo secrets`);
+    console.log(JSON.stringify(payload, null, 2));
+    return { sent: false, message: null };
+  }
+  const form = new FormData();
+  form.set('payload_json', JSON.stringify(payload));
+  attachments.forEach((file, index) => {
+    form.set(`files[${index}]`, new Blob([fs.readFileSync(file.path)], { type: file.type }), file.name);
+  });
+  const response = await fetch(`${url}${url.includes('?') ? '&' : '?'}wait=true`, {
+    method: 'POST',
+    body: form,
+    signal: AbortSignal.timeout(120_000),
+  });
+  if (!response.ok) {
+    const body = await response.text().catch(() => '');
+    throw new Error(`Discord rejected the ${channel} upload: HTTP ${response.status} ${clip(body, 300)}`);
+  }
+  const message = await response.json().catch(() => null);
+  console.log(
+    `posted ${channel} (HTTP ${response.status}, ${attachments.length} file(s): ${clip(attachments.map((file) => file.name).join(', '), 200)}, message ${message?.id ?? '?'})`
+  );
+  return { sent: true, message };
+}
+
+async function share() {
+  const { sources, text } = shareInputs();
+  const plan = sharePlan(sources);
+  const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'banbe-share-'));
+  try {
+    const attachments = shareAttachments(plan, workDir);
+    const batches = [];
+    for (let index = 0; index < attachments.length; index += SHARE_MAX_FILES) {
+      batches.push(attachments.slice(index, index + SHARE_MAX_FILES));
+    }
+    let delivered = 0;
+    for (const [index, batch] of batches.entries()) {
+      const page = batches.length > 1 ? `${index + 1}/${batches.length}` : '';
+      const content = text ? clip(text, 1900) : shareMessage(batch, page);
+      const result = await postFiles('weekly', content, batch);
+      if (result.sent || result.dryRun) delivered += 1;
+      // Discord allows ~5 webhook messages per 2s per channel; batches are spaced.
+      if (index < batches.length - 1 && !DRY_RUN) await new Promise((resolve) => setTimeout(resolve, 1200));
+    }
+    console.log(`share: ${delivered}/${batches.length} message(s) ${DRY_RUN ? 'previewed' : 'delivered'}`);
+    if (!delivered) process.exitCode = 1;
+  } finally {
+    fs.rmSync(workDir, { recursive: true, force: true });
   }
 }
 
@@ -790,7 +981,7 @@ function testMessage() {
 async function main() {
   const job = JOB || 'test';
   if (!CHANNEL_OF[job]) {
-    console.error(`unknown job "${job}" — use standup | health | weekly | deps | prompt | prototype | apply | test`);
+    console.error(`unknown job "${job}" — use standup | health | weekly | deps | prompt | prototype | apply | share | test`);
     process.exit(2);
   }
   if (job === 'prompt') {
@@ -799,6 +990,16 @@ async function main() {
   }
   if (job === 'apply') {
     await postApply();
+    return;
+  }
+  if (job === 'share') {
+    // Bad paths are the common failure and should read like a sentence, not a stack.
+    try {
+      await share();
+    } catch (error) {
+      console.error(error?.message || error);
+      process.exitCode = 2;
+    }
     return;
   }
   if (job === 'prototype') {

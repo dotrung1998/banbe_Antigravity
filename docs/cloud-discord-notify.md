@@ -152,6 +152,26 @@ This needs `DISCORD_WEBHOOK_WEEKLY` in the audit machine's `.env` (gitignored) o
 
 The apply mission (`docs/prompts/apply-hermes.md`) tells the new session to re-check every finding against HEAD, fix P0/P1 plus selected P2, run build/unit/targeted Playwright, open a PR (never merge) with a preview checklist, and stop if nothing is still true. It also forbids secrets and PII in the prompt, PR, logs, screenshots and fixtures — the webhook URL itself is a secret and stays in `.env`.
 
+## The share job — sending a prototype to Discord
+
+Prototypes are folders of HTML and assets, and pasting them into chat loses their
+paths. `share` uploads the real files through the webhook's multipart endpoint, so
+the message carries them as attachments:
+
+```bash
+node scripts/cloud-notify.mjs share docs/prototypes/non-la-motion-study.html --dry-run
+node scripts/cloud-notify.mjs share docs/prototypes/ios-widgets-notifications      # a folder becomes one zip
+node scripts/cloud-notify.mjs share a.html docs/prototypes/foo --text 'xem bản mới'
+```
+
+A folder is zipped into a temp dir (never inside the repo) with the folder name as the
+zip root, minus dotfiles and `node_modules`, so unzipping it and opening `index.html`
+keeps every relative path working. Limits: ten files per message (the rest go in a
+second message), 10 MB per file, and 2000 characters of text (`--text` replaces the
+default list of attachments). It posts to the `weekly` channel — `#banbe-reports` —
+and prints the Discord message id; `--dry-run` zips and lists exactly what would be
+sent without posting.
+
 ## Limits worth knowing
 
 - GitHub's scheduled runs can start a few minutes late; hourly means "about hourly".
