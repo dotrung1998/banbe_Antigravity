@@ -4,6 +4,14 @@ Set up 2026-11-20 on the owner's Mac against the existing Hermes install (`~/.lo
 Everything below was run and observed. The "not verified" list at the end is real, and two earlier claims were
 corrected by the runs on this page — see **Corrections**.
 
+## Current setup (2026-12-02)
+
+The local agent for this repo is the Hermes install above. The separate OpenUI
+"banbe crew" prototype (`agents/`, Ollama `qwen2.5-coder` models, port 4780) was
+removed on 2026-12-02 and is not part of the project. The active skin is
+`monograph` (`hermes skin list` shows `* monograph`), with its desktop plugin at
+`~/.hermes/desktop-plugins/monograph/`; run `hermes` in this repo to use it.
+
 ## Short answer to "is this better than Freebuff?"
 
 Different jobs, not a replacement.
