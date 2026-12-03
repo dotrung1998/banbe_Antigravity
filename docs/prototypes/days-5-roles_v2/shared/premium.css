@@ -1,0 +1,1015 @@
+/* ══ days-5-roles_v2 · QUIET PAPER ══════════════════════════════════════
+   Một hệ thị giác cho cả năm cụm, thay cho năm bộ số đo rời.
+
+   Luật (lấy từ division Design của Agency Agents, đọc 2026-12-03):
+   1. Hai họ chữ, hai vai. Be Vietnam Pro = mọi thứ có cấu trúc (nhãn mục,
+      tên dòng, thân, meta, nút). Newsreader = chỉ hiển thị: tiêu đề màn,
+      tên người trong cuộc trò chuyện, ngày lớn, giá, tên sự kiện trên vé.
+      Không serif cho tên dòng, nhãn mục, meta hay tin nhắn.
+   2. Nhãn mục lớn hơn dòng của nó: 17/600, không phải 11/700 viết hoa.
+   3. Một thang khoảng cách: 4 · 8 · 12 · 16 · 24 · 32 · 48. Không số lẻ.
+   4. Một tiêu đề mục cho cả ba cột: cao 48, đường kẻ 1 px, nhãn + đếm,
+      hành động ở cuối. Ba cột bắt đầu cùng một đường baseline.
+   5. Giải thích dài không nằm trong luồng đọc: một dấu ? 44 px trong
+      tiêu đề mục, hover/focus mở (web), chạm mở (mobile).
+
+   Nạp SAU screen.css / roles.css / roleband.css của từng cụm. */
+
+/* ── token ─────────────────────────────────────────────────────────── */
+:root {
+  --ui-sans: var(--bb-sans, "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  --ui-serif: var(--bb-serif, "Newsreader", "Iowan Old Style", Palatino, Georgia, serif);
+  --ui-ink: var(--bb-ink, #1b1916);
+  --ui-muted: rgba(27, 25, 22, 0.66);
+  --ui-faint: rgba(27, 25, 22, 0.48);
+  --ui-rule: rgba(27, 25, 22, 0.14);
+  --ui-rule-soft: rgba(27, 25, 22, 0.075);
+  --ui-paper: var(--bb-paper, #f7f4ec);
+  --ui-surface: #fbf8f1;
+  --ui-accent: #854a2c;
+  --ui-accent-wash: rgba(156, 91, 59, 0.085);
+  --ui-r-s: 8px;
+  --ui-r-m: 12px;
+  --ui-r-l: 16px;
+  --ui-s1: 4px;
+  --ui-s2: 8px;
+  --ui-s3: 12px;
+  --ui-s4: 16px;
+  --ui-s5: 24px;
+  --ui-s6: 32px;
+  --ui-font-h1: 500 40px/1.02 var(--ui-serif);
+  --ui-font-h2: 600 20px/1.25 var(--ui-sans);
+  --ui-font-h3: 600 15px/1.35 var(--ui-sans);
+  --ui-font-body: 400 14.5px/1.55 var(--ui-sans);
+  --ui-font-meta: 500 12.5px/1.45 var(--ui-sans);
+  --ui-font-label: 600 11.5px/1.35 var(--ui-sans);
+  --ui-col-top: 20px;
+}
+
+/* ── nền giấy phẳng, chữ mượt ──────────────────────────────────────── */
+.v2-me .me-shell {
+  background: var(--ui-paper);
+  -webkit-font-smoothing: antialiased;
+}
+.bb-screen {
+  font-family: var(--ui-sans);
+  font-synthesis: none;
+}
+.bb-screen *,
+.bb-screen *::before,
+.bb-screen *::after { box-sizing: border-box; }
+
+/* ── tiêu đề mục dùng chung: 48 px, nhãn + đếm + hành động ─────────── */
+.ui-sec,
+.me-sec-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-s2);
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ui-rule);
+  background: none;
+  list-style: none;
+}
+.ui-sec h2,
+.ui-sec h3,
+.me-sec-head h2,
+.me-sec-head h3 {
+  margin: 0;
+  font: var(--ui-font-h2);
+  letter-spacing: -0.012em;
+  color: var(--ui-ink);
+  text-transform: none;
+  white-space: nowrap;
+}
+.ui-sec-count,
+.me-sec-meta {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  font: var(--ui-font-meta);
+  color: var(--ui-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-sec-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ui-ink);
+  font: 600 12.5px/1.3 var(--ui-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ui-sec-action:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--ui-rule);
+  border-radius: 999px;
+  color: var(--ui-ink);
+  font: 600 11.5px/1 var(--ui-sans);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* ── ? · một chỗ, một câu trả lời ──────────────────────────────────── */
+.ui-help-block { position: relative; min-width: 0; }
+.ui-help {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ui-muted);
+  cursor: help;
+}
+.ui-help > span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--ui-rule);
+  border-radius: 50%;
+  font: 600 11.5px/1 var(--ui-sans);
+  letter-spacing: 0;
+}
+.ui-help:hover { color: var(--ui-ink); }
+.ui-help:hover > span,
+.ui-help[aria-expanded="true"] > span {
+  border-color: var(--ui-ink);
+  background: var(--ui-paper);
+}
+.ui-help:focus-visible {
+  outline: 2px solid var(--ui-ink);
+  outline-offset: 2px;
+}
+.ui-help-panel {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--ui-rule);
+  border-radius: var(--ui-r-m);
+  background: var(--ui-paper);
+  box-shadow: 0 18px 40px -26px rgba(27, 25, 22, 0.55);
+  color: var(--ui-muted);
+  font: var(--ui-font-body);
+  font-size: 13.5px;
+  line-height: 1.55;
+  text-align: left;
+  white-space: normal;
+}
+.ui-help-panel[hidden] { display: none; }
+.ui-help-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ui-s2);
+  margin: 0 0 4px;
+}
+.ui-help-head strong {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--ui-ink);
+  font: 600 13.5px/1.35 var(--ui-sans);
+}
+/* X đóng: 28 px nhìn thấy, 44 px vùng chạm bằng pseudo, không đội chiều cao. */
+.ui-help-x {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -6px -6px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ui-muted);
+  cursor: pointer;
+}
+.ui-help-x::before { content: ""; position: absolute; inset: -8px; }
+.ui-help-x:hover { background: var(--ui-surface); color: var(--ui-ink); }
+.ui-help-x:focus-visible { outline: 2px solid var(--ui-ink); outline-offset: 2px; }
+.ui-help-x svg { display: block; }
+.ui-help-panel p { margin: 0; }
+.ui-help-panel a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  margin-top: 4px;
+  color: var(--ui-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ui-rule);
+  text-underline-offset: 3px;
+}
+.ui-help-panel a:hover { text-decoration-color: var(--ui-ink); }
+
+@container screen (max-width: 699px) {
+  .ui-help-panel {
+    position: static;
+    margin: var(--ui-s2) 0 0;
+    padding: 12px 14px;
+  }
+}
+
+@container screen (max-width: 833px) {
+  .v2-me .me-back { width: 44px; padding: 0; margin-left: -8px; }
+  .v2-me .me-back-label { display: none; }
+  .v2-me .me-saved > summary { margin-bottom: 0; }
+}
+
+.v2-me .me-title-thread { display: none; }
+.v2-me .me-eyebrow-thread { display: none; }
+
+/* On a phone the app bar already says Hộp thư; repeating a column header
+   inside a pushed thread costs 60 px and pushes the newest message away. */
+@container screen (max-width: 699px) {
+  .v2-me .me-pane-head > .ui-sec { display: none; }
+  .v2-me .me-pane-head { padding-bottom: var(--ui-s3); }
+  .v2-me .me-pane-title { margin-top: 0; }
+  /* Trong thread ở 390, tên người đối thoại lên thanh app bar — chỗ duy nhất
+     còn đứng yên khi vùng tin nhắn cuộn. Tên trong thân bài nhỏ lại để
+     không lặp nguyên một tiêu đề 30 px ngay dưới nó. */
+  .v2-me .me-bar[data-thread] .me-title-screen { display: none; }
+  .v2-me .me-bar[data-thread] .me-title-thread { display: inline; }
+  .v2-me .me-bar[data-thread] .me-eyebrow-screen { display: none; }
+  .v2-me .me-bar[data-thread] .me-eyebrow-thread { display: inline; }
+  .v2-me .me-bar[data-thread] .me-title { font-size: 27px; letter-spacing: -0.02em; }
+  /* Tên đã ở app bar, ngày/giờ đã ở dải sự kiện: đầu cột không còn gì để nói.
+     Bỏ nó thì cả thread vừa đúng một màn hình, không phải cuộn để thấy tin cuối. */
+  .v2-me .me-pane:has(.me-letter) .me-pane-head { display: none; }
+}
+
+/* ══ CỦA TÔI · Hộp thư · Lịch · Tài khoản ═══════════════════════════ */
+
+/* ── header: cùng một nhịp, không kéo giãn chữ ─────────────────────── */
+.v2-me .me-bar {
+  gap: var(--ui-s3);
+  padding: var(--ui-s3) 20px;
+  border-bottom: 1px solid var(--ui-rule);
+}
+.v2-me .me-eyebrow {
+  margin: 0 0 2px;
+  font: 600 11.5px/1.2 var(--ui-sans);
+  letter-spacing: 0.03em;
+  color: var(--ui-muted);
+}
+.v2-me .me-title {
+  margin: 0;
+  font: 500 30px/1.04 var(--ui-serif);
+  letter-spacing: -0.022em;
+  color: var(--ui-ink);
+}
+.v2-me .me-bar-end .me-pill {
+  min-height: 36px;
+  padding: 0 14px;
+  border-color: var(--ui-rule);
+  background: transparent;
+  font-size: 12.5px;
+}
+.v2-me .me-bar-end .me-pill:hover { background: var(--ui-surface); }
+
+/* ── dải vai: một thanh trạng thái, không phải thẻ ─────────────────── */
+.v2-me .me-roleband,
+.v2-me .rb-band {
+  --rb-pad: 20px;
+  padding-top: 9px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ui-rule);
+}
+.v2-me .rb-band-k { font-size: 11px; }
+.v2-me .rb-band-name { font-size: 13.5px; }
+.v2-me .rb-band-fact,
+.v2-me .rb-band-line { font-size: 12.5px; line-height: 1.45; }
+.v2-me .rb-band-perms { min-width: 0; padding: 0 11px; font-size: 12px; }
+
+/* ── ba cột bắt đầu cùng một đường ─────────────────────────────────── */
+.v2-me .me-index { padding: var(--ui-col-top) 20px 24px; }
+.v2-me .me-pane { padding: var(--ui-col-top) 20px 28px; }
+.v2-me .me-aside { padding-top: 0; }
+.v2-me .me-pane-head { padding-bottom: var(--ui-s3); }
+.v2-me .me-pane-sub {
+  max-width: 48ch;
+  margin: var(--ui-s2) 0 0;
+  font: var(--ui-font-body);
+  font-size: 13.5px;
+  color: var(--ui-muted);
+}
+.v2-me .me-pane-title {
+  margin: var(--ui-s2) 0 0;
+  font: 500 30px/1.02 var(--ui-serif);
+  letter-spacing: -0.024em;
+}
+.v2-me .me-kicker {
+  font: 600 11.5px/1.35 var(--ui-sans);
+  letter-spacing: 0.03em;
+  color: var(--ui-muted);
+}
+
+/* ── tiêu đề mục trong các cột ─────────────────────────────────────── */
+.v2-me .me-sec-head { margin: 0 0 var(--ui-s3); }
+.v2-me .me-sec-head > .me-sec-meta {
+  margin-left: 0;
+  font: var(--ui-font-meta);
+  color: var(--ui-muted);
+}
+.v2-me .me-sec-head > .ui-chip { margin-left: 0; }
+.v2-me .me-sec-head::after {
+  margin-left: auto;
+  color: var(--ui-muted);
+  font-size: 15px;
+}
+.v2-me .me-aside > .ui-sec { margin: 0 0 var(--ui-s3); }
+/* ── tab, chip, lọc ────────────────────────────────────────────────── */
+.v2-me .me-seg {
+  gap: 3px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--ui-rule-soft);
+  background: var(--ui-surface);
+}
+.v2-me .me-index > .me-seg { margin: 0 0 var(--ui-s3); }
+.v2-me .me-seg-btn {
+  min-height: 38px;
+  font: 600 12.5px/1.2 var(--ui-sans);
+  color: var(--ui-muted);
+}
+.v2-me .me-seg-btn[aria-selected="true"] {
+  background: var(--ui-ink);
+  color: var(--ui-paper);
+}
+.v2-me .me-chips { gap: 6px; margin: var(--ui-s3) 0 0; }
+.v2-me .me-chip {
+  min-height: 34px;
+  padding: 0 11px;
+  border-color: var(--ui-rule);
+  font: 500 12px/1.2 var(--ui-sans);
+}
+.v2-me .me-chip[aria-pressed="true"] {
+  background: var(--ui-ink);
+  border-color: var(--ui-ink);
+}
+
+/* ── danh sách cuộc trò chuyện ─────────────────────────────────────── */
+.v2-me .me-rows { margin-top: var(--ui-s1); }
+.v2-me .me-row {
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: var(--ui-s3);
+  min-height: 64px;
+  padding: 12px 8px 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--ui-rule-soft);
+  border-left: 0;
+}
+.v2-me .me-row:hover { background: rgba(27, 25, 22, 0.028); }
+.v2-me .me-row[aria-pressed="true"] {
+  padding-left: 8px;
+  border-left: 0;
+  border-radius: var(--ui-r-s);
+  background: var(--ui-accent-wash);
+}
+.v2-me .me-thumb {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--ui-r-s);
+}
+.v2-me .me-row-text { gap: 3px; }
+.v2-me .me-row-title {
+  font: 600 15px/1.3 var(--ui-sans);
+  letter-spacing: -0.005em;
+}
+.v2-me .me-row-meta,
+.v2-me .me-row-snippet { font-size: 12px; line-height: 1.4; }
+.v2-me .me-row-end { font-size: 11.5px; }
+.v2-me .me-dot { width: 5px; height: 5px; background: var(--ui-accent); }
+
+/* ── trạng thái rỗng: một mục phẳng, không phải hộp nét đứt ──────────── */
+/* Nét đứt đọc là wireframe, không phải app. Hồ sơ thiếu là một mục như mọi
+   mục khác ở 1194, nên ở 390 nó cũng bắt đầu ở mép cột và không có viền. */
+.v2-me .me-inline-state {
+  border: 1px solid var(--ui-rule-soft);
+  border-radius: var(--ui-r-s);
+  background: var(--ui-surface);
+}
+.v2-me .me-inline-state[data-kind="missing"],
+.v2-me .me-inline-state[data-kind="deleted"] {
+  margin: var(--ui-s4) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.v2-me .me-locked,
+.v2-me .me-empty {
+  border: 1px solid var(--ui-rule-soft);
+  border-radius: var(--ui-r-s);
+  background: var(--ui-surface);
+}
+
+/* Hai lựa chọn không cần rộng bằng cả cột ngày ở 1440. */
+.v2-me .me-pane .me-seg { max-width: 440px; }
+.v2-me .me-empty-row { font-size: 13px; }
+
+/* ── kênh đội: một dòng, không phải thẻ ─────────────────────────────── */
+.me-teamrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-top: var(--ui-s3);
+  padding-top: 10px;
+  border-top: 1px solid var(--ui-rule);
+  color: var(--ui-muted);
+  font: 500 12.5px/1.4 var(--ui-sans);
+}
+.me-teamrow-k { color: var(--ui-ink); font-weight: 600; }
+.me-teamrow a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--ui-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ui-rule);
+  text-underline-offset: 3px;
+}
+.me-teamrow a:hover { text-decoration-color: var(--ui-ink); }
+.me-teamrow-sep { color: var(--ui-faint); }
+.me-teamrow-go { margin-left: auto; gap: 4px; }
+
+/* ── cột cuộc trò chuyện ───────────────────────────────────────────── */
+.v2-me .me-pane-head > .ui-sec { margin: 0 0 var(--ui-s2); }
+.v2-me .me-pane-title { color: var(--ui-ink); }
+.v2-me .me-letter-head {
+  gap: var(--ui-s3);
+  padding: 14px 0;
+  border-top: 1px solid var(--ui-rule);
+  border-bottom: 1px solid var(--ui-rule);
+}
+.v2-me .me-letter-head img {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--ui-r-s);
+}
+.v2-me .me-letter-head strong {
+  font: 600 15px/1.3 var(--ui-sans);
+}
+.v2-me .me-letter-head small {
+  font: 500 12px/1.4 var(--ui-sans);
+  color: var(--ui-muted);
+}
+/* Ngày/giờ một dòng, khu vực/giá một dòng: không để dấu “·” mồ côi ở cuối
+   dòng khi cột hẹp, và hai dòng đọc như một cặp. */
+.v2-me .me-letter-when { display: block; }
+.v2-me .me-letter-head .me-link {
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  font: 600 12px/1.2 var(--ui-sans);
+  text-decoration: none;
+  color: var(--ui-ink);
+  white-space: nowrap;
+}
+.v2-me .me-letter-head .me-link .me-ic { display: inline-flex; flex-direction: row; }
+.v2-me .me-pane-main.me-letter {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.v2-me .me-letters { flex: 1 1 auto; }
+.v2-me .me-letter-head .me-link:hover { text-decoration: underline; }
+.v2-me .me-letters { padding: 0; }
+.v2-me .me-dayrule {
+  gap: var(--ui-s3);
+  margin: var(--ui-s4) 0 var(--ui-s1);
+  font: 600 12px/1.4 var(--ui-sans);
+  letter-spacing: 0.01em;
+}
+.v2-me .me-msg {
+  padding: 12px 0;
+  border-bottom: 0;
+}
+.v2-me .me-msg[data-mine="1"] {
+  margin: var(--ui-s2) 0;
+  /* 12 px ngang = đúng điểm đo dưới nhãn: meta bắt đầu tại x+12, không còn
+     dải beige 2 px trước chữ đầu tiên. */
+  padding: 12px;
+  border-left: 0;
+  border-radius: var(--ui-r-s);
+  background: var(--ui-accent-wash);
+}
+.v2-me .me-msg-meta {
+  gap: 6px;
+  font: 600 12px/1.4 var(--ui-sans);
+  letter-spacing: 0;
+}
+.v2-me .me-msg-meta b { font-weight: 600; letter-spacing: 0.01em; }
+.v2-me .me-msg-text {
+  margin: 6px 0 0;
+  font: 400 15px/1.6 var(--ui-sans);
+  max-width: 62ch;
+}
+.v2-me .me-composer {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  gap: var(--ui-s2);
+  margin-top: var(--ui-s3);
+  padding: var(--ui-s4) 0 14px;
+  border-top: 1px solid var(--ui-rule);
+  background: var(--ui-paper);
+}
+.v2-me .me-composer input {
+  min-height: 46px;
+  font-size: 13.5px;
+  border-color: var(--ui-rule);
+  background: var(--ui-surface);
+}
+.v2-me .me-composer button {
+  min-height: 46px;
+  padding: 0 18px;
+  font-size: 12.5px;
+}
+
+/* ── xác nhận: toast, không phải một hàng trong layout ─────────────── */
+.v2-me .me-flash {
+  z-index: 40;
+  max-width: calc(100% - 40px);
+  margin: 0;
+  /* Pill gọn 24 px: ở 834 nó nằm trên mép composer, cao 32 px cũ che mất
+     dòng cuối của tin vừa gửi; 24 px vẫn đủ đệm chữ và nhẹ hơn. */
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ui-ink);
+  color: var(--ui-paper);
+  font: 600 12.5px/1.3 var(--ui-sans);
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 14px 30px -20px rgba(27, 25, 22, 0.7);
+  pointer-events: none;
+}
+/* Toast của thread thuộc về thanh soạn tin, không neo vào đáy màn:
+   cùng một vị trí ở 390/834/1194/1440, và không trôi khi trang đổi chiều cao. */
+.v2-me .me-composer .me-flash {
+  position: absolute;
+  left: auto;
+  right: 10px;
+  top: auto;
+  bottom: calc(100% + 8px);
+  transform: none;
+}
+/* 1194/390: đặt toast dưới mép composer để không đè dòng tin mới; 834 và
+   1440 giữ phía trên như đã đo. */
+@container screen (max-width: 833px) {
+  .v2-me .me-composer .me-flash { top: calc(100% + 7px); bottom: auto; }
+}
+@container screen (min-width: 1194px) and (max-width: 1439px) {
+  .v2-me .me-composer .me-flash { top: calc(100% + 7px); bottom: auto; }
+}
+
+/* ── cột sự kiện ───────────────────────────────────────────────────── */
+.v2-me .me-aside-num {
+  margin: var(--ui-s3) 0 0;
+  font: 500 28px/1 var(--ui-serif);
+  letter-spacing: -0.02em;
+}
+.v2-me .me-aside-num span {
+  font: var(--ui-font-meta);
+  color: var(--ui-muted);
+  letter-spacing: 0;
+}
+.v2-me .me-aside-list { margin: var(--ui-s3) 0 0; }
+.v2-me .me-aside-list li {
+  gap: var(--ui-s3);
+  padding: 7px 0;
+  border-bottom: 0;
+  font: 500 12.5px/1.45 var(--ui-sans);
+}
+
+.v2-me .me-aside-list b {
+  max-width: 62%;
+  color: var(--ui-ink);
+  font-weight: 600;
+  text-align: right;
+}
+/* Hai cuộc trò chuyện không phải hai cặp khoá/giá trị: tiêu đề là dòng chính,
+   host và ngày là dòng phụ. Cột hẹp 300 px nên kiểu bảng cũ làm tiêu đề
+   xuống hai dòng trong khi “Nhà Chung” chiếm nửa trái. */
+.v2-me .me-aside-list li.me-aside-thread {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 0;
+}
+.v2-me .me-aside-list li.me-aside-thread b {
+  max-width: 100%;
+  text-align: left;
+  font: 600 13.5px/1.35 var(--ui-sans);
+}
+.v2-me .me-aside-list li.me-aside-thread span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ui-muted);
+  font: 500 12px/1.4 var(--ui-sans);
+}
+.v2-me .me-aside .me-link {
+  min-height: 40px;
+  margin-top: var(--ui-s3);
+  font: 600 12.5px/1.3 var(--ui-sans);
+  text-decoration: none;
+}
+.v2-me .me-aside .me-link:hover { text-decoration: underline; }
+.v2-me .me-aside-rule { margin: var(--ui-s5) 0; border-top-color: var(--ui-rule); }
+
+/* ── lịch: tháng, tuần, ngày ───────────────────────────────────────── */
+.v2-me .me-month {
+  align-items: center;
+  min-height: 48px;
+  margin: 0 0 var(--ui-s3);
+  border-bottom: 1px solid var(--ui-rule);
+}
+.v2-me .me-month .me-kicker {
+  font: var(--ui-font-h2);
+  letter-spacing: -0.012em;
+  color: var(--ui-ink);
+}
+.v2-me .me-monthnav span {
+  font: 500 12px/1.3 var(--ui-sans);
+  color: var(--ui-muted);
+}
+.v2-me .me-monthnav button {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+}
+.v2-me .me-week {
+  margin-top: 0;
+  padding: 6px 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--ui-rule-soft);
+}
+.v2-me .me-wd {
+  min-height: 56px;
+  gap: 3px;
+  border-radius: var(--ui-r-s);
+}
+.v2-me .me-wd-l {
+  font: 600 11px/1.2 var(--ui-sans);
+  letter-spacing: 0.02em;
+  color: var(--ui-muted);
+}
+.v2-me .me-wd-d {
+  font: 600 17px/1.1 var(--ui-sans);
+  letter-spacing: -0.01em;
+}
+.v2-me .me-wd[aria-pressed="true"] { background: var(--ui-ink); }
+.v2-me .me-wd[aria-pressed="true"] .me-wd-l { color: rgba(247, 244, 236, 0.7); }
+.v2-me .me-wd[data-today="1"] .me-wd-d { text-decoration: none; }
+.v2-me .me-wd[data-today="1"] .me-wd-l { color: var(--ui-accent); }
+.v2-me .me-tz {
+  margin: var(--ui-s2) 0 var(--ui-s4);
+  font: 500 11.5px/1.4 var(--ui-sans);
+  letter-spacing: 0.01em;
+}
+.v2-me .me-saved > summary {
+  min-height: 48px;
+  align-items: center;
+  margin-top: 0;
+  padding-bottom: 0;
+}
+.v2-me .me-saved > summary::after {
+  margin-left: auto;
+  font-size: 16px;
+  line-height: 1;
+}
+.v2-me .me-saved .me-row { grid-template-columns: 44px minmax(0, 1fr); }
+.v2-me .me-pane-title + .me-pane-sub { margin-top: var(--ui-s2); }
+
+/* ── dải bối cảnh theo vai trong lịch: một dòng, không phải thẻ ──────── */
+.me-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--ui-s2);
+  margin: 0 0 var(--ui-s4);
+  padding: 12px 0;
+  border-top: 1px solid var(--ui-rule-soft);
+  border-bottom: 1px solid var(--ui-rule-soft);
+}
+.me-context-k {
+  flex: none;
+  margin: 0;
+  font: 600 11.5px/1.35 var(--ui-sans);
+  letter-spacing: 0.02em;
+  color: var(--ui-muted);
+}
+.me-context-t {
+  margin: 0;
+  color: var(--ui-ink);
+  font: 600 14px/1.4 var(--ui-sans);
+}
+.me-context-s {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--ui-muted);
+  font: 400 12.5px/1.5 var(--ui-sans);
+}
+.me-context-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--ui-s3);
+  flex: 1 1 100%;
+  margin-top: 2px;
+}
+.me-context-acts a,
+.me-context-acts button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ui-ink);
+  font: 600 12px/1.3 var(--ui-sans);
+  text-decoration: underline;
+  text-decoration-color: var(--ui-rule);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.me-context-acts a:hover,
+.me-context-acts button:hover { text-decoration-color: var(--ui-ink); }
+
+.v2-me .me-nowbar {
+  margin: var(--ui-s2) 0 var(--ui-s3);
+  font: 600 11.5px/1.4 var(--ui-sans);
+  letter-spacing: 0.02em;
+}
+.v2-me .me-slot-time { font-size: 13px; font-weight: 600; }
+.v2-me .me-ev-title { font-family: var(--ui-sans); font-size: 16px; font-weight: 600; letter-spacing: -0.005em; }
+.v2-me .me-ev-meta { font-size: 12px; }
+.v2-me .me-agenda { gap: 0; }
+.v2-me .me-empty h3 {
+  font: 600 18px/1.35 var(--ui-sans);
+  letter-spacing: -0.01em;
+}
+.v2-me .me-empty p { font-size: 13.5px; }
+
+/* ── tài khoản ─────────────────────────────────────────────────────── */
+.v2-me .me-group { margin-top: var(--ui-s5); }
+.v2-me .me-group > h2 {
+  margin: 0 0 var(--ui-s2);
+  font: var(--ui-font-h2);
+  letter-spacing: -0.012em;
+  color: var(--ui-ink);
+}
+.v2-me .me-name { font-size: 24px; }
+.v2-me .me-role { font-size: 11.5px; letter-spacing: 0.02em; }
+.v2-me .me-line {
+  min-height: 56px;
+  padding: 12px 0;
+}
+.v2-me .me-line-label { font: 600 14.5px/1.35 var(--ui-sans); }
+.v2-me .me-line-sub { font-size: 12px; line-height: 1.4; }
+.v2-me .me-line-end { font-size: 12px; }
+.v2-me .me-h3 {
+  margin: 0 0 var(--ui-s3);
+  font: var(--ui-font-h2);
+  letter-spacing: -0.012em;
+  color: var(--ui-ink);
+}
+.v2-me .me-inline-state h3 {
+  margin: 0 0 var(--ui-s3);
+  font: var(--ui-font-h2);
+  letter-spacing: -0.012em;
+  color: var(--ui-ink);
+}
+/* Khối danh tính có hai đường ink 1 px; bóng 4 px cũ vẽ thành đường thứ hai
+   dày gấp đôi, nặng hơn mọi đường kẻ khác trên màn. */
+.v2-me .me-id { box-shadow: none; }
+.v2-me .me-facts li { font-size: 12.5px; padding: 9px 0; }
+/* Hai dòng thì chia đều, không để chữ “giá” mồ côi ở dòng dưới. */
+.v2-me .me-facts b,
+.v2-me .me-aside-list b { text-wrap: balance; }
+.v2-me .me-note { font-size: 12px; line-height: 1.55; }
+.v2-me .me-link { font-size: 12.5px; }
+
+/* ══ BỐN CỤM CÒN LẠI · cùng một thang chữ, cùng một nhịp ═════════════
+   Chỉ đổi vai của chữ và nhịp của tiêu đề mục; không đổi bố cục, không
+   đổi dữ liệu, không đổi luồng. */
+
+/* Host · nhãn mục 13 → 16, tên dòng serif → sans */
+.v2-host .st-card-k {
+  font: 600 14px/1.35 var(--ui-sans);
+  letter-spacing: -0.005em;
+  color: var(--ui-ink);
+  opacity: 1;
+}
+.v2-host .st-card-h { font: 600 17px/1.35 var(--ui-sans); letter-spacing: -0.012em; }
+.v2-host .cr-k {
+  font: 600 12px/1.35 var(--ui-sans);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  opacity: 1;
+}
+.v2-host .st-event-n {
+  font: 600 15px/1.35 var(--ui-sans);
+  letter-spacing: -0.005em;
+}
+.v2-host .gv-t { font: 600 15px/1.35 var(--ui-sans); }
+.v2-host .hx-submitted h4 { font: 600 16px/1.35 var(--ui-sans); }
+
+/* Discover · tiêu đề mục và tên dòng */
+.v2-discover .sec-title {
+  font: 600 17px/1.3 var(--ui-sans);
+  letter-spacing: -0.01em;
+}
+.v2-discover .sec-title .n { font: 500 12.5px/1.3 var(--ui-sans); }
+.v2-discover .day-title { letter-spacing: -0.018em; }
+.v2-discover .day-title .n { font: 500 12.5px/1.3 var(--ui-sans); }
+.v2-discover .v2-filter-k { font: 600 12px/1.3 var(--ui-sans); letter-spacing: 0.01em; }
+.v2-discover .row-statusline,
+.v2-discover .pdetail-meta { font-size: 12.5px; }
+
+/* Event · tiêu đề mục thành sans 18; hero và giá vẫn là serif hiển thị */
+.v2-event .sec-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ui-rule);
+  margin-bottom: 16px;
+}
+.v2-event .sec-head h2 {
+  font: 600 18px/1.3 var(--ui-sans);
+  letter-spacing: -0.014em;
+}
+.v2-event .hostcopy h2 { font: 600 17px/1.3 var(--ui-sans); letter-spacing: -0.012em; }
+.v2-event .hostq { font: 400 14.5px/1.55 var(--ui-sans); font-style: normal; }
+.v2-event .minievent-price { font: 600 13px/1.3 var(--ui-sans); }
+.v2-event .rhead h1 { letter-spacing: -0.03em; }
+
+/* Onboarding · số ngày, nhãn rail và tên host về sans */
+.v2-onboarding .w-date b,
+.v2-onboarding .r-day b { font: 600 18px/1.15 var(--ui-sans); }
+.v2-onboarding .ev-day b { font: 600 12px/1.3 var(--ui-sans); }
+.v2-onboarding .rail-page b,
+.v2-onboarding .rail-step b { font: 600 11px/1.3 var(--ui-sans); }
+.v2-onboarding .host-list li > span {
+  font: 600 15px/1.35 var(--ui-sans);
+  color: var(--ui-ink);
+}
+.v2-onboarding .digest-list li > b { font: 600 14.5px/1.35 var(--ui-sans); }
+.v2-onboarding .digest-sub { font: 500 18px/1.35 var(--ui-sans); letter-spacing: -0.01em; }
+
+/* ── nhịp dọc chung: mục cách mục 24, tiêu đề mục cách nội dung 12 ─── */
+.v2-discover .sec-title + *,
+.v2-event .sec-head + * { margin-top: 0; }
+
+/* ── 834 / 1194 / 1440: cùng một cột, cùng một lề trên ─────────────── */
+@container screen (min-width: 834px) {
+  .v2-me .me-back-label { display: inline; }
+  .v2-me .me-bar { padding: 16px 28px 14px 20px; gap: 16px; }
+  .v2-me .me-title { font-size: 36px; }
+  .v2-me .me-index { padding: var(--ui-col-top) 20px 32px; }
+  .v2-me .me-pane { padding: var(--ui-col-top) 28px 36px; }
+  .v2-me .me-pane-title { font-size: 32px; }
+  .v2-me .me-roleband { --rb-pad: 20px; }
+}
+@container screen (min-width: 1194px) {
+  .v2-me .me-bar { padding: 20px 32px 16px 24px; }
+  .v2-me .me-title { font-size: 40px; }
+  .v2-me .me-index { padding: var(--ui-col-top) 24px 36px; }
+  .v2-me .me-pane { padding: var(--ui-col-top) 32px 40px; }
+  .v2-me .me-pane-title { font-size: 34px; }
+  .v2-me .me-roleband { --rb-pad: 24px; }
+}
+/* ── thread · một chủ sở hữu từ 834 trở lên ─────────────────────────
+   Ở 834 và 1194 cùng một cơ chế: đầu cột và thanh soạn tin đứng yên,
+   chỉ vùng tin nhắn cuộn. Khác nhau duy nhất là chỗ đặt cột Sự kiện:
+   834 xếp dưới (cạnh danh sách), 1194 đặt sang phải. */
+@container screen (min-width: 834px) {
+  .v2-me .me-pane:has(.me-letter) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .v2-me .me-pane:has(.me-letter) .me-pane-grid {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .v2-me .me-pane:has(.me-letter) .me-pane-main {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .v2-me .me-pane:has(.me-letter) .me-pane-head,
+  .v2-me .me-pane:has(.me-letter) .me-letter-head,
+  .v2-me .me-pane:has(.me-letter) .me-composer { flex: none; }
+  .v2-me .me-pane:has(.me-letter) .me-letters {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding-right: 4px;
+  }
+  .v2-me .me-pane:has(.me-letter) .me-composer {
+    position: relative;
+    margin-top: var(--ui-s3);
+  }
+  .v2-me .me-pane:has(.me-letter) .me-aside { flex: none; }
+}
+/* Nhãn ngày là một sticky header thật: luôn có ngày cho tin đầu tiên nhìn
+   thấy, kể cả khi 834 mở ở tin mới nhất. Mỗi ngày là một block riêng, nên
+   containing block của nhãn là đúng ngày đó: sang ngày kế, nhãn cũ bị đẩy ra
+   thay vì dính trên đầu cả thread. Không dùng mask ở mép trên — mask cắt mất
+   một phần tin đầu và tạo vệt chữ lửng lơ phía trên nhãn. */
+.v2-me .me-daygroup { display: block; }
+.v2-me .me-dayrule { margin-top: 0; }
+@container screen (min-width: 834px) {
+  .v2-me .me-pane:has(.me-letter) .me-dayrule {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--ui-paper);
+  }
+}
+@container screen (min-width: 834px) and (max-width: 1193px) {
+  /* Dock nổi ở đáy 834. Chừa đúng khoảng đó để cột Sự kiện nằm trọn
+     phía trên dock, không bị cắt. */
+  .v2-me .me-pane:has(.me-letter) { padding-bottom: 96px; }
+}
+@container screen (min-width: 1194px) {
+  /* 1194: cột Sự kiện sang phải, không xếp dưới. */
+  .v2-me .me-pane:has(.me-letter) { padding-top: var(--ui-s3); }
+  .v2-me .me-pane:has(.me-letter) .me-pane-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 204px;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .v2-me .me-pane:has(.me-letter) .me-pane-head { padding-bottom: var(--ui-s2); }
+  .v2-me .me-pane:has(.me-letter) .me-letter-head { padding: 12px 0; }
+  /* Ở 1194 khu vực/giá đã nằm trong cột Sự kiện; dải chỉ cần ngày/giờ, một
+     dòng, để đầu cột không cao thêm 17 px. */
+  .v2-me .me-pane:has(.me-letter) .me-letter-where { display: none; }
+}
+
+@container screen (min-width: 1440px) {
+  .v2-me .me-bar { padding: 24px 40px 16px 28px; }
+  .v2-me .me-title { font-size: 40px; }
+  .v2-me .me-index { padding: var(--ui-col-top) 28px 40px; }
+  .v2-me .me-pane { padding: var(--ui-col-top) 40px 44px; }
+  .v2-me .me-pane-title { font-size: 36px; }
+  .v2-me .me-roleband { --rb-pad: 28px; }
+  .v2-me .me-pane:has(.me-letter) .me-pane-grid {
+    grid-template-columns: minmax(0, 1fr) 262px;
+    gap: 36px;
+  }
+}
+
+/* ── xếp dọc ở 390/834: hai pane không cộng đôi lề ─────────────────── */
+/* .me-index và .me-pane là hai section xếp chồng dưới 834. Hai padding
+   ＊24 + 20” cũ tạo 44 px trống giữa “Đã lưu” và “Hôm nay”. Một khoảng 24. */
+@container screen (max-width: 833px) {
+  .v2-me .me-index { padding-bottom: var(--ui-s2); }
+  .v2-me .me-pane { padding-top: var(--ui-s4); }
+}
+
+/* ── reduced motion ────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .ui-help,
+  .ui-help-panel,
+  .ui-sec-action,
+  .me-teamrow a,
+  .me-context-acts a,
+  .me-context-acts button { transition: none; animation: none; }
+}
