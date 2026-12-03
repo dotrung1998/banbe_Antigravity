@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>banbe prototype · host · trạng thái xấu · Ngày 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/stage.css">
+<link rel="stylesheet" href="screen.css">
+<link rel="stylesheet" href="../shared/dock.css">
+<link rel="stylesheet" href="../shared/v2.css">
+<script src="../../shared/stage.js" defer></script>
+<script src="../shared/dock.js" defer></script>
+<script src="../shared/icons.js" defer></script>
+<script src="../shared/fixture.js" defer></script>
+<script src="screen.js" defer></script>
+<script src="../shared/v2.js" defer></script>
+</head>
+<body class="bb-stage-body v2 v2-host">
+
+<header class="bb-bar">
+  <div class="bb-bar-lead">
+    <span class="bb-dot" aria-hidden="true"></span>
+    <span class="bb-kicker">banbe · prototype</span>
+    <span class="bb-crumb">Ngày 3/8 · Cụm 5/5</span>
+  </div>
+  <nav class="bb-clusters" aria-label="Chuyển cụm">
+    <a href="../onboarding/index.html" data-cluster="onboarding" data-app="https://www.banbe.app/welcome">Onboarding</a>
+    <a href="../discover/index.html" data-cluster="discover" data-app="https://www.banbe.app/">Khám phá</a>
+    <a href="../event/index.html" data-cluster="event" data-app="https://www.banbe.app/">Sự kiện</a>
+    <a href="../me/index.html#b2" data-cluster="me" data-app="https://www.banbe.app/schedule">Của tôi</a>
+    <a href="../host/index.html" data-cluster="host" data-app="https://www.banbe.app/projects" aria-current="page">Host</a>
+  </nav>
+  <div class="bb-controls">
+    <div class="bb-sizes" role="group" aria-label="Khung xem">
+      <button type="button" data-size="390" aria-pressed="true" title="iPhone 390×844">390</button>
+      <button type="button" data-size="834" aria-pressed="false" title="iPad dọc 834×1194">834</button>
+      <button type="button" data-size="1194" aria-pressed="false" title="iPad ngang 1194×834">1194</button>
+      <button type="button" data-size="1440" aria-pressed="false" title="Browser 1440×900">1440</button>
+      <button type="button" data-size="all" aria-pressed="false" title="Xem cả 4 cạnh nhau">Cả 4</button>
+    </div>
+    <button type="button" class="bb-reset" data-reset>Làm lại</button>
+  </div>
+</header>
+
+<main class="bb-stage-main" data-stage data-cluster="host" data-steps="7">
+  <div class="bb-stage-caption">
+    <span class="bb-size-label" data-size-label>iPhone · 390×844</span>
+    <span class="bb-hint">Bảy trạng thái xấu · #b1 nháp · #b2 chờ duyệt · #b3 bị trả lại · #b4 huỷ + hoàn tiền · #b5 đã gỡ · #b6 đội &amp; quyền · #b7 trống · <a class="bb-overview-link" href="../frames/host-overview-1440.png">overview 4 khung</a></span>
+    <nav class="bb-states" aria-label="Chuyển trạng thái của cụm">
+      <button type="button" data-step-dot="1" onclick="BBStage.go(1)">1 · Nháp</button>
+      <button type="button" data-step-dot="2" onclick="BBStage.go(2)">2 · Chờ duyệt</button>
+      <button type="button" data-step-dot="3" onclick="BBStage.go(3)">3 · Bị trả lại</button>
+      <button type="button" data-step-dot="4" onclick="BBStage.go(4)">4 · Huỷ &amp; hoàn tiền</button>
+      <button type="button" data-step-dot="5" onclick="BBStage.go(5)">5 · Đã gỡ</button>
+      <button type="button" data-step-dot="6" onclick="BBStage.go(6)">6 · Đội &amp; quyền</button>
+      <button type="button" data-step-dot="7" onclick="BBStage.go(7)">7 · Trống</button>
+    </nav>
+  </div>
+
+  <div class="bb-fit" data-fit>
+    <div class="bb-device" data-device="390">
+      <div class="bb-screen" id="bb-screen">
+        <p class="hx-sr" role="status" aria-live="polite" data-live>Nháp</p>
+
+        <!-- ══════════ VỎ · header host + rail nhóm + dock ══════════ -->
+        <div class="sh" data-sh data-panel="open">
+          <header class="sh-head">
+            <div class="sh-brand">
+              <span class="sh-avatar" aria-hidden="true">NC</span>
+              <span class="sh-brand-b"><b>Nhà Chung</b><small>Host · 7 sự kiện</small></span>
+            </div>
+            <div class="sh-mid">
+              <h1 class="sh-title" tabindex="-1" data-sh-title>Nháp</h1>
+            </div>
+            <button type="button" class="sh-icon" data-sh-menu aria-haspopup="menu" aria-expanded="false" aria-label="Thêm"><span data-icon="more" data-icon-size="20"></span></button>
+          </header>
+
+          <nav class="sh-rail" aria-label="Các màn trạng thái">
+            <p class="sh-rail-k">Sự kiện của tôi</p>
+            <button type="button" class="sh-rail-i" data-go="1"><span class="sh-rail-n">1</span><span><b>Nháp</b><small>chưa gửi · 1</small></span></button>
+            <button type="button" class="sh-rail-i" data-go="2"><span class="sh-rail-n">2</span><span><b>Chờ duyệt</b><small>Banbe đang xem</small></span></button>
+            <button type="button" class="sh-rail-i" data-go="3"><span class="sh-rail-n">3</span><span><b>Bị trả lại</b><small>cần sửa rồi gửi</small></span></button>
+            <button type="button" class="sh-rail-i" data-go="4"><span class="sh-rail-n">4</span><span><b>Huỷ &amp; hoàn tiền</b><small>3 khoản · 1 chờ bạn</small></span></button>
+            <button type="button" class="sh-rail-i" data-go="5"><span class="sh-rail-n">5</span><span><b>Đã gỡ</b><small>Banbe gỡ · chờ</small></span></button>
+            <p class="sh-rail-k">Đội</p>
+            <button type="button" class="sh-rail-i" data-go="6"><span class="sh-rail-n">6</span><span><b>Đội &amp; quyền</b><small>4 vai · 19 việc</small></span></button>
+            <p class="sh-rail-k">Khi chưa có gì</p>
+            <button type="button" class="sh-rail-i" data-go="7"><span class="sh-rail-n">7</span><span><b>Trống</b><small>0 việc · 0 đơn</small></span></button>
+            <a class="sh-rail-link" href="../event/index.html" data-app="https://www.banbe.app/event/bunchay">Trang sự kiện <span data-icon="external" data-icon-size="12"></span></a>
+          </nav>
+
+          <div class="sh-body">
+
+        <!-- ══════════ 1 · NHÁP ══════════ -->
+        <section class="hx st" data-step="1" aria-labelledby="st-h1">
+          <div class="st-scroll">
+            <header class="st-head">
+              <h1 class="st-title" id="st-h1" tabindex="-1" data-st-title>Nháp. Chỉ bạn thấy, chỉ bạn chờ</h1>
+              <p class="st-lede">Bản nháp tự lưu sau mỗi ô. Không ai thấy, không ai duyệt, không có hạn. Việc còn lại nằm ở bạn.</p>
+              <p class="st-src"><span class="st-src-k">Lấy từ code</span> <code>events.status='draft'</code> · <code>submitted_at</code> trống · cổng ảnh 3–8 (migration 109) · <code>address_verified</code> (105)</p>
+            </header>
+
+            <div class="st-cols">
+              <div class="st-main">
+                <article class="st-card st-event">
+                  <div class="st-event-date" aria-hidden="true"><b>28</b><span>TH11</span></div>
+                  <div class="st-event-b">
+                    <p class="st-event-k">Supper club · Quận 10</p>
+                    <h2 class="st-event-n">Bữa Chay Sân Gạch</h2>
+                    <p class="st-event-m">T7 28.11.2026 · 18:30 – 21:00 · 380.000₫ · 10 chỗ</p>
+                    <p class="st-event-id"><code>bunchay</code></p>
+                  </div>
+                </article>
+
+                <section class="st-card" aria-labelledby="st-miss">
+                  <h2 class="st-card-h" id="st-miss">Còn thiếu để gửi được</h2>
+                  <ul class="st-check">
+                    <li class="is-done"><span data-icon="check" data-icon-size="16"></span> Tên, loại, mô tả <em>xong</em></li>
+                    <li class="is-done"><span data-icon="check" data-icon-size="16"></span> Ngày, giờ, giá, số chỗ <em>xong</em></li>
+                    <li class="is-todo"><span data-icon="circle" data-icon-size="16"></span> Ảnh: <b>2/3</b> tối thiểu <em>thiếu 1</em></li>
+                    <li class="is-todo"><span data-icon="circle" data-icon-size="16"></span> Địa chỉ chưa xác minh</li>
+                  </ul>
+                  <p class="st-note">Cổng ảnh chặn ở server: gửi 2 ảnh sẽ bị trả lại với mã <code>PHOTO_COUNT_INVALID</code> (109). Sửa trước rẻ hơn sửa sau.</p>
+                </section>
+
+                <div class="st-actions">
+                  <button type="button" class="st-btn st-btn-primary" data-send>Gửi Banbe duyệt</button>
+                  <a class="st-btn st-btn-ghost" href="../event/index.html#b11">Xem trước trang sự kiện <span data-icon="external" data-icon-size="16"></span></a>
+                  <button type="button" class="st-btn st-btn-danger" data-confirm-open="delDraft" data-menu-item>Xoá bản nháp</button>
+                </div>
+                <div class="st-confirm" data-confirm="delDraft" hidden>
+                  <p><b>Xoá bản nháp này?</b> Nháp chưa từng được duyệt nên không có đặt chỗ, không có tiền, không hoàn tác được.</p>
+                  <div class="st-actions">
+                    <button type="button" class="st-btn st-btn-danger" data-del-draft>Xoá vĩnh viễn</button>
+                    <button type="button" class="st-btn st-btn-ghost" data-confirm-close>Giữ lại</button>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="st-side" data-st-side>
+                <section class="st-card st-wait" aria-label="Ai đang chờ ai">
+                  <p class="st-card-k">Ai đang chờ ai</p>
+                  <div class="st-wait-row"><span class="st-who">Bạn · Nhà Chung</span><span class="st-arrow" data-icon="forward" data-icon-size="16"></span><span class="st-who">chính bạn</span></div>
+                  <p class="st-wait-chip is-you">Không ai chặn</p>
+                  <ol class="st-tl">
+                    <li class="is-now"><b>Tạo nháp</b><span>26.11 · 21:40</span></li>
+                    <li><b>Tự lưu</b><span>mỗi lần sửa ô</span></li>
+                    <li class="is-miss"><b>Gửi duyệt</b><span>chưa có</span></li>
+                  </ol>
+                </section>
+                <section class="st-card">
+                  <p class="st-card-k">Bước tiếp theo</p>
+                  <p class="st-next">Thêm 1 ảnh (đang 2/3), xác minh địa chỉ, rồi <b>Gửi Banbe duyệt</b>. Sau khi gửi, việc chờ chuyển sang Banbe.</p>
+                </section>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════ 2 · CHỜ DUYỆT ══════════ -->
+        <section class="hx st" data-step="2" aria-labelledby="st-h2" hidden>
+          <div class="st-scroll">
+            <header class="st-head">
+              <h1 class="st-title" id="st-h2" tabindex="-1" data-st-title>Chờ Banbe duyệt · 1 ngày 6 giờ</h1>
+              <p class="st-lede">Bạn không sửa được gì trong lúc chờ. Banbe là bên duy nhất có hành động tiếp theo.</p>
+              <p class="st-src"><span class="st-src-k">Lấy từ code</span> <code>events.status='review'</code> · <code>submitted_at</code> · <code>admin_remind_count</code> + <code>last_admin_reminded_at</code> (148)</p>
+            </header>
+
+            <div class="st-cols">
+              <div class="st-main">
+                <article class="st-card st-event">
+                  <div class="st-event-date" aria-hidden="true"><b>28</b><span>TH11</span></div>
+                  <div class="st-event-b">
+                    <p class="st-event-k">Supper club · Quận 10</p>
+                    <h2 class="st-event-n">Bữa Chay Sân Gạch</h2>
+                    <p class="st-event-m">T7 28.11.2026 · 18:30 – 21:00 · 380.000₫ · 10 chỗ</p>
+                    <p class="st-event-id"><code>bunchay</code></p>
+                  </div>
+                </article>
+
+                <section class="st-card" aria-labelledby="st-wait2">
+                  <h2 class="st-card-h" id="st-wait2">Bạn có thể làm gì lúc này</h2>
+                  <ul class="st-plain">
+                    <li><b>Nhắc Banbe</b>: gửi một lời nhắc. Sự kiện vẫn giữ nguyên thứ tự.</li>
+                    <li><b>Rút lại để sửa</b>: sự kiện trở về bản nháp, bạn sửa rồi gửi lại.</li>
+                  </ul>
+                  <p class="st-note">Code <b>không có hạn cam kết duyệt</b>. Đừng vẽ “duyệt trong 24h”: bản này chỉ hiện thời gian đã chờ.</p>
+                </section>
+
+                <div class="st-actions">
+                  <button type="button" class="st-btn" data-remind>Nhắc lại (đã nhắc 1 lần)</button>
+                  <button type="button" class="st-btn st-btn-danger" data-confirm-open="withdraw">Rút lại để sửa</button>
+                  <a class="st-btn st-btn-ghost" href="../event/index.html#b1">Xem trang như khách <span data-icon="external" data-icon-size="16"></span></a>
+                </div>
+                <div class="st-confirm" data-confirm="withdraw" hidden>
+                  <p><b>Rút khỏi hàng duyệt?</b> Banbe thôi xem. Lý do được ghi lại, và mỗi lần gửi lại được tính.</p>
+                  <label class="st-field"><span>Lý do rút (bắt buộc)</span>
+                    <input class="st-input" type="text" data-withdraw-reason placeholder="Ví dụ: sửa lại thực đơn" autocomplete="off">
+                  </label>
+                  <div class="st-actions">
+                    <button type="button" class="st-btn st-btn-danger" data-withdraw disabled>Rút lại</button>
+                    <button type="button" class="st-btn st-btn-ghost" data-confirm-close>Ở lại chờ</button>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="st-side" data-st-side>
+                <section class="st-card st-wait" aria-label="Ai đang chờ ai">
+                  <p class="st-card-k">Ai đang chờ ai</p>
+                  <div class="st-wait-row"><span class="st-who">Bạn</span><span class="st-arrow" data-icon="forward" data-icon-size="16"></span><span class="st-who">Banbe duyệt</span></div>
+                  <p class="st-wait-chip is-wait">Đang chờ · 1 ngày 6 giờ</p>
+                  <ol class="st-tl">
+                    <li class="is-done"><b>Gửi duyệt</b><span>27.11 · 09:12</span></li>
+                    <li class="is-now"><b>Banbe xem</b><span data-remind-line>đã nhắc 1 lần · 28.11</span></li>
+                    <li><b>Kết quả</b><span>duyệt thì mở bán, hoặc trả lại để sửa</span></li>
+                  </ol>
+                </section>
+                <section class="st-card">
+                  <p class="st-card-k">Huỷ hẳn</p>
+                  <p class="st-next">Chưa ai đặt chỗ nên huỷ bây giờ không phát sinh khoản hoàn nào. Nút huỷ vẫn là nút phá huỷ: phải gõ chữ xác nhận.</p>
+                  <button type="button" class="st-btn st-btn-danger st-btn-block" data-confirm-open="cancel">Huỷ sự kiện…</button>
+                  <div class="st-confirm" data-confirm="cancel" hidden>
+                    <label class="st-field"><span>Gõ HUỶ để xác nhận</span>
+                      <input class="st-input" type="text" data-cancel-word placeholder="HUỶ" autocomplete="off">
+                    </label>
+                    <div class="st-actions">
+                      <button type="button" class="st-btn st-btn-danger" data-cancel-event disabled>Huỷ sự kiện</button>
+                      <button type="button" class="st-btn st-btn-ghost" data-confirm-close>Giữ sự kiện</button>
+                    </div>
+                  </div>
+                </section>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════ 3 · BỊ TRẢ LẠI ══════════ -->
+        <section class="hx st" data-step="3" aria-labelledby="st-h3" hidden>
+          <div class="st-scroll">
+            <header class="st-head">
+              <h1 class="st-title" id="st-h3" tabindex="-1" data-st-title>Banbe trả lại. Chờ bạn sửa</h1>
+              <p class="st-lede">Lý do là chữ thật của Banbe, không phải thông báo chung. Sửa đúng ô đó rồi gửi lại.</p>
+              <p class="st-src"><span class="st-src-k">Lấy từ code</span> <code>status='draft'</code> + <code>rejection_reason</code> (085, 109) · <code>resubmission_count</code> / <code>resubmission_window_start</code> (107)</p>
+            </header>
+
+            <div class="st-cols">
+              <div class="st-main">
+                <article class="st-card st-event">
+                  <div class="st-event-date" aria-hidden="true"><b>28</b><span>TH11</span></div>
+                  <div class="st-event-b">
+                    <p class="st-event-k">Supper club · Quận 10</p>
+                    <h2 class="st-event-n">Bữa Chay Sân Gạch</h2>
+                    <p class="st-event-m">380.000₫ · 10 chỗ · gửi lại lần 2</p>
+                    <p class="st-event-id"><code>bunchay</code></p>
+                  </div>
+                </article>
+
+                <section class="st-card st-card-alert" aria-labelledby="st-reason">
+                  <h2 class="st-card-h" id="st-reason">Lý do Banbe trả lại</h2>
+                  <p class="st-quote">Cần 3–8 ảnh, đang có 2.</p>
+                  <p class="st-meta">Duyệt bởi Banbe · 27.11 · 16:05 · mã lỗi do server trả (109)</p>
+                  <div class="st-actions">
+                    <button type="button" class="st-btn st-btn-primary" data-fix>Đi tới ô ảnh</button>
+                    <button type="button" class="st-btn" data-resubmit>Gửi lại để duyệt</button>
+                  </div>
+                </section>
+
+              </div>
+
+              <aside class="st-side" data-st-side>
+                <section class="st-card st-wait" aria-label="Ai đang chờ ai">
+                  <p class="st-card-k">Ai đang chờ ai</p>
+                  <div class="st-wait-row"><span class="st-who">Banbe</span><span class="st-arrow" data-icon="forward" data-icon-size="16"></span><span class="st-who">Bạn</span></div>
+                  <p class="st-wait-chip is-you">Chờ bạn sửa</p>
+                  <ol class="st-tl">
+                    <li class="is-done"><b>Gửi duyệt</b><span>27.11 · 09:12</span></li>
+                    <li class="is-done"><b>Banbe trả lại</b><span>27.11 · 16:05</span></li>
+                    <li class="is-now"><b>Sửa ảnh</b><span>đang ở đây</span></li>
+                    <li><b>Gửi lại</b><span>khi đủ 3 ảnh</span></li>
+                  </ol>
+                </section>
+                <section class="st-card">
+                  <p class="st-card-k">Bước tiếp theo</p>
+                  <p class="st-next">Thêm ảnh thứ 3, rồi gửi lại. Trong lúc chờ sửa, sự kiện không hiện ở đâu và không nhận đặt chỗ.</p>
+                </section>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════ 4 · HUỶ + HOÀN TIỀN ══════════ -->
+        <section class="hx st" data-step="4" aria-labelledby="st-h4" hidden>
+          <div class="st-scroll">
+            <header class="st-head">
+              <h1 class="st-title" id="st-h4" tabindex="-1" data-st-title>Đã huỷ 27.11 · 1.900.000₫ đang trên đường về</h1>
+              <p class="st-lede">Ba khoản, ba người đang chờ khác nhau. Một khoản đang chờ bạn chuyển.</p>
+              <p class="st-src"><span class="st-src-k">Lấy từ code</span> <code>events.status='cancelled'</code> · <code>refund_claims.status</code> = <code>owed</code> / <code>host_marked_sent</code> / <code>disputed</code> · <code>refund_due_at</code> · tự xác nhận sau 7 ngày (127)</p>
+            </header>
+
+            <div class="st-cols">
+              <div class="st-main">
+                <section class="st-card" aria-labelledby="st-money">
+                  <h2 class="st-card-h" id="st-money">Bảng tiền</h2>
+                  <dl class="st-facts">
+                    <div><dt>Đã nhận</dt><dd>1.900.000₫ <em>5 vé × 380.000₫</em></dd></div>
+                    <div><dt>Phải hoàn</dt><dd>1.900.000₫ <em>toàn bộ, huỷ cả buổi</em></dd></div>
+                    <div class="is-alert"><dt>Chờ bạn chuyển</dt><dd>760.000₫ <em>1 khoản, từ 27.11 · 10:20</em></dd></div>
+                    <div><dt>Đã xác nhận xong</dt><dd>0₫ <em>0/3 khoản</em></dd></div>
+                  </dl>
+                  <p class="st-note">Đơn vị: VND, đọc thẳng là đồng. Không có phí, không làm tròn. Khoản 380.000₫ đang chờ khách chọn tài khoản nhận.</p>
+                </section>
+
+                <section class="st-card" aria-labelledby="st-claims">
+                  <h2 class="st-card-h" id="st-claims">Ba khoản hoàn</h2>
+                  <ul class="st-claims">
+                    <li class="st-claim is-over">
+                      <div class="st-claim-top"><b>Khách A</b><span class="st-claim-amt">760.000₫</span><span class="st-badge is-alert">Chờ bạn</span></div>
+                      <p class="st-claim-s">2 vé · chờ bạn từ 27.11 · 10:20</p>
+                      <p class="st-claim-acct">Tài khoản nhận: khách đã chọn</p>
+                      <p class="st-claim-wait">Đang chờ <b>bạn</b>: chuyển khoản rồi đánh dấu đã gửi.</p>
+                      <div class="st-claim-actions">
+                        <button type="button" class="st-btn st-btn-primary" data-refund-sent="A">Đã chuyển · đánh dấu đã hoàn</button>
+                        <button type="button" class="st-btn" data-copy="760.000₫ · Hoàn vé Bữa Chay Sân Gạch" aria-label="Sao chép số tiền và nội dung chuyển khoản">Sao chép</button>
+                      </div>
+                    </li>
+                    <li class="st-claim">
+                      <div class="st-claim-top"><b>Khách B</b><span class="st-claim-amt">380.000₫</span><span class="st-badge is-wait">Chờ khách</span></div>
+                      <p class="st-claim-s">1 vé · <b>chưa có tài khoản nhận</b></p>
+                      <p class="st-claim-wait">Đang chờ <b>khách B</b> chọn tài khoản. Nút chuyển tiền bị khoá vì chưa có nơi nhận.</p>
+                      <button type="button" class="st-btn" disabled aria-describedby="st-whyB">Đã chuyển · chưa bấm được</button>
+                      <p class="st-note" id="st-whyB">Lý do khoá: <code>needsDestination</code> = chưa có <code>selected_destination_id</code> và <code>recipient_snapshot</code> đủ 3 trường.</p>
+                    </li>
+                    <li class="st-claim">
+                      <div class="st-claim-top"><b>Khách C</b><span class="st-claim-amt">760.000₫</span><span class="st-badge is-ok">Đã gửi · chờ xác nhận</span></div>
+                      <p class="st-claim-s">2 vé · đã chuyển 27.11 · 18:05 · chuyển khoản, có mã đối chiếu</p>
+                      <p class="st-claim-wait">Đang chờ <b>khách C</b> xác nhận. Không xác nhận thì tự đóng sau 7 ngày.</p>
+                    </li>
+                  </ul>
+                </section>
+
+                <section class="st-card st-card-alert" aria-labelledby="st-cant">
+                  <h2 class="st-card-h" id="st-cant">Không xoá được sự kiện này</h2>
+                  <p class="st-meta">Banbe chỉ gỡ được khi không còn gì đang chạy: <code>active_bookings</code>, <code>unsettled_refunds</code>, <code>open_disputes</code> (188).</p>
+                  <p class="st-quote">3 khoản hoàn tiền chưa xong, người tổ chức cần hoàn tất hoàn tiền.</p>
+                  <p class="st-meta">Chữ này lấy đúng từ <code>blockerLine()</code>; điều kiện tính ở server, không phải ở màn.</p>
+                </section>
+              </div>
+
+              <aside class="st-side" data-st-side>
+                <section class="st-card st-wait" aria-label="Ai đang chờ ai">
+                  <p class="st-card-k">Ai đang chờ ai</p>
+                  <div class="st-wait-row"><span class="st-who">Khách A</span><span class="st-arrow" data-icon="forward" data-icon-size="16"></span><span class="st-who">Bạn</span></div>
+                  <p class="st-wait-chip is-alert">Chờ bạn · 760.000₫</p>
+                  <div class="st-wait-row"><span class="st-who">Bạn</span><span class="st-arrow" data-icon="forward" data-icon-size="16"></span><span class="st-who">Khách B</span></div>
+                  <p class="st-wait-chip is-wait">Chờ khách chọn tài khoản · 380.000₫</p>
+                  <div class="st-wait-row"><span class="st-who">Khách C</span><span class="st-arrow" data-icon="forward" data-icon-size="16"></span><span class="st-who">xác nhận</span></div>
+                  <p class="st-wait-chip is-ok">Đã gửi · tự đóng sau 7 ngày</p>
+                  <ol class="st-tl">
+                    <li class="is-done"><b>Huỷ sự kiện</b><span>27.11 · 10:20</span></li>
+                    <li class="is-done"><b>3 khoản hoàn mở</b><span>27.11 · 10:20</span></li>
+                    <li class="is-now"><b>Chuyển tiền</b><span>1 khoản chờ bạn</span></li>
+                  </ol>
+                </section>
+                <section class="st-card">
+                  <p class="st-card-k">Bước tiếp theo</p>
+                  <p class="st-next">Chuyển 760.000₫ cho Khách A và bấm đánh dấu. Khách B phải tự chọn tài khoản trước, bạn không làm hộ được. Khách C chỉ còn chờ.</p>
+                </section>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════ 5 · ĐÃ GỠ ══════════ -->
+        <section class="hx st" data-step="5" aria-labelledby="st-h5" hidden>
+          <div class="st-scroll">
+            <header class="st-head">
+              <h1 class="st-title" id="st-h5" tabindex="-1" data-st-title>Banbe đã gỡ. Bạn chờ, Banbe quyết</h1>
+              <p class="st-lede">Sự kiện biến mất khỏi Trang chủ, Bản đồ, Tìm kiếm và trang host. Đặt chỗ, thanh toán và lịch sử vẫn còn.</p>
+              <p class="st-src"><span class="st-src-k">Lấy từ code</span> <code>status='removed'</code> · <code>removal_reason</code> · <code>removed_from_status</code> · <code>removed_at/by</code> (188) · khôi phục về trạng thái trước, xoá vĩnh viễn chỉ khi chưa từng có đặt chỗ</p>
+            </header>
+
+            <div class="st-cols">
+              <div class="st-main">
+                <section class="st-card st-card-alert" aria-labelledby="st-h-removed">
+                  <h2 class="st-card-h" id="st-h-removed">Bạn thấy gì khi mở sự kiện</h2>
+                  <p class="st-quote">“Banbe đã gỡ sự kiện này.”</p>
+                  <dl class="st-facts">
+                    <div><dt>Lý do</dt><dd>Trùng lặp với một sự kiện khác</dd></div>
+                    <div><dt>Gỡ lúc</dt><dd>27.11 · 15:40 <em>bởi Banbe</em></dd></div>
+                    <div><dt>Trạng thái trước khi gỡ</dt><dd>Đang mở</dd></div>
+                    <div><dt>Đặt chỗ / tiền</dt><dd>5 vé · 1.900.000₫ <em>giữ nguyên trong lịch sử</em></dd></div>
+                  </dl>
+                  <p class="st-note"><span class="st-prop">ĐỀ XUẤT</span> Code mới chỉ gửi thông báo cho host, <b>chưa có màn</b> để host đọc lý do và xin xem lại. Khối này là đề xuất; phần còn lại (lý do, ngày, người gỡ) là dữ liệu thật.</p>
+                  <div class="st-actions">
+                    <button type="button" class="st-btn st-btn-primary" data-restore>Xin Banbe xem lại</button>
+                  </div>
+                  <p class="st-meta" data-restore-state hidden>Đã ghi yêu cầu xem lại · Banbe là bên quyết.</p>
+                </section>
+
+                <section class="st-card" aria-labelledby="st-admin-side">
+                  <h2 class="st-card-h" id="st-admin-side">Phía Banbe · Quản lý sự kiện</h2>
+                  <ul class="st-adminrows">
+                    <li class="st-adminrow">
+                      <div class="st-adminrow-h"><b>Bữa Chay Sân Gạch</b><span class="st-badge is-removed">Đã gỡ</span></div>
+                      <p class="st-meta"><code>bunchay</code> · gỡ 27.11 15:40 · trước đó <code>live</code> · 5 đặt chỗ cũ</p>
+                      <p class="st-meta">Khôi phục được → về <code>live</code>.</p>
+                      <div class="st-actions">
+                        <button type="button" class="st-btn" data-confirm-open="restore1">Khôi phục</button>
+                        <button type="button" class="st-btn st-btn-danger" disabled>Xoá vĩnh viễn</button>
+                      </div>
+                      <div class="st-confirm" data-confirm="restore1" hidden>
+                        <p><b>Khôi phục sự kiện này?</b> Sự kiện hiện lại với khách ngay; 5 vé và lịch sử tiền giữ nguyên.</p>
+                        <div class="st-actions">
+                          <button type="button" class="st-btn" data-restore>Khôi phục về Đang mở</button>
+                          <button type="button" class="st-btn st-btn-ghost" data-confirm-close>Giữ nguyên</button>
+                        </div>
+                      </div>
+                      <p class="st-note">Nút xoá bị khoá vì sự kiện <b>đã từng có đặt chỗ</b>, theo luật <code>purgeable</code> của 189.</p>
+                    </li>
+                    <li class="st-adminrow">
+                      <div class="st-adminrow-h"><b>Sài Gòn Xanh · buổi 0</b><span class="st-badge is-removed">Đã gỡ</span></div>
+                      <p class="st-meta"><code>saxsang-0</code> · gỡ 26.11 09:05 · chưa từng có đặt chỗ</p>
+                      <p class="st-meta">Khôi phục được, hoặc xoá vĩnh viễn.</p>
+                      <div class="st-actions">
+                        <button type="button" class="st-btn" data-confirm-open="restore2">Khôi phục</button>
+                        <button type="button" class="st-btn st-btn-danger" data-confirm-open="purge">Xoá vĩnh viễn…</button>
+                      </div>
+                      <div class="st-confirm" data-confirm="restore2" hidden>
+                        <p><b>Khôi phục sự kiện này?</b> Sự kiện hiện lại với khách ngay. Nó chưa từng có đặt chỗ nên không có vé nào phải mở lại.</p>
+                        <div class="st-actions">
+                          <button type="button" class="st-btn" data-restore>Khôi phục về Đang mở</button>
+                          <button type="button" class="st-btn st-btn-ghost" data-confirm-close>Giữ nguyên</button>
+                        </div>
+                      </div>
+                      <div class="st-confirm" data-confirm="purge" hidden>
+                        <p><b>Xoá vĩnh viễn?</b> Không hoàn tác. Chỉ áp dụng cho sự kiện đã gỡ và chưa từng có đặt chỗ.</p>
+                        <label class="st-check"><input type="checkbox" data-purge-ack> <span>Tôi hiểu sự kiện này không thể khôi phục.</span></label>
+                        <div class="st-actions">
+                          <button type="button" class="st-btn st-btn-danger" data-purge disabled>Xoá vĩnh viễn</button>
+                          <button type="button" class="st-btn st-btn-ghost" data-confirm-close>Giữ lại</button>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+              </div>
+
+              <aside class="st-side" data-st-side>
+                <section class="st-card st-wait" aria-label="Ai đang chờ ai">
+                  <p class="st-card-k">Ai đang chờ ai</p>
+                  <div class="st-wait-row"><span class="st-who">Bạn</span><span class="st-arrow" data-icon="forward" data-icon-size="16"></span><span class="st-who">Banbe</span></div>
+                  <p class="st-wait-chip is-wait">Chờ Banbe xem lại</p>
+                  <ol class="st-tl">
+                    <li class="is-done"><b>Banbe gỡ</b><span>27.11 · 15:40</span></li>
+                    <li class="is-now"><b>Bạn xin xem lại</b><span>sau khi bạn gửi yêu cầu</span></li>
+                    <li><b>Banbe quyết</b><span>khôi phục về đang mở, hoặc giữ nguyên</span></li>
+                  </ol>
+                </section>
+                <section class="st-card">
+                  <p class="st-card-k">Điều không xảy ra</p>
+                  <ul class="st-plain">
+                    <li>Không tự khôi phục sau N ngày.</li>
+                    <li>Không xoá sự kiện đã có đặt chỗ.</li>
+                    <li>Không mất tiền, vé hay lịch sử khi bị gỡ.</li>
+                  </ul>
+                </section>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════ 6 · ĐỘI & QUYỀN ══════════ -->
+        <section class="hx st" data-step="6" aria-labelledby="st-h6" hidden>
+          <div class="st-scroll">
+            <header class="st-head">
+              <h1 class="st-title" id="st-h6" tabindex="-1" data-st-title>Bốn vai, mười chín việc, một bảng</h1>
+              <p class="st-lede">Khi sự kiện đã huỷ hoặc bị gỡ, dự án thành chỉ đọc và quyền tiền của đội hết hạn. Bảng này nói ai còn thấy gì.</p>
+              <p class="st-src"><span class="st-src-k">Lấy từ code</span> <code>src/lib/projectRoleMatrix.js</code> (19 hàng × 5 cột, mỗi ô gắn một <code>canProject()</code>) · <code>read_only_at</code> · quyền tiền hết sau ngày diễn ra + 7 ngày</p>
+            </header>
+
+            <div class="st-cols st-cols-wide">
+              <div class="st-main">
+                <div class="st-rolemode" data-rolemode>
+                  <div class="st-roles" role="group" aria-label="Chọn vai để xem quyền">
+                    <button type="button" class="st-role" data-role="host" aria-pressed="true">Host</button>
+                    <button type="button" class="st-role" data-role="manager" aria-pressed="false">Manager</button>
+                    <button type="button" class="st-role" data-role="finance" aria-pressed="false">Finance</button>
+                    <button type="button" class="st-role" data-role="lane_lead" aria-pressed="false">Lane lead</button>
+                    <button type="button" class="st-role" data-role="helper" aria-pressed="false">Helper</button>
+                  </div>
+                  <p class="st-meta" data-role-line>Đang xem: <b>Host</b>.</p>
+                  <ul class="st-rolelist" data-rolelist></ul>
+                </div>
+
+                <div class="st-matrixwrap" data-matrixwrap>
+                  <table class="st-matrix">
+                    <caption>Ai làm được gì trong dự án của sự kiện</caption>
+                    <thead>
+                      <tr><th scope="col">Việc</th><th scope="col">Host</th><th scope="col">Manager</th><th scope="col">Finance</th><th scope="col">Lane lead</th><th scope="col">Helper</th></tr>
+                    </thead>
+                    <tbody data-matrix></tbody>
+                  </table>
+                  <p class="st-legend" data-legend></p>
+                </div>
+              </div>
+
+              <aside class="st-side" data-st-side>
+                <section class="st-card st-wait" aria-label="Ai đang chờ ai">
+                  <p class="st-card-k">Ai đang chờ ai</p>
+                  <div class="st-wait-row"><span class="st-who">Helper / Lane lead</span><span class="st-arrow" data-icon="forward" data-icon-size="16"></span><span class="st-who">Manager</span></div>
+                  <p class="st-wait-chip is-wait">Đề xuất chờ duyệt</p>
+                  <div class="st-wait-row"><span class="st-who">Finance</span><span class="st-arrow" data-icon="forward" data-icon-size="16"></span><span class="st-who">Host</span></div>
+                  <p class="st-wait-chip is-wait">Khoản hoàn chờ duyệt (mặc định)</p>
+                  <div class="st-wait-row"><span class="st-who">Khách</span><span class="st-arrow" data-icon="forward" data-icon-size="16"></span><span class="st-who">Host</span></div>
+                  <p class="st-wait-chip is-alert">Tiền chỉ host đổi được</p>
+                </section>
+                <section class="st-card">
+                  <p class="st-card-k">Khi sự kiện đã huỷ / bị gỡ</p>
+                  <ul class="st-plain">
+                    <li><b>Host</b>: còn thấy dự án, còn tiền &amp; hoàn tiền.</li>
+                    <li><b>Manager</b>: đọc được, không sửa (chỉ-đọc).</li>
+                    <li><b>Finance</b>: nhận tiền đến hết ngày diễn ra + 7 ngày, sau đó khoá.</li>
+                    <li><b>Lane lead / Helper</b>: chỉ đọc, không mời, không quyết.</li>
+                  </ul>
+                  <p class="st-note">Không ai ngoài Host đổi được tài khoản nhận tiền hay huỷ sự kiện, xem hàng “Đổi tài khoản nhận tiền, huỷ sự kiện” trong bảng.</p>
+                </section>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════ 7 · TRỐNG ══════════ -->
+        <section class="hx st" data-step="7" aria-labelledby="st-h7" hidden>
+          <div class="st-scroll">
+            <header class="st-head">
+              <h1 class="st-title" id="st-h7" tabindex="-1" data-st-title>Chưa có việc, đơn hay khách nào</h1>
+              <p class="st-lede">Sự kiện vừa mở. Khi có người đặt chỗ, mọi con số ở đây sẽ tự cập nhật.</p>
+              <p class="st-src"><span class="st-src-k">Lấy từ code</span> <code>moneySummary()</code> trả 0 cho mọi khoá · <code>readiness()</code> 0/0 · lưới ngày chưa có việc</p>
+            </header>
+
+            <div class="st-cols">
+              <div class="st-main">
+                <section class="st-card st-empty" aria-labelledby="st-e1">
+                  <h2 class="st-card-h" id="st-e1">Hub · Việc</h2>
+                  <p class="st-empty-t">Chưa có việc nào.</p>
+                  <p class="st-empty-s">Sự kiện mới mở dự án trống. Thêm việc đầu tiên, hoặc để trống. Buổi vẫn chạy được.</p>
+                  <div class="st-actions">
+                    <button type="button" class="st-btn st-btn-primary" data-toast="Đã thêm việc đầu tiên.">Thêm việc đầu tiên</button>
+                    <button type="button" class="st-btn st-btn-ghost" data-toast="Đã tải lại.">Tải lại</button>
+                  </div>
+                </section>
+
+                <section class="st-card st-empty" aria-labelledby="st-e2">
+                  <h2 class="st-card-h" id="st-e2">Tiền &amp; cổng</h2>
+                  <dl class="st-facts">
+                    <div><dt>Đã nhận</dt><dd>0₫ <em>0 đơn</em></dd></div>
+                    <div><dt>Chờ xác nhận</dt><dd>0 <em>0 khách báo chuyển</em></dd></div>
+                    <div><dt>Phải hoàn</dt><dd>0₫ <em>0 khoản</em></dd></div>
+                    <div><dt>Đã vào cổng</dt><dd>0 / 0 <em>chưa có vé</em></dd></div>
+                  </dl>
+                  <p class="st-empty-s">Chưa có ai đặt chỗ. Chia sẻ trang sự kiện để có đơn đầu tiên.</p>
+                  <div class="st-actions">
+                    <button type="button" class="st-btn" data-toast="Đã sao chép liên kết.">Sao chép liên kết</button>
+                    <a class="st-btn st-btn-ghost" href="../event/index.html#b1">Mở trang sự kiện <span data-icon="external" data-icon-size="16"></span></a>
+                  </div>
+                </section>
+
+                <section class="st-card st-empty" aria-labelledby="st-e3">
+                  <h2 class="st-card-h" id="st-e3">Cổng</h2>
+                  <p class="st-empty-t">Chưa có vé nào để quét.</p>
+                  <p class="st-empty-s">Máy quét mở được, nhưng không có gì để đọc. Nút check-in tắt cho tới vé đầu tiên.</p>
+                  <button type="button" class="st-btn" disabled>Mở máy quét</button>
+                </section>
+              </div>
+
+              <aside class="st-side" data-st-side>
+                <section class="st-card st-wait" aria-label="Ai đang chờ ai">
+                  <p class="st-card-k">Ai đang chờ ai</p>
+                  <div class="st-wait-row"><span class="st-who">Chưa có ai chờ</span></div>
+                  <p class="st-wait-chip is-you">Chưa có việc nào đang mở</p>
+                  <p class="st-note">Trạng thái trống phải khác trạng thái đang tải: chữ “chưa có” + hành động tạo ra dữ liệu, không phải spinner.</p>
+                </section>
+                <section class="st-card">
+                  <p class="st-card-k">Bước tiếp theo</p>
+                  <p class="st-next">Chia sẻ trang sự kiện. Đơn đầu tiên sẽ hiện ngay ở đây.</p>
+                </section>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+          </div><!-- /sh-body -->
+
+          <nav class="sh-dock" aria-label="Đi nhanh giữa các trạng thái">
+            <button type="button" class="sh-dock-i" data-go="1" data-dock="major"><b>Nháp</b><small>chưa gửi</small></button>
+            <button type="button" class="sh-dock-i" data-go="2" data-dock="minor"><b>Chờ</b><small>duyệt</small></button>
+            <button type="button" class="sh-dock-i" data-go="3" data-dock="minor"><b>Trả lại</b><small>cần sửa</small></button>
+            <button type="button" class="sh-dock-i" data-go="4" data-dock="major"><b>Huỷ</b><small>&amp; hoàn tiền</small></button>
+            <button type="button" class="sh-dock-i" data-go="5" data-dock="major"><b>Đã gỡ</b><small>Banbe gỡ</small></button>
+            <button type="button" class="sh-dock-i" data-go="6" data-dock="major"><b>Đội</b><small>&amp; quyền</small></button>
+            <button type="button" class="sh-dock-i" data-go="7" data-dock="minor"><b>Trống</b><small>0 · 0</small></button>
+          </nav>
+        </div>
+
+        <p class="st-toast" data-toastmsg role="status" aria-live="polite" hidden></p>
+      </div>
+      <div class="bb-dock-layer" data-bb-dock data-cluster="host" data-dock-active="none"></div>
+    </div>
+  </div>
+
+  <div class="bb-overview" data-overview hidden></div>
+</main>
+
+</body>
+</html>

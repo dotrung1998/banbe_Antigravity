@@ -1,0 +1,929 @@
+/* Cụm Khám phá · Ngày 2/8 · 2026-11-28
+   The same seven production events, now inside one shared shell:
+
+     ≤833   one paper band + feed, navigation in the shared bottom dock
+     ≥834   the same band + a two-column feed; no nav rail, no week ribbon
+     ≥1194  Home adds one detail column; Browse/Search/Map keep the full width
+     1440   the same shell in a 1280 column; the feed stays inside it
+
+   The band is one DOM node for all four steps: wordmark · area · search ·
+   map · avatar. The search field belongs to the Search screen only. The dock
+   and the one detail panel are re-rendered around the content on every paint;
+   the band and dock node are not. Map fills the main area, edge to edge,
+   under the same shell.
+
+   Data: seven live events read from production on 2026-11-27. All times are
+   formatted in the venue zone (Asia/Ho_Chi_Minh), never the viewer's clock.
+   This file owns the shared state; it never changes src/, ios/ or migrations. */
+(() => {
+  const CLUSTER = 'discover';
+  const STORE = `bb:${CLUSTER}:state`;
+  const TZ = 'Asia/Ho_Chi_Minh';
+  const TZ_OFFSET_MIN = 7 * 60;
+  const DAY = 86400000;
+  const NOW = Date.UTC(2026, 10, 28, 5, 0); // 12:00, Sat 28.11.2026 in Saigon
+  const WEEK = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+  const WEEK_FULL = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  const NUM_WORD = { 1: 'Một', 2: 'Hai', 3: 'Ba', 4: 'Bốn', 5: 'Năm', 6: 'Sáu', 7: 'Bảy', 8: 'Tám', 9: 'Chín', 10: 'Mười' };
+  const PAD = (n) => String(n).padStart(2, '0');
+
+  const TYPES = {
+    supper: { label: 'Supper club', ink: '#a2542f' },
+    music: { label: 'Nhạc', ink: '#3f5a43' },
+    gallery: { label: 'Phòng tranh', ink: '#8a6a1f' },
+    fashion: { label: 'Thời trang', ink: '#6b4a63' },
+    popup: { label: 'Pop-up', ink: '#2f5563' },
+  };
+  const TYPE_ORDER = ['supper', 'music', 'gallery', 'fashion', 'popup'];
+  const INTERESTS = ['supper', 'music', 'gallery'];
+
+  // id + starts_at (UTC) + coords are production values, read 2026-11-27.
+  const EVENTS = [
+    { id: 'chophien', name: 'Chợ Phiên Sân Thượng', type: 'popup', area: 'Quận 1', lat: 10.771408, lng: 106.698212, start: '2026-11-28T09:00:00Z', end: '', price: 0, photo: 'photos/DSCF7597.jpg' },
+    { id: 'bunchay', name: 'Bữa Chay Sân Gạch', type: 'supper', area: 'Quận 10', lat: 10.773418, lng: 106.667932, start: '2026-11-28T11:30:00Z', end: '21:00', price: 380000, photo: 'photos/DSCF6107.jpg' },
+    { id: 'saxsang', name: 'Sax Buổi Sáng', type: 'music', area: 'Thảo Điền', lat: 10.803116, lng: 106.735408, start: '2026-11-29T03:00:00Z', end: '12:00', price: 150000, photo: 'photos/DSCF4282.jpg' },
+    { id: 'tranhtoi', name: 'Trăng Tối Acoustic', type: 'music', area: 'Quận 1', lat: 10.776884, lng: 106.700512, start: '2026-11-30T13:00:00Z', end: '22:30', price: 220000, photo: 'photos/DSCF4212.jpg' },
+    { id: 'gomxanh', name: 'Gốm Xanh Biên Hoà', type: 'gallery', area: 'Quận 1', lat: 10.774188, lng: 106.693448, start: '2026-12-01T11:00:00Z', end: '21:00', price: 120000, photo: 'photos/DSCF2539.jpg' },
+    { id: 'phimcu', name: 'Phim Cũ, Ảnh Mới', type: 'gallery', area: 'Quận 5', lat: 10.754812, lng: 106.666704, start: '2026-12-02T10:00:00Z', end: '21:00', price: 90000, photo: 'photos/DSCF2023.jpg' },
+    { id: 'maydo', name: 'Một Buổi May Đo', type: 'fashion', area: 'Bình Thạnh', lat: 10.802884, lng: 106.709516, start: '2026-12-03T08:00:00Z', end: '18:00', price: 650000, photo: 'photos/DSCF4254.jpg' },
+  ].map((ev) => ({ ...ev, startMs: Date.parse(ev.start) }));
+
+  const MAP_TALL = { src: 'photos/map-saigon-tall.jpg', bounds: { north: 10.892, south: 10.665, west: 106.65, east: 106.755 } };
+  const MAP_WIDE = { src: 'photos/map-saigon.jpg', bounds: { north: 10.86, south: 10.687, west: 106.6, east: 106.77 } };
+
+  /* ── time, in the venue zone ─────────────────────────────────────── */
+  const partsFmt = new Intl.DateTimeFormat('en-GB', {
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: TZ,
+  });
+  function zoned(ms) {
+    const o = {};
+    for (const p of partsFmt.formatToParts(ms)) o[p.type] = p.value;
+    const y = Number(o.year);
+    const m = Number(o.month);
+    const d = Number(o.day);
+    return { y, m, d, h: Number(o.hour), min: Number(o.minute), wd: new Date(Date.UTC(y, m - 1, d)).getUTCDay() };
+  }
+  const nowZ = zoned(NOW);
+  const MIDNIGHT = Date.UTC(nowZ.y, nowZ.m - 1, nowZ.d) - TZ_OFFSET_MIN * 60000;
+  const TODAY_KEY = `${nowZ.y}-${PAD(nowZ.m)}-${PAD(nowZ.d)}`;
+  const dayKey = (ms) => {
+    const z = zoned(ms);
+    return `${z.y}-${PAD(z.m)}-${PAD(z.d)}`;
+  };
+  const timeOf = (ms) => { const z = zoned(ms); return `${PAD(z.h)}:${PAD(z.min)}`; };
+  const dayShort = (ms) => { const z = zoned(ms); return `${WEEK[z.wd]} ${PAD(z.d)}.${PAD(z.m)}`; };
+  const dayLong = (ms) => { const z = zoned(ms); return `${WEEK_FULL[z.wd]} · ${PAD(z.d)}.${PAD(z.m)}`; };
+  const endOf = (ev) => (ev.end ? ev.end.slice(0, 5) : 'kết thúc mở');
+  const endNextDay = (ev) => (ev.end && ev.end.slice(0, 5) < timeOf(ev.startMs) ? ' (hôm sau)' : '');
+  const price = (v) => (v === 0 ? 'Miễn phí' : `${new Intl.NumberFormat('vi-VN').format(v)}₫`);
+  const count = (n) => NUM_WORD[n] || String(n);
+
+  // The app's own windows (src/lib/homeDiscovery.js): tonight = 17:00 → 04:00
+  // anchored on today's night; weekend = Friday 17:00 → Monday 00:00.
+  const tonightNight = nowZ.h < 4 ? MIDNIGHT - DAY : MIDNIGHT;
+  const WINDOWS = {
+    foryou: [NOW, Infinity],
+    tonight: [Math.max(NOW, tonightNight + 17 * 3600000), tonightNight + DAY + 4 * 3600000],
+    weekend: (() => {
+      const mondayIndex = (new Date(Date.UTC(nowZ.y, nowZ.m - 1, nowZ.d)).getUTCDay() + 6) % 7;
+      const friday = MIDNIGHT + (4 - mondayIndex) * DAY;
+      return [Math.max(NOW, friday + 17 * 3600000), friday + 3 * DAY];
+    })(),
+  };
+  const inTab = (ev, tab) => ev.startMs >= WINDOWS[tab][0] && ev.startMs < WINDOWS[tab][1];
+
+  const WINDOW_LABEL = {
+    foryou: 'Cả tuần',
+    tonight: 'Tối nay · 17:00 hôm nay → 04:00 mai',
+    weekend: 'Cuối tuần · T6 17:00 → T2 00:00',
+  };
+
+  /* ── filters ─────────────────────────────────────────────────────── */
+  const fold = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
+  function matchesQuery(ev, q) {
+    const f = fold(q);
+    if (!f) return true;
+    return fold(ev.name).includes(f) || fold(TYPES[ev.type].label).includes(f) || fold(ev.area).includes(f);
+  }
+  function rowsFor({ tab = state.tab, type = state.type, area = state.area, query = state.query, ranked = false } = {}) {
+    const list = EVENTS
+      .filter((ev) => inTab(ev, tab))
+      .filter((ev) => type === 'all' || ev.type === type)
+      .filter((ev) => area === 'all' || ev.area === area)
+      .filter((ev) => matchesQuery(ev, query))
+      .sort((a, b) => a.startMs - b.startMs);
+    if (!ranked || tab !== 'foryou') return list;
+    // For You ranks inside each day: a matching type first, then the clock.
+    return list.slice().sort((a, b) => {
+      const day = dayKey(a.startMs).localeCompare(dayKey(b.startMs));
+      if (day) return day;
+      const ma = INTERESTS.includes(a.type) ? 0 : 1;
+      const mb = INTERESTS.includes(b.type) ? 0 : 1;
+      return ma - mb || a.startMs - b.startMs;
+    });
+  }
+
+  const AREAS = [...new Set(EVENTS.map((ev) => ev.area))];
+  const clustersOf = (list) => {
+    const map = new Map();
+    for (const ev of list) {
+      const c = map.get(ev.area) || { area: ev.area, lat: 0, lng: 0, rows: [] };
+      c.lat += ev.lat;
+      c.lng += ev.lng;
+      c.rows.push(ev);
+      map.set(ev.area, c);
+    }
+    return [...map.values()]
+      .map((c) => ({ ...c, lat: c.lat / c.rows.length, lng: c.lng / c.rows.length, n: c.rows.length }))
+      .sort((a, b) => b.n - a.n || a.area.localeCompare(b.area, 'vi'));
+  };
+  const dayGroups = (list) => {
+    const out = [];
+    for (const ev of list) {
+      const key = dayKey(ev.startMs);
+      const group = out.find((g) => g.key === key);
+      if (group) group.rows.push(ev);
+      else out.push({ key, ms: ev.startMs, rows: [ev] });
+    }
+    return out;
+  };
+
+  /* ── state ───────────────────────────────────────────────────────── */
+  const fresh = () => ({
+    tab: 'foryou',
+    type: 'all',
+    area: 'all',
+    query: '',
+    recent: ['nhạc', 'quận 1', 'chợ'],
+    mapArea: null,
+    sheetOpen: false,
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    dayFocus: null,
+    sheetEvent: null,
+    selected: 'bunchay',
+  });
+  function load() {
+    try {
+      const raw = sessionStorage.getItem(STORE);
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (!parsed || typeof parsed !== 'object') return fresh();
+      const base = fresh();
+      return {
+        ...base,
+        tab: ['foryou', 'tonight', 'weekend'].includes(parsed.tab) ? parsed.tab : base.tab,
+        type: parsed.type === 'all' || TYPES[parsed.type] ? parsed.type : 'all',
+        area: AREAS.includes(parsed.area) ? parsed.area : 'all',
+        query: typeof parsed.query === 'string' ? parsed.query.slice(0, 60) : '',
+        recent: Array.isArray(parsed.recent) ? parsed.recent.filter((x) => typeof x === 'string').slice(0, 6) : base.recent,
+        mapArea: AREAS.includes(parsed.mapArea) ? parsed.mapArea : null,
+        sheetOpen: parsed.sheetOpen === true,
+        zoom: Number.isFinite(parsed.zoom) ? Math.min(2.2, Math.max(1, parsed.zoom)) : 1,
+        panX: Number.isFinite(parsed.panX) ? parsed.panX : 0,
+        panY: Number.isFinite(parsed.panY) ? parsed.panY : 0,
+        sheetEvent: null,
+        selected: EVENTS.some((ev) => ev.id === parsed.selected) ? parsed.selected : base.selected,
+        dayFocus: null,
+      };
+    } catch {
+      return fresh();
+    }
+  }
+  let state = load();
+  let currentStep = 1;
+  let lastFocus = null;
+  const screenEl = document.getElementById('bb-screen');
+  const layerEl = document.querySelector('[data-layer]');
+  const appEl = document.querySelector('.sh-app');
+  const mainEl = document.querySelector('[data-main]');
+  const panelEl = document.querySelector('[data-panel]');
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const save = () => {
+    const { sheetEvent, dayFocus, ...rest } = state;
+    try { sessionStorage.setItem(STORE, JSON.stringify(rest)); } catch { /* private mode */ }
+  };
+
+  /* ── icons ───────────────────────────────────────────────────────── */
+  const ICON = {
+    search: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
+    map: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+    pin: '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+    arrow: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
+    chevron: '<svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+    close: '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    clock: '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    star: '<svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>',
+    home: '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-6v-5h-4v5H4z"/></svg>',
+    rows: '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+  };
+  const G = {
+    all: ['M4 4h7v7H4z', 'M13 4h7v7h-7z', 'M4 13h7v7H4z', 'M13 13h7v7h-7z'],
+    supper: ['M7 3v7a2 2 0 0 0 4 0V3', 'M9 10v11', 'M16 3c-1.7 1.2-2.5 3.3-2.5 6.2V13H17V3', 'M17 13v8'],
+    music: ['M9 18V5.5l11-2v12', 'M9 18a2.5 2.5 0 1 1-2.5-2.5A2.5 2.5 0 0 1 9 18z', 'M20 15.5a2.5 2.5 0 1 1-2.5-2.5 2.5 2.5 0 0 1 2.5 2.5z'],
+    gallery: ['M4 5h16v14H4z', 'M4 15.5l4.5-4.5 4 4 2.5-2.5L20 17.5', 'M15.5 9.5h.01'],
+    fashion: ['M12 6.5a1.8 1.8 0 1 1 1.8-1.8c0 1.2-1.8 1.6-1.8 3', 'M12 7.7 3.6 14.2c-.8.6-.4 1.8.6 1.8h15.6c1 0 1.4-1.2.6-1.8L12 7.7'],
+    popup: ['M3 10l2-5h14l2 5', 'M3 10c0 1.4 1.3 2.5 3 2.5S9 11.4 9 10c0 1.4 1.3 2.5 3 2.5s3-1.1 3-2.5c0 1.4 1.3 2.5 3 2.5s3-1.1 3-2.5', 'M5 12.5V20h14v-7.5', 'M10 20v-4.5h4V20'],
+  };
+  const glyph = (type, size = 14) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${(G[type] || G.supper).map((d) => `<path d="${d}"/>`).join('')}</svg>`;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  /* ── shared partials ─────────────────────────────────────────────── */
+  function typeChips({ home = false } = {}) {
+    const base = rowsFor({ type: 'all' });
+    const counts = {};
+    base.forEach((ev) => { counts[ev.type] = (counts[ev.type] || 0) + 1; });
+    const to = home ? ' data-to="browse"' : '';
+    return `<div class="chips" role="group" aria-label="Loại sự kiện">
+      <span class="chip-label">Loại</span>
+      <button type="button" class="chip" data-type="all"${to} aria-pressed="${state.type === 'all'}">${glyph('all', 14)}Tất cả<span class="n">${base.length}</span></button>
+      ${TYPE_ORDER.filter((k) => counts[k]).map((k) => `<button type="button" class="chip" data-type="${k}"${to} aria-pressed="${state.type === k}"><span style="color:${state.type === k ? 'inherit' : TYPES[k].ink}">${glyph(k, 14)}</span>${TYPES[k].label}<span class="n">${counts[k]}</span></button>`).join('')}
+    </div>`;
+  }
+  function activeChips() {
+    const chips = [];
+    if (state.type !== 'all') chips.push(`<span class="map-chip"><b>${esc(TYPES[state.type].label)}</b><button type="button" data-clear="type" aria-label="Bỏ lọc ${esc(TYPES[state.type].label)}">×</button></span>`);
+    if (state.area !== 'all') chips.push(`<span class="map-chip"><b>${esc(state.area)}</b><button type="button" data-clear="area" aria-label="Bỏ lọc ${esc(state.area)}">×</button></span>`);
+    if (state.query) chips.push(`<span class="map-chip"><b>“${esc(state.query)}”</b><button type="button" data-clear="query" aria-label="Xoá từ khoá">×</button></span>`);
+    if (state.tab !== 'foryou') chips.push(`<span class="map-chip"><b>${esc(WINDOW_LABEL[state.tab].split(' · ')[0])}</b><button type="button" data-clear="tab" aria-label="Bỏ lọc thời gian">×</button></span>`);
+    if (!chips.length) return '';
+    return `<div class="map-chips" aria-label="Bộ lọc đang dùng">${chips.join('')}</div>`;
+  }
+  function matchTag(ev) {
+    return INTERESTS.includes(ev.type) ? `<span class="match"><i aria-hidden="true"></i>Khớp sở thích</span>` : '';
+  }
+  function rowHTML(ev, { compact = false } = {}) {
+    const time = timeOf(ev.startMs);
+    if (compact) {
+      return `<button type="button" class="row row-compact" data-ev="${ev.id}" data-focus-key="ev-${ev.id}">
+        <span class="row-thumb"><img src="${ev.photo}" alt=""></span>
+        <span class="row-body">
+          <span class="row-kicker">${time} · ${dayShort(ev.startMs)}</span>
+          <span class="row-title">${esc(ev.name)}</span>
+          <span class="row-meta">${esc(TYPES[ev.type].label)} · ${esc(ev.area)} · ${price(ev.price)}</span>
+        </span>
+        <span class="row-arrow">${ICON.arrow}</span>
+      </button>`;
+    }
+    const z = zoned(ev.startMs);
+    return `<button type="button" class="row row-card" data-ev="${ev.id}" data-selected="${currentStep === 1 && state.selected === ev.id}" data-focus-key="ev-${ev.id}">
+      <span class="row-photo">
+        <img src="${ev.photo}" alt="">
+        <span class="row-stub"><b>${z.d}</b><span>${WEEK[z.wd]} · ${PAD(z.m)}</span></span>
+        ${INTERESTS.includes(ev.type) ? `<span class="row-match">${ICON.star} Khớp sở thích</span>` : ''}
+      </span>
+      <span class="row-body">
+        <span class="row-kicker">${esc(TYPES[ev.type].label)} · ${esc(ev.area)}</span>
+        <span class="row-title">${esc(ev.name)}</span>
+        <span class="row-meta"><b>${time} – ${endOf(ev)}${endNextDay(ev)}</b><span>${dayLong(ev.startMs)}</span></span>
+        <span class="row-price">${price(ev.price)}</span>
+      </span>
+    </button>`;
+  }
+  /* ── the shell: band, dock, panel ───────────────────────────────── */
+  function detailPanelHTML() {
+    const rows = rowsFor({ ranked: true });
+    const ev = rows.find((e) => e.id === state.selected) || rows[0] || null;
+    if (!ev) {
+      return `<article class="pdetail is-empty" data-panel-detail="">
+        <p class="kicker">Đang chọn</p>
+        <p class="pdetail-empty">Không có buổi nào trong bộ lọc này. Bỏ lọc để chọn lại.</p>
+      </article>`;
+    }
+    const n = rows.indexOf(ev) + 1;
+    return `<article class="pdetail" data-panel-detail="${ev.id}">
+      <div class="pdetail-head"><p class="kicker">Đang chọn</p><span>${n} / ${rows.length}</span></div>
+      <figure class="pdetail-photo">
+        <img src="${ev.photo}" alt="Ảnh cover của ${esc(ev.name)}">
+        <span class="pdetail-date"><b>${zoned(ev.startMs).d}</b><span>${WEEK[zoned(ev.startMs).wd]} · ${PAD(zoned(ev.startMs).m)}</span></span>
+      </figure>
+      <div class="pdetail-body">
+        <p class="pdetail-kicker">${esc(TYPES[ev.type].label)} · ${esc(ev.area)}</p>
+        <h2 class="pdetail-title">${esc(ev.name)}</h2>
+        <p class="pdetail-when"><b>${dayLong(ev.startMs)} · ${timeOf(ev.startMs)} – ${endOf(ev)}${endNextDay(ev)}</b><span>giờ Sài Gòn</span></p>
+        <p class="pdetail-price">${price(ev.price)}<span>${ev.price ? ' / vé' : ''}</span></p>
+        <p class="pdetail-note">Chọn một card bên trái để đổi chi tiết. Bản xem trước, không giữ ghế.</p>
+        <a class="pdetail-cluster" href="../event/index.html" data-cross-cluster="event">Mở ở cụm Sự kiện ${ICON.arrow}<span class="tag">cụm 3/5</span></a>
+        <button type="button" class="pdetail-sheet" data-open-sheet="${ev.id}">Xem nhanh trong lớp sự kiện</button>
+      </div>
+    </article>`;
+  }
+  function panelFor(step) {
+    return step === 1 ? detailPanelHTML() : '';
+  }
+
+  /* ── Home ────────────────────────────────────────────────────────── */
+  function homeTitle(tab, n) {
+    if (tab === 'tonight') return `${count(n)} buổi,\ntối nay.`;
+    if (tab === 'weekend') return `${count(n)} buổi,\ncuối tuần.`;
+    return `${count(n)} buổi,\nmột tuần.`;
+  }
+  function homeHTML() {
+    const tabRows = rowsFor({ type: 'all', area: 'all', query: '', ranked: true });
+    const rows = rowsFor({ ranked: true });
+    const tonight = EVENTS.filter((ev) => inTab(ev, 'tonight'));
+    const weekend = EVENTS.filter((ev) => inTab(ev, 'weekend')).sort((a, b) => a.startMs - b.startMs);
+    const interestHits = tabRows.filter((ev) => INTERESTS.includes(ev.type)).length;
+    const range = (() => {
+      const list = tabRows.length ? tabRows : EVENTS;
+      return `${dayShort(list[0].startMs).split(' ')[1]} → ${dayShort(list[list.length - 1].startMs).split(' ')[1]}`;
+    })();
+    const lede = state.tab === 'foryou'
+      ? `${tabRows.length} sự kiện · ${range} · ${interestHits} buổi khớp sở thích của bạn`
+      : state.tab === 'tonight'
+        ? `${tabRows.length} buổi bắt đầu sau 17:00 hôm nay · còn ${weekend.length} buổi cuối tuần`
+        : `${tabRows.length} sự kiện từ tối thứ Sáu đến hết Chủ nhật · ${range}`;
+    const rest = rows.slice(1);
+    const extras = state.tab === 'tonight' ? weekend.filter((ev) => !rows.includes(ev)) : [];
+
+    return `<div class="view view-home">
+      <div class="hero">
+        <p class="kicker">${state.tab === 'tonight' ? 'Tối nay · 17:00 → 04:00' : state.tab === 'weekend' ? 'Cuối tuần · T6 17:00 → T2 00:00' : `${dayLong(NOW)} · Sài Gòn`}</p>
+        <h1 class="hero-title">${homeTitle(state.tab, tabRows.length)}</h1>
+        <p class="hero-lede">${lede}</p>
+      </div>
+      <div class="dsc-tabs" role="tablist" aria-label="Khoảng thời gian">
+        ${[['foryou', 'Dành cho bạn'], ['tonight', 'Tối nay'], ['weekend', 'Cuối tuần']].map(([k, label]) => `<button type="button" class="dsc-tab" role="tab" data-tab="${k}" aria-selected="${state.tab === k}" data-focus-key="tab-${k}">${label}<span class="n">${EVENTS.filter((ev) => inTab(ev, k)).length}</span></button>`).join('')}
+      </div>
+      ${typeChips({ home: true })}
+      <div class="feed">
+        ${rows.length ? `
+          ${leadHTML(rows[0])}
+          <div class="feed-list">${rest.map((ev) => rowHTML(ev)).join('')}</div>
+          ${extras.length ? `<div class="next-block">
+            <div class="next-head"><h3>Còn cuối tuần</h3><span class="n">${extras.length} buổi</span></div>
+            ${extras.map((ev) => rowHTML(ev, { compact: true })).join('')}
+            <button type="button" class="pcard-action" data-tab="weekend">Xem cả cuối tuần ${ICON.arrow}</button>
+          </div>` : ''}
+          <div class="feed-end"><span class="idx">${rows.length}</span><span>buổi trong tuần này · giờ Sài Gòn</span><button type="button" data-go-step="2">Mở danh sách</button></div>
+          <a class="feed-cluster" href="../../day-01-baseline/onboarding/index.html" data-cross-cluster="onboarding">Cụm khác · Onboarding <span class="tag">cụm 1/5 · Ngày 1</span></a>
+        ` : emptyHTML('Không có buổi nào khớp bộ lọc này.')}
+      </div>
+    </div>`;
+  }
+  function leadHTML(ev) {
+    return `<button type="button" class="lead" data-ev="${ev.id}" data-selected="${currentStep === 1 && state.selected === ev.id}" data-focus-key="ev-${ev.id}">
+      <img src="${ev.photo}" alt="Ảnh cover của ${esc(ev.name)}">
+      ${INTERESTS.includes(ev.type) ? `<span class="lead-tag">${ICON.star} Khớp sở thích</span>` : ''}
+      <span class="lead-stub"><b>${zoned(ev.startMs).d}</b><span>${WEEK[zoned(ev.startMs).wd]} · ${PAD(zoned(ev.startMs).m)}</span></span>
+      <span class="lead-body">
+        <span class="lead-kicker">${esc(TYPES[ev.type].label)} · ${esc(ev.area)} · ${ev.price ? price(ev.price) : 'Miễn phí'}</span>
+        <span class="lead-title">${esc(ev.name)}</span>
+        <span class="lead-meta"><b>${timeOf(ev.startMs)} – ${endOf(ev)}${endNextDay(ev)}</b><span>giờ Sài Gòn</span><span>·</span><span>${dayLong(ev.startMs)}</span></span>
+      </span>
+    </button>`;
+  }
+  function emptyHTML(text) {
+    return `<div class="endcard">
+      <h3>Không có gì ở đây.</h3>
+      <p>${esc(text)} Bỏ bộ lọc, xem cả tuần, hoặc mở bản đồ để thấy bảy buổi nằm ở đâu.</p>
+      <div class="endcard-actions">
+        <button type="button" class="btn-ink" data-clear-all>Bỏ mọi bộ lọc</button>
+        <button type="button" class="btn-line" data-tab="weekend">Xem cuối tuần</button>
+        <button type="button" class="btn-line" data-go-step="4">Mở bản đồ</button>
+      </div>
+    </div>`;
+  }
+
+  /* ── Browse by type ─────────────────────────────────────────────── */
+  function browseHTML() {
+    const rows = rowsFor();
+    const groups = dayGroups(rows);
+    const typeCounts = {};
+    rowsFor({ type: 'all' }).forEach((ev) => { typeCounts[ev.type] = (typeCounts[ev.type] || 0) + 1; });
+    const heading = state.type !== 'all' ? TYPES[state.type].label : state.query ? `“${state.query}”` : 'Tất cả';
+    const range = rows.length ? `${dayShort(rows[0].startMs).split(' ')[1]} → ${dayShort(rows[rows.length - 1].startMs).split(' ')[1]}` : '—';
+
+    return `<div class="view view-browse">
+      <header class="browse-head" data-browse-head>
+        <div class="browse-head-row">
+          <div class="browse-head-text">
+            <p class="kicker">Duyệt theo loại</p>
+            <h1 class="page-title">${esc(heading)}</h1>
+          </div>
+          <span class="browse-count"><b>${rows.length}</b><span>buổi</span></span>
+        </div>
+        <p class="browse-scope"><b>${range}</b><span>·</span><span>giờ Sài Gòn</span>${state.tab !== 'foryou' ? `<span>·</span><b>${esc(WINDOW_LABEL[state.tab].split(' · ')[0])}</b>` : ''}</p>
+        ${typeChips()}
+      </header>
+      ${groups.length ? groups.map((g) => `<section class="daygroup" data-day="${g.key}">
+        <div class="dayhead"><h2>${dayLong(g.ms)}</h2><span class="n">${g.rows.length} buổi</span></div>
+        <div class="feed-list">${g.rows.map((ev) => rowHTML(ev)).join('')}</div>
+      </section>`).join('') : emptyHTML('Không có buổi nào khớp bộ lọc này.')}
+      <div class="endcard">
+        <h3>Hết danh sách.</h3>
+        <p><b>${rows.length} buổi</b> trên ${AREAS.length} khu vực và ${TYPE_ORDER.filter((k) => typeCounts[k]).length} loại. Mọi thời gian đều theo múi giờ nơi diễn ra.</p>
+        <div class="endcard-actions">
+          <button type="button" class="btn-ink" data-go-step="4">${ICON.map} Xem trên bản đồ</button>
+          <button type="button" class="btn-line" data-go-step="1">Về bảng tin</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  /* ── Search ─────────────────────────────────────────────────────── */
+  function searchMatches() {
+    const q = state.query;
+    const list = rowsFor({ tab: 'foryou', type: 'all', area: 'all', query: q });
+    const f = fold(q);
+    const types = f ? TYPE_ORDER.filter((k) => fold(TYPES[k].label).includes(f) || f.includes(fold(TYPES[k].label))) : [];
+    const areas = f ? AREAS.filter((a) => fold(a).includes(f) || f.includes(fold(a))) : [];
+    return { list, types, areas };
+  }
+  function searchResultsHTML() {
+    if (!state.query) {
+      return `<p class="search-hint">Không cần dấu: “nhac” cũng ra “Nhạc”.</p>
+      <div class="sgroup">
+        <div class="sgroup-head"><h2>Tìm gần đây</h2><span class="n">trên máy này</span></div>
+        <div class="recents">${state.recent.map((q) => `<button type="button" class="recent" data-recent="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+      </div>
+      <div class="sgroup">
+        <div class="sgroup-head"><h2>Theo loại</h2><span class="n">${TYPE_ORDER.length} loại</span></div>
+        ${TYPE_ORDER.map((k) => {
+          const n = EVENTS.filter((ev) => ev.type === k).length;
+          return `<button type="button" class="suggest" data-type="${k}" data-to="browse"><span class="glyph" style="color:${TYPES[k].ink}">${glyph(k, 16)}</span><span><b>${TYPES[k].label}</b></span><span class="n">${n} buổi</span></button>`;
+        }).join('')}
+      </div>
+      <div class="sgroup">
+        <div class="sgroup-head"><h2>Khu vực</h2><span class="n">${AREAS.length} khu vực</span></div>
+        ${AREAS.map((a) => {
+          const n = EVENTS.filter((ev) => ev.area === a).length;
+          return `<button type="button" class="suggest" data-area="${esc(a)}" data-to="browse"><span class="glyph">${ICON.pin}</span><span><b>${esc(a)}</b></span><span class="n">${n} buổi</span></button>`;
+        }).join('')}
+      </div>`;
+    }
+    const { list, types, areas } = searchMatches();
+    return `<p class="search-summary"><b>${list.length}</b> kết quả<span>·</span><span>giờ Sài Gòn</span>${types.length ? `<span>·</span><span>${types.length} loại</span>` : ''}${areas.length ? `<span>·</span><span>${areas.length} khu vực</span>` : ''}</p>
+    ${list.length ? `<div class="sgroup"><div class="sgroup-head"><h2>Sự kiện</h2><span class="n">${list.length}</span></div>${list.map((ev) => rowHTML(ev, { compact: true })).join('')}</div>` : ''}
+    ${types.length ? `<div class="sgroup"><div class="sgroup-head"><h2>Loại</h2><span class="n">${types.length}</span></div>${types.map((k) => {
+      const n = list.filter((ev) => ev.type === k).length;
+      return `<button type="button" class="suggest" data-type="${k}" data-to="browse"><span class="glyph" style="color:${TYPES[k].ink}">${glyph(k, 16)}</span><span><b>${TYPES[k].label}</b></span><span class="n">${n} buổi</span></button>`;
+    }).join('')}</div>` : ''}
+    ${areas.length ? `<div class="sgroup"><div class="sgroup-head"><h2>Khu vực</h2><span class="n">${areas.length}</span></div>${areas.map((a) => `<button type="button" class="suggest" data-area="${esc(a)}" data-to="browse"><span class="glyph">${ICON.pin}</span><span><b>${esc(a)}</b></span><span class="n">${list.filter((ev) => ev.area === a).length} buổi</span></button>`).join('')}</div>` : ''}
+    ${list.length ? `<button type="button" class="search-maps" data-map-results>${ICON.map}<span>Xem ${list.length} kết quả trên bản đồ</span><span class="n">${list.length}</span></button>` : `<p class="empty-note">Không có sự kiện nào khớp. Thử “nhạc”, “quận 1”, hoặc xoá từ khoá.</p>`}`;
+  }
+  function searchHTML() {
+    return `<div class="view view-search">
+      <form class="search-field" role="search" data-search-form>
+        ${ICON.search}
+        <input type="search" data-search-input value="${esc(state.query)}" placeholder="Tìm buổi, loại, khu vực" aria-label="Tìm sự kiện" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="search-clear" data-search-clear aria-label="Xoá từ khoá"${state.query ? '' : ' hidden'}>×</button>
+      </form>
+      <div data-search-results>${searchResultsHTML()}</div>
+    </div>`;
+  }
+
+  /* ── Map ─────────────────────────────────────────────────────────── */
+  const mercY = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+  const mapConfig = () => (mainEl.clientWidth >= 560 ? MAP_WIDE : MAP_TALL);
+  const mapAspect = (cfg) => {
+    const { north, south, west, east } = cfg.bounds;
+    return ((east - west) * Math.PI) / 180 / (mercY(north) - mercY(south));
+  };
+  const pinPct = (cfg, lat, lng) => {
+    const { north, south, west, east } = cfg.bounds;
+    return {
+      x: ((lng - west) / (east - west)) * 100,
+      y: ((mercY(north) - mercY(lat)) / (mercY(north) - mercY(south))) * 100,
+    };
+  };
+  function mapSheetTitle(rows) {
+    if (state.mapArea) return `<b>${rows.length}</b><span>buổi ở ${esc(state.mapArea)}</span>`;
+    return `<b>${rows.length}</b><span>buổi trong khung này</span>`;
+  }
+  function mapHTML() {
+    const cfg = mapConfig();
+    const all = rowsFor({ area: 'all' });
+    const rows = rowsFor();
+    const clusters = clustersOf(all);
+    const numbered = state.mapArea ? clusters.filter((c) => c.area === state.mapArea).length : clusters.length;
+    const pins = clusters.map((c) => {
+      const p = pinPct(cfg, c.lat, c.lng);
+      const isNumbered = !state.mapArea || c.area === state.mapArea;
+      return `<button type="button" class="pin" data-map-area="${esc(c.area)}" aria-pressed="${state.mapArea === c.area}" aria-label="${esc(c.area)} · ${c.n} buổi" data-muted="${!isNumbered}" style="left:${p.x.toFixed(3)}%;top:${p.y.toFixed(3)}%">
+        <b>${isNumbered ? c.n : '·'}</b><span>${esc(c.area)}</span>
+      </button>`;
+    }).join('');
+    const scope = state.tab === 'foryou' ? 'Cả tuần' : WINDOW_LABEL[state.tab].split(' · ')[0];
+    const chips = [];
+    chips.push(`<span class="map-chip"><b>${scope}</b>${state.tab !== 'foryou' ? '<button type="button" data-clear="tab" aria-label="Bỏ lọc thời gian">×</button>' : ''}</span>`);
+    if (state.query) chips.push(`<span class="map-chip"><b>“${esc(state.query)}”</b><button type="button" data-clear="query" aria-label="Xoá từ khoá">×</button></span>`);
+    if (state.type !== 'all') chips.push(`<span class="map-chip"><b>${esc(TYPES[state.type].label)}</b><button type="button" data-clear="type" aria-label="Bỏ lọc loại">×</button></span>`);
+    if (state.mapArea) chips.push(`<span class="map-chip"><b>${esc(state.mapArea)}</b><button type="button" data-clear="area" aria-label="Bỏ lọc khu vực">×</button></span>`);
+
+    return `<div class="view view-map"><div class="map-stage" data-map-stage data-sheet-open="${state.sheetOpen}">
+      <div class="map-world" data-map-world style="width:100%;height:100%">
+        <img class="map-img" src="${cfg.src}" alt="Bản đồ Sài Gòn thật: năm khu vực có bảy sự kiện đang mở">
+        <div class="map-tint"></div>
+        <div class="map-pins">${pins}</div>
+      </div>
+      <div class="map-vignette"></div>
+      <div class="map-top">
+        <div class="map-scope">
+          <span class="map-scope-label">Bản đồ · giờ Sài Gòn</span>
+          <span class="map-scope-count">${numbered} điểm · ${rows.length} dòng</span>
+        </div>
+        <div class="map-chips">${chips.join('')}</div>
+      </div>
+      <div class="map-zoom" role="group" aria-label="Thu phóng bản đồ">
+        <button type="button" data-zoom="in" aria-label="Phóng to" data-focus-key="zoom-in">+</button>
+        <button type="button" data-zoom="out" aria-label="Thu nhỏ" data-focus-key="zoom-out">−</button>
+        <button type="button" data-zoom="fit" aria-label="Về khung ban đầu" data-focus-key="zoom-fit">⤢</button>
+      </div>
+      <div class="map-attr">© Esri · HERE · Garmin · OSM · vị trí thật</div>
+      <section class="map-sheet" data-map-sheet aria-label="Danh sách trên bản đồ">
+        <span class="sheet-grab" aria-hidden="true"></span>
+        <header class="sheet-head">
+          <div class="sheet-title">
+            <p class="kicker">Bản đồ · giờ Sài Gòn</p>
+            <h2>${mapSheetTitle(rows)}</h2>
+          </div>
+          <div class="sheet-tools">
+            <span class="sheet-parity">${numbered} điểm · ${rows.length} dòng</span>
+            <button type="button" class="sheet-toggle" data-sheet-toggle aria-expanded="${state.sheetOpen}">${state.sheetOpen ? 'Thu gọn' : `Mở danh sách (${rows.length})`}</button>
+          </div>
+        </header>
+        <div class="sheet-rows" data-sheet-rows>
+          ${rows.length ? rows.map((ev) => rowHTML(ev, { compact: true })).join('') : `<p class="map-empty">Không có buổi nào khớp bộ lọc. Bỏ lọc để thấy bảy buổi.</p>`}
+        </div>
+        <footer class="sheet-foot"><span class="dot"></span><span><b>${rows.length}</b> dòng · ${numbered} khu vực</span><span style="margin-left:auto">Chạm một điểm để lọc danh sách</span></footer>
+      </section>
+    </div></div>`;
+  }
+
+  /* ── map camera ──────────────────────────────────────────────────── */
+  let mapRefs = null;
+  const clampNum = (n, min, max) => Math.max(min, Math.min(max, n));
+  function clampMapPan() {
+    if (!mapRefs) return;
+    const { w, h, W, H } = mapRefs;
+    const z = state.zoom;
+    const maxX = Math.max(0, (w * z - W) / 2);
+    const maxY = Math.max(0, (h * z - H) / 2);
+    state.panX = clampNum(state.panX || 0, -maxX, maxX);
+    state.panY = clampNum(state.panY || 0, -maxY, maxY);
+  }
+  function applyMapTransform() {
+    if (!mapRefs) return;
+    const { world } = mapRefs;
+    const z = state.zoom;
+    world.style.transform = `translate(-50%, -50%) translate(${state.panX.toFixed(1)}px, ${state.panY.toFixed(1)}px) scale(${z.toFixed(3)})`;
+    world.style.setProperty('--pin-scale', String(1 / z));
+  }
+  function layoutMap() {
+    const stage = $('[data-map-stage]', screenEl);
+    const world = $('[data-map-world]', screenEl);
+    if (!stage || !world) return;
+    const cfg = mapConfig();
+    const ar = mapAspect(cfg);
+    const W = stage.offsetWidth;
+    const H = stage.offsetHeight;
+    let w = W;
+    let h = W / ar;
+    if (h < H) { h = H; w = h * ar; }
+    world.style.width = `${Math.round(w)}px`;
+    world.style.height = `${Math.round(h)}px`;
+    mapRefs = { stage, world, w, h, W, H };
+    clampMapPan();
+    applyMapTransform();
+  }
+  function wireMapDrag() {
+    const stage = $('[data-map-stage]', screenEl);
+    if (!stage || stage.dataset.drag === '1') return;
+    stage.dataset.drag = '1';
+    let start = null;
+    stage.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 && event.pointerType === 'mouse') return;
+      if (event.target.closest('button, a, .map-sheet, .map-top, .map-zoom, .map-attr')) return;
+      start = { x: event.clientX, y: event.clientY, px: state.panX || 0, py: state.panY || 0 };
+      stage.dataset.dragging = 'true';
+      stage.setPointerCapture?.(event.pointerId);
+    });
+    stage.addEventListener('pointermove', (event) => {
+      if (!start) return;
+      const scale = stage.getBoundingClientRect().width / stage.offsetWidth || 1;
+      state.panX = start.px + (event.clientX - start.x) / scale;
+      state.panY = start.py + (event.clientY - start.y) / scale;
+      applyMapTransform();
+    });
+    const end = () => {
+      if (!start) return;
+      start = null;
+      stage.dataset.dragging = 'false';
+      clampMapPan();
+      applyMapTransform();
+      save();
+    };
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+    stage.addEventListener('dragstart', (event) => event.preventDefault());
+  }
+  function setZoom(next) {
+    state.zoom = clampNum(next, 1, 2.2);
+    clampMapPan();
+    applyMapTransform();
+    save();
+  }
+
+  /* ── event sheet ─────────────────────────────────────────────────── */
+  function openEvent(id, trigger) {
+    const ev = EVENTS.find((e) => e.id === id);
+    if (!ev) return;
+    lastFocus = trigger || document.activeElement;
+    state.sheetEvent = id;
+    layerEl.hidden = false;
+    screenEl.classList.add('is-locked');
+    layerEl.innerHTML = `<button type="button" class="ev-scrim" data-close-layer aria-label="Đóng"></button>
+      <article class="ev-card" role="dialog" aria-modal="true" aria-labelledby="ev-title" tabindex="-1">
+        <figure class="ev-photo">
+          <img src="${ev.photo}" alt="Ảnh cover của ${esc(ev.name)}">
+          <button type="button" class="ev-close" data-close-layer aria-label="Đóng">×</button>
+        </figure>
+        <div class="ev-body">
+          <p class="kicker">${esc(TYPES[ev.type].label)} · ${esc(ev.area)}</p>
+          <h2 id="ev-title">${esc(ev.name)}</h2>
+          <p class="ev-when"><b>${dayLong(ev.startMs)} · ${timeOf(ev.startMs)} – ${endOf(ev)}${endNextDay(ev)}</b><span>giờ Sài Gòn</span></p>
+          <p class="ev-price">${price(ev.price)}<span>${ev.price ? ' / vé' : ''}</span></p>
+          <ul class="ev-facts">
+            <li><span aria-hidden="true">◷</span><div><b>Giờ theo nơi diễn ra</b>${timeOf(ev.startMs)} – ${endOf(ev)}${endNextDay(ev)}, ${TZ}</div></li>
+            <li><span aria-hidden="true">◎</span><div><b>Vị trí thật</b>${esc(ev.area)} · ${ev.lat.toFixed(4)}, ${ev.lng.toFixed(4)}</div></li>
+            <li><span aria-hidden="true">★</span><div><b>Giá</b>${price(ev.price)} · đơn vị VND, không làm tròn</div></li>
+          </ul>
+          <p class="ev-note">Bản xem trước: không giữ ghế, không thanh toán. Dữ liệu và ảnh cover của sự kiện, đọc từ production ngày 27.11.2026.</p>
+          <div class="ev-actions">
+            <a class="btn-ink" href="../event/index.html" data-cross-cluster="event">Mở ở cụm Sự kiện ${ICON.arrow}</a>
+            <button type="button" class="btn-line" data-close-layer>Đóng</button>
+          </div>
+        </div>
+      </article>`;
+    layerEl.querySelector('.ev-card')?.focus();
+  }
+  function closeEvent() {
+    if (layerEl.hidden) return;
+    layerEl.hidden = true;
+    layerEl.replaceChildren();
+    screenEl.classList.remove('is-locked');
+    state.sheetEvent = null;
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+    lastFocus = null;
+  }
+
+  /* ── render + paint ──────────────────────────────────────────────── */
+  function viewFor(step) {
+    if (step === 1) return homeHTML();
+    if (step === 2) return browseHTML();
+    if (step === 3) return searchHTML();
+    return mapHTML();
+  }
+  function restoreFocus(key) {
+    if (!key) return;
+    const el = document.querySelector(`[data-focus-key="${key}"]`);
+    if (el) el.focus({ preventScroll: true });
+  }
+  function afterPaint() {
+    if (currentStep === 4) {
+      layoutMap();
+      wireMapDrag();
+    }
+    if (currentStep === 2 && state.dayFocus) {
+      const target = $(`[data-day="${state.dayFocus}"]`, screenEl);
+      state.dayFocus = null;
+      if (target) {
+        target.scrollIntoView({ block: 'start' });
+        target.classList.add('is-flash');
+        window.setTimeout(() => target.classList.remove('is-flash'), 1400);
+      }
+    }
+  }
+  function render(step) {
+    const next = clampNum(Number(step) || 1, 1, 4);
+    currentStep = next;
+    appEl.dataset.step = String(next);
+    mainEl.dataset.map = next === 4 ? 'true' : 'false';
+    const showPanel = next === 1 && panelOn();
+    panelEl.hidden = !showPanel;
+    mainEl.innerHTML = viewFor(next);
+    panelEl.innerHTML = showPanel ? panelFor(next) : '';
+    window.BBDock?.setActive('home');
+    closeEvent();
+    if (next !== 4) mainEl.scrollTop = 0;
+    afterPaint();
+  }
+  function paint({ keepScroll = true } = {}) {
+    const y = mainEl.scrollTop;
+    const focusKey = document.activeElement?.dataset?.focusKey || null;
+    const showPanel = currentStep === 1 && panelOn();
+    mainEl.innerHTML = viewFor(currentStep);
+    panelEl.hidden = !showPanel;
+    panelEl.innerHTML = showPanel ? panelFor(currentStep) : '';
+    window.BBDock?.setActive('home');
+    if (keepScroll) mainEl.scrollTop = y;
+    afterPaint();
+    restoreFocus(focusKey);
+  }
+  function setTab(tab, { scroll = true } = {}) {
+    if (!['foryou', 'tonight', 'weekend'].includes(tab) || state.tab === tab) return;
+    state.tab = tab;
+    save();
+    paint({ keepScroll: !scroll });
+  }
+  function setType(type) {
+    if (type !== 'all' && !TYPES[type]) return;
+    state.type = type;
+    save();
+    paint();
+  }
+  function setArea(area) {
+    state.area = area === 'all' || AREAS.includes(area) ? area : 'all';
+    state.mapArea = state.area === 'all' ? null : state.area;
+    save();
+    paint();
+  }
+  function commitRecent(q) {
+    const t = q.trim();
+    if (!t) return;
+    state.recent = [t, ...state.recent.filter((x) => fold(x) !== fold(t))].slice(0, 6);
+    save();
+  }
+
+  /* ── events ──────────────────────────────────────────────────────── */
+  document.addEventListener('click', (event) => {
+    const el = event.target.closest('[data-go-step],[data-tab],[data-ev],[data-open-sheet],[data-type],[data-area],[data-clear],[data-clear-all],[data-search-open],[data-sheet-toggle],[data-zoom],[data-map-area],[data-recent],[data-search-clear],[data-map-results],[data-close-layer]');
+    if (!el) return;
+
+    if (el.hasAttribute('data-close-layer')) { closeEvent(); return; }
+    if (el.hasAttribute('data-search-open')) {
+      if (window.BBStage) window.BBStage.go(3);
+      requestAnimationFrame(() => $('[data-search-input]', mainEl)?.focus({ preventScroll: true }));
+      return;
+    }
+    if (el.hasAttribute('data-zoom')) {
+      if (el.dataset.zoom === 'in') setZoom(state.zoom + 0.25);
+      if (el.dataset.zoom === 'out') setZoom(state.zoom - 0.25);
+      if (el.dataset.zoom === 'fit') { state.zoom = 1; state.panX = 0; state.panY = 0; clampMapPan(); applyMapTransform(); save(); }
+      return;
+    }
+    if (el.hasAttribute('data-sheet-toggle')) {
+      state.sheetOpen = !state.sheetOpen;
+      const stage = $('[data-map-stage]', screenEl);
+      if (stage) stage.dataset.sheetOpen = String(state.sheetOpen);
+      el.setAttribute('aria-expanded', String(state.sheetOpen));
+      const rows = rowsFor();
+      el.textContent = state.sheetOpen ? 'Thu gọn' : `Mở danh sách (${rows.length})`;
+      save();
+      return;
+    }
+    if (el.hasAttribute('data-clear-all')) {
+      state.type = 'all';
+      state.area = 'all';
+      state.query = '';
+      state.tab = 'foryou';
+      save();
+      paint();
+      return;
+    }
+    if (el.hasAttribute('data-clear')) {
+      const key = el.dataset.clear;
+      if (key === 'type') state.type = 'all';
+      if (key === 'area') { state.area = 'all'; state.mapArea = null; }
+      if (key === 'query') state.query = '';
+      if (key === 'tab') state.tab = 'foryou';
+      save();
+      paint();
+      return;
+    }
+    if (el.hasAttribute('data-map-area')) {
+      const area = el.dataset.mapArea;
+      state.mapArea = state.mapArea === area ? null : area;
+      state.area = state.mapArea || 'all';
+      save();
+      paint();
+      const rows = $('[data-sheet-rows]', screenEl);
+      if (rows) rows.scrollTop = 0;
+      return;
+    }
+    if (el.hasAttribute('data-recent')) { state.query = el.dataset.recent; save(); paint(); return; }
+    if (el.hasAttribute('data-search-clear')) {
+      state.query = '';
+      save();
+      const input = $('[data-search-input]', mainEl);
+      const results = $('[data-search-results]', mainEl);
+      if (input) input.value = '';
+      if (results) results.innerHTML = searchResultsHTML();
+      el.hidden = true;
+      input?.focus({ preventScroll: true });
+      return;
+    }
+    if (el.hasAttribute('data-map-results')) {
+      commitRecent(state.query);
+      state.tab = 'foryou';
+      state.mapArea = null;
+      save();
+      if (window.BBStage) window.BBStage.go(4);
+      return;
+    }
+    if (el.hasAttribute('data-tab')) { setTab(el.dataset.tab); return; }
+    if (el.hasAttribute('data-type')) {
+      setType(el.dataset.type);
+      if (el.dataset.to === 'browse' && currentStep !== 2 && window.BBStage) window.BBStage.go(2);
+      return;
+    }
+    if (el.hasAttribute('data-area')) {
+      const area = el.dataset.area;
+      setArea(area === 'all' ? 'all' : area);
+      if (el.dataset.to === 'browse' && currentStep !== 2 && window.BBStage) window.BBStage.go(2);
+      return;
+    }
+    if (el.hasAttribute('data-open-sheet')) { openEvent(el.dataset.openSheet, el); return; }
+    if (el.hasAttribute('data-ev')) {
+      if (currentStep === 1 && screenEl.clientWidth >= 1194) {
+        state.selected = el.dataset.ev;
+        save();
+        paint();
+        return;
+      }
+      openEvent(el.dataset.ev, el);
+      return;
+    }
+    if (el.hasAttribute('data-go-step')) {
+      if (window.BBStage) window.BBStage.go(Number(el.dataset.goStep));
+    }
+  });
+
+  document.addEventListener('input', (event) => {
+    const input = event.target.closest?.('[data-search-input]');
+    if (!input) return;
+    state.query = input.value.slice(0, 60);
+    save();
+    const results = $('[data-search-results]', mainEl);
+    if (results) results.innerHTML = searchResultsHTML();
+    const clear = $('[data-search-clear]', mainEl);
+    if (clear) clear.hidden = !state.query;
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const input = event.target.closest?.('[data-search-input]');
+    if (!input) return;
+    if (event.key === 'Enter') { event.preventDefault(); commitRecent(input.value); return; }
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    if (input.value) {
+      input.value = '';
+      state.query = '';
+      save();
+      const results = $('[data-search-results]', mainEl);
+      if (results) results.innerHTML = searchResultsHTML();
+      const clear = $('[data-search-clear]', mainEl);
+      if (clear) clear.hidden = true;
+      input.focus({ preventScroll: true });
+    } else if (window.BBStage) {
+      window.BBStage.go(1);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !layerEl.hidden) { event.preventDefault(); closeEvent(); return; }
+    const tab = event.target.closest?.('[data-tab]');
+    if (tab && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
+      event.preventDefault();
+      const tabs = $$('[data-tab]', mainEl);
+      const i = tabs.indexOf(tab);
+      const next = tabs[(i + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next?.focus();
+      next?.click();
+    }
+  });
+
+  const bucket = () => (screenEl.clientWidth >= 834 ? 'wide' : 'tall');
+  const panelOn = () => screenEl.clientWidth >= 1194;
+  let lastBucket = bucket();
+  let lastPanelOn = panelOn();
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(() => {
+      const b = bucket();
+      const p = panelOn();
+      if (b !== lastBucket || p !== lastPanelOn) {
+        lastBucket = b;
+        lastPanelOn = p;
+        paint();
+      } else if (currentStep === 4) {
+        layoutMap();
+      }
+    }).observe(screenEl);
+  }
+  window.addEventListener('resize', () => {
+    if (currentStep === 4) layoutMap();
+  });
+
+  window.bbScreen = {
+    steps: 4,
+    render,
+    reset() {
+      state = fresh();
+      save();
+      closeEvent();
+      mapRefs = null;
+    },
+  };
+})();

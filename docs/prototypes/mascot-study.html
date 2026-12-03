@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>banbe · linh vật — bảng chọn có chuyển động</title>
+<meta name="description" content="Tám hướng linh vật cho banbe, dựng bằng SVG, có chuyển động và trạng thái, để cả nhóm chọn.">
+<script>
+  // Theme before first paint (no flash). File is standalone: no network, no build, no dependencies.
+  try {
+    var t = localStorage.getItem('banbe.mascot.theme');
+    document.documentElement.dataset.theme = t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch (e) { /* private mode */ }
+</script>
+<style>
+  :root {
+    --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", ui-sans-serif, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  :root, [data-theme="light"] {
+    --paper: #F7F4EC;
+    --ink: #1B1916;
+    --ink-2: rgba(27, 25, 22, .74);
+    --ink-3: rgba(27, 25, 22, .56);
+    --rule: rgba(27, 25, 22, .16);
+    --rule-2: rgba(27, 25, 22, .09);
+    --field: #EEE8DA;
+    --surface: #FBF8F1;
+    --surface-2: #F3EDE1;
+    --clay: #9C5B3B;
+    --clay-ink: #854A2C;
+    --clay-bg: #EFE0D2;
+    --alert: #9A3E2D;
+    --honey: #7F560F;
+    --shadow: 0 10px 30px rgba(27, 25, 22, .07), 0 1px 2px rgba(27, 25, 22, .05);
+    --shadow-lift: 0 18px 44px rgba(27, 25, 22, .13), 0 2px 4px rgba(27, 25, 22, .06);
+    --sheen: rgba(255, 255, 255, .7);
+  }
+  [data-theme="dark"] {
+    --paper: #14120E;
+    --ink: #F2EDE1;
+    --ink-2: rgba(242, 237, 225, .74);
+    --ink-3: rgba(242, 237, 225, .56);
+    --rule: rgba(242, 237, 225, .18);
+    --rule-2: rgba(242, 237, 225, .10);
+    --field: #201D18;
+    --surface: #1B1815;
+    --surface-2: #26221C;
+    --clay: #D8926C;
+    --clay-ink: #E8A985;
+    --clay-bg: #33261E;
+    --alert: #E8715B;
+    --honey: #E0B96A;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .45), 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow-lift: 0 18px 44px rgba(0, 0, 0, .55), 0 2px 4px rgba(0, 0, 0, .4);
+    --sheen: rgba(255, 255, 255, .07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    background-image: radial-gradient(120% 70% at 50% -18%, rgba(255, 255, 255, .6), transparent 62%);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  [data-theme="dark"] body { background-image: radial-gradient(120% 70% at 50% -18%, rgba(255, 255, 255, .05), transparent 62%); }
+  button { font: inherit; color: inherit; }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 18px 20px 70px; }
+
+  /* ---------- top bar ---------- */
+  .top { display: flex; align-items: center; gap: 12px; padding: 6px 2px 20px; }
+  .brand { font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: -.02em; }
+  .brand i { font-style: normal; color: var(--ink-3); font-weight: 400; }
+  .top .sep { width: 1px; height: 18px; background: var(--rule); }
+  .top .what { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  .tools { margin-left: auto; display: flex; gap: 8px; }
+  .tool {
+    height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--rule);
+    background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+    transition: background .18s, color .18s, border-color .18s;
+  }
+  .tool:hover { background: var(--field); color: var(--ink); }
+  .tool[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .tool:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  /* ---------- intro ---------- */
+  .intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 26px; align-items: end; padding: 4px 2px 26px; }
+  .kicker { margin: 0 0 10px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--clay-ink); font-weight: 700; }
+  h1 { margin: 0; font-family: var(--serif); font-weight: 600; letter-spacing: -.025em; line-height: 1.03; font-size: clamp(34px, 5.2vw, 54px); }
+  h1 em { font-style: italic; color: var(--clay-ink); }
+  .lede { margin: 14px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.62; max-width: 54ch; }
+  .lede b { color: var(--ink); font-weight: 600; }
+  .principles { display: grid; gap: 12px; border-left: 1px solid var(--rule); padding-left: 20px; }
+  .principle { display: grid; gap: 2px; }
+  .principle strong { font-size: 13px; font-weight: 700; letter-spacing: .01em; }
+  .principle span { font-size: 12.8px; line-height: 1.5; color: var(--ink-3); }
+
+  /* ---------- layout ---------- */
+  .layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+
+  /* ---------- stage ---------- */
+  .stage {
+    position: sticky; top: 16px;
+    display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 18px;
+    background: var(--surface);
+    border: 1px solid var(--rule-2);
+    border-radius: 26px;
+    padding: 18px;
+    box-shadow: var(--shadow), inset 0 1px 0 var(--sheen);
+  }
+  .stage-fig {
+    position: relative; display: grid; place-items: center; min-height: 250px;
+    border-radius: 20px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+    background: radial-gradient(74% 66% at 50% 36%, var(--field) 0%, transparent 72%);
+    transition: transform .25s cubic-bezier(.2, .9, .2, 1);
+  }
+  .stage-fig:active { transform: scale(.985); }
+  .stage-fig svg { width: min(232px, 100%); height: auto; display: block; }
+  .poke { margin: 2px 0 0; text-align: center; font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
+  .stage-name { margin: 0; font-family: var(--serif); font-size: 33px; font-weight: 600; letter-spacing: -.025em; line-height: 1.05; }
+  .stage-en { margin: 3px 0 0; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  .stage-note { margin: 12px 0 0; font-size: 13.6px; line-height: 1.58; color: var(--ink-2); }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .tags li { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--field); color: var(--ink-2); }
+  .small-note { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-3); }
+  .small-note b { color: var(--ink-2); font-weight: 700; }
+
+  .field { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule-2); }
+  .field-label { display: block; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; margin-bottom: 8px; }
+  .modes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .mode {
+    height: 33px; padding: 0 4px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    border: 1px solid var(--rule); background: transparent; color: var(--ink-2);
+    font-size: 12px; font-weight: 600; transition: background .16s, color .16s, border-color .16s;
+  }
+  .mode:hover { background: var(--field); color: var(--ink); }
+  .mode[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .mode:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .pops { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .pop {
+    width: 27px; height: 27px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+    box-shadow: 0 0 0 1px var(--rule) inset, 0 1px 2px rgba(27, 25, 22, .18);
+    transition: transform .15s;
+  }
+  .pop:hover { transform: scale(1.1); }
+  .pop[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+  .pop:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .pop-name { font-size: 12px; color: var(--ink-3); }
+  .no-pop { font-size: 12px; color: var(--ink-3); }
+
+  .pickrow { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+  .btn {
+    height: 42px; padding: 0 17px; border-radius: 13px; cursor: pointer;
+    font-size: 14px; font-weight: 600; border: 1px solid transparent;
+    transition: background .18s, color .18s, transform .15s, border-color .18s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: var(--ink); filter: brightness(1.12); }
+  .btn-primary.is-picked { background: var(--clay-bg); color: var(--clay-ink); border-color: color-mix(in srgb, var(--clay) 45%, transparent); }
+  .btn-ghost { background: transparent; border-color: var(--rule); color: var(--ink-2); }
+  .btn-ghost:hover { background: var(--field); color: var(--ink); }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .picked { margin: 9px 0 0; font-size: 12px; color: var(--clay-ink); font-weight: 600; }
+
+  .sizes { display: flex; align-items: flex-end; gap: 16px; margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--rule-2); }
+  .size { display: grid; justify-items: center; gap: 4px; }
+  .size-fig { display: grid; place-items: center; width: 100%; }
+  .size-fig svg { display: block; }
+  .s96 { width: 96px; height: 96px; }
+  .s96 svg { width: 96px; }
+  .s48 { width: 48px; height: 48px; }
+  .s48 svg { width: 48px; }
+  .s22 { width: 22px; height: 22px; }
+  .s22 svg { width: 22px; }
+  .size span { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+
+
+  /* ---------- grid of candidates ---------- */
+  .browse-head { display: flex; align-items: baseline; gap: 8px; padding: 2px 2px 10px; }
+  .browse-head strong { font-size: 13px; font-weight: 700; letter-spacing: .01em; }
+  .browse-head span { font-size: 12px; color: var(--ink-3); }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card {
+    position: relative; display: block; text-align: left; cursor: pointer; padding: 10px 11px 12px;
+    background: var(--surface); border: 1px solid var(--rule-2); border-radius: 20px;
+    box-shadow: 0 1px 2px rgba(27, 25, 22, .04);
+    transition: transform .2s cubic-bezier(.2, .9, .2, 1), box-shadow .2s, border-color .2s, background .2s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--rule); }
+  .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .card[aria-pressed="true"] { border-color: color-mix(in srgb, var(--clay) 58%, transparent); background: var(--surface); box-shadow: 0 0 0 1px color-mix(in srgb, var(--clay) 26%, transparent), var(--shadow); }
+  .card-fig {
+    display: grid; place-items: center; height: 118px; border-radius: 15px;
+    background: radial-gradient(74% 68% at 50% 40%, var(--field) 0%, transparent 72%);
+  }
+  .card-fig svg { width: 112px; height: 112px; display: block; }
+  .card-name { display: block; margin: 8px 0 0; font-family: var(--serif); font-size: 17.5px; font-weight: 600; letter-spacing: -.015em; line-height: 1.1; }
+  .card-ref { display: block; margin: 3px 0 0; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; line-height: 1.35; }
+  .card-why { display: block; margin: 6px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-2); }
+  .card-mark {
+    position: absolute; top: 9px; right: 9px; width: 19px; height: 19px; border-radius: 50%;
+    display: none; place-items: center; background: var(--clay); color: #fff; font-size: 11px; font-weight: 700;
+  }
+  .card[data-picked="1"] .card-mark { display: grid; }
+  .hint { margin: 12px 2px 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-3); }
+
+  /* ---------- closing ---------- */
+  .closing { margin-top: 30px; padding: 20px 22px; border-radius: 22px; background: var(--field); display: grid; gap: 8px; }
+  .closing h2 { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
+  .closing p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+  .closing p b { color: var(--ink); }
+  footer { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule-2); display: grid; gap: 8px; }
+  footer p { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--ink-3); }
+  footer a { color: var(--ink-2); text-underline-offset: 2px; }
+  footer a:hover { color: var(--ink); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 12px);
+    background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lift); opacity: 0; pointer-events: none;
+    transition: opacity .22s, transform .22s; z-index: 20;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- mascots: shared ---------- */
+  .mascot { display: block; overflow: visible; }
+  .mascot [data-part] { transform-box: fill-box; transform-origin: 50% 50%; }
+  .mascot [data-part="body"] { will-change: transform; }
+
+  .m-beo { --m-body: #E9CCA6; --m-cheek: #C25B3C; --m-eye: #1B1916; }
+  .m-beo [data-part="body"] { transform-origin: 50% 94%; }
+  [data-theme="dark"] .m-beo { --m-body: #D8B992; }
+
+  .m-orb { --m-eye: #FFF9EC; }
+  /* Grok Bot's own rule: the character inverts with its surface. The dark theme's clay is light, so the tick eyes
+     have to go dark or they vanish into the body. */
+  [data-theme="dark"] .m-orb { --m-eye: #1B1916; }
+  .m-orb .orbit { opacity: 0; transform-box: view-box; transform-origin: 100px 100px; }
+  .m-orb[data-mode="think"] .orbit { opacity: .32; animation: spin 11s linear infinite; }
+  .m-orb[data-mode="work"] .orbit { opacity: .5; animation: spin 3.4s linear infinite; }
+  .m-orb[data-mode="wait"] .orbit { opacity: .12; }
+  .m-orb[data-mode="done"] .orbit { opacity: .6; animation: spin 6s linear infinite; }
+
+  .m-dom { --m-body: #F5E8D2; --m-ink: #1B1916; }
+  [data-theme="dark"] .m-dom { --m-body: #EADCC4; }
+  .m-dom [data-part="body"] { transform-origin: 50% 100%; }
+  .m-dom [data-part="hat"] { transform-origin: 50% 100%; }
+  .m-dom [data-part="tie"] { transform-origin: 50% 0%; }
+
+  .m-khoi { --m-body: var(--ink); --m-eye: var(--paper); }
+  .m-khoi .spark { opacity: 0; transition: opacity .2s; }
+  .m-khoi[data-mode="done"] .spark { opacity: 1; animation: sparkle .9s ease-out; }
+  .m-khoi [data-part="body"] { transform-origin: 50% 50%; }
+
+  .m-ca { --m-body: #6E4B36; --m-crease: #93684C; --m-eye: #FBF3E4; --m-pupil: #241A12; --m-steam: rgba(27, 25, 22, .26); }
+  [data-theme="dark"] .m-ca { --m-steam: rgba(242, 237, 225, .30); }
+  .m-ca [data-part="steam"] { transform-origin: 50% 100%; }
+
+  .m-lan { --m-eye: #FFF8E8; --m-ink: #1B1916; }
+  .m-lan [data-part="swing"] { transform-origin: 50% 0%; }
+  .m-lan [data-part="tassel"] { transform-origin: 50% 0%; }
+
+  .m-non { --m-straw: #E3D1A7; --m-straw-2: #C9B384; --m-skin: #E9CCA6; --m-ink: #1B1916; }
+  [data-theme="dark"] .m-non { --m-straw: #D6C298; --m-straw-2: #B4A075; --m-skin: #D8B992; }
+  .m-non [data-part="hat"] { transform-origin: 50% 100%; }
+
+  .m-domdom { --m-body: #7A5227; --m-eye: #FFF6E2; }
+  .m-domdom [data-part="wing"] { transform-origin: 50% 100%; }
+  .m-domdom [data-part="wingL"] { transform-origin: 100% 100%; }
+  .m-domdom [data-part="wingR"] { transform-origin: 0% 100%; }
+
+  /* accent colours (theme aware, applied as classes so dark mode stays legible) */
+  .pop-moss { --pop: #5A6B46; }
+  .pop-indigo { --pop: #3C4C6B; }
+  .pop-honey { --pop: #B07C33; }
+  [data-theme="dark"] .pop-moss { --pop: #9BB07C; }
+  [data-theme="dark"] .pop-indigo { --pop: #8FA3C6; }
+  [data-theme="dark"] .pop-honey { --pop: #D9A95B; }
+  .mascot { --pop: var(--clay); }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes sparkle { 0% { opacity: 0; transform: scale(.6); } 40% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: scale(1.4); } }
+
+  html.is-paused .mascot * { animation-play-state: paused !important; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .stage { position: static; }
+  }
+  @media (max-width: 860px) {
+    .intro { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .principles { border-left: 0; padding-left: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  }
+  @media (max-width: 700px) {
+    .wrap { padding: 14px 14px 60px; }
+    .stage { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px; border-radius: 22px; }
+    .stage-fig { min-height: 220px; }
+    .stage-fig svg { width: min(220px, 78vw); }
+    .stage-name { font-size: 28px; }
+    .principles { grid-template-columns: minmax(0, 1fr); }
+    .sizes .cap { display: none; }
+  }
+  @media (max-width: 420px) {
+    .cards { grid-template-columns: minmax(0, 1fr); }
+    .card-fig { height: 104px; }
+    .card-fig svg { width: 100px; height: 100px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="brand">banbe<i>.</i></span>
+    <span class="sep" aria-hidden="true"></span>
+    <span class="what">Linh vật · bảng chọn</span>
+    <div class="tools">
+      <button class="tool" id="themeBtn" type="button" aria-pressed="false">
+        <span aria-hidden="true">◐</span><span id="themeLabel">Tối</span>
+      </button>
+      <button class="tool" id="pauseBtn" type="button" aria-pressed="false">
+        <span aria-hidden="true">❙❙</span><span id="pauseLabel">Dừng</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="intro">
+    <div>
+      <p class="kicker">Nghiên cứu · 8 hướng dựng · 30.11.2026</p>
+      <h1>Chọn một linh vật <em>cho banbe</em></h1>
+      <p class="lede">
+        <b>Muse (Jolly)</b> chọn một cục bông tròn, má hồng, mắt to. <b>Grok Bot</b> chọn một khối màu đặc với hai mắt
+        hình dấu nháy, và để chính chuyển động kể trạng thái. <b>Dots</b> thêm phụ kiện để đổi tính cách. Điểm chung:
+        dựng hình đơn giản, mắt gánh biểu cảm, đọc được ở 16–24px. Tám con dưới đây đi theo đúng ba nguyên tắc đó,
+        nhưng khác nhau ở <b>mức độ bản sắc Việt</b> và ở việc con nào sẽ là <b>icon</b>, con nào là <b>bạn đồng hành</b>.
+      </p>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <strong>Một bộ dựng</strong>
+        <span>Cùng cách vẽ mắt, cùng độ dày nét, cùng bảng giấy–mực–đất nung. Khác ở dáng, không khác ở chất liệu.</span>
+      </div>
+      <div class="principle">
+        <strong>Mắt gánh biểu cảm</strong>
+        <span>Mắt to, tương phản cao, nhìn theo con trỏ, chớp theo nhịp riêng. Bỏ mắt đi thì mỗi con chỉ còn là một khối.</span>
+      </div>
+      <div class="principle">
+        <strong>Chuyển động là trạng thái</strong>
+        <span>Chờ thì thở chậm, nghĩ thì nghiêng, làm thì nhanh, đợi thì híp mắt, xong thì bung một nhịp. Không cần thêm chấm loading.</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+
+    <section class="stage" id="stage" aria-label="Linh vật đang chọn">
+      <div>
+        <div class="stage-fig" id="stageFig" role="img" tabindex="0" aria-label="Linh vật đang chọn, chạm hoặc nhấn Enter để trêu"></div>
+        <p class="poke">Chạm để trêu · mắt nhìn theo con trỏ</p>
+        <div class="sizes">
+          <div class="size"><div class="size-fig s96"></div><span>96</span></div>
+          <div class="size"><div class="size-fig s48"></div><span>48</span></div>
+          <div class="size"><div class="size-fig s22"></div><span>22</span></div>
+        </div>
+      </div>
+
+      <div>
+        <p class="kicker" id="stageKicker">Hướng 01</p>
+        <h2 class="stage-name" id="stageName">Béo</h2>
+        <p class="stage-en" id="stageEn">Plush blob</p>
+        <p class="stage-note" id="stageNote"></p>
+        <ul class="tags" id="stageTags"></ul>
+        <p class="small-note" id="stageSmall"></p>
+
+        <div class="field">
+          <span class="field-label">Trạng thái</span>
+          <div class="modes" id="modes" role="group" aria-label="Trạng thái chuyển động"></div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Màu nhấn</span>
+          <div class="pops" id="pops"></div>
+        </div>
+
+        <div class="pickrow">
+          <button class="btn btn-primary" id="pickBtn" type="button">Chọn linh vật này</button>
+          <button class="btn btn-ghost" id="copyBtn" type="button">Sao chép mô tả</button>
+        </div>
+        <p class="picked" id="picked" hidden></p>
+      </div>
+    </section>
+
+    <section class="browse" aria-label="Tám hướng linh vật">
+      <div class="browse-head">
+        <strong>8 hướng</strong>
+        <span>Tất cả chạy thật · bấm để đưa lên bàn lớn</span>
+      </div>
+      <div class="cards" id="cards"></div>
+      <p class="hint">
+        Con nào cũng nhìn theo con trỏ và chớp mắt. Thử đổi trạng thái: đó là phần quan trọng nhất — một linh vật chỉ
+        đáng chọn khi nó kể được “đang chờ”, “đang nghĩ”, “xong rồi” mà không cần thêm chữ.
+      </p>
+    </section>
+  </div>
+
+  <section class="closing">
+    <h2>Nếu chỉ chọn một</h2>
+    <p>
+      <b>Ô</b> là phương án nhận diện: đọc được ở 16px, đổi màu là đổi tính cách, và trạng thái nằm ngay trong mắt.
+      <b>Béo</b> là phương án cảm xúc: dễ thương nhất, hợp lúc mời người mới, nhưng yếu khi thu nhỏ.
+      <b>Khối</b> là phương án dấu hiệu: in lên app icon, vé, túi — nhưng không phải một người bạn.
+      Ba con còn lại mang bản sắc Việt rõ hơn: <b>Đèn Lồng</b> cho sự kiện về đêm, <b>Nón</b> cho hình ảnh đại diện,
+      <b>Hạt Cà</b> cho không gian quán, <b>Đom Đóm</b> cho trạng thái đang diễn ra.
+    </p>
+    <p>
+      Gợi ý của tôi: dùng <b>Ô</b> làm linh vật chính, giữ <b>Béo</b> cho các khoảnh khắc chào mừng, và <b>Khối</b> cho
+      icon/khoá học thương hiệu. Nhưng đây là quyết định của nhóm — chọn bên dưới rồi sao chép mô tả để ghi vào biên bản.
+    </p>
+  </section>
+
+  <footer>
+    <p>
+      <strong>Nguồn:</strong>
+      <a href="https://x.ai/news/designing-grok-bot" target="_blank" rel="noopener">xAI — Designing Grok Bot</a> (dựng hình, mắt làm trạng thái, đọc được ở cỡ roster) ·
+      <a href="https://fortune.com/2026/10/02/meta-openai-ai-agent-mascots-jolly-dots-trust" target="_blank" rel="noopener">Fortune — Muse/Jolly &amp; Dots</a> ·
+      <a href="https://fastcompany.me/co-design/big-tech-is-cutewashing-its-ai-agents" target="_blank" rel="noopener">Fast Company — bùng nổ linh vật AI</a> ·
+      <a href="https://atlas.mascotti.studio/m/grok-bot" target="_blank" rel="noopener">Mascot Atlas — Grok Bot</a>.
+    </p>
+    <p>
+      File độc lập, không thư viện, không ảnh, không gọi mạng: toàn bộ hình là SVG nội tuyến, toàn bộ chuyển động là
+      CSS + một vòng <code>requestAnimationFrame</code>. Bảng màu lấy từ token của app (giấy #F7F4EC, mực #1B1916,
+      đất nung #9C5B3B, mật ong, cảnh báo #9A3E2D). Chưa nối vào app — đây là bản để chọn.
+    </p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     The eight designs.
+     Each build() returns the SVG; each tick() animates it.
+     Every animated element carries data-part="…".
+     ============================================================ */
+
+  var DESIGNS = {
+    beo: {
+      vi: 'Béo', en: 'Plush blob', ref: 'Meta Muse · Jolly',
+      note: 'Một cục bông tròn, má hồng, mắt to có ánh. Cảm giác ấm và dễ ôm nhất trong bộ — cũng là con dễ thương nhất khi ai đó mở app lần đầu.',
+      tags: ['dễ thương', 'thân thiện', 'ôm được'],
+      small: '<b>Ở 22px:</b> mắt và má vẫn đọc được. Ở 16px chỉ còn một cục màu — dùng cho khoảnh khắc, không dùng làm tab.',
+      why: 'Ấm nhất. Yếu khi thu nhỏ.',
+      tintable: false,
+      build: function () {
+        return '<svg class="mascot m-beo" viewBox="0 0 200 200" aria-hidden="true">' +
+          '<ellipse cx="100" cy="185" rx="44" ry="6" fill="rgba(27,25,22,.12)"/>' +
+          '<g data-part="body">' +
+            '<path d="M100 24c44 0 72 28 72 74 0 40-18 66-44 76-11 4-21 6-28 6s-17-2-28-6c-26-10-44-36-44-76 0-46 28-74 72-74z" fill="var(--m-body)"/>' +
+            '<ellipse cx="57" cy="120" rx="14" ry="9" fill="var(--m-cheek)" opacity=".42"/>' +
+            '<ellipse cx="143" cy="120" rx="14" ry="9" fill="var(--m-cheek)" opacity=".42"/>' +
+            '<g data-part="blink"><g data-part="look">' +
+              '<ellipse cx="79" cy="95" rx="14" ry="17" fill="var(--m-eye)"/>' +
+              '<ellipse cx="121" cy="95" rx="14" ry="17" fill="var(--m-eye)"/>' +
+              '<circle cx="74" cy="88" r="5" fill="#fff" opacity=".92"/>' +
+              '<circle cx="116" cy="88" r="5" fill="#fff" opacity=".92"/>' +
+              '<circle cx="84" cy="103" r="2.4" fill="#fff" opacity=".5"/>' +
+              '<circle cx="126" cy="103" r="2.4" fill="#fff" opacity=".5"/>' +
+            '</g></g>' +
+            '<path data-part="smile" d="M86 130q14 12 28 0" stroke="var(--m-eye)" stroke-width="4.5" stroke-linecap="round" fill="none"/>' +
+            '<ellipse data-part="mouthOpen" cx="100" cy="133" rx="8" ry="7" fill="var(--m-eye)" opacity="0"/>' +
+          '</g>' +
+        '</svg>';
+      },
+      tick: function (m, e) {
+        var t = e.t, M = e.M, look = e.look, calm = e.calm;
+        var wave = Math.sin(t * 1.5 * M.speed);
+        var br = wave * 0.021 * M.amp * calm;
+        var bob = wave * 1.8 * M.amp * calm;
+        var sq = e.poke * 0.13;
+        T(F(m, 'body'), 'translateY(' + (bob - sq * 13).toFixed(2) + 'px) rotate(' +
+          (look.x * 3 + M.lean * 0.5).toFixed(2) + 'deg) scale(' +
+          (1 + br + sq).toFixed(3) + ',' + (1 - br + sq).toFixed(3) + ')');
+        T(F(m, 'blink'), 'scaleY(' + Math.max(0.06, 1 - e.closed * 0.92 - M.flatten * 0.44).toFixed(3) + ')');
+        T(F(m, 'look'), 'translate(' + (look.x * 3.2).toFixed(2) + 'px,' + (look.y * 2.4).toFixed(2) + 'px)');
+        var open = e.poke > 0.4;
+        OP(F(m, 'mouthOpen'), open ? 1 : 0);
+        OP(F(m, 'smile'), open ? 0 : 1);
+      }
+    },
+
+    o: {
+      vi: 'Ô', en: 'Shape & eyes', ref: 'Grok Bot · xAI',
+      note: 'Một khối màu đặc, hai mắt là dấu nháy. Dáng tự biến đổi chậm giữa tròn và vuông bo, mắt đổi theo trạng thái. Nhìn ra ngay cả khi chỉ còn 16px — đây là con “nhận diện” của bộ.',
+      tags: ['nhận diện tốt', 'tối giản', 'đổi màu'],
+      small: '<b>Ở 22px:</b> vẫn là “một khối có hai mắt”. Tốt nhất bộ ở cỡ nhỏ; vòng quỹ đạo chỉ hiện khi nghĩ/làm/xong.',
+      why: 'Đọc tốt nhất ở 16px.',
+      tintable: true,
+      build: function () {
+        return '<svg class="mascot m-orb" viewBox="0 0 200 200" aria-hidden="true">' +
+          '<g class="orbit">' +
+            '<ellipse cx="100" cy="100" rx="88" ry="28" fill="none" stroke="color-mix(in srgb, var(--pop) 60%, transparent)" stroke-width="1.2" transform="rotate(-16 100 100)"/>' +
+            '<ellipse cx="100" cy="100" rx="88" ry="28" fill="none" stroke="color-mix(in srgb, var(--pop) 45%, transparent)" stroke-width="1.2" transform="rotate(56 100 100)"/>' +
+            '<ellipse cx="100" cy="100" rx="88" ry="28" fill="none" stroke="color-mix(in srgb, var(--pop) 32%, transparent)" stroke-width="1.2" transform="rotate(-70 100 100)"/>' +
+          '</g>' +
+          '<g data-part="body">' +
+            '<rect data-part="morph" x="30" y="30" width="140" height="140" rx="70" fill="var(--pop)"/>' +
+            '<ellipse cx="74" cy="64" rx="40" ry="24" fill="#fff" opacity=".10"/>' +
+            '<g data-part="blink">' +
+              '<rect x="72" y="62" width="12" height="46" rx="6" fill="var(--m-eye)" transform="rotate(19 78 85)"/>' +
+              '<rect x="116" y="62" width="12" height="46" rx="6" fill="var(--m-eye)" transform="rotate(19 122 85)"/>' +
+            '</g>' +
+          '</g>' +
+        '</svg>';
+      },
+      tick: function (m, e) {
+        var t = e.t, M = e.M, calm = e.calm, look = e.look;
+        var rect = F(m, 'morph');
+        if (rect) rect.setAttribute('rx', (74 - 30 * (Math.sin(t * 0.5) + 1) / 2).toFixed(1));
+        var br = Math.sin(t * 2.2 * M.speed) * 0.014 * M.amp * calm;
+        var sq = e.poke * 0.11;
+        T(F(m, 'body'), 'rotate(' + (Math.sin(t * 1.1) * 1.4 * M.amp * calm + M.lean * 0.6 + look.x * 2).toFixed(2) +
+          'deg) scale(' + (1 + br + sq).toFixed(3) + ',' + (1 - br + sq).toFixed(3) + ')');
+        var eyeS = Math.max(0.12, 1 - e.closed * 0.86 - M.flatten * 0.86);
+        T(F(m, 'blink'), 'translate(' + (look.x * 2.2).toFixed(2) + 'px,' + (look.y * 1.6).toFixed(2) + 'px) scaleY(' + eyeS.toFixed(3) + ')');
+      }
+    },
+
+    dom: {
+      vi: 'Đốm', en: 'Dot with a beret', ref: 'OpenAI Dots',
+      note: 'Đầu tròn, mũ nồi, nơ cổ. Nhảy nhót và để mũ trễ nhịp — phụ kiện là thứ tạo tính cách, nên đổi mũ là đổi con. Dáng đầu trơn nên rất dễ nhân bản thành nhiều biến thể.',
+      tags: ['vui', 'phụ kiện', 'nhiều biến thể'],
+      small: '<b>Ở 22px:</b> chiếc mũ nồi là thứ còn lại — vẫn đọc được như một biểu tượng nhỏ, miệng và nơ thì mất.',
+      why: 'Vui, dễ đổi phụ kiện.',
+      tintable: false,
+      build: function () {
+        return '<svg class="mascot m-dom" viewBox="0 0 200 200" aria-hidden="true">' +
+          '<ellipse data-part="shadow" cx="100" cy="180" rx="33" ry="6" fill="rgba(27,25,22,.13)"/>' +
+          '<g data-part="body">' +
+            '<circle cx="100" cy="112" r="54" fill="var(--m-body)" stroke="var(--m-ink)" stroke-width="4"/>' +
+            '<g data-part="hat">' +
+              '<ellipse cx="100" cy="63" rx="42" ry="14" fill="var(--pop)" transform="rotate(-9 100 63)"/>' +
+              '<ellipse cx="100" cy="56" rx="25" ry="8" fill="#fff" opacity=".18" transform="rotate(-9 100 56)"/>' +
+              '<circle cx="100" cy="47" r="5" fill="var(--pop)"/>' +
+            '</g>' +
+            '<g data-part="blink"><g data-part="look">' +
+              '<ellipse cx="81" cy="110" rx="8.5" ry="11" fill="var(--m-ink)"/>' +
+              '<ellipse cx="119" cy="110" rx="8.5" ry="11" fill="var(--m-ink)"/>' +
+              '<circle cx="78" cy="106" r="2.6" fill="#fff" opacity=".9"/>' +
+              '<circle cx="116" cy="106" r="2.6" fill="#fff" opacity=".9"/>' +
+            '</g></g>' +
+            '<path data-part="smile" d="M92 131q8 8 16 0" stroke="var(--m-ink)" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+            '<g data-part="tie">' +
+              '<path d="M100 164l-15-8 0 16z" fill="var(--pop)"/>' +
+              '<path d="M100 164l15-8 0 16z" fill="var(--pop)"/>' +
+              '<circle cx="100" cy="164" r="5.2" fill="var(--pop)"/>' +
+            '</g>' +
+          '</g>' +
+        '</svg>';
+      },
+      tick: function (m, e) {
+        var t = e.t, M = e.M, calm = e.calm, look = e.look;
+        var hop = Math.abs(Math.sin(t * 1.7 * M.speed)) * M.amp * calm;
+        var y = -hop * 9;
+        var land = Math.max(0, 1 - hop * 1.5);
+        T(F(m, 'body'), 'translateY(' + y.toFixed(2) + 'px) scale(' + (1 + land * 0.05).toFixed(3) + ',' + (1 - land * 0.06).toFixed(3) + ')');
+        T(F(m, 'hat'), 'translateY(' + (hop * 3).toFixed(2) + 'px) rotate(' + (-hop * 7 + look.x * 4).toFixed(2) + 'deg)');
+        T(F(m, 'tie'), 'rotate(' + (hop * 7).toFixed(2) + 'deg)');
+        T(F(m, 'blink'), 'scaleY(' + Math.max(0.06, 1 - e.closed * 0.92 - M.flatten * 0.4).toFixed(3) + ')');
+        T(F(m, 'look'), 'translate(' + (look.x * 2.6).toFixed(2) + 'px,' + (look.y * 2).toFixed(2) + 'px)');
+        var sh = F(m, 'shadow');
+        if (sh) {
+          sh.style.transform = 'scale(' + (1 - hop * 0.28).toFixed(3) + ')';
+          sh.style.opacity = (1 - hop * 0.35).toFixed(2);
+        }
+      }
+    },
+
+    khoi: {
+      vi: 'Khối', en: 'Bold mark', ref: 'hướng logo / mark đậm',
+      note: 'Khối mực đặc, mắt và miệng khoét trắng, tự đảo màu theo nền. Không phải một nhân vật để ôm, mà là một dấu hiệu in được lên app icon, vé và túi — vẫn cử động như một sinh vật.',
+      tags: ['làm icon', 'in ấn', 'tương phản cao'],
+      small: '<b>Ở 22px:</b> rõ nhất bộ. Đây là phương án “mark” chứ không phải “bạn đồng hành”; đừng dùng nó cho câu “tôi đang nghĩ giúp bạn”.',
+      why: 'Mạnh nhất khi làm icon.',
+      tintable: false,
+      build: function () {
+        return '<svg class="mascot m-khoi" viewBox="0 0 200 200" aria-hidden="true">' +
+          '<g data-part="body">' +
+            '<rect x="27" y="27" width="146" height="146" rx="48" fill="var(--m-body)"/>' +
+            '<g data-part="blink"><g data-part="look">' +
+              '<rect x="62" y="70" width="21" height="46" rx="10.5" fill="var(--m-eye)"/>' +
+              '<rect x="117" y="70" width="21" height="46" rx="10.5" fill="var(--m-eye)"/>' +
+            '</g></g>' +
+            '<path d="M78 137q22 14 44 0" stroke="var(--m-eye)" stroke-width="10" stroke-linecap="round" fill="none"/>' +
+            '<g class="spark"><circle cx="169" cy="58" r="4" fill="var(--m-body)"/><circle cx="182" cy="44" r="2.4" fill="var(--m-body)"/></g>' +
+          '</g>' +
+        '</svg>';
+      },
+      tick: function (m, e) {
+        var t = e.t, M = e.M, calm = e.calm, look = e.look;
+        var p = Math.sin(t * 1.2 * M.speed);
+        T(F(m, 'body'), 'rotate(' + (p * 2.1 * M.amp * calm + M.lean * 0.55 + look.x * 1.4).toFixed(2) + 'deg) scale(' +
+          (1 + 0.013 * p * M.amp).toFixed(3) + ')');
+        T(F(m, 'blink'), 'translate(' + (look.x * 2.4).toFixed(2) + 'px,' + (look.y * 1.8).toFixed(2) + 'px) scaleY(' +
+          Math.max(0.08, 1 - e.closed * 0.9 - M.flatten * 0.88).toFixed(3) + ')');
+      }
+    },
+
+    ca: {
+      vi: 'Hạt Cà', en: 'Coffee bean', ref: 'bản sắc quán cà phê',
+      note: 'Hạt cà phê có rãnh, khói bay lên. Gắn với nơi các buổi hẹn thật sự diễn ra, và là con duy nhất không lấy màu từ bảng giấy–mực: nâu rang là màu của nó.',
+      tags: ['bản sắc', 'quán cà phê', 'ấm'],
+      small: '<b>Ở 22px:</b> thành một hạt nâu nhỏ, khói mất hẳn. Cần nền sáng, hoặc một vòng sáng phía sau, để không chìm vào ảnh.',
+      why: 'Ấm, đúng không gian.',
+      tintable: false,
+      build: function () {
+        return '<svg class="mascot m-ca" viewBox="0 0 200 200" aria-hidden="true">' +
+          '<path data-part="steam" d="M84 50c-9-11 10-17 1-30" fill="none" stroke="var(--m-steam)" stroke-width="5" stroke-linecap="round"/>' +
+          '<path data-part="steam" d="M117 50c-9-13 10-19 1-32" fill="none" stroke="var(--m-steam)" stroke-width="4" stroke-linecap="round"/>' +
+          '<g data-part="body">' +
+            '<g transform="rotate(-14 100 114)">' +
+              '<ellipse cx="100" cy="114" rx="63" ry="47" fill="var(--m-body)"/>' +
+              '<path d="M97 68C75 90 121 136 97 160" fill="none" stroke="var(--m-crease)" stroke-width="7" stroke-linecap="round"/>' +
+              '<g data-part="blink"><g data-part="look">' +
+                '<ellipse cx="74" cy="101" rx="11" ry="13" fill="var(--m-eye)"/>' +
+                '<ellipse cx="120" cy="101" rx="11" ry="13" fill="var(--m-eye)"/>' +
+                '<circle cx="74" cy="103" r="5" fill="var(--m-pupil)"/>' +
+                '<circle cx="120" cy="103" r="5" fill="var(--m-pupil)"/>' +
+              '</g></g>' +
+              '<ellipse cx="60" cy="127" rx="9" ry="5.5" fill="var(--m-crease)" opacity=".55"/>' +
+              '<ellipse cx="140" cy="127" rx="9" ry="5.5" fill="var(--m-crease)" opacity=".55"/>' +
+            '</g>' +
+          '</g>' +
+        '</svg>';
+      },
+      tick: function (m, e) {
+        var t = e.t, M = e.M, calm = e.calm, look = e.look;
+        var rock = Math.sin(t * 1.0 * M.speed) * 3 * M.amp * calm;
+        T(F(m, 'body'), 'rotate(' + (rock + M.lean * 0.45).toFixed(2) + 'deg) translateY(' +
+          (Math.sin(t * 1.0 * M.speed) * 1.4 * calm).toFixed(2) + 'px)');
+        T(F(m, 'blink'), 'scaleY(' + Math.max(0.06, 1 - e.closed * 0.92 - M.flatten * 0.4).toFixed(3) + ')');
+        T(F(m, 'look'), 'translate(' + (look.x * 2.4).toFixed(2) + 'px,' + (look.y * 1.8).toFixed(2) + 'px)');
+        var steam = P(m, 'steam');
+        for (var i = 0; i < steam.length; i++) {
+          var ph = ((t * 0.42 * M.speed + i * 0.5) % 1 + 1) % 1;
+          T(steam[i], 'translateY(' + (-ph * 15).toFixed(1) + 'px) scaleY(' + (0.72 + ph * 0.55).toFixed(2) +
+            ') scaleX(' + (1 - ph * 0.22).toFixed(2) + ')');
+          OP(steam[i], (Math.sin(Math.PI * ph) * 0.95).toFixed(3));
+        }
+      }
+    },
+
+    lan: {
+      vi: 'Đèn Lồng', en: 'Hội An lantern', ref: 'bản sắc Việt',
+      note: 'Đèn lồng Hội An, tua rua đung đưa ngược nhịp, quầng sáng thở. Đậm bản sắc và gắn với “đêm”, “hội”, “sự kiện” nhất — nhưng cũng nhiều chi tiết nhất khi thu nhỏ.',
+      tags: ['bản sắc Việt', 'lễ hội', 'đêm'],
+      small: '<b>Ở 22px:</b> mất tua rua và quầng sáng, còn một quả bóng có mắt. Dùng cho splash / màn chào, không làm tab.',
+      why: 'Đậm không khí sự kiện.',
+      tintable: true,
+      build: function (u) {
+        return '<svg class="mascot m-lan" viewBox="0 0 200 200" aria-hidden="true">' +
+          '<defs><radialGradient id="glow-' + u + '">' +
+            '<stop offset="0%" style="stop-color:var(--pop);stop-opacity:.46"/>' +
+            '<stop offset="52%" style="stop-color:var(--pop);stop-opacity:.20"/>' +
+            '<stop offset="100%" style="stop-color:var(--pop);stop-opacity:0"/>' +
+          '</radialGradient></defs>' +
+          '<line x1="100" y1="4" x2="100" y2="30" stroke="var(--m-ink)" stroke-width="3"/>' +
+          '<g data-part="glow"><circle cx="100" cy="100" r="92" fill="url(#glow-' + u + ')"/></g>' +
+          '<g data-part="swing">' +
+            '<rect x="68" y="28" width="64" height="13" rx="6" fill="var(--m-ink)"/>' +
+            '<path d="M64 44c-17 30-17 76 0 104 24 12 48 12 72 0 17-28 17-74 0-104z" fill="var(--pop)"/>' +
+            '<path d="M86 48c-8 30-8 70 0 98" fill="none" stroke="#fff" stroke-opacity=".26" stroke-width="3"/>' +
+            '<path d="M114 48c8 30 8 70 0 98" fill="none" stroke="#fff" stroke-opacity=".26" stroke-width="3"/>' +
+            '<path d="M100 47v100" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>' +
+            '<g data-part="blink">' +
+              '<ellipse cx="85" cy="98" rx="11" ry="13" fill="var(--m-eye)"/>' +
+              '<ellipse cx="115" cy="98" rx="11" ry="13" fill="var(--m-eye)"/>' +
+              '<g data-part="look">' +
+                '<circle cx="85" cy="100" r="5.4" fill="var(--m-ink)"/>' +
+                '<circle cx="115" cy="100" r="5.4" fill="var(--m-ink)"/>' +
+              '</g>' +
+            '</g>' +
+            '<path d="M93 117q7 7 14 0" fill="none" stroke="var(--m-ink)" stroke-width="3.4" stroke-linecap="round"/>' +
+            '<rect x="74" y="146" width="52" height="12" rx="5" fill="var(--m-ink)"/>' +
+            '<g data-part="tassel">' +
+              '<line x1="100" y1="158" x2="100" y2="174" stroke="var(--m-ink)" stroke-width="3"/>' +
+              '<ellipse cx="100" cy="181" rx="6.5" ry="9" fill="var(--pop)"/>' +
+            '</g>' +
+          '</g>' +
+        '</svg>';
+      },
+      tick: function (m, e) {
+        var t = e.t, M = e.M, calm = e.calm, look = e.look;
+        var a = Math.sin(t * 0.9 * M.speed) * 5 * M.amp * calm;
+        T(F(m, 'swing'), 'rotate(' + (a + look.x * 1.6 + M.lean * 0.35).toFixed(2) + 'deg)');
+        T(F(m, 'tassel'), 'rotate(' + (-a * 1.5 + Math.sin(t * 1.4) * 3 * M.amp * calm).toFixed(2) + 'deg)');
+        var glow = F(m, 'glow');
+        OP(glow, (0.62 + 0.38 * (0.5 + 0.5 * Math.sin(t * 2.1 * M.speed))).toFixed(3));
+        T(glow, 'scale(' + (1 + 0.035 * Math.sin(t * 2.1 * M.speed)).toFixed(3) + ')');
+        T(F(m, 'blink'), 'scaleY(' + Math.max(0.06, 1 - e.closed * 0.9 - M.flatten * 0.42).toFixed(3) + ')');
+        T(F(m, 'look'), 'translate(' + (look.x * 2.6).toFixed(2) + 'px,' + (look.y * 1.8).toFixed(2) + 'px)');
+      }
+    },
+
+    non: {
+      vi: 'Nón', en: 'Nón lá', ref: 'bản sắc Việt',
+      note: 'Nón lá che nửa mặt, vành nón nhấc lên khi nó “xong”. Dễ nhận từ rất xa và rất Việt, nhưng phần mặt bị che nên biểu cảm hẹp hơn các con khác — bù lại, cái nhấc nón là một câu chuyện.',
+      tags: ['bản sắc Việt', 'dễ nhận', 'kín đáo'],
+      small: '<b>Ở 22px:</b> đọc ra chiếc nón ngay, mặt gần như mất. Tốt cho ảnh đại diện, không tốt cho việc kể trạng thái.',
+      why: 'Nhận ra ngay, rất Việt.',
+      tintable: false,
+      build: function () {
+        return '<svg class="mascot m-non" viewBox="0 0 200 200" aria-hidden="true">' +
+          '<g data-part="body">' +
+            '<circle cx="100" cy="130" r="42" fill="var(--m-skin)"/>' +
+            '<g data-part="look">' +
+              '<g data-part="blink"><ellipse cx="85" cy="135" rx="4.8" ry="6.4" fill="var(--m-ink)"/></g>' +
+              '<g data-part="blink"><ellipse cx="115" cy="135" rx="4.8" ry="6.4" fill="var(--m-ink)"/></g>' +
+            '</g>' +
+            '<path d="M93 150q7 7 14 0" fill="none" stroke="var(--m-ink)" stroke-width="3.2" stroke-linecap="round"/>' +
+            '<ellipse cx="72" cy="146" rx="8" ry="5" fill="#C25B3C" opacity=".30"/>' +
+            '<ellipse cx="128" cy="146" rx="8" ry="5" fill="#C25B3C" opacity=".30"/>' +
+            '<g data-part="hat">' +
+              '<ellipse cx="100" cy="120" rx="60" ry="9" fill="var(--m-straw-2)"/>' +
+              '<path d="M100 30C86 60 66 96 40 118c30 11 90 11 120 0C134 96 114 60 100 30z" fill="var(--m-straw)"/>' +
+              '<path d="M100 32C93 62 78 98 60 122" fill="none" stroke="rgba(27,25,22,.09)" stroke-width="1.5"/>' +
+              '<path d="M100 32v92" fill="none" stroke="rgba(27,25,22,.07)" stroke-width="1.5"/>' +
+              '<path d="M100 32c7 30 22 66 40 90" fill="none" stroke="rgba(27,25,22,.09)" stroke-width="1.5"/>' +
+              '<path d="M40 118c30 11 90 11 120 0" fill="none" stroke="rgba(27,25,22,.28)" stroke-width="2.6"/>' +
+              '<path d="M43 114c29 12 85 12 114 0" fill="none" stroke="var(--pop)" stroke-width="4.5" stroke-linecap="round"/>' +
+            '</g>' +
+          '</g>' +
+        '</svg>';
+      },
+      tick: function (m, e) {
+        var t = e.t, M = e.M, calm = e.calm, look = e.look;
+        var sway = Math.sin(t * 1.0 * M.speed) * M.amp * calm;
+        T(F(m, 'body'), 'translateY(' + (sway * 1.7).toFixed(2) + 'px) rotate(' + (look.x * 2.2 + M.lean * 0.35).toFixed(2) + 'deg)');
+        var lift = 1.4 + 1.4 * sway + (m.mode === 'done' ? 8 : 0) + e.poke * 8;
+        T(F(m, 'hat'), 'translateY(' + (-lift).toFixed(2) + 'px) rotate(' + (sway * 2.2 + look.x * 1.4).toFixed(2) + 'deg)');
+        var eyes = P(m, 'blink');
+        var base = Math.max(0.08, 1 - e.closed * 0.92);
+        T(eyes[0], 'scaleY(' + base.toFixed(3) + ')');
+        T(eyes[1], 'scaleY(' + Math.max(0.08, base - (m.mode === 'done' ? 0.86 : 0)).toFixed(3) + ')');
+        T(F(m, 'look'), 'translate(' + (look.x * 2.2).toFixed(2) + 'px,' + (look.y * 1.4).toFixed(2) + 'px)');
+      }
+    },
+
+    domdom: {
+      vi: 'Đom Đóm', en: 'Firefly', ref: 'cho trạng thái live / Pulse',
+      note: 'Con bọ phát sáng, cánh rung, trôi theo hình số tám. Là con duy nhất mà “đang phát sáng” tự nó đã là một trạng thái — hợp với Banbe Pulse và các sự kiện đang diễn ra.',
+      tags: ['live', 'phát sáng', 'ẩn dụ'],
+      small: '<b>Ở 22px:</b> chỉ còn một chấm sáng. Dùng được như chấm trạng thái “đang diễn ra”, không dùng làm mặt.',
+      why: 'Một trạng thái, không chỉ một mặt.',
+      tintable: true,
+      build: function (u) {
+        return '<svg class="mascot m-domdom" viewBox="0 0 200 200" aria-hidden="true">' +
+          '<defs><radialGradient id="halo-' + u + '">' +
+            '<stop offset="0%" style="stop-color:var(--pop);stop-opacity:.34"/>' +
+            '<stop offset="55%" style="stop-color:var(--pop);stop-opacity:.14"/>' +
+            '<stop offset="100%" style="stop-color:var(--pop);stop-opacity:0"/>' +
+          '</radialGradient></defs>' +
+          '<g data-part="glow"><circle cx="100" cy="114" r="80" fill="url(#halo-' + u + ')"/></g>' +
+          '<g data-part="body">' +
+            '<g data-part="wingL"><ellipse cx="64" cy="80" rx="27" ry="11" fill="#fff" fill-opacity=".55" stroke="rgba(27,25,22,.10)"/></g>' +
+            '<g data-part="wingR"><ellipse cx="136" cy="80" rx="27" ry="11" fill="#fff" fill-opacity=".55" stroke="rgba(27,25,22,.10)"/></g>' +
+            '<ellipse cx="100" cy="122" rx="34" ry="30" fill="var(--m-body)"/>' +
+            '<ellipse cx="100" cy="134" rx="18" ry="10" fill="var(--pop)" opacity=".60"/>' +
+            '<circle cx="100" cy="96" r="23" fill="var(--m-body)"/>' +
+            '<path d="M92 78c-5-11-11-15-16-17" fill="none" stroke="var(--pop)" stroke-width="2.6" stroke-linecap="round"/>' +
+            '<path d="M108 78c5-11 11-15 16-17" fill="none" stroke="var(--pop)" stroke-width="2.6" stroke-linecap="round"/>' +
+            '<g data-part="blink"><g data-part="look">' +
+              '<ellipse cx="91" cy="94" rx="5.6" ry="7" fill="var(--m-eye)"/>' +
+              '<ellipse cx="109" cy="94" rx="5.6" ry="7" fill="var(--m-eye)"/>' +
+            '</g></g>' +
+          '</g>' +
+        '</svg>';
+      },
+      tick: function (m, e) {
+        var t = e.t, M = e.M, calm = e.calm, look = e.look;
+        var dx = Math.sin(t * 0.62) * 7 * calm;
+        var dy = Math.sin(t * 1.24) * 6 * calm - (m.mode === 'work' ? 3 : 0);
+        T(F(m, 'body'), 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px) rotate(' +
+          (look.x * 3 + Math.sin(t * 0.8) * 3 * calm).toFixed(2) + 'deg)');
+        var flapAmp = m.mode === 'wait' ? 0.18 : 1;
+        var flap = Math.abs(Math.sin(t * 21)) * flapAmp;
+        T(F(m, 'wingL'), 'rotate(' + (-16 - flap * 16).toFixed(2) + 'deg) scaleY(' + (0.6 + flap * 0.65).toFixed(2) + ')');
+        T(F(m, 'wingR'), 'rotate(' + (16 + flap * 16).toFixed(2) + 'deg) scaleY(' + (0.6 + flap * 0.65).toFixed(2) + ')');
+        var glow = F(m, 'glow');
+        OP(glow, (0.55 + 0.45 * (0.5 + 0.5 * Math.sin(t * 2.4 * M.speed))).toFixed(3));
+        T(glow, 'scale(' + (1 + 0.05 * Math.sin(t * 2.4 * M.speed)).toFixed(3) + ')');
+        T(F(m, 'blink'), 'scaleY(' + Math.max(0.08, 1 - e.closed * 0.9 - M.flatten * 0.5).toFixed(3) + ')');
+        T(F(m, 'look'), 'translate(' + (look.x * 2).toFixed(2) + 'px,' + (look.y * 1.5).toFixed(2) + 'px)');
+      }
+    }
+  };
+
+  var ORDER = ['beo', 'o', 'dom', 'khoi', 'ca', 'lan', 'non', 'domdom'];
+
+  var MODES = {
+    idle:  { label: 'Chờ',   en: 'idle',   speed: 1.0, amp: 1.0, flatten: 0,    lean: 0 },
+    think: { label: 'Nghĩ',  en: 'think',  speed: 1.5, amp: 0.7, flatten: 0,    lean: -4 },
+    work:  { label: 'Làm',   en: 'work',   speed: 2.6, amp: 1.9, flatten: 0,    lean: 2 },
+    wait:  { label: 'Đợi',   en: 'wait',   speed: 0.4, amp: 0.35, flatten: 0.55, lean: 6 },
+    done:  { label: 'Xong',  en: 'done',   speed: 1.6, amp: 1.1, flatten: 0,    lean: 0 }
+  };
+  var MODE_ORDER = ['idle', 'think', 'work', 'wait', 'done'];
+
+  var POPS = [
+    { id: '',       name: 'Đất nung (mặc định)', css: 'var(--clay)' },
+    { id: 'moss',   name: 'Rêu',   css: '#5A6B46' },
+    { id: 'indigo', name: 'Chàm',  css: '#3C4C6B' },
+    { id: 'honey',  name: 'Mật ong', css: '#B07C33' }
+  ];
+
+  /* ============================================================ engine */
+
+  var INSTANCES = [];
+  var CLOCK = 0;
+  var CALM = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.18 : 1;
+  var PAUSED = false;
+  var pointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.42 };
+
+  function T(el, s) { if (el) el.style.transform = s; }
+  function OP(el, v) { if (el) el.style.opacity = v; }
+  function P(m, n) { return m.parts[n] || []; }
+  function F(m, n) { return (m.parts[n] || [])[0] || null; }
+
+  var UID = 0;
+  function nextUid() { UID += 1; return 'm' + UID.toString(36); }
+
+  function mount(host, key) {
+    var d = DESIGNS[key];
+    host.innerHTML = d.build(nextUid());
+    var svg = host.querySelector('svg');
+    var inst = {
+      key: key, d: d, host: host, svg: svg, parts: {},
+      mode: 'idle', seed: Math.random() * 40, blinkClock: 0,
+      blinkPhase: -1, nextBlink: 1.2 + Math.random() * 3.5,
+      look: { x: 0, y: 0 }, poke: 0,
+      cx: 0, cy: 0, w: 200, geomCount: 0
+    };
+    svg.setAttribute('data-mode', 'idle');
+    var all = svg.querySelectorAll('[data-part]');
+    for (var i = 0; i < all.length; i++) {
+      var n = all[i].getAttribute('data-part');
+      (inst.parts[n] || (inst.parts[n] = [])).push(all[i]);
+    }
+    INSTANCES.push(inst);
+    // One synchronous frame so the mascot is already posed at first paint
+    // (and on a tab where requestAnimationFrame is throttled).
+    step(inst, 0.016);
+    return inst;
+  }
+
+  function destroy(inst) {
+    var i = INSTANCES.indexOf(inst);
+    if (i >= 0) INSTANCES.splice(i, 1);
+    if (inst.host) inst.host.innerHTML = '';
+  }
+
+  function setMode(inst, mode) {
+    if (!inst || !MODES[mode]) return;
+    inst.mode = mode;
+    inst.svg.setAttribute('data-mode', mode);
+  }
+
+  function step(inst, dt) {
+    if (inst.geomCount-- <= 0) {
+      var r = inst.svg.getBoundingClientRect();
+      if (r.width) {
+        inst.cx = r.left + r.width / 2;
+        inst.cy = r.top + r.height / 2;
+        inst.w = r.width;
+      }
+      inst.geomCount = 14;
+    }
+
+    var dx = pointer.x - inst.cx;
+    var dy = pointer.y - inst.cy;
+    var len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var reach = Math.min(1, len / (inst.w * 1.35 + 80));
+    var ease = 1 - Math.exp(-dt * (inst.mode === 'wait' ? 3 : 8));
+    inst.look.x += ((dx / len) * reach - inst.look.x) * ease;
+    inst.look.y += ((dy / len) * reach - inst.look.y) * ease;
+
+    inst.blinkClock += dt * (inst.mode === 'wait' ? 0.55 : 1);
+    if (inst.blinkPhase < 0) {
+      if (inst.blinkClock > inst.nextBlink) inst.blinkPhase = 0;
+    } else {
+      inst.blinkPhase += dt / 0.15;
+      if (inst.blinkPhase >= 1) {
+        inst.blinkPhase = -1;
+        inst.nextBlink = inst.blinkClock + 2 + Math.random() * 4.5;
+      }
+    }
+    var closed = inst.blinkPhase >= 0 ? Math.sin(Math.PI * Math.min(1, inst.blinkPhase)) : 0;
+
+    inst.poke = Math.max(0, inst.poke - dt * 2.6);
+
+    inst.d.tick(inst, {
+      dt: dt,
+      t: CLOCK + inst.seed,
+      M: MODES[inst.mode] || MODES.idle,
+      closed: closed,
+      look: inst.look,
+      poke: inst.poke,
+      calm: CALM
+    });
+  }
+
+  var last = performance.now();
+  function raf(now) {
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!PAUSED) {
+      CLOCK += dt;
+      for (var i = 0; i < INSTANCES.length; i++) step(INSTANCES[i], dt);
+    }
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  window.addEventListener('pointermove', function (ev) {
+    pointer.x = ev.clientX;
+    pointer.y = ev.clientY;
+  }, { passive: true });
+
+  window.addEventListener('scroll', function () {
+    for (var i = 0; i < INSTANCES.length; i++) INSTANCES[i].geomCount = 0;
+  }, { passive: true });
+
+  window.addEventListener('resize', function () {
+    for (var i = 0; i < INSTANCES.length; i++) INSTANCES[i].geomCount = 0;
+  });
+
+  /* ============================================================ picker UI */
+
+  var stageHost = document.getElementById('stageFig');
+  var cardHost = document.getElementById('cards');
+  var modesHost = document.getElementById('modes');
+  var popsHost = document.getElementById('pops');
+  var sizeHosts = Array.prototype.slice.call(document.querySelectorAll('.size-fig'));
+  var el = {
+    kicker: document.getElementById('stageKicker'),
+    name: document.getElementById('stageName'),
+    en: document.getElementById('stageEn'),
+    note: document.getElementById('stageNote'),
+    tags: document.getElementById('stageTags'),
+    small: document.getElementById('stageSmall'),
+    pickBtn: document.getElementById('pickBtn'),
+    copyBtn: document.getElementById('copyBtn'),
+    picked: document.getElementById('picked'),
+    toast: document.getElementById('toast'),
+    themeBtn: document.getElementById('themeBtn'),
+    themeLabel: document.getElementById('themeLabel'),
+    pauseBtn: document.getElementById('pauseBtn'),
+    pauseLabel: document.getElementById('pauseLabel')
+  };
+
+  var current = 'beo';
+  var currentMode = 'idle';
+  var currentPop = '';
+  var stageInsts = [];
+  var cardInsts = {};
+  var picked = null;
+
+  try {
+    picked = JSON.parse(localStorage.getItem('banbe.mascot.pick') || 'null');
+    var savedPop = localStorage.getItem('banbe.mascot.pop');
+    if (savedPop) currentPop = savedPop;
+  } catch (e) { picked = null; }
+
+  function popClass(id) { return id ? ' pop-' + id : ''; }
+
+  function applyPop() {
+    stageInsts.concat(Object.keys(cardInsts).map(function (k) { return cardInsts[k]; }))
+      .forEach(function (inst) {
+        if (!inst) return;
+        inst.svg.className.baseVal = inst.svg.className.baseVal.replace(/\s*pop-\S+/g, '');
+        if (inst.d.tintable && currentPop) inst.svg.classList.add('pop-' + currentPop);
+      });
+    document.documentElement.setAttribute('data-pop', currentPop || 'clay');
+  }
+
+  function renderModes() {
+    modesHost.innerHTML = MODE_ORDER.map(function (id) {
+      return '<button class="mode" type="button" data-mode="' + id + '" aria-pressed="' + (id === currentMode) +
+        '" title="' + (id === 'wait' ? 'Đợi bạn xử lý' : MODES[id].en) + '">' + MODES[id].label + '</button>';
+    }).join('');
+  }
+
+  function renderPops() {
+    var d = DESIGNS[current];
+    if (!d.tintable) {
+      popsHost.innerHTML = '<span class="no-pop">Con này giữ màu riêng — đổi màu sẽ phá mất chất liệu của nó.</span>';
+      return;
+    }
+    popsHost.innerHTML = POPS.map(function (p) {
+      return '<button class="pop" type="button" data-pop="' + p.id + '" aria-pressed="' + (p.id === currentPop) + '" ' +
+        'aria-label="Màu ' + p.name + '" title="' + p.name + '" style="background:' + p.css + '"></button>';
+    }).join('') + '<span class="pop-name">' + (POPS.filter(function (p) { return p.id === currentPop; })[0] || POPS[0]).name + '</span>';
+  }
+
+  function renderStage() {
+    for (var i = 0; i < stageInsts.length; i++) destroy(stageInsts[i]);
+    stageInsts = [];
+    stageHost.innerHTML = '';
+    sizeHosts.forEach(function (h) { h.innerHTML = ''; });
+
+    var big = mount(stageHost, current);
+    stageInsts.push(big);
+    sizeHosts.forEach(function (h) { stageInsts.push(mount(h, current)); });
+    stageInsts.forEach(function (inst) { setMode(inst, currentMode); });
+    applyPop();
+  }
+
+  function renderMeta() {
+    var d = DESIGNS[current];
+    var idx = ORDER.indexOf(current) + 1;
+    el.kicker.textContent = 'Hướng ' + (idx < 10 ? '0' : '') + idx + ' · ' + d.ref;
+    el.name.textContent = d.vi;
+    el.en.textContent = d.en;
+    el.note.textContent = d.note;
+    el.small.innerHTML = d.small;
+    el.tags.innerHTML = d.tags.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+    renderPops();
+  }
+
+  function syncPickUI() {
+    var isPicked = picked && picked.key === current;
+    el.pickBtn.textContent = isPicked ? '✓ Đã chọn' : 'Chọn linh vật này';
+    el.pickBtn.classList.toggle('is-picked', !!isPicked);
+    el.pickBtn.setAttribute('aria-pressed', isPicked ? 'true' : 'false');
+    if (picked) {
+      el.picked.hidden = false;
+      el.picked.textContent = 'Lựa chọn của nhóm trên máy này: ' + DESIGNS[picked.key].vi +
+        (picked.pop ? ' · màu ' + (POPS.filter(function (p) { return p.id === picked.pop; })[0] || { name: '' }).name : '') +
+        ' · ' + picked.at;
+    } else {
+      el.picked.hidden = true;
+      el.picked.textContent = '';
+    }
+    Object.keys(cardInsts).forEach(function (k) {
+      var card = cardHost.querySelector('[data-key="' + k + '"]');
+      if (!card) return;
+      card.setAttribute('data-picked', picked && picked.key === k ? '1' : '0');
+    });
+  }
+
+  function select(key, opts) {
+    opts = opts || {};
+    if (!DESIGNS[key]) return;
+    current = key;
+    renderMeta();
+    renderStage();
+    renderModes();
+
+    var cards = cardHost.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].setAttribute('aria-pressed', cards[i].getAttribute('data-key') === key ? 'true' : 'false');
+    }
+    syncPickUI();
+    if (history.replaceState) history.replaceState(null, '', '#' + key);
+
+    if (opts.scroll && window.matchMedia('(max-width: 960px)').matches) {
+      document.getElementById('stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  /* build the candidate cards */
+  ORDER.forEach(function (key) {
+    var d = DESIGNS[key];
+    var card = document.createElement('button');
+    card.className = 'card';
+    card.type = 'button';
+    card.setAttribute('data-key', key);
+    card.setAttribute('aria-pressed', 'false');
+    card.setAttribute('data-picked', '0');
+    card.innerHTML =
+      '<span class="card-mark" aria-hidden="true">✓</span>' +
+      '<span class="card-fig"></span>' +
+      '<span class="card-name">' + d.vi + '</span>' +
+      '<span class="card-ref">' + d.ref + '</span>' +
+      '<span class="card-why">' + d.why + '</span>';
+    cardHost.appendChild(card);
+    cardInsts[key] = mount(card.querySelector('.card-fig'), key);
+  });
+
+  cardHost.addEventListener('click', function (ev) {
+    var card = ev.target.closest('.card');
+    if (card) select(card.getAttribute('data-key'), { scroll: true });
+  });
+
+  stageHost.addEventListener('pointerdown', function () {
+    if (stageInsts[0]) stageInsts[0].poke = 1;
+  });
+  stageHost.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' || ev.key === ' ') {
+      ev.preventDefault();
+      if (stageInsts[0]) stageInsts[0].poke = 1;
+    }
+  });
+
+  modesHost.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.mode');
+    if (!b) return;
+    currentMode = b.getAttribute('data-mode');
+    stageInsts.forEach(function (inst) { setMode(inst, currentMode); });
+    var all = modesHost.querySelectorAll('.mode');
+    for (var i = 0; i < all.length; i++) {
+      all[i].setAttribute('aria-pressed', all[i].getAttribute('data-mode') === currentMode ? 'true' : 'false');
+    }
+  });
+
+  popsHost.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.pop');
+    if (!b) return;
+    currentPop = b.getAttribute('data-pop');
+    try { localStorage.setItem('banbe.mascot.pop', currentPop); } catch (e) {}
+    renderPops();
+    applyPop();
+  });
+
+  function summary() {
+    var d = DESIGNS[current];
+    var popName = (POPS.filter(function (p) { return p.id === currentPop; })[0] || { name: 'mặc định' }).name;
+    return 'banbe · linh vật: ' + d.vi + ' (' + d.en + ') — ' + d.ref +
+      '. Màu nhấn: ' + popName + '. ' + d.note;
+  }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.toast.classList.remove('on'); }, 1900);
+  }
+
+  el.pickBtn.addEventListener('click', function () {
+    if (picked && picked.key === current) {
+      picked = null;
+      try { localStorage.removeItem('banbe.mascot.pick'); } catch (e) {}
+      syncPickUI();
+      toast('Đã bỏ chọn');
+      return;
+    }
+    var at = new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    picked = { key: current, pop: currentPop, at: at };
+    try { localStorage.setItem('banbe.mascot.pick', JSON.stringify(picked)); } catch (e) {}
+    syncPickUI();
+    toast('Đã chọn ' + DESIGNS[current].vi);
+  });
+
+  el.copyBtn.addEventListener('click', function () {
+    var text = summary();
+    var done = function () { toast('Đã sao chép mô tả'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* theme + pause */
+  function setTheme(next) {
+    document.documentElement.dataset.theme = next;
+    el.themeBtn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+    el.themeLabel.textContent = next === 'dark' ? 'Sáng' : 'Tối';
+    try { localStorage.setItem('banbe.mascot.theme', next); } catch (e) {}
+  }
+  el.themeBtn.addEventListener('click', function () {
+    setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+
+  el.pauseBtn.addEventListener('click', function () {
+    PAUSED = !PAUSED;
+    document.documentElement.classList.toggle('is-paused', PAUSED);
+    el.pauseBtn.setAttribute('aria-pressed', PAUSED ? 'true' : 'false');
+    el.pauseLabel.textContent = PAUSED ? 'Chạy' : 'Dừng';
+    last = performance.now();
+  });
+
+  /* boot */
+  setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+  var fromHash = (location.hash || '').replace('#', '');
+  if (DESIGNS[fromHash]) current = fromHash;
+  else if (picked && DESIGNS[picked.key]) current = picked.key;
+
+  renderModes();
+  select(current);
+})();
+</script>
+</body>
+</html>

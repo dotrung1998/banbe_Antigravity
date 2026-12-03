@@ -1,0 +1,312 @@
+/* Shared dock · Ngày 2
+   One pill for the five clusters: Home · Lịch · + · Hộp thư · Tài khoản.
+   The dock is a sibling of .bb-screen, inside .bb-device, so it is not wiped
+   when a cluster re-renders its screen. It uses its own tokens so it keeps the
+   same paper/ink language in every cluster.
+
+   Exceptions are decided by the cluster, not by this file:
+   · Event: no dock at all.
+   · Host Create steps 1–5: no dock.
+   · Onboarding steps 1–7: no dock; step 8 visible with no active slot.
+*/
+
+/* In embed/capture mode the stage makes .bb-device static; the dock layer is
+   absolute and needs the device as its containing block. */
+html[data-embed] .bb-device { position: relative; }
+
+.bb-dock-layer {
+  --dock-paper: #fbf8f1;
+  --dock-paper-2: #fffdf9;
+  --dock-ink: #1b1916;
+  --dock-muted: rgba(27, 25, 22, 0.62);
+  --dock-faint: rgba(27, 25, 22, 0.42);
+  --dock-rule: rgba(27, 25, 22, 0.16);
+  --dock-accent: #8a4526;
+  --dock-accent-soft: #f0ddd0;
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 12px 12px;
+  pointer-events: none;
+  font-family: var(--bb-sans);
+  color: var(--dock-ink);
+}
+.bb-dock-layer[hidden] { display: none !important; }
+
+.bb-dock {
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: min(100%, 360px);
+  height: 64px;
+  padding: 4px;
+  border: 1px solid var(--dock-rule);
+  border-radius: 999px;
+  background: rgba(251, 248, 241, 0.96);
+  box-shadow:
+    0 16px 34px -22px rgba(27, 25, 22, 0.55),
+    0 3px 10px -6px rgba(27, 25, 22, 0.2),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.bb-dock-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--dock-muted);
+  font: inherit;
+  font-size: 9.5px;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bb-dock-slot:hover { color: var(--dock-ink); background: rgba(27, 25, 22, 0.05); }
+.bb-dock-slot svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  stroke-width: 1.8;
+}
+.bb-dock-slot[aria-current="page"] {
+  color: var(--dock-accent);
+  font-weight: 650;
+}
+.bb-dock-slot[aria-current="page"] svg { stroke-width: 2.3; }
+
+.bb-dock-plus {
+  justify-self: center;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  margin-top: -12px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--dock-ink);
+  color: #fffdf9;
+  box-shadow: 0 8px 18px -10px rgba(27, 25, 22, 0.55);
+  font-family: var(--bb-serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1;
+}
+.bb-dock-plus:hover { background: #0c0b09; color: #fff; }
+.bb-dock-plus:focus-visible { outline-color: var(--dock-accent); outline-offset: 3px; }
+
+/* ── sheet: create + five clusters ─────────────────────────────────── */
+.bb-sheet-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(20, 18, 13, 0.44);
+  pointer-events: auto;
+}
+.bb-sheet-layer[hidden] { display: none !important; }
+.bb-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+.bb-sheet {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 86%;
+  overflow: auto;
+  padding: 8px 0 14px;
+  border-radius: 20px 20px 0 0;
+  background: var(--dock-paper);
+  color: var(--dock-ink);
+  box-shadow: 0 -22px 50px -32px rgba(20, 18, 13, 0.55);
+  overscroll-behavior: contain;
+}
+.bb-sheet:focus { outline: none; }
+.bb-sheet-grab {
+  display: block;
+  width: 38px;
+  height: 4px;
+  margin: 2px auto 6px;
+  border-radius: 999px;
+  background: var(--dock-rule);
+}
+.bb-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 18px 12px;
+}
+.bb-sheet-kicker {
+  margin: 0 0 3px;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dock-faint);
+}
+.bb-sheet-title {
+  margin: 0;
+  font-family: var(--bb-serif);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.bb-sheet-sub {
+  margin: 5px 0 0;
+  max-width: 280px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--dock-muted);
+}
+.bb-sheet-x {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -4px -8px 0 0;
+  padding: 0;
+  border: 1px solid var(--dock-rule);
+  border-radius: 50%;
+  background: var(--dock-paper-2);
+  color: var(--dock-ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bb-sheet-x:hover { background: var(--dock-accent-soft); }
+.bb-sheet-rows { display: flex; flex-direction: column; }
+.bb-sheet-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  margin: 0 8px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--dock-rule);
+  border-radius: 12px;
+  color: var(--dock-ink);
+  text-decoration: none;
+}
+.bb-sheet-row:first-child { border-top: 0; }
+.bb-sheet-row:hover { background: rgba(27, 25, 22, 0.05); }
+.bb-sheet-primary {
+  margin-bottom: 4px;
+  border: 1px solid rgba(138, 69, 38, 0.22);
+  background: var(--dock-accent-soft);
+}
+.bb-sheet-primary:hover { background: #ead2c3; }
+.bb-sheet-num,
+.bb-sheet-plus {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--dock-rule);
+  border-radius: 50%;
+  background: rgba(255, 253, 249, 0.65);
+  color: var(--dock-muted);
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+}
+.bb-sheet-plus {
+  border-color: var(--dock-ink);
+  background: var(--dock-ink);
+  color: #fffdf9;
+  font-family: var(--bb-serif);
+  font-size: 20px;
+  line-height: 1;
+}
+.bb-sheet-copy { min-width: 0; }
+.bb-sheet-copy b {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.bb-sheet-copy small {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--dock-muted);
+}
+.bb-sheet-go {
+  color: var(--dock-faint);
+  font-size: 16px;
+}
+.bb-sheet-here {
+  padding: 3px 7px;
+  border: 1px solid rgba(138, 69, 38, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.55);
+  color: var(--dock-accent);
+  font-size: 8.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.bb-sheet-note {
+  margin: 12px 18px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--dock-rule);
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--dock-faint);
+}
+
+/* ── larger frames: same pill, slightly larger labels ──────────────── */
+@container screen (min-width: 834px) {
+  .bb-dock-layer { padding: 0 20px 20px; }
+  .bb-dock {
+    width: min(100%, 380px);
+    height: 66px;
+  }
+  .bb-dock-slot { gap: 3px; font-size: 10.5px; }
+  .bb-dock-slot svg { width: 21px; height: 21px; }
+  .bb-dock-plus { width: 50px; height: 50px; min-height: 50px; margin-top: -13px; }
+  .bb-sheet-layer { padding: 24px; }
+  .bb-sheet {
+    max-width: 420px;
+    border-radius: 20px;
+  }
+  .bb-sheet-head { padding: 10px 20px 14px; }
+  .bb-sheet-title { font-size: 28px; }
+  .bb-sheet-row { margin: 0 10px; padding: 9px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-dock-slot,
+  .bb-dock-plus,
+  .bb-sheet-row,
+  .bb-sheet-x { transition: none; }
+}

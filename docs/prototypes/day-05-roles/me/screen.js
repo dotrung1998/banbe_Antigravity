@@ -1,0 +1,2208 @@
+/* Cụm "Của tôi" · Ngày 5/8 — chín trạng thái V3, tám danh tính, năm nhóm quyền.
+ *
+ * Ngày 4 giữ nguyên chín state và thêm nhịp; ngày 5 giữ nguyên cả hai và thêm
+ * lớp vai: khách, thành viên, host, bốn vai đội dự án, admin. Không state mới,
+ * không URL mới, không đổi bố cục bốn khung. Mỗi khác biệt quyền phải đọc được
+ * bằng chữ; chỗ nào chỉ ẩn UI thì ghi rõ trong bảng quyền.
+ *
+ * Ngày 2 dựng vỏ (rail nhóm + dock + header cùng chiều cao). Ngày 3 không đổi
+ * vỏ: nó hỏi vỏ có đứng được khi dữ liệu xấu không. Mỗi bước là MỘT trạng thái,
+ * không phải một màn mới, và mọi trạng thái đều mang theo nguồn của nó:
+ *
+ *   b1  Lịch · tài khoản mới: 0 đã lưu, 0 vé          (chuỗi thật, Schedule.jsx)
+ *   b2  Lịch · dữ liệu thật + sổ trạng thái 0          (favorites thật, luật thật)
+ *   b3  Hộp thư · chưa có cuộc trò chuyện              (chuỗi thật, Inbox.jsx)
+ *   b4  Hộp thư · danh sách thật 2 thread              (2 thread thật)
+ *   b5  Một thread đang mở                             (chat_greeting thật)
+ *   b6  Thread đã xoá với bạn                          (hộp xác nhận thật)
+ *   b7  Tài khoản thiếu ảnh / handle / tên tổ chức     (rơi về thật, Account.jsx)
+ *   b8  Khách: lời chào + hộp xin đăng nhập            (Welcome.jsx + guestAccess.js)
+ *   b9  Host: chế độ tổ chức đã bật, chưa có gì        (Account.jsx tab Tổ chức)
+ *
+ * Thứ chưa từng có trong app được ghi "chưa có" ngay trên màn, không vẽ ra:
+ * màn "đã xoá" để mở lại, hoàn tác xoá, số badge khi chưa có mục, và bất kỳ
+ * trạng thái hết vé / huỷ / giữ chỗ hết hạn nào mà bộ dữ liệu thật không có.
+ *
+ * Contract: window.bbScreen = { steps: 9, render, reset }.
+ */
+(() => {
+  'use strict';
+
+  const KEY = 'bb:me:state';
+  const TODAY = '2026-11-28';
+  const FX = window.BB_FIXTURE || {};
+  const NOW_TEXT = `Bây giờ ${FX.nowText || '12:00 · T7 28.11'}`;
+  const USER = FX.user || { name: 'Minh Anh', email: 'minhanh@example.com', initials: 'MA' };
+  /* Shared outline icons; 20 nav/header, 16 inline, 12 meta. Always aria-hidden here. */
+  const ic = (name, size = 16) => (window.BBIcon ? window.BBIcon(name, size) : '');
+  const EXT = () => `<span class="me-ic" aria-hidden="true">${ic('external', 12)}</span>`;
+  const FWD = () => `<span class="me-ic" aria-hidden="true">${ic('forward', 16)}</span>`;
+  /* Only bunchay has a real Event page in this prototype; every other event
+     points at Discover instead of a page that does not exist. */
+  const eventHref = (ev) => (ev.id === 'bunchay' ? '../event/index.html#b1' : '../discover/index.html#b1');
+  const eventLinkLabel = (ev, label) => (ev.id === 'bunchay' ? label : 'Xem trên Khám phá');
+
+  /* ── dữ liệu thật (nhánh test v2.3, đối chiếu production 2026-11-27) ── */
+  const EV = {
+    bunchay: {
+      id: 'bunchay', title: 'Bữa Chay Sân Gạch', type: 'supper', cat: 'Supper club',
+      day: '2026-11-28', time: '18:30', area: 'Quận 10',
+      price: '380.000₫', seats: 10,
+      photo: 'photos/DSCF6107.jpg', host: 'Nhà Chung',
+      note: 'Không món giả thịt. Đậu hũ tự làm, rau chợ sáng.',
+      greeting: 'Chào bạn! Bữa này thuần chay. Có câu hỏi gì cứ nhắn mình.',
+      url: 'https://www.banbe.app/event/bunchay',
+    },
+    phimcu: {
+      id: 'phimcu', title: 'Phim Cũ, Ảnh Mới', type: 'gallery', cat: 'Phòng tranh',
+      day: '2026-12-02', time: '17:00', area: 'Quận 5',
+      price: '90.000₫', seats: 30,
+      photo: 'photos/DSCF2023.jpg', host: 'Nhà Chung',
+      note: 'Hai mươi cuộn phim tráng sau ba mươi năm, treo cạnh ảnh chụp lại.',
+      greeting: 'Chào bạn! Kha có mặt cả buổi để kể chuyện từng cuộn phim.',
+      url: 'https://www.banbe.app/event/phimcu',
+    },
+    chophien: {
+      id: 'chophien', title: 'Chợ Phiên Sân Thượng', type: 'popup', cat: 'Pop-up',
+      day: '2026-11-28', time: '16:00', area: 'Quận 1',
+      price: 'Miễn phí', seats: 120,
+      photo: 'photos/DSCF7597.jpg', host: 'Nhà Chung',
+      note: 'Bốn quầy thủ công. Vào cửa tự do, ghé lúc nào cũng được.',
+      greeting: 'Chào bạn! Ghé lúc nào cũng được trong buổi chiều.',
+      url: 'https://www.banbe.app/event/chophien',
+    },
+    maydo: {
+      id: 'maydo', title: 'Một Buổi May Đo', type: 'fashion', cat: 'Thời trang',
+      day: '2026-12-03', time: '15:00', area: 'Bình Thạnh',
+      price: '650.000₫', seats: 6,
+      photo: 'photos/DSCF4254.jpg', host: 'Nhà Chung',
+      note: 'Thợ chính đo từng số, chọn vải, may xong trong hai tuần.',
+      greeting: 'Chào bạn! Mặc một chiếc áo bạn thích nhất để thợ tham khảo dáng nhé.',
+      url: 'https://www.banbe.app/event/maydo',
+    },
+  };
+  const EVENTS = Object.values(EV);
+  const BASE_SAVED = ['bunchay', 'phimcu'];
+
+  /* ── Ngày 5 · lớp vai ────────────────────────────────────────────────
+     Cùng chín state V3, cùng URL, cùng dữ liệu. Tám danh tính, năm nhóm
+     quyền: khách · thành viên · host · đội dự án (Manager/Finance/Lane
+     lead/Helper) · admin. Mỗi vai nói bằng một câu việc được làm, không
+     bằng màu; chỗ nào chỉ ẩn UI thì ghi rõ. */
+  const ROLES = {
+    guest: { label: 'Khách', group: 'Cá nhân', short: 'chỉ đọc Home, Map, Sự kiện', line: 'chưa đăng nhập · lưu, giữ chỗ và nhắn tin cần tài khoản' },
+    member: { label: 'Thành viên', group: 'Cá nhân', short: 'lưu, giữ chỗ, nhắn host', line: 'lịch, vé và hộp thư của riêng bạn' },
+    host: { label: 'Host', group: 'Cá nhân', short: 'tổ chức 4 buổi · 2 hôm nay', line: 'hộp thư khách, Hosting, đội dự án của bạn' },
+    manager: { label: 'Manager', group: 'Đội dự án', short: 'việc đội, lời mời, lane', line: 'Quản lý · sửa việc đội, không sửa giá hay nội dung' },
+    finance: { label: 'Finance', group: 'Đội dự án', short: 'tiền & cửa vào', line: 'Finance · xác nhận tiền vào, hoàn tiền, cửa vào' },
+    lane: { label: 'Lane lead', group: 'Đội dự án', short: 'check-in lane của mình', line: 'Lane lead · check-in lane được giao trong ngày diễn ra' },
+    helper: { label: 'Helper', group: 'Đội dự án', short: 'check-in khi được giao', line: 'Helper · chỉ xem, check-in khi Lane lead giao' },
+    admin: { label: 'Admin', group: 'banbe', short: 'toàn hệ thống · remove có điều kiện', line: 'banbe · quản trị sự kiện, remove có điều kiện' },
+  };
+  const ROLE_ORDER = ['guest', 'member', 'host', 'manager', 'finance', 'lane', 'helper', 'admin'];
+  const TEAM_ROLES = ['manager', 'finance', 'lane', 'helper'];
+  /* Chín state V3 giữ đúng vai mặc định của chúng; dải Vai chỉ đổi người xem. */
+  const STEP_ROLE = { 1: 'member', 2: 'member', 3: 'member', 4: 'member', 5: 'member', 6: 'member', 7: 'member', 8: 'guest', 9: 'host' };
+  const PERM_ROWS = [
+    { key: 'guest', yes: 'Đọc sự kiện công khai trên Home, Map, Sự kiện', no: 'Lịch, vé, hộp thư, Hosting, đội dự án, quản trị' },
+    { key: 'member', yes: 'Lịch và vé của bạn, lưu, giữ chỗ, nhắn host, hồ sơ cá nhân', no: 'Hộp thư khách của host, kênh đội, Hosting, quản trị' },
+    { key: 'host', yes: 'Bốn buổi của Nhà Chung, hộp thư khách, Hosting, đội dự án, báo cáo', no: 'Quản trị banbe; remove sự kiện' },
+    { key: 'manager', yes: 'Việc đội, lời mời Lane lead/Helper, lane, kênh đội, đọc dự án', no: 'Sửa giá hay nội dung buổi, tiền, remove' },
+    { key: 'finance', yes: 'Xác nhận tiền vào, hoàn tiền, cửa vào, kênh đội', no: 'Sửa nội dung hay giá, quản lý đội, remove' },
+    { key: 'lane', yes: 'Check-in lane được giao trong ngày diễn ra, kênh đội', no: 'Lane khác, sửa giá hay nội dung, tiền, remove' },
+    { key: 'helper', yes: 'Đọc dự án, kênh đội, check-in khi được Lane lead giao', no: 'Tự nhận việc, sửa nội dung, tiền, mời người' },
+    { key: 'admin', yes: 'Toàn hệ thống, quản lý sự kiện, remove có điều kiện, công tắc tính năng', no: 'Dữ liệu riêng tư ngoài phạm vi RPC; remove khi còn vé, hoàn tiền hay tranh chấp' },
+  ];
+  const UI_ONLY = [
+    { where: 'Dải vai và hàng quản trị', how: 'Tab Quản trị chỉ hiện khi accountType = admin (Account.jsx). Việc bên trong gọi RPC admin; ẩn tab không phải là quyền.' },
+    { where: 'Kênh đội (Zalo/Meet)', how: 'Chỉ là link ngoài do Host đặt trong Project Hub. Ai có URL đều vào được; banbe không kiểm tra vai khi mở link.' },
+    { where: 'Team thấy tiền và cửa vào', how: 'cap_money / cap_checkin và cờ delegate quyết định nút nào hiện. RPC tiền và cửa vào vẫn kiểm owner_id hoặc user_id, không kiểm vai dự án (note 76).' },
+    { where: 'Khách chỉ đọc', how: 'GUEST_BROWSE_SCREENS chặn ở client. Dữ liệu công khai đọc bằng anon key; riêng organizers_select_public đang USING (true) cho anon nên cột ngân hàng của organizer đọc được (note 48). Ẩn UI không đủ.' },
+    { where: 'Thread đã xoá với bạn', how: 'deleted_at chỉ ẩn phía người dùng; host vẫn giữ và thread hiện lại khi họ nhắn. Đây không phải thu hồi.' },
+  ];
+
+  /* Six glyphs the app already uses (HomeDiscoveryParts.jsx), same as day 2. */
+  const TYPE_ICON_PATHS = {
+    all: ['M4 4h7v7H4z', 'M13 4h7v7h-7z', 'M4 13h7v7H4z', 'M13 13h7v7h-7z'],
+    supper: ['M7 3v7a2 2 0 0 0 4 0V3', 'M9 10v11', 'M16 3c-1.7 1.2-2.5 3.3-2.5 6.2V13H17V3', 'M17 13v8'],
+    music: ['M9 18V5.5l11-2v12', 'M9 18a2.5 2.5 0 1 1-2.5-2.5A2.5 2.5 0 0 1 9 18z', 'M20 15.5a2.5 2.5 0 1 1-2.5-2.5 2.5 2.5 0 0 1 2.5 2.5z'],
+    gallery: ['M4 5h16v14H4z', 'M4 15.5l4.5-4.5 4 4 2.5-2.5L20 17.5', 'M15.5 9.5h.01'],
+    fashion: ['M12 6.5a1.8 1.8 0 1 1 1.8-1.8c0 1.2-1.8 1.6-1.8 3', 'M12 7.7 3.6 14.2c-.8.6-.4 1.8.6 1.8h15.6c1 0 1.4-1.2.6-1.8L12 7.7'],
+    popup: ['M3 10l2-5h14l2 5', 'M3 10c0 1.4 1.3 2.5 3 2.5S9 11.4 9 10c0 1.4 1.3 2.5 3 2.5s3-1.1 3-2.5c0 1.4 1.3 2.5 3 2.5s3-1.1 3-2.5', 'M5 12.5V20h14v-7.5', 'M10 20v-4.5h4V20'],
+  };
+  const catGlyph = (key, size = 11) => {
+    const paths = TYPE_ICON_PATHS[key] || TYPE_ICON_PATHS.all;
+    return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths.map((d) => `<path d="${d}"/>`).join('')}</svg>`;
+  };
+
+  const THREADS = [
+    {
+      id: 'bunchay', ev: 'bunchay', unread: false,
+      at: 'Hôm qua', ts: '2026-11-27T20:38',
+      last: 'Không có sữa trong thực đơn. Chè tráng miệng nấu bằng nước cốt dừa.',
+    },
+    {
+      id: 'maydo', ev: 'maydo', unread: true,
+      at: '09:41', ts: '2026-11-28T09:41',
+      last: 'Được nhé. Bạn mang theo một chiếc áo đang mặc vừa để thợ lấy dáng.',
+    },
+  ];
+
+  /* Host greeting = events.chat_greeting (real). The guest lines and the second
+     host reply are marked as sample copy on the thread itself. */
+  const MSGS = {
+    bunchay: [
+      { who: 'host', day: 'Hôm qua', at: '20:14', text: EV.bunchay.greeting },
+      { who: 'me', day: 'Hôm qua', at: '20:31', text: 'Mình không ăn được sữa nhưng ăn trứng được. Bữa này có món nào dùng sữa không?' },
+      { who: 'host', day: 'Hôm qua', at: '20:38', text: 'Không có sữa trong thực đơn. Chè tráng miệng nấu bằng nước cốt dừa.' },
+    ],
+    maydo: [
+      { who: 'host', day: 'Hôm qua', at: '18:02', text: EV.maydo.greeting },
+      { who: 'me', day: 'Hôm qua', at: '18:20', text: 'Mình cao 1m72, áo thường mặc size M. Buổi này đo luôn được không?' },
+      { who: 'host', day: 'Hôm nay', at: '09:41', text: 'Được nhé. Bạn mang theo một chiếc áo đang mặc vừa để thợ lấy dáng.' },
+    ],
+  };
+
+  const PREFS = [
+    { key: 'push', label: 'Thông báo đẩy', sub: 'Tin nhắn mới và nhắc trước giờ bắt đầu', on: false },
+    { key: 'digest', label: 'Email thứ Năm hằng tuần', sub: 'Ba buổi gần bạn nhất, mặc định tắt', on: false },
+    { key: 'reminder', label: 'Nhắc trước 24 giờ', sub: 'Một lần cho mỗi vé đã xác nhận', on: true },
+    { key: 'hosting', label: 'Chế độ tổ chức', sub: 'Bật để tạo và quản lý sự kiện', on: false },
+  ];
+
+  /* The signed-in user of the shared fixture: email set, no avatar, no phone, no handle. */
+  const ACCOUNT = { name: USER.name, handle: '', email: USER.email, phone: '', avatar: '' };
+  const HOST_FALLBACK = 'Chưa đặt tên';
+
+  /* Nine states. `info` is the prototype margin note: what it is, where the
+     string/rule comes from, and what is deliberately absent. */
+  const STEPS = {
+    1: {
+      screen: 'schedule', day: TODAY, mode: 'mine', saved: [],
+      info: {
+        kind: 'empty', kindLabel: 'Trống',
+        title: 'Tài khoản mới: chưa lưu gì, chưa có vé',
+        source: 'Chuỗi thật của màn trống — src/screens/Schedule.jsx, EmptyState scene="freeDay". Số 0 là của một tài khoản mới.',
+        body: 'Ngày 28.11 vẫn có 2 buổi công khai thật (chợ phiên 16:00, bữa chay 18:30). Lối ra nằm ngay trong khối trống, không phải một câu an ủi.',
+      },
+    },
+    2: {
+      screen: 'schedule', day: TODAY, mode: 'mine', saved: BASE_SAVED,
+      info: {
+        kind: 'real', kindLabel: 'Dữ liệu thật',
+        title: 'Hai buổi đã lưu, 0 vé, 0 giữ chỗ',
+        source: 'Danh sách Đã lưu đọc từ favorites (note 99); nhãn nguồn "Đã lưu" là sourceLabel() của src/lib/schedulePresentation.js.',
+        body: 'Sổ bên phải đếm 0 cho vé, giữ chỗ, giữ chỗ hết hạn, huỷ, hết chỗ — vì bộ dữ liệu này thật sự không có. Luật của app được ghi cạnh số 0, không vẽ trạng thái không tồn tại.',
+      },
+    },
+    3: {
+      screen: 'inbox', emptyInbox: true,
+      info: {
+        kind: 'empty', kindLabel: 'Trống',
+        title: 'Hộp thư của người chưa nhắn ai',
+        source: 'Chuỗi thật — src/screens/Inbox.jsx: EmptyState "Chưa có cuộc trò chuyện nào" + "Nhắn cho người tổ chức từ trang sự kiện…"; tab Thông báo: "Chưa có thông báo nào."',
+        body: '0 cuộc trò chuyện, 0 chưa đọc. Không badge vì không có gì để đếm. Hành động "Tìm sự kiện" là hành động thật (goHome).',
+      },
+    },
+    4: {
+      screen: 'inbox',
+      info: {
+        kind: 'real', kindLabel: 'Danh sách thật',
+        title: 'Hai cuộc trò chuyện, một chưa đọc',
+        source: 'bunchay (đã đọc) + maydo (chưa đọc), cùng host Nhà Chung; lời chào là events.chat_greeting thật.',
+        body: 'Ở 390 danh sách này là màn đứng. Bấm một dòng thì đẩy thread (b5), Back trả về đúng dòng đó, và dòng mang aria-pressed="true".',
+      },
+    },
+    5: {
+      screen: 'inbox', thread: 'maydo', inboxSelected: true,
+      info: {
+        kind: 'real', kindLabel: 'Một thread',
+        title: 'Thread đang mở: Một Buổi May Đo',
+        source: 'Câu đầu là chat_greeting thật của sự kiện maydo; các tin sau là tin minh hoạ, ghi rõ ngay dưới thread.',
+        body: 'Mở thread đánh dấu đã đọc, nên số chưa đọc về 0 — không phải badge bị mất. Ở 390 đây là màn đẩy, Back "Hộp thư" về b4.',
+      },
+    },
+    6: {
+      screen: 'inbox', deleted: true,
+      info: {
+        kind: 'deleted', kindLabel: 'Đã xoá',
+        title: 'Đã xoá với bạn, host vẫn giữ',
+        source: 'Hộp xác nhận thật của src/screens/Inbox.jsx (deleteThreadForMe): "Chỉ xoá với bạn. Người kia vẫn giữ cuộc trò chuyện…"',
+        body: 'Sau khi xoá, app chỉ làm dòng biến mất; màn "đã xoá" và nút hoàn tác chưa có. Đã lưu trữ là việc khác, có thật, và trống thì nói trống.',
+      },
+    },
+    7: {
+      screen: 'account', accountTab: 'personal',
+      info: {
+        kind: 'missing', kindLabel: 'Thiếu dữ liệu',
+        title: 'Tài khoản thiếu ảnh, handle, tên tổ chức',
+        source: 'Rơi về thật của src/screens/Account.jsx: chữ lồng từ tên, organizer chưa đặt tên hiện "Chưa đặt tên", profileName rơi về email rồi "Bạn".',
+        body: 'Minh Anh có email, chưa có ảnh, số điện thoại hay handle. Mỗi chỗ thiếu được ghi "chưa có" thay vì một ô xám hay một ảnh mẫu.',
+      },
+    },
+    8: {
+      screen: 'account', guest: true,
+      info: {
+        kind: 'guest', kindLabel: 'Khách',
+        title: 'Chưa đăng nhập thì chưa có "Của tôi"',
+        source: 'src/lib/guestAccess.js (promptCopy "account") + src/screens/Welcome.jsx (lời chào). Khách chỉ mở Home, Map, Event, Search, Browse.',
+        body: 'Hai màn thật đặt cạnh nhau cho bước này: lời chào và hộp xin đăng nhập. "Để sau" quay lại xem tiếp — không có ngõ cụt, không màn mới.',
+      },
+    },
+    9: {
+      screen: 'account', accountTab: 'host', host: true,
+      info: {
+        kind: 'host', kindLabel: 'Host',
+        title: 'Chế độ tổ chức đã bật, chưa có sự kiện',
+        source: 'src/screens/Account.jsx tab Tổ chức: "Chế độ tổ chức", bốn ô hostTiles, organizer "Chưa đặt tên", ActionCenter không hiện khi không có việc.',
+        body: 'Badge chỉ hiện khi có mục thật (aria-label "N mục mới"), ở đây 0 nên không badge. Ô "Sự kiện" để trống giá trị thay vì bịa số.',
+      },
+    },
+  };
+
+  const SCREEN_LABEL = { schedule: 'Lịch', inbox: 'Hộp thư', account: 'Tài khoản' };
+
+  const DEFAULT_STATE = {
+    mode: 'mine',
+    day: TODAY,
+    thread: 'maydo',
+    inboxSelected: false,
+    emptyInbox: false,
+    deleted: false,
+    eventId: null,
+    tab: 'messages',
+    filter: 'all',
+    accountDetail: false,
+    accountTab: 'personal',
+    guest: false,
+    host: false,
+    saved: BASE_SAVED.slice(),
+    prefs: { push: false, digest: false, reminder: true, hosting: false },
+    read: {},
+    sent: {},
+    /* null = theo vai mặc định của bước; một khoá = người xem đã chọn vai đó. */
+    role: null,
+    permsOpen: false,
+  };
+
+  /* ── state, storage ──────────────────────────────────────────────── */
+  const clone = (value) => JSON.parse(JSON.stringify(value));
+  function load() {
+    try {
+      const raw = sessionStorage.getItem(KEY);
+      if (!raw) return clone(DEFAULT_STATE);
+      const saved = JSON.parse(raw);
+      return {
+        ...clone(DEFAULT_STATE),
+        ...saved,
+        prefs: { ...DEFAULT_STATE.prefs, ...(saved.prefs || {}) },
+        read: { ...(saved.read || {}) },
+        sent: { ...(saved.sent || {}) },
+        saved: Array.isArray(saved.saved) ? saved.saved.filter((id) => EV[id]) : BASE_SAVED.slice(),
+      };
+    } catch {
+      return clone(DEFAULT_STATE);
+    }
+  }
+  function persist() {
+    try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode */ }
+  }
+
+  let state = load();
+  let screen = 'schedule';
+  let trail = [];
+  let lastStep = 1;
+  let flashText = '';
+  let pendingFocus = null;
+  /* After Back from a thread, b4 is still the list that was left, so the row
+     that had been open keeps aria-pressed="true" instead of losing its place. */
+  let returnedThread = false;
+  /* The row that was clicked: b5 opens THAT thread, not always the default. */
+  let pendingThread = null;
+  /* Một tab tài khoản cần mở sau render (đường “Mở Quản trị” từ Hộp thư). */
+  let pendingAcctTab = null;
+  const root = document.getElementById('bb-screen');
+
+  /* ?role= là công cụ duyệt bài cho ảnh 4 khung; #bN vẫn là deep link công khai. */
+  const ROLE_PARAM = new URLSearchParams(location.search).get('role');
+  if (ROLE_PARAM && ROLES[ROLE_PARAM]) state.role = ROLE_PARAM;
+
+  /* ── nhịp (ngày 4) ─────────────────────────────────────────────────
+     Every paint remembers the scroll of the step+view it leaves, so Back
+     returns to the row you left and a tab/week change never snaps to the
+     top. `nextMotion` is the name of the movement the click asked for; the
+     keyframes and their numbers live in screen.css. */
+  let mounted = false;
+  let nextMotion = null;
+  let paintedKey = null;
+  const scrollMemo = new Map();
+
+  /* ── dates, text ─────────────────────────────────────────────────── */
+  const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+  const WDFULL = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  const MONTHS = ['tháng 1', 'tháng 2', 'tháng 3', 'tháng 4', 'tháng 5', 'tháng 6', 'tháng 7', 'tháng 8', 'tháng 9', 'tháng 10', 'tháng 11', 'tháng 12'];
+  const esc = (value) => String(value).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  function parts(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    return { y, m, d };
+  }
+  function dow(iso) {
+    const { y, m, d } = parts(iso);
+    return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  }
+  function addDays(iso, n) {
+    const { y, m, d } = parts(iso);
+    return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+  }
+  function mondayOf(iso) {
+    return addDays(iso, -((dow(iso) + 6) % 7));
+  }
+  function shortDate(iso) {
+    const { m, d } = parts(iso);
+    return `${WD[dow(iso)]} ${pad2(d)}.${pad2(m)}`;
+  }
+  function longDate(iso) {
+    const { m, d } = parts(iso);
+    return `${WDFULL[dow(iso)]}, ${d} ${MONTHS[m - 1]}`;
+  }
+  function monthLabel(iso) {
+    const { y, m } = parts(iso);
+    return `Tháng ${m} · ${y}`;
+  }
+  function weekRange(iso) {
+    const start = mondayOf(iso);
+    const end = addDays(start, 6);
+    const a = parts(start);
+    const b = parts(end);
+    return a.m === b.m ? `${a.d} – ${b.d}.${pad2(b.m)}` : `${a.d}.${pad2(a.m)} – ${b.d}.${pad2(b.m)}`;
+  }
+  function weekDays(iso) {
+    const start = mondayOf(iso);
+    return Array.from({ length: 7 }, (_, i) => addDays(start, i));
+  }
+
+  const savedIds = () => state.saved.filter((id) => EV[id]);
+  const savedEvents = () => savedIds().map((id) => EV[id]).sort((a, b) => `${a.day}${a.time}`.localeCompare(`${b.day}${b.time}`));
+  const isSaved = (id) => state.saved.includes(id);
+  /* Newest first: the unread 09:41 today sits above yesterday's thread. */
+  const threads = () => (state.emptyInbox ? [] : state.deleted ? THREADS.filter((t) => t.id !== 'bunchay') : THREADS)
+    .slice().sort((a, b) => b.ts.localeCompare(a.ts));
+  const isUnread = (t) => !!t.unread && !state.read[t.id];
+  const unreadCount = () => threads().filter(isUnread).length;
+
+  /* ── vai ───────────────────────────────────────────────────────────── */
+  const roleKey = () => (ROLES[state.role] ? state.role : (STEP_ROLE[lastStep] || 'member'));
+  const roleMeta = () => ROLES[roleKey()];
+  const isGuestRole = () => roleKey() === 'guest';
+  const isHostRole = () => roleKey() === 'host';
+  const isTeamRole = () => TEAM_ROLES.includes(roleKey());
+  const isAdminRole = () => roleKey() === 'admin';
+  /* Admin có tab riêng; team không bao giờ thấy tab Tổ chức của host. */
+  function acctTab() {
+    if (isAdminRole()) return state.accountTab === 'personal' ? 'personal' : 'admin';
+    if (isHostRole()) return state.accountTab === 'host' ? 'host' : 'personal';
+    return 'personal';
+  }
+
+  function eventsOn(iso) {
+    return EVENTS.filter((e) => e.day === iso).sort((a, b) => a.time.localeCompare(b.time));
+  }
+  function savedOn(iso) {
+    return savedEvents().filter((e) => e.day === iso);
+  }
+  function nextSavedDay(from) {
+    for (let i = 1; i <= 60; i += 1) {
+      const iso = addDays(from, i);
+      if (savedOn(iso).length) return iso;
+    }
+    return null;
+  }
+  function nextDiscoverDay(from) {
+    for (let i = 1; i <= 60; i += 1) {
+      const iso = addDays(from, i);
+      if (eventsOn(iso).length) return iso;
+    }
+    return null;
+  }
+
+  /* Navigation is the shared dock (shared/dock.js): a 5-slot pill below 1100px,
+     an 84px left rail from 1100px. Me renders no second nav of its own. */
+  const DOCK_SLOT = { schedule: 'schedule', inbox: 'inbox', account: 'account' };
+  function syncDock() {
+    const slot = DOCK_SLOT[screen] || 'none';
+    const layer = document.querySelector('[data-bb-dock]');
+    if (layer) layer.setAttribute('data-dock-active', slot);
+    window.BBDock?.setActive(slot);
+  }
+
+  function backTarget() {
+    /* Cổng khách không phải màn đã đẩy: không có lịch sử trong màn để lùi. */
+    if (isGuestRole()) return null;
+    if (state.accountDetail) return { kind: 'detail', step: lastStep, label: 'Tài khoản' };
+    /* A thread is a push at 390; from 834 the list never left, so CSS hides it. */
+    if (lastStep === 5) return { kind: 'detail', step: 4, label: 'Hộp thư' };
+    const top = trail[trail.length - 1];
+    return top ? { kind: 'trail', step: top.step, label: top.label } : null;
+  }
+
+  function bar() {
+    const back = backTarget();
+    const titles = { schedule: 'Lịch', inbox: 'Hộp thư', account: 'Tài khoản' };
+    const controls = {
+      schedule: `<button type="button" class="me-pill" data-act="today" ${state.day === TODAY ? 'disabled' : ''}>Hôm nay</button>`,
+      inbox: unreadCount() > 0
+        ? `<button type="button" class="me-pill" data-act="filter" data-filter="${state.filter === 'unread' ? 'all' : 'unread'}" aria-pressed="${state.filter === 'unread'}">${unreadCount()} chưa đọc</button>`
+        : '',
+      account: '',
+    };
+    return `<header class="me-bar sh-bar">
+      <div class="me-bar-lead">
+        ${back ? `<button type="button" class="me-back" data-act="back" data-back-kind="${back.kind}" aria-label="Quay lại ${esc(back.label)}">${ic('back', 20)}<span class="me-back-label">${esc(back.label)}</span></button>` : ''}
+        <div>
+          <p class="me-eyebrow">Của tôi</p>
+          <h1 class="me-title">${titles[screen]}</h1>
+        </div>
+      </div>
+      <div class="me-bar-end">${controls[screen]}</div>
+    </header>`;
+  }
+
+  /* The prototype margin note. Marked so nobody reads it as app UI. */
+  function stateBand(info) {
+    /* Ở ba state account, lớp vai có thể che nội dung của state: khách không có
+       hồ sơ, team không có tab Tổ chức. Ghi chú phải nói đúng điều đang thấy. */
+    let shown = info;
+    if (screen === 'account' && isGuestRole()) {
+      shown = { kind: 'guest', kindLabel: 'Khách', title: `State ${lastStep}/9 nằm sau cổng đăng nhập`, source: 'guestAccess.js: khách chỉ đọc Home, Map, Sự kiện, Tìm kiếm, Duyệt theo loại. Của tôi cần tài khoản.', body: 'Đây vẫn là bước của state gốc; lớp vai chỉ cho thấy phần khách được thấy.' };
+    } else if (lastStep === 9 && isTeamRole()) {
+      shown = { kind: 'host', kindLabel: 'Host · không thuộc vai này', title: 'Team không thấy tab Tổ chức', source: 'Account.jsx: tab Tổ chức chỉ có khi organizer mode bật. Team vào dự án qua Project Hub, không qua Hosting.', body: 'State 9 vẫn là state host. Đổi vai cho thấy phần vai đó được phép thấy, không xoá state.' };
+    } else if (lastStep === 9 && isAdminRole()) {
+      shown = { kind: 'host', kindLabel: 'Host · xem bằng Quản trị', title: 'Admin không mượn tab Tổ chức', source: 'Account.jsx: tab Quản trị chỉ hiện khi accountType = admin; tab Tổ chức là của organizer mode.', body: 'State 9 vẫn là state host. Admin thấy việc quản trị ở tab riêng, không giả làm host.' };
+    } else if (lastStep === 9 && !isHostRole()) {
+      shown = { kind: 'host', kindLabel: 'Host · bạn chưa bật', title: `State host không dành cho ${roleMeta().label}`, source: 'Account.jsx: tab Tổ chức chỉ có khi organizer mode bật. Người chưa bật thấy lời mời Hosting, không thấy bốn ô của host.', body: 'State 9 vẫn là state host. Đổi vai chỉ cho thấy phần vai đó được phép thấy.' };
+    }
+    return `<aside class="me-state" data-kind="${shown.kind}" aria-label="Ghi chú prototype">
+      <p class="me-state-k">Ghi chú prototype · trạng thái ${lastStep}/9 · ${esc(shown.kindLabel)}</p>
+      <p class="me-state-t">${esc(shown.title)}</p>
+      <p class="me-state-s">${shown.source}</p>
+      <p class="me-state-b">${shown.body}</p>
+    </aside>`;
+  }
+
+  /* ── lớp vai · dải vai, cổng khách, bảng quyền ──────────────────── */
+  function roleBand() {
+    const meta = roleMeta();
+    const who = isHostRole() ? `Bạn tổ chức · ${EVENTS.length} buổi`
+      : isTeamRole() ? `Bạn là ${meta.label} · dự án Bữa Chay Sân Gạch`
+        : isAdminRole() ? `Bạn là Admin · ${EVENTS.length} sự kiện toàn hệ thống`
+          : isGuestRole() ? 'Bạn đang xem với tư cách khách'
+            : 'Bạn là thành viên';
+    return `<div class="me-roleband" data-roleband data-role="${roleKey()}">
+      <p class="me-roleband-k">Vai · ${esc(meta.label)}</p>
+      <p class="me-roleband-l"><b>${esc(who)}</b> <span class="me-roleband-dot" aria-hidden="true">·</span> <span>${esc(meta.line)}</span></p>
+      <button type="button" class="me-roleband-btn" data-act="perms" aria-haspopup="dialog">Bảng quyền</button>
+    </div>`;
+  }
+
+  /* Cổng khách: đúng chuỗi guestAccess.js, ba lối ra thật.
+     Ở 390 chỉ cột mục lục hiện nên nó mang cả lời mời; từ 834 tờ đọc mới là chỗ đầy đủ. */
+  function guestGateIndex(kind) {
+    const copy = kind === 'schedule'
+      ? { k: 'guestAccess.js · context “schedule”', title: 'Lịch của bạn', body: 'Đăng nhập để lưu kế hoạch vào lịch và xem trên mọi thiết bị.' }
+      : { k: 'guestAccess.js · context “message”', title: 'Hộp thư của bạn', body: 'Đăng nhập để nhắn tin. Bạn sẽ quay lại đúng cuộc trò chuyện này.' };
+    return `<section class="me-index" aria-label="Cần đăng nhập">
+      <div class="me-month"><p class="me-kicker">Của tôi · Khách</p></div>
+      <div class="me-inline-state" data-only="narrow" data-kind="guest">
+        <p class="me-state-k">Ghi chú prototype · trạng thái ${lastStep}/9 · Khách</p>
+        <p class="me-kicker">Chưa đăng nhập</p>
+        <h3>${copy.title}</h3>
+        <p>${copy.body}</p>
+        <p class="me-guest-row">Đăng nhập để lưu sự kiện và nhắn tin</p>
+        <a class="me-link" href="../onboarding/index.html#b8">Đăng nhập hoặc tạo tài khoản ${FWD()}</a><br>
+        <a class="me-link" href="../discover/index.html#b1">Để sau, xem tiếp Khám phá ${FWD()}</a>
+      </div>
+      <p class="me-guest-quiet">Mục lục này không có dữ liệu vì khách chưa có tài khoản. Không vẽ lịch hay hộp thư rỗng giả.</p>
+    </section>`;
+  }
+
+  function guestGatePane(kind) {
+    const copy = kind === 'schedule'
+      ? { k: 'guestAccess.js · context “schedule”', title: 'Lịch của bạn', body: 'Đăng nhập để lưu kế hoạch vào lịch và xem trên mọi thiết bị.' }
+      : { k: 'guestAccess.js · context “message”', title: 'Hộp thư của bạn', body: 'Đăng nhập để nhắn tin. Bạn sẽ quay lại đúng cuộc trò chuyện này.' };
+    return `<section class="me-pane me-pane-full" aria-label="Khách cần đăng nhập">
+      <div class="me-pane-grid">
+        <div class="me-pane-main">
+          <div class="me-pane-head">
+            <p class="me-kicker">Của tôi · Khách</p>
+            <h2 class="me-pane-title">Chưa<br>đăng nhập</h2>
+            <p class="me-pane-sub">${copy.body}</p>
+          </div>
+          ${stateBand(STEPS[lastStep].info)}
+          <div class="me-prompt me-egate">
+            <p class="me-dialog-k">${copy.k}</p>
+            <h3>${copy.title}</h3>
+            <p>${copy.body}</p>
+            <ul class="me-benefits">
+              <li><span aria-hidden="true">${ic('heart', 16)}</span>Lưu sự kiện, xem lại trên mọi thiết bị</li>
+              <li><span aria-hidden="true">${ic('tag', 16)}</span>Giữ chỗ trong vài giây, nhận vé QR</li>
+              <li><span aria-hidden="true">${ic('inbox', 16)}</span>Nhắn trực tiếp cho host</li>
+            </ul>
+            <div class="me-prompt-acts">
+              <a class="me-btn" href="../onboarding/index.html#b8">Tiếp tục</a>
+              <a class="me-btn me-btn-quiet" href="../onboarding/index.html#b8">Đăng nhập</a>
+            </div>
+            <a class="me-link" href="../discover/index.html#b1">Để sau, xem tiếp Khám phá ${FWD()}</a>
+          </div>
+          <p class="me-note">Khách vẫn đọc Home, Bản đồ, trang sự kiện, Tìm kiếm và Duyệt theo loại. Ba màn Của tôi cần tài khoản — đây là giới hạn thật, không phải lỗi.</p>
+          <p class="me-foot">Của tôi · ${kind === 'schedule' ? 'Lịch' : 'Hộp thư'} · khách chưa đăng nhập</p>
+        </div>
+        <aside class="me-aside" aria-label="Khách vẫn xem được gì">
+          <p class="me-kicker">Khách vẫn xem được</p>
+          <ul class="me-aside-list">
+            <li><span>Home</span><b>Có</b></li>
+            <li><span>Bản đồ</span><b>Có</b></li>
+            <li><span>Trang sự kiện</span><b>Có</b></li>
+            <li><span>Tìm kiếm</span><b>Có</b></li>
+            <li><span>Duyệt theo loại</span><b>Có</b></li>
+            <li><span>Lịch, vé, hộp thư</span><b>Không</b></li>
+          </ul>
+          <p class="me-note">Danh sách này là <code>GUEST_BROWSE_SCREENS</code> trong guestAccess.js. Nó chặn ở client; dữ liệu công khai vẫn đọc được bằng anon key.</p>
+          <hr class="me-aside-rule">
+          <a class="me-link" href="../discover/index.html#b1">Xem Home như khách ${EXT()}</a>
+        </aside>
+      </div>
+    </section>`;
+  }
+
+  function permissionSheet() {
+    if (!state.permsOpen) return '';
+    return `<div class="me-sheet-layer" data-sheet-backdrop>
+      <article class="me-sheet" role="dialog" aria-modal="true" aria-labelledby="me-perm-title" tabindex="-1">
+        <header class="me-sheet-head">
+          <div>
+            <p class="me-kicker">Cùng chín state, tám danh tính</p>
+            <h2 id="me-perm-title">Bảng quyền</h2>
+          </div>
+          <button type="button" class="me-sheet-x" data-act="permsclose" aria-label="Đóng bảng quyền">${ic('close', 20)}</button>
+        </header>
+        <p class="me-sheet-lede">Quyền đọc theo việc làm được, không theo badge. Dòng của bạn được đánh dấu “bạn đang xem”.</p>
+        <table class="me-perm">
+          <thead><tr><th scope="col">Vai</th><th scope="col">Được làm</th><th scope="col">Không được làm</th></tr></thead>
+          <tbody>
+            ${PERM_ROWS.map((row) => `<tr${row.key === roleKey() ? ' data-current="true"' : ''}>
+              <th scope="row">${esc(ROLES[row.key].label)}${row.key === roleKey() ? ' <span class="me-perm-you">· bạn đang xem</span>' : ''}</th>
+              <td>${esc(row.yes)}</td>
+              <td>${esc(row.no)}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+        <h3 class="me-sheet-h3">Chỗ nào chỉ là ẩn UI</h3>
+        <p class="me-sheet-lede">Năm chỗ dưới đây trông như quyền nhưng không phải. Ghi rõ để lần áp dụng sau không tin vào việc ẩn nút.</p>
+        <ul class="me-uionly">
+          ${UI_ONLY.map((row) => `<li><b>${esc(row.where)}</b><span>${esc(row.how)}</span></li>`).join('')}
+        </ul>
+        <p class="me-sheet-note">Chặn thật đang có: RLS hộp thư và dữ liệu cá nhân; RPC admin; remove sự kiện kiểm vé, hoàn tiền và tranh chấp ở server (migration 188); RLS organizer chỉ mở cột công khai — trừ lỗ hổng cột ngân hàng ghi ở trên.</p>
+        <div class="me-sheet-foot">
+          <button type="button" class="me-btn" data-act="permsclose">Đóng</button>
+          <span class="me-quiet">Vai hiện tại: ${esc(roleMeta().label)} · bước ${lastStep}/9</span>
+        </div>
+      </article>
+    </div>`;
+  }
+
+  /* ── schedule ────────────────────────────────────────────────────── */
+  function scheduleIndex() {
+    const days = weekDays(state.day);
+    const dotSource = state.mode === 'mine' ? savedEvents() : EVENTS;
+    const dotsOn = new Set(dotSource.map((e) => e.day));
+    const saved = savedEvents();
+    return `<section class="me-index" aria-label="Tuần và sự kiện đã lưu">
+      <div class="me-month">
+        <p class="me-kicker">${monthLabel(state.day)}</p>
+        <div class="me-monthnav">
+          <button type="button" data-act="shiftweek" data-n="-7" aria-label="Tuần trước">${ic('back', 16)}</button>
+          <span>${weekRange(state.day)}</span>
+          <button type="button" data-act="shiftweek" data-n="7" aria-label="Tuần sau">${ic('chevron', 16)}</button>
+        </div>
+      </div>
+
+      <div class="me-week" role="group" aria-label="Chọn ngày">
+        ${days.map((iso) => {
+          const { d } = parts(iso);
+          const on = iso === state.day;
+          const has = dotsOn.has(iso);
+          return `<button type="button" class="me-wd" data-act="day" data-day="${iso}"
+            aria-pressed="${on}" ${iso === TODAY ? 'data-today="1"' : ''}
+            aria-label="${longDate(iso)}${has ? ', có sự kiện' : ''}">
+            <span class="me-wd-l">${WD[dow(iso)]}</span>
+            <span class="me-wd-d">${d}</span>
+            <span class="me-wd-dot" ${has ? '' : 'hidden'}></span>
+          </button>`;
+        }).join('')}
+      </div>
+      <p class="me-tz">Giờ Sài Gòn (GMT+7)</p>
+
+      ${saved.length ? `<div class="me-sec-head">
+        <h2>Đã lưu</h2>
+        <span>${saved.length} sự kiện</span>
+      </div>
+      <div class="me-rows">
+        ${saved.map((ev) => `
+          <button type="button" class="me-row" data-act="saved" data-id="${ev.id}" data-day="${ev.day}"
+            aria-pressed="${ev.day === state.day}" aria-label="Mở ngày ${esc(ev.title)}">
+            <img class="me-thumb" src="${ev.photo}" alt="" width="42" height="42">
+            <span class="me-row-text">
+              <span class="me-row-title">${esc(ev.title)}</span>
+              <span class="me-row-meta">${shortDate(ev.day)} · ${ev.time} · ${esc(ev.area)}</span>
+            </span>
+            <span class="me-row-end">${esc(ev.price)}<span class="me-stamp">đã lưu</span></span>
+          </button>`).join('')}
+      </div>
+      <p class="me-note">Sự kiện bạn lưu hiện ở đây trên mọi thiết bị. Lưu không phải là vé.</p>` : ''}
+    </section>`;
+  }
+
+  function nowBar() {
+    return `<div class="me-nowbar" aria-label="${NOW_TEXT}"><span>${NOW_TEXT}</span><span aria-hidden="true"></span></div>`;
+  }
+
+  function scheduleCard(ev, mode) {
+    const saved = isSaved(ev.id);
+    const discover = mode === 'discover';
+    return `<div class="me-slot" data-saved="${saved && !discover ? '1' : '0'}">
+      <span class="me-slot-time">${ev.time}</span>
+      <span class="me-slot-rail" aria-hidden="true"><i></i></span>
+      <article class="me-card ${discover ? 'me-card-disc' : ''}">
+        <div class="me-card-head">
+          <p class="me-kicker">${discover ? 'Gợi ý khám phá' : `<span class="me-kicker-type">${catGlyph(ev.type)}${esc(ev.cat)}</span>`}</p>
+          ${saved && !discover ? '<span class="me-stamp">đã lưu</span>' : ''}
+        </div>
+        <h3 class="me-card-title">${esc(ev.title)}</h3>
+        <p class="me-card-meta">${esc(ev.area)} · ${ev.seats} chỗ · ${esc(ev.price)} · ${shortDate(ev.day)}</p>
+        <p class="me-card-note">${esc(ev.note)}</p>
+        <p class="me-source">Nguồn: ${discover ? 'sự kiện công khai (chưa lưu)' : 'Đã lưu · favorites, note 99'} — ${discover ? 'không phải vé' : 'không phải vé'}</p>
+        <div class="me-card-acts">
+          <button type="button" class="me-link" data-act="event" data-id="${ev.id}" aria-expanded="${state.eventId === ev.id}">${state.eventId === ev.id ? 'Đang mở' : 'Chi tiết trong lịch'}</button>
+          ${discover
+            ? (saved
+              ? `<button type="button" class="me-link" data-act="unsave" data-id="${ev.id}">Bỏ lưu</button>`
+              : `<button type="button" class="me-link" data-act="save" data-id="${ev.id}"><span class="me-ic" aria-hidden="true">${ic('heart', 16)}</span> Lưu vào lịch banbe</button>`)
+            : `<button type="button" class="me-link" data-act="cal" data-id="${ev.id}">Thêm vào lịch (.ics)</button>`}
+          <a class="me-link" href="${eventHref(ev)}" data-app="${ev.url}">${eventLinkLabel(ev, 'Trang sự kiện')} ${EXT()}</a>
+        </div>
+      </article>
+    </div>`;
+  }
+
+  function scheduleLedger() {
+    const zeros = lastStep === 1;
+    return `<div class="me-ledger">
+      <p class="me-kicker">Sổ trạng thái</p>
+      <ul>
+        <li><span>Đã lưu</span><b>${savedEvents().length}</b></li>
+        <li><span>Vé / đặt chỗ</span><b>0</b></li>
+        <li><span>Đang giữ chỗ</span><b>0</b></li>
+        <li><span>Chờ host xác nhận</span><b>0</b></li>
+        <li><span>Giữ chỗ đã hết hạn</span><b>0</b><em>không lên lịch</em></li>
+        <li><span>Sự kiện đã huỷ</span><b>0</b><em>rời lịch</em></li>
+        <li><span>Đã hết chỗ</span><b>0</b><em>vẫn hiện, không phải vé</em></li>
+      </ul>
+      <p class="me-note">${zeros
+        ? 'Tài khoản mới nên mọi dòng bằng 0 — đây là số thật của trạng thái trống, không phải badge giữ chỗ.'
+        : 'Số 0 là thật: không có đặt chỗ nào, không buổi nào bị huỷ hay hết chỗ trong bộ dữ liệu này.'}</p>
+      <p class="me-rule-src">Luật: <code>schedulePresentation.js</code> — giữ chỗ hết hạn không phải kế hoạch (:37); sự kiện huỷ rời lịch (:61); kế hoạch chưa có giờ được đếm riêng (:64).</p>
+    </div>`;
+  }
+
+  function scheduleAside() {
+    const saved = savedEvents();
+    return `<aside class="me-aside" aria-label="Tóm tắt tuần">
+      <p class="me-kicker">Tuần này</p>
+      <p class="me-aside-num">${saved.length}<span>sự kiện đã lưu</span></p>
+      <ul class="me-aside-list">
+        ${saved.map((ev) => `<li><span>${shortDate(ev.day)}</span><b>${esc(ev.title)}</b></li>`).join('')}
+        <li><span>Vé sắp tới</span><b>0</b></li>
+        <li><span>Thông báo</span><b>0</b></li>
+      </ul>
+      ${scheduleLedger()}
+      <hr class="me-aside-rule">
+      <a class="me-link" href="../discover/index.html#b1" data-app="https://www.banbe.app/">Tìm thêm buổi khác ${EXT()}</a>
+      <p class="me-note">Giờ và giá lấy từ production ngày 27.11.2026. Giá là VND, price_vnd là đơn vị nhỏ.</p>
+    </aside>`;
+  }
+
+  function scheduleRoleBlock() {
+    if (isHostRole()) {
+      const own = eventsOn(state.day);
+      const next = own.length ? null : nextDiscoverDay(state.day);
+      return `<div class="me-rol estrip" data-rol="host" aria-label="Việc host trong ngày">
+        <p class="me-rol-k">Hosting · bạn tổ chức</p>
+        <h3 class="me-rol-t">${own.length ? `${own.length} buổi của bạn hôm nay` : 'Hôm nay bạn không tổ chức buổi nào'}</h3>
+        ${own.length ? `<ul class="me-rol-rows">${own.map((ev) => `<li><span>${ev.time}</span><b>${esc(ev.title)}</b><em>${ev.seats} chỗ · ${esc(ev.area)}</em></li>`).join('')}</ul>`
+          : `<p class="me-rol-p">${next ? `Buổi gần nhất của bạn: ${shortDate(next)}.` : 'Chưa có buổi công khai nào sắp tới.'} Lịch đã lưu bên dưới vẫn là lịch cá nhân của bạn.</p>`}
+        <div class="me-rol-acts">
+          <a class="me-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">Mở Hosting ${EXT()} <span class="me-app-note">app thật</span></a>
+          <a class="me-link" href="../event/index.html#b1">Xem buổi ở cụm Sự kiện ${EXT()}</a>
+          <span class="me-rol-note">Không tự lưu buổi mình tổ chức — host quản lý, không mua vé của mình.</span>
+        </div>
+      </div>`;
+    }
+    if (isTeamRole()) {
+      const meta = roleMeta();
+      const can = {
+        manager: 'Sửa việc đội, lane, lời mời Lane lead và Helper',
+        finance: 'Xác nhận tiền vào, hoàn tiền, mở cửa vào',
+        lane: 'Check-in lane được giao trong ngày diễn ra',
+        helper: 'Check-in khi Lane lead giao việc',
+      }[roleKey()];
+      const cannot = {
+        manager: 'Sửa giá, nội dung hay thời gian của buổi',
+        finance: 'Sửa nội dung buổi hoặc quản lý đội',
+        lane: 'Check-in lane khác, sửa giá hay nội dung',
+        helper: 'Tự nhận việc, sửa nội dung hay mời người',
+      }[roleKey()];
+      return `<div class="me-rol estrip team" data-rol="${roleKey()}" aria-label="Việc của đội trong ngày">
+        <p class="me-rol-k">Đội dự án · Bữa Chay Sân Gạch</p>
+        <h3 class="me-rol-t">${esc(meta.label)} · ${ownDayLabel()}</h3>
+        <ul class="me-rol-rows">
+          <li><span>Được</span><b>${esc(can)}</b></li>
+          <li><span>Không</span><b>${esc(cannot)}</b></li>
+          <li><span>Lịch host</span><b>Không hiện ở đây. Việc của bạn nằm trong Project Hub.</b></li>
+        </ul>
+        <div class="me-rol-acts">
+          <a class="me-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">Mở Project Hub ${EXT()} <span class="me-app-note">app thật</span></a>
+          <a class="me-link" href="../event/index.html#b1">Xem buổi ở cụm Sự kiện ${EXT()}</a>
+          <span class="me-rol-note">Ngày diễn ra 28.11 · 18:30, giờ Sài Gòn.</span>
+        </div>
+      </div>`;
+    }
+    if (isAdminRole()) {
+      return `<div class="me-rol estrip admin" data-rol="admin" aria-label="Việc quản trị trong ngày">
+        <p class="me-rol-k">Quản trị · toàn hệ thống</p>
+        <h3 class="me-rol-t">${EVENTS.length} sự kiện trong bộ dữ liệu · 0 tranh chấp mở · 0 khoản chờ</h3>
+        <ul class="me-rol-rows">
+          <li><span>Sự kiện</span><b>4 buổi của Nhà Chung, 2 buổi hôm nay</b></li>
+          <li><span>Remove</span><b>0 đang chặn — không có vé, hoàn tiền hay tranh chấp mở</b></li>
+          <li><span>Lịch bên dưới</span><b>Là lịch cá nhân của bạn, không phải dữ liệu quản trị</b></li>
+        </ul>
+        <div class="me-rol-acts">
+          <a class="me-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">Quản lý sự kiện ${EXT()} <span class="me-app-note">app thật</span></a>
+          <button type="button" class="me-link" data-act="perms">Xem bảng quyền</button>
+        </div>
+      </div>`;
+    }
+    return '';
+  }
+
+  function ownDayLabel() {
+    return state.day === TODAY ? 'hôm nay' : `ngày ${shortDate(state.day)}`;
+  }
+
+  function schedulePane() {
+    const items = state.mode === 'mine' ? savedOn(state.day) : eventsOn(state.day);
+    const next = state.mode === 'mine' ? nextSavedDay(state.day) : nextDiscoverDay(state.day);
+    const empty = items.length === 0;
+    const mineEmpty = empty && state.mode === 'mine';
+    /* A brand-new account (nothing saved at all) says empty once, with one exit. */
+    const noPlans = state.mode === 'mine' && savedEvents().length === 0;
+    return `<section class="me-pane" aria-label="Ngày đang xem">
+      <div class="me-pane-grid">
+        <div class="me-pane-main">
+          ${scheduleRoleBlock()}
+          <div class="me-pane-head">
+            <p class="me-kicker">${state.day === TODAY ? 'Hôm nay' : 'Đang xem'}</p>
+            <h2 class="me-pane-title">${longDate(state.day)}</h2>
+            ${mineEmpty ? '' : `<p class="me-pane-sub">${empty
+              ? 'Không có sự kiện công khai nào trong ngày này.'
+              : `${items.length} buổi · bắt đầu ${items[0].time} · ${esc(items[0].area)}`}</p>`}
+            <div class="me-seg" role="tablist" aria-label="Lịch của tôi hoặc Khám phá">
+              <button type="button" class="me-seg-btn" role="tab" data-act="mode" data-mode="mine" aria-selected="${state.mode === 'mine'}">Lịch của tôi</button>
+              <button type="button" class="me-seg-btn" role="tab" data-act="mode" data-mode="discover" aria-selected="${state.mode === 'discover'}">Khám phá</button>
+            </div>
+          </div>
+
+          ${nowBar()}
+
+          ${state.eventId ? eventSheet(EV[state.eventId]) : ''}
+
+          ${empty ? `<div class="me-empty">
+            <h3>${state.mode === 'mine' ? (noPlans ? 'Chưa có kế hoạch nào' : 'Ngày này còn trống') : 'Hôm nay chưa có buổi nào'}</h3>
+            ${state.mode === 'mine'
+              ? `<p>Lưu một sự kiện, nó sẽ hiện ở đây.</p>
+                <a class="me-link" href="../discover/index.html#b1" data-app="https://www.banbe.app/">Tìm sự kiện ${FWD()}</a>`
+              : `<p>${next ? 'Ngày có chấm là ngày có sự kiện.' : 'Chưa có sự kiện công khai sắp tới nào. Xem bản đồ hoặc quay lại sau nhé.'}</p>
+                ${next
+                  ? `<button type="button" class="me-link" data-act="day" data-day="${next}">Tới ${shortDate(next)} ${FWD()}</button>`
+                  : `<a class="me-link" href="../discover/index.html#b1" data-app="https://www.banbe.app/">Mở bản đồ ${EXT()}</a>`}`}
+            <p class="me-exit-note">Lối ra thật của app: đổi sang Khám phá cùng ngày, hoặc mở bản đồ. Không có màn "chưa có gì" riêng.</p>
+          </div>` : `<div class="me-agenda">${items.map((ev) => scheduleCard(ev, state.mode)).join('')}</div>`}
+
+          ${stateBand(STEPS[lastStep].info)}
+          <p class="me-note">${state.mode === 'mine'
+            ? 'Sự kiện đã lưu hiện trên lịch ở mọi thiết bị. Thêm vào lịch chỉ tạo file .ics trên máy bạn.'
+            : 'Gợi ý khám phá là sự kiện công khai, không phải vé. Nét đứt để không lẫn với kế hoạch đã lưu.'}</p>
+          <p class="me-foot">Của tôi · Lịch · dữ liệu 27.11.2026 · giá VND</p>
+        </div>
+        ${noPlans ? '' : scheduleAside()}
+      </div>
+    </section>`;
+  }
+
+  function eventSheet(ev) {
+    const saved = isSaved(ev.id);
+    return `<article class="sh-event" tabindex="-1" aria-label="Chi tiết ${esc(ev.title)} trong lịch">
+      <div class="sh-event-head">
+        <img class="sh-event-photo" src="${ev.photo}" alt="" width="84" height="84">
+        <div>
+          <p class="me-kicker"><span class="me-kicker-type">${catGlyph(ev.type)}${esc(ev.cat)}</span> · ${saved ? 'đã lưu' : 'gợi ý khám phá'}</p>
+          <h3 class="sh-event-title">${esc(ev.title)}</h3>
+          <p class="sh-event-meta">${longDate(ev.day)} · ${ev.time} · ${esc(ev.area)}</p>
+        </div>
+      </div>
+      <dl class="sh-event-facts">
+        <div><dt>Giá</dt><dd>${esc(ev.price)}</dd></div>
+        <div><dt>Chỗ</dt><dd>${ev.seats}</dd></div>
+        <div><dt>Giờ</dt><dd>${ev.time} GMT+7</dd></div>
+        <div><dt>Host</dt><dd>${esc(ev.host)}</dd></div>
+      </dl>
+      <p class="sh-event-note">${esc(ev.note)}</p>
+      <div class="sh-event-acts">
+        ${saved
+          ? `<button type="button" class="me-link" data-act="unsave" data-id="${ev.id}">Bỏ lưu</button>`
+          : `<button type="button" class="me-link" data-act="save" data-id="${ev.id}"><span class="me-ic" aria-hidden="true">${ic('heart', 16)}</span> Lưu vào lịch banbe</button>`}
+        <button type="button" class="me-link" data-act="cal" data-id="${ev.id}">Thêm vào lịch (.ics)</button>
+        <a class="me-link" href="${eventHref(ev)}" data-app="${ev.url}">${eventLinkLabel(ev, 'Trang sự kiện')} ${EXT()}</a>
+      </div>
+      <p class="me-note">Tờ này nằm trong Lịch. Đóng bằng Back để về đúng ngày và đúng dòng vừa rời. Giữ chỗ vẫn ở trang sự kiện.</p>
+    </article>`;
+  }
+
+  /* ── inbox ───────────────────────────────────────────────────────── */
+  function threadSnippet(th) {
+    const sent = state.sent[th.id] || [];
+    return sent.length ? sent[sent.length - 1].text : th.last;
+  }
+
+  function teamChannels() {
+    return `<div class="me-channels" data-rol="team" aria-label="Kênh đội dự án">
+      <p class="me-rol-k">Kênh đội · Bữa Chay Sân Gạch</p>
+      <ul>
+        <li><b>Zalo</b><span>Nhóm bếp</span><em>kênh mẫu</em></li>
+        <li><b>Google Meet</b><span>Họp trước giờ</span><em>kênh mẫu</em></li>
+      </ul>
+      <p class="me-note">Link do Host đặt trong Project Hub. Kênh ngoài banbe: ai có URL đều vào được — đây không phải quyền.</p>
+      <a class="me-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">Mở kênh trong Project Hub ${EXT()} <span class="me-app-note">app thật</span></a>
+    </div>`;
+  }
+
+  function inboxRoleBlock() {
+    if (isHostRole()) {
+      return `<div class="me-rol estrip" data-rol="host" aria-label="Hộp thư khách của host">
+        <p class="me-rol-k">Hosting · hộp thư khách</p>
+        <h3 class="me-rol-t">${threads().length} cuộc trò chuyện với khách · ${unreadCount()} chưa đọc</h3>
+        <p class="me-rol-p">Cùng một thread, nhìn từ phía host: tin của host là của bạn, tin của khách là của ${esc(ACCOUNT.name)}. Mở thread để trả lời với vai host.</p>
+        <div class="me-rol-acts"><button type="button" class="me-link" data-act="perms">Ai được đọc hộp thư này?</button></div>
+      </div>${teamChannels()}`;
+    }
+    if (isTeamRole()) {
+      const meta = roleMeta();
+      return `<div class="me-rol estrip team" data-rol="${roleKey()}" aria-label="Hộp thư của đội">
+        <p class="me-rol-k">Đội dự án · ${esc(meta.label)}</p>
+        <h3 class="me-rol-t">Team không đọc hộp thư khách của host</h3>
+        <p class="me-rol-p">Hai thread bên dưới là hộp thư cá nhân của chính bạn. Việc của đội nằm ở kênh đội và Project Hub, không ở hộp thư khách.</p>
+      </div>${teamChannels()}`;
+    }
+    if (isAdminRole()) {
+      return `<div class="me-rol estrip admin" data-rol="admin" aria-label="Quản trị hộp thư">
+        <p class="me-rol-k">Quản trị · hộp thư</p>
+        <h3 class="me-rol-t">0 mục chờ · 0 tranh chấp mở</h3>
+        <p class="me-rol-p">Admin không có hộp thư khách riêng. Đây là hộp thư cá nhân của bạn; việc quản trị nằm ở Tài khoản › Quản trị.</p>
+        <div class="me-rol-acts"><button type="button" class="me-link" data-act="adminaccount">Mở Quản trị ${FWD()}</button></div>
+      </div>`;
+    }
+    return '';
+  }
+
+  function inboxIndex() {
+    const list = threads();
+    const unread = unreadCount();
+    return `<section class="me-index" aria-label="Cuộc trò chuyện">
+      <div class="me-month"><p class="me-kicker">Hoạt động</p></div>
+      <div class="me-seg" role="tablist" aria-label="Tin nhắn hoặc Thông báo">
+        <button type="button" class="me-seg-btn" role="tab" data-act="tab" data-tab="messages" aria-selected="${state.tab === 'messages'}">Tin nhắn${unread ? ` · ${unread}` : ''}</button>
+        <button type="button" class="me-seg-btn" role="tab" data-act="tab" data-tab="notifications" aria-selected="${state.tab === 'notifications'}">Thông báo</button>
+      </div>
+      ${inboxRoleBlock()}
+      ${state.tab === 'notifications' ? `<p class="me-empty-row">Chưa có thông báo nào. Tài khoản này không có vé, thanh toán hay hoàn tiền nào để báo.</p>` : `
+      ${list.length ? `<div class="me-chips" role="group" aria-label="Lọc cuộc trò chuyện">
+        <button type="button" class="me-chip" data-act="filter" data-filter="all" aria-pressed="${state.filter === 'all'}">Tất cả</button>
+        <button type="button" class="me-chip" data-act="filter" data-filter="unread" aria-pressed="${state.filter === 'unread'}">Chưa đọc</button>
+      </div>` : ''}
+      ${lastStep === 3 ? inlineEmptyInbox() : ''}
+      ${lastStep === 6 ? inlineDeleted() : ''}
+      <div class="me-rows">
+        ${list.length ? list
+          .filter((th) => state.filter !== 'unread' || isUnread(th))
+          .map((th) => {
+            const ev = EV[th.ev];
+            const unreadRow = isUnread(th);
+            const active = (lastStep === 5 || returnedThread) && state.thread === th.id;
+            return `<button type="button" class="me-row" data-act="thread" data-id="${th.id}"
+              data-unread="${unreadRow ? '1' : '0'}" aria-pressed="${active}" aria-label="Mở cuộc trò chuyện ${esc(ev.title)}">
+              <img class="me-thumb" src="${ev.photo}" alt="" width="42" height="42">
+              <span class="me-row-text">
+                <span class="me-row-title">${unreadRow ? '<span class="me-dot" aria-label="Chưa đọc"></span>' : ''}${esc(ev.title)}</span>
+                <span class="me-row-meta">${isHostRole() ? `Khách · ${esc(ACCOUNT.name)}` : esc(ev.host)} · ${shortDate(ev.day)}</span>
+                <span class="me-row-snippet">${esc(threadSnippet(th))}</span>
+              </span>
+              <span class="me-row-end">${th.at}</span>
+            </button>`;
+          }).join('')
+          : (list.length ? '<p class="me-empty-row">Không có cuộc trò chuyện chưa đọc.</p>' : '')}
+      </div>
+      <p class="me-note">Cuộc trò chuyện chỉ có khi bạn nhắn host hoặc host nhắn bạn. Không có badge tự sinh.</p>`}
+    </section>`;
+  }
+
+  /* The 390 frame shows only the index column, so these two states carry their
+     whole message inside it; from 834 the pane says the same thing in full. */
+  function inlineEmptyInbox() {
+    return `<div class="me-inline-state" data-only="narrow">
+      <p class="me-state-k">Ghi chú prototype · trạng thái 3/9 · Trống</p>
+      <h3>Chưa có cuộc trò chuyện nào</h3>
+      <p>Nhắn cho người tổ chức từ trang sự kiện. Cuộc trò chuyện sẽ hiện ở đây.</p>
+      <a class="me-link" href="../discover/index.html#b1" data-app="https://www.banbe.app/">Tìm sự kiện ${FWD()}</a>
+    </div>`;
+  }
+
+  function inlineDeleted() {
+    return `<div class="me-inline-state" data-only="narrow" data-kind="deleted">
+      <p class="me-state-k">Ghi chú prototype · trạng thái 6/9 · Đã xoá</p>
+      <h3>Đã xoá với bạn</h3>
+      <p>Chỉ xoá với bạn. Người kia vẫn giữ cuộc trò chuyện. Nếu họ nhắn lại, cuộc trò chuyện sẽ hiện lại.</p>
+      <a class="me-link" href="../discover/index.html#b1">Tìm sự kiện khác ${FWD()}</a>
+    </div>`;
+  }
+
+  function inboxEmptyPane() {
+    return `<section class="me-pane" aria-label="Hộp thư trống">
+      <div class="me-pane-grid">
+        <div class="me-pane-main">
+          <div class="me-pane-head">
+            <p class="me-kicker">Hộp thư</p>
+            <h2 class="me-pane-title">Chưa có cuộc trò chuyện nào</h2>
+            <p class="me-pane-sub">Nhắn cho người tổ chức từ trang sự kiện. Cuộc trò chuyện sẽ hiện ở đây.</p>
+          </div>
+          ${stateBand(STEPS[lastStep].info)}
+          <a class="me-link" href="../discover/index.html#b1" data-app="https://www.banbe.app/">Tìm sự kiện ${FWD()}</a>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function inboxBoardPane() {
+    const unread = unreadCount();
+    return `<section class="me-pane" aria-label="Chưa chọn cuộc trò chuyện">
+      <div class="me-pane-grid">
+        <div class="me-pane-main">
+          <div class="me-pane-head">
+            <p class="me-kicker">Hộp thư</p>
+            <h2 class="me-pane-title">Chọn một<br>lá thư</h2>
+            <p class="me-pane-sub">Danh sách bên trái ở nguyên khi bạn mở một cuộc trò chuyện. ${threads().length} cuộc trò chuyện, ${unread} chưa đọc.</p>
+          </div>
+          ${stateBand(STEPS[lastStep].info)}
+          <div class="me-empty">
+            <h3>Chưa chọn cuộc trò chuyện nào</h3>
+            <p>Bấm một dòng ở danh sách bên trái, hoặc dùng phím mũi tên để chọn và Enter để mở.</p>
+            ${threads().filter(isUnread).length ? `<button type="button" class="me-link" data-act="thread" data-id="${threads().filter(isUnread)[0].id}">Mở cuộc trò chuyện chưa đọc ${FWD()}</button>` : ''}
+          </div>
+          <p class="me-foot">Của tôi · Hộp thư · không badge tự sinh</p>
+        </div>
+        ${inboxAside()}
+      </div>
+    </section>`;
+  }
+
+  function inboxDeletedPane() {
+    return `<section class="me-pane" aria-label="Cuộc trò chuyện đã xoá">
+      <div class="me-pane-grid">
+        <div class="me-pane-main">
+          <div class="me-pane-head">
+            <p class="me-kicker">Hộp thư · Một cuộc trò chuyện đã xoá</p>
+            <h2 class="me-pane-title">Đã xoá<br>với bạn</h2>
+            <p class="me-pane-sub">Host vẫn giữ cuộc trò chuyện. Nó chỉ biến mất khỏi hộp thư của bạn, và quay lại nếu họ nhắn tiếp.</p>
+          </div>
+          ${stateBand(STEPS[lastStep].info)}
+
+          <div class="me-dialog" role="group" aria-label="Hộp xác nhận thật của app">
+            <p class="me-dialog-k">Hộp xác nhận thật · chép nguyên văn</p>
+            <h3>Xoá cuộc trò chuyện này?</h3>
+            <p>Chỉ xoá với bạn. Người kia vẫn giữ cuộc trò chuyện. Nếu họ nhắn lại cho bạn, cuộc trò chuyện sẽ hiện lại.</p>
+            <div class="me-dialog-acts">
+              <span class="me-dialog-btn">Huỷ</span>
+              <span class="me-dialog-btn" data-danger="1">Xoá</span>
+            </div>
+          </div>
+
+          <h3 class="me-h3">Sau khi bấm Xoá</h3>
+          <ul class="me-facts">
+            <li><span>Dòng trong hộp thư</span><b>biến mất</b></li>
+            <li><span>Với host</span><b>vẫn còn</b></li>
+            <li><span>Hiện lại khi host nhắn</span><b>có, theo câu trên</b></li>
+            <li><span>Màn “đã xoá” để xem lại</span><b class="me-absent">chưa có</b></li>
+            <li><span>Hoàn tác</span><b class="me-absent">chưa có</b></li>
+          </ul>
+
+          <h3 class="me-h3">Đã lưu trữ — trạng thái khác, có thật</h3>
+          <p class="me-quiet">Mục “Đã lưu trữ” nằm trong menu của Hộp thư. Trống thì app nói “Chưa có cuộc trò chuyện nào được lưu trữ.” Ở bước này: 0 cuộc trò chuyện được lưu trữ, 1 dòng còn lại trong hộp thư.</p>
+
+          <p class="me-note">Bước này không phải một dòng thời gian: nó là trạng thái sau khi xoá. Danh sách đầy đủ trước khi xoá ở b4.</p>
+          <p class="me-foot">Của tôi · Hộp thư · xoá với bạn, không xoá với host</p>
+        </div>
+        ${inboxAside()}
+      </div>
+    </section>`;
+  }
+
+  function inboxAside() {
+    const list = threads();
+    if (!list.length) return '';
+    return `<aside class="me-aside" aria-label="Trong hộp thư">
+      <p class="me-kicker">Trong hộp thư</p>
+      <p class="me-aside-num">${list.length}<span>cuộc trò chuyện</span></p>
+      <ul class="me-aside-list">
+        ${list.map((t) => `<li><span>${isUnread(t) ? '<span class="me-dot" aria-label="Chưa đọc"></span>' : ''}${esc(EV[t.ev].host)}</span><b>${esc(EV[t.ev].title)}</b></li>`).join('')}
+        <li><span>Chưa đọc</span><b>${unreadCount()}</b></li>
+        <li><span>Đã lưu trữ</span><b>0</b></li>
+        <li><span>Đã xoá với bạn</span><b>${lastStep === 6 ? 1 : 0}</b></li>
+      </ul>
+      <p class="me-note">Chưa đọc là chấm trên dòng, không phải badge số. Con số đếm từ chính danh sách bên trái.</p>
+      <hr class="me-aside-rule">
+      <a class="me-link" href="../discover/index.html#b1" data-app="https://www.banbe.app/">Tìm sự kiện ${FWD()}</a>
+    </aside>`;
+  }
+
+  function messageBlock(msg) {
+    const th = THREADS.find((row) => row.id === state.thread) || THREADS[0];
+    /* Cùng một thread, hai phía: thành viên thấy tin mình là “Bạn”; host thấy tin
+       host là của mình. Không đổi nội dung, chỉ đổi người đang xem. */
+    const mine = isHostRole() ? msg.who === 'host' : msg.who === 'me';
+    const other = isHostRole() ? ACCOUNT.name : EV[th.ev].host;
+    return `<div class="me-msg" data-mine="${mine ? '1' : '0'}">
+      <div class="me-msg-meta"><b>${mine ? 'Bạn' : esc(other)}</b><span>${msg.at}</span></div>
+      <p class="me-msg-text">${esc(msg.text)}</p>
+    </div>`;
+  }
+
+  function threadBody(th) {
+    const msgs = MSGS[th.ev].concat(state.sent[th.id] || []);
+    let lastDay = '';
+    return msgs.map((msg) => {
+      const head = msg.day !== lastDay ? `<div class="me-dayrule">${msg.day}</div>` : '';
+      lastDay = msg.day;
+      return head + messageBlock(msg);
+    }).join('');
+  }
+
+  function threadAside(ev) {
+    return `<aside class="me-aside" aria-label="Sự kiện của cuộc trò chuyện">
+      <p class="me-kicker">Sự kiện</p>
+      <p class="me-aside-num">${esc(ev.price)}<span>mỗi vé</span></p>
+      <ul class="me-aside-list">
+        <li><span>Ngày</span><b>${shortDate(ev.day)}</b></li>
+        <li><span>Giờ</span><b>${ev.time}</b></li>
+        <li><span>Khu vực</span><b>${esc(ev.area)}</b></li>
+        <li><span>Chỗ</span><b>${ev.seats}</b></li>
+        <li><span>Đã lưu</span><b>${isSaved(ev.id) ? 'Có' : 'Không'}</b></li>
+        <li><span>Vé</span><b>Chưa có</b></li>
+        <li><span>Vai của bạn</span><b>${esc(roleMeta().label)}</b></li>
+        ${(isHostRole() || isTeamRole()) ? '<li><span>Kênh đội</span><b>2 kênh mẫu · Project Hub</b></li>' : ''}
+      </ul>
+      <a class="me-link" href="${eventHref(ev)}" data-app="${ev.url}">${eventLinkLabel(ev, 'Mở trang sự kiện')} ${EXT()}</a>
+      <p class="me-note">${isHostRole() ? 'Bạn đang trả lời với vai host của buổi này. Đây là cuộc trò chuyện, không phải đặt chỗ.' : 'Đây là cuộc trò chuyện, không phải đặt chỗ. Giữ chỗ nằm ở trang sự kiện.'}</p>
+    </aside>`;
+  }
+
+  function inboxThreadPane() {
+    const th = THREADS.find((row) => row.id === state.thread) || THREADS[0];
+    const ev = EV[th.ev];
+    const who = isHostRole() ? ACCOUNT.name : ev.host;
+    return `<section class="me-pane" aria-label="Cuộc trò chuyện">
+      <div class="me-pane-grid">
+        <div class="me-pane-main me-letter">
+          <div class="me-pane-head">
+            <p class="me-kicker">Cuộc trò chuyện · ${esc(roleMeta().label)}</p>
+            <h2 class="me-pane-title">${esc(who)}</h2>
+            <p class="me-pane-sub">${isHostRole() ? `Khách của ${esc(ev.title)}` : `Về ${esc(ev.title)}`} · ${shortDate(ev.day)} · ${ev.time}</p>
+          </div>
+          ${stateBand(STEPS[lastStep].info)}
+          <a class="me-letter-head" href="${eventHref(ev)}" data-app="${ev.url}">
+            <img src="${ev.photo}" alt="" width="48" height="48">
+            <span><strong>${esc(ev.title)}</strong><small>${esc(ev.area)} · ${esc(ev.price)}</small></span>
+            <span class="me-link">${eventLinkLabel(ev, 'Mở sự kiện')} ${EXT()}</span>
+          </a>
+          <div class="me-letters">${threadBody(th)}</div>
+          <p class="me-sample">Lời chào của host là câu thật trong app. Hai câu còn lại là tin minh hoạ. Người tham gia, sự kiện, giờ và giá là thật.</p>
+          <form class="me-composer" data-compose="${th.id}">
+            <label class="me-sr" for="me-composer-input">Viết cho ${esc(who)}</label>
+            <input id="me-composer-input" name="text" placeholder="Viết cho ${esc(who)}…" autocomplete="off">
+            <button type="submit">Gửi</button>
+          </form>
+        </div>
+        ${threadAside(ev)}
+      </div>
+    </section>`;
+  }
+
+  function inboxPane() {
+    if (state.tab === 'notifications') {
+      return `<section class="me-pane" aria-label="Thông báo">
+        <div class="me-pane-grid">
+          <div class="me-pane-main">
+            <div class="me-pane-head">
+              <p class="me-kicker">Hộp thư · Thông báo</p>
+              <h2 class="me-pane-title">Chưa có<br>thông báo</h2>
+              <p class="me-pane-sub">Tài khoản này không có vé, thanh toán, hoàn tiền hay tranh chấp nào, nên chưa có gì để báo.</p>
+            </div>
+            ${stateBand(STEPS[lastStep].info)}
+            <div class="me-empty">
+              <h3>Khi có, thông báo sẽ ở đây</h3>
+              <p>Vé được xác nhận, nhắc trước giờ bắt đầu, hoàn tiền đã gửi, và thay đổi từ host. Cùng một danh sách, không thêm loại mới.</p>
+              <button type="button" class="me-link" data-act="tab" data-tab="messages">Về Tin nhắn ${FWD()}</button>
+            </div>
+            <p class="me-foot">Của tôi · Hộp thư · Thông báo · 0 mục</p>
+          </div>
+          ${inboxAside()}
+        </div>
+      </section>`;
+    }
+    if (lastStep === 3) return inboxEmptyPane();
+    if (lastStep === 6) return inboxDeletedPane();
+    if (lastStep === 5) return inboxThreadPane();
+    return inboxBoardPane();
+  }
+
+  /* ── account ─────────────────────────────────────────────────────── */
+  const initialOf = (name) => (name || '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+
+  function accountTabs() {
+    /* Team không có tab Tổ chức; admin có tab Quản trị thay cho tab Tổ chức.
+       Đây là lớp vai nhìn thấy được, không phải chỉ ẩn một hàng. */
+    if (isTeamRole()) {
+      return `<p class="me-tab-absence">Chỉ tab Cá nhân. ${esc(roleMeta().label)} không có Hosting riêng.</p>`;
+    }
+    if (isAdminRole()) {
+      return `<div class="me-seg" role="tablist" aria-label="Cá nhân hoặc Quản trị">
+        <button type="button" class="me-seg-btn" role="tab" data-act="accounttab" data-tab="personal" aria-selected="${acctTab() === 'personal'}">Cá nhân</button>
+        <button type="button" class="me-seg-btn" role="tab" data-act="accounttab" data-tab="admin" aria-selected="${acctTab() === 'admin'}">Quản trị</button>
+      </div>`;
+    }
+    return `<div class="me-seg" role="tablist" aria-label="Tổ chức hoặc Cá nhân">
+      <button type="button" class="me-seg-btn" role="tab" data-act="accounttab" data-tab="host" aria-selected="${acctTab() === 'host'}">Tổ chức</button>
+      <button type="button" class="me-seg-btn" role="tab" data-act="accounttab" data-tab="personal" aria-selected="${acctTab() === 'personal'}">Cá nhân</button>
+    </div>`;
+  }
+
+  function hostingGroup() {
+    if (isTeamRole()) {
+      const meta = roleMeta();
+      return `<div class="me-group" data-rol="team">
+        <h2>Hosting</h2>
+        <div class="me-locked" role="note">
+          <b>Bạn không tạo hay sửa sự kiện</b>
+          <span>Chỉ Host của buổi được sửa nội dung, giá và thời gian. Bạn là ${esc(meta.label)} — quyền của bạn nằm trong dự án.</span>
+        </div>
+        <p class="me-note">Nút không bị mờ đi rồi im lặng: hàng này nói rõ vì sao không có, và mở đúng chỗ bạn có việc.</p>
+      </div>`;
+    }
+    if (isHostRole() || isAdminRole()) {
+      return `<div class="me-group" data-rol="${roleKey()}">
+        <h2>Hosting</h2>
+        ${isAdminRole()
+          ? line({ label: 'Sự kiện toàn hệ thống', sub: 'Bốn buổi trong bộ dữ liệu, hai buổi hôm nay', end: '4 buổi' })
+          : line({ label: 'Sự kiện của tôi', sub: 'Bốn buổi của Nhà Chung, hai buổi hôm nay', end: '4 buổi' })}
+        ${line({ label: 'Đội dự án', sub: 'Manager, Finance, Lane lead, Helper', end: 'chưa mở dự án' })}
+        ${line({ label: 'Tiền & cửa vào', sub: 'Khoản chờ xác nhận, hoàn tiền, check-in', end: '0 khoản' })}
+        ${line({ label: 'Báo cáo', sub: 'Số liệu tổ chức', end: 'chưa có' })}
+        <a class="me-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">Mở Hosting ${EXT()} <span class="me-app-note">app thật</span></a>
+      </div>`;
+    }
+    return `<div class="me-group" data-rol="member">
+      <h2>Hosting</h2>
+      <button type="button" class="me-line" data-act="role" data-role="host">
+        <span class="me-line-text"><span class="me-line-label">Bắt đầu tổ chức</span><span class="me-line-sub">Miễn phí, tắt lúc nào cũng được. Đổi sang vai Host để xem phần này.</span></span>
+        <span class="me-line-end">Xem vai Host ${ic('chevron', 16)}</span>
+      </button>
+      <p class="me-note">Bạn chưa có sự kiện nào. Đây là lời mời, không phải tab đang khoá.</p>
+    </div>`;
+  }
+
+  function teamProjectBlock() {
+    if (!isTeamRole()) return '';
+    const meta = roleMeta();
+    const caps = {
+      manager: 'Việc đội, lane, lời mời · không sửa giá',
+      finance: 'Tiền vào, hoàn tiền, cửa vào · không sửa nội dung',
+      lane: 'Check-in lane được giao · không sửa giá',
+      helper: 'Xem, check-in khi được giao · không sửa gì',
+    }[roleKey()];
+    return `<div class="me-group" data-rol="team" aria-label="Dự án bạn ở">
+      <h2>Dự án bạn ở</h2>
+      <div class="me-project">
+        <p class="me-kicker">Bữa Chay Sân Gạch · 28.11 · 18:30</p>
+        <b>${esc(meta.label)} · đội Nhà Chung</b>
+        <ul class="me-facts">
+          <li><span>Vai</span><b>${esc(meta.label)}</b></li>
+          <li><span>Lane</span><b>Host giao trong Project Hub</b></li>
+          <li><span>Quyền</span><b>${esc(caps)}</b></li>
+          <li><span>Kênh đội</span><b>2 kênh mẫu</b></li>
+        </ul>
+        <a class="me-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">Mở Project Hub ${EXT()} <span class="me-app-note">app thật</span></a>
+      </div>
+      <p class="me-note">Team vào dự án qua Project Hub, không qua hộp thư khách hay tab Tổ chức. Đổi vai ở dải Vai để so.</p>
+    </div>`;
+  }
+
+  const ADMIN_ROWS = [
+    ['Duyệt & kiểm duyệt', 'Sự kiện chờ duyệt, báo cáo vi phạm', '0 mục'],
+    ['Đội ngũ quản trị', 'Lời mời và quyền admin', '0 lời mời'],
+    ['Quản lý sự kiện', 'Remove, khôi phục, lý do và lịch sử', '4 buổi'],
+    ['Số liệu & báo cáo', 'Số liệu toàn hệ thống', 'chưa có'],
+    ['Công tắc tính năng', 'Bật tắt tính năng theo nhóm', 'mở'],
+    ['Tài khoản thử nghiệm', 'Tìm, kiểm tra, xoá tài khoản TEST', 'mở'],
+    ['Hướng dẫn quản trị', 'Cách xử lý tranh chấp và remove', 'mở'],
+  ];
+
+  function adminGroup() {
+    if (!isAdminRole()) return '';
+    return `<div class="me-group" data-rol="admin" aria-label="Quản trị">
+      <h2>Quản trị</h2>
+      ${ADMIN_ROWS.map(([label, sub, end]) => line({ label, sub, end })).join('')}
+      <p class="me-note">Bảy hàng này là chuỗi thật của Account.jsx. Chúng chỉ hiện khi accountType = admin; mỗi việc bên trong gọi RPC admin. Ẩn tab không phải là quyền.</p>
+    </div>`;
+  }
+
+  function accountIndexAdmin() {
+    return `<section class="me-index" aria-label="Quản trị">
+      <div class="me-id" data-role="admin">
+        <span class="me-monogram" aria-hidden="true" data-photo="0">${initialOf(ACCOUNT.name)}</span>
+        <span>
+          <span class="me-name">${esc(ACCOUNT.name)}</span>
+          <span class="me-role">Quản trị viên</span>
+          <span class="me-email">${esc(ACCOUNT.email)}</span>
+        </span>
+      </div>
+      ${accountTabs()}
+      <div class="me-tiles me-tiles-4">
+        <button type="button" class="me-tile" data-act="flash" data-msg="Không có mục nào chờ duyệt trong bộ dữ liệu này."><b>0</b><span>Chờ duyệt</span></button>
+        <button type="button" class="me-tile" data-act="flash" data-msg="Không có lời mời quản trị nào đang chờ."><b>0</b><span>Lời mời admin</span></button>
+        <button type="button" class="me-tile" data-act="nav" data-step="2"><b>${EVENTS.length}</b><span>Sự kiện</span></button>
+        <button type="button" class="me-tile" data-act="flash" data-msg="Không có tranh chấp nào đang mở."><b>0</b><span>Tranh chấp</span></button>
+      </div>
+      ${adminGroup()}
+      <p class="me-note">Admin vẫn có hồ sơ cá nhân và lịch riêng. Tab Quản trị không thay tab Cá nhân; nó đứng cạnh.</p>
+    </section>`;
+  }
+
+  function accountPaneAdmin() {
+    return `<section class="me-pane" aria-label="Quản trị">
+      <div class="me-pane-grid">
+        <div class="me-pane-main">
+          <div class="me-pane-head">
+            <p class="me-kicker">Tài khoản · Quản trị</p>
+            <h2 class="me-pane-title">Quản trị</h2>
+            <p class="me-pane-sub">Toàn hệ thống · remove có điều kiện · mọi việc đều gọi RPC admin, không chỉ ẩn nút.</p>
+          </div>
+          ${stateBand(STEPS[lastStep].info)}
+          <h3 class="me-h3">Số thật của bộ dữ liệu</h3>
+          <ul class="me-facts">
+            <li><span>Sự kiện toàn hệ thống</span><b>${EVENTS.length}</b></li>
+            <li><span>Remove đang chặn</span><b>0</b></li>
+            <li><span>Tranh chấp mở</span><b>0</b></li>
+            <li><span>Khoản chờ xác nhận</span><b>0</b></li>
+            <li><span>Tài khoản thử nghiệm</span><b class="me-absent">chưa đếm</b></li>
+          </ul>
+          <h3 class="me-h3">Bảy việc quản trị</h3>
+          <div class="me-rows">
+            ${ADMIN_ROWS.map(([label, sub, end]) => line({ label, sub, end })).join('')}
+          </div>
+          <h3 class="me-h3">Chỗ chỉ là ẩn UI</h3>
+          <p class="me-quiet">Tab Quản trị chỉ hiện khi accountType = admin. Remove thật kiểm vé, hoàn tiền và tranh chấp ở server; nhưng cột ngân hàng của organizer đang đọc được bằng anon key (note 48) — đó là chỗ ẩn UI không đủ.</p>
+          <button type="button" class="me-link" data-act="perms">Mở bảng quyền đầy đủ ${FWD()}</button>
+          <p class="me-foot">Của tôi · Tài khoản · Quản trị · 0 mục chờ</p>
+        </div>
+        <aside class="me-aside" aria-label="Tóm tắt quản trị">
+          <p class="me-kicker">Hôm nay</p>
+          <p class="me-aside-num">0<span>mục chờ xử lý</span></p>
+          <ul class="me-aside-list">
+            <li><span>Chờ duyệt</span><b>0</b></li>
+            <li><span>Tranh chấp</span><b>0</b></li>
+            <li><span>Remove đang chặn</span><b>0</b></li>
+            <li><span>Sự kiện</span><b>${EVENTS.length} buổi</b></li>
+          </ul>
+          <p class="me-note">Con số đếm từ bộ dữ liệu thật của cụm, không phải badge mẫu.</p>
+          <hr class="me-aside-rule">
+          <a class="me-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">Quản lý sự kiện ${EXT()} <span class="me-app-note">app thật</span></a>
+        </aside>
+      </div>
+    </section>`;
+  }
+
+  function accountRoleLine() {
+    if (isAdminRole()) return 'Quản trị viên';
+    if (isTeamRole()) return `Đội dự án · ${roleMeta().label}`;
+    if (isHostRole()) return `Người tổ chức · ${HOST_FALLBACK}`;
+    return 'Thành viên';
+  }
+
+  function accountIndexSparse() {
+    return `<section class="me-index" aria-label="Tài khoản">
+      <div class="me-id">
+        <span class="me-monogram" aria-hidden="true" data-photo="0">${initialOf(ACCOUNT.name)}</span>
+        <span>
+          <span class="me-name">${esc(ACCOUNT.name)}</span>
+          <span class="me-role">${esc(accountRoleLine())}</span>
+          <span class="me-email">${esc(ACCOUNT.email)}</span>
+        </span>
+      </div>
+      ${accountTabs()}
+
+      <div class="me-tiles">
+        <button type="button" class="me-tile" data-act="flash" data-msg="Chưa có vé nào. Hai sự kiện đã lưu không phải là đặt chỗ.">
+          <b>0</b><span>Vé sắp tới</span>
+        </button>
+        <button type="button" class="me-tile" data-act="nav" data-step="1">
+          <b>${savedIds().length}</b><span>Đã lưu</span>
+        </button>
+        <button type="button" class="me-tile" data-act="nav" data-step="4">
+          <b>${THREADS.length}</b><span>Hội thoại</span>
+        </button>
+      </div>
+
+      ${inlineMissing()}
+      ${teamProjectBlock()}
+      ${adminGroup()}
+      ${hostingGroup()}
+
+      <div class="me-group">
+        <h2>Hoạt động</h2>
+        ${line({ label: 'Đang theo dõi', sub: 'Host và người tổ chức bạn theo', end: 'chưa có', msg: 'Bạn chưa theo dõi host nào.' })}
+        ${line({ label: 'Đội sự kiện', sub: 'Lời mời và thành viên', end: 'chưa có', msg: 'Bạn chưa ở đội sự kiện nào.' })}
+        ${line({ label: 'Năm của bạn trên banbe', sub: 'Số liệu cá nhân', end: 'chưa có', msg: 'Năm nay chưa đủ buổi để tổng kết.' })}
+      </div>
+
+      <div class="me-group">
+        <h2>Ứng dụng</h2>
+        ${line({ label: 'Hồ sơ & đăng nhập', sub: 'Tên, số điện thoại, mật khẩu', end: 'chevron' })}
+        ${line({ label: 'Tùy chọn thông báo', sub: 'Đẩy, email thứ Năm, nhắc 24 giờ', end: '1 bật', act: 'prefs', active: state.accountDetail })}
+        ${line({ label: 'Gợi ý Dành cho bạn', sub: 'Sở thích và mục tiêu', end: 'chevron' })}
+        ${line({ label: 'Giao diện', sub: 'Sáng hoặc Tối', end: 'Sáng' })}
+        ${line({ label: 'Phông chữ & hiển thị khác', sub: 'Phông chữ: Be Vietnam Pro', end: 'chevron' })}
+        ${line({ label: 'Ngôn ngữ', sub: 'Tiếng Việt', end: 'VI' })}
+        ${line({ label: 'Quyền riêng tư & bảo mật', sub: 'Face ID, người bị chặn, xoá tài khoản', end: 'chevron' })}
+      </div>
+
+      <div class="me-group">
+        <h2>Hỗ trợ</h2>
+        ${line({ label: 'Hướng dẫn', sub: 'Cách đặt chỗ, huỷ, hoàn tiền', end: 'chevron' })}
+        ${line({ label: 'Hỏi & Đáp', sub: 'Câu hỏi thường gặp', end: 'chevron' })}
+        ${line({ label: 'Điều khoản & chính sách', sub: 'Bản hiện hành', end: 'chevron' })}
+      </div>
+      <p class="me-note">Chưa có ảnh, số điện thoại hay handle. Không hiện ô xám thay cho dữ liệu thiếu.</p>
+    </section>`;
+  }
+
+  function inlineMissing() {
+    return `<div class="me-inline-state" data-only="narrow" data-kind="missing">
+      <p class="me-state-k">Ghi chú prototype · trạng thái 7/9 · Thiếu dữ liệu</p>
+      <h3>Hồ sơ đang thiếu</h3>
+      <ul class="me-facts">
+        <li><span>Ảnh đại diện</span><b class="me-absent">chưa có</b></li>
+        <li><span>Handle</span><b class="me-absent">chưa có</b></li>
+        <li><span>Số điện thoại</span><b class="me-absent">chưa có</b></li>
+        <li><span>Email</span><b>${esc(ACCOUNT.email)}</b></li>
+      </ul>
+    </div>`;
+  }
+
+  function accountIndexHost() {
+    return `<section class="me-index" aria-label="Tài khoản tổ chức">
+      <div class="me-id" data-host="1">
+        <span class="me-monogram" aria-hidden="true" data-photo="0">${initialOf(ACCOUNT.name)}</span>
+        <span>
+          <span class="me-name">${esc(ACCOUNT.name)}</span>
+          <span class="me-role">Người tổ chức · ${HOST_FALLBACK}</span>
+        </span>
+      </div>
+      ${accountTabs()}
+
+      <button type="button" class="me-line me-hostmode" data-act="flash" data-msg="Chế độ tổ chức đang bật. Bạn có thể tắt lúc nào cũng được." role="switch" aria-checked="true">
+        <span class="me-line-text">
+          <span class="me-line-label">Chế độ tổ chức</span>
+          <span class="me-line-sub">Vừa bật. Tên tổ chức: ${HOST_FALLBACK}.</span>
+        </span>
+        <span class="me-switch" aria-hidden="true"><i></i></span>
+      </button>
+
+      <p class="me-kicker me-hosting-k">Hosting</p>
+      <div class="me-tiles me-tiles-4">
+        <button type="button" class="me-tile" data-act="flash" data-msg="Chưa có sự kiện nào do tài khoản này tổ chức.">
+          <b class="me-absent">chưa có</b><span>Sự kiện</span>
+        </button>
+        <button type="button" class="me-tile" data-act="flash" data-msg="Chưa có khoản nào cần xác nhận.">
+          <b>0</b><span>Nhận tiền</span>
+        </button>
+        <button type="button" class="me-tile" data-act="flash" data-msg="Chưa có đội nào.">
+          <b>0</b><span>Đội ngũ</span>
+        </button>
+        <button type="button" class="me-tile" data-act="flash" data-msg="Chưa có số liệu tổ chức.">
+          <b class="me-absent">chưa có</b><span>Báo cáo</span>
+        </button>
+      </div>
+
+      ${inlineHost()}
+
+      <div class="me-group">
+        <h2>Công cụ host</h2>
+        ${line({ label: 'Khảo sát & ý tưởng sự kiện', sub: 'Hỏi khách muốn gì trước khi mở bán', end: 'chưa có' })}
+        ${line({ label: 'Đăng story', sub: 'Thêm chữ và liên kết, sửa hoặc xóa sau khi đăng', end: 'chưa có' })}
+        ${line({ label: 'Hoàn tiền', sub: 'Yêu cầu và trạng thái', end: 'chưa có' })}
+        ${line({ label: 'Hoá đơn & biên nhận đã phát hành', sub: 'Chứng từ của khách', end: 'chưa có' })}
+        ${line({ label: 'Tài khoản nhận tiền', sub: 'Nơi khách chuyển khoản', end: 'chưa có' })}
+      </div>
+      <p class="me-note">Bốn ô lấy từ hostTiles: “Sự kiện”, “Nhận tiền”, “Đội ngũ”, “Báo cáo”. Ô nào không có số thì ghi “chưa có”, không để badge rỗng.</p>
+    </section>`;
+  }
+
+  /* The Host cluster exists in V2; keep the account hand-off in the prototype. */
+  function appLink(label) {
+    return `<a class="me-link me-app-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">${label} <span class="me-app-note">app thật</span></a>`;
+  }
+
+  function inlineHost() {
+    return `<div class="me-inline-state" data-only="narrow" data-kind="host">
+      <p class="me-state-k">Ghi chú prototype · trạng thái 9/9 · Host</p>
+      <h3>Chưa có sự kiện, chưa có đội</h3>
+      <p>Sự kiện đầu tiên sẽ mở khu vực quản lý, đội ngũ và báo cáo.</p>
+      ${appLink(`Mở khu vực Host ${FWD()}`)}
+    </div>`;
+  }
+
+  function accountIndexGuest() {
+    return `<section class="me-index" aria-label="Tài khoản khách">
+      <div class="me-id" data-guest="1">
+        <span class="me-monogram" aria-hidden="true" data-photo="0">K</span>
+        <span>
+          <span class="me-name">Khách</span>
+          <span class="me-role">Chưa đăng nhập</span>
+        </span>
+      </div>
+
+      ${inlineGuest()}
+
+      <div class="me-group">
+        <h2>Vì sao trống</h2>
+        ${line({ label: 'Vé & đặt chỗ', sub: 'Cần tài khoản', end: 'chưa có' })}
+        ${line({ label: 'Hộp thư', sub: 'Cần tài khoản', end: 'chưa có' })}
+        ${line({ label: 'Lịch của tôi', sub: 'Cần tài khoản', end: 'chưa có' })}
+      </div>
+      <p class="me-note">Khách vẫn xem được Home, Bản đồ, trang sự kiện, Tìm kiếm và Duyệt theo loại. Chỉ bốn thứ cá nhân này cần đăng nhập.</p>
+    </section>`;
+  }
+
+  function inlineGuest() {
+    return `<div class="me-inline-state" data-only="narrow" data-kind="guest">
+      <p class="me-state-k">Ghi chú prototype · trạng thái 8/9 · Khách</p>
+      <h3>Tài khoản của bạn</h3>
+      <p>Đăng nhập để xem vé, tin nhắn, lịch và cài đặt của bạn. Supper club, triển lãm, nhạc và pop-up quanh bạn vẫn xem tự do.</p>
+      <p class="me-guest-row">Đăng nhập để lưu sự kiện và nhắn tin</p>
+      <a class="me-link" href="../onboarding/index.html#b8">Đăng nhập hoặc tạo tài khoản ${FWD()}</a><br>
+      <a class="me-link" href="../discover/index.html#b1">Để sau, xem tiếp Khám phá ${FWD()}</a>
+    </div>`;
+  }
+
+  function line({ label, sub, end, act, msg, active }) {
+    if (act === 'prefs') {
+      return `<button type="button" class="me-line" data-act="prefs" aria-current="${active ? 'true' : 'false'}">
+        <span class="me-line-text"><span class="me-line-label">${label}</span><span class="me-line-sub">${sub}</span></span>
+        <span class="me-line-end">${end || ''} ${ic('chevron', 16)}</span>
+      </button>`;
+    }
+    return `<button type="button" class="me-line" data-act="flash" data-msg="${esc(msg || '')}">
+      <span class="me-line-text"><span class="me-line-label">${label}</span><span class="me-line-sub">${sub}</span></span>
+      <span class="me-line-end">${end === 'chevron' ? ic('chevron', 16) : (end || '')}</span>
+    </button>`;
+  }
+
+  function fieldRows() {
+    return `<ul class="me-facts me-facts-fields">
+      <li><span>Ảnh đại diện</span><b class="me-absent">chưa có</b></li>
+      <li><span>Tên hiển thị</span><b>${esc(ACCOUNT.name)}</b></li>
+      <li><span>Handle</span><b class="me-absent">chưa có</b></li>
+      <li><span>Email</span><b>${esc(ACCOUNT.email)}</b></li>
+      <li><span>Số điện thoại</span><b class="me-absent">chưa có</b></li>
+    </ul>`;
+  }
+
+  function accountPaneSparse() {
+    return `<section class="me-pane" aria-label="Tài khoản">
+      <div class="me-pane-grid">
+        <div class="me-pane-main">
+          <div class="me-pane-head">
+            <p class="me-kicker">Tài khoản · Cá nhân</p>
+            <h2 class="me-pane-title">${esc(ACCOUNT.name)}</h2>
+            <p class="me-pane-sub">${esc(accountRoleLine())} · 1 tài khoản · chưa có ảnh, chưa có handle</p>
+          </div>
+          ${stateBand(STEPS[lastStep].info)}
+
+          <h3 class="me-h3">Hồ sơ đang thiếu</h3>
+          ${fieldRows()}
+          <p class="me-note">Ảnh không có thì app rơi về chữ lồng trên nền clay, không hiện ô trống. Tên không có thì rơi về phần trước @ của email, rồi “Bạn”. Ở fixture này chỉ có tên.</p>
+
+          ${state.host ? `<h3 class="me-h3">Thẻ tổ chức</h3>
+          <div class="me-hostcard">
+            <span class="me-monogram" aria-hidden="true" data-wide="1" data-photo="0">${initialOf(HOST_FALLBACK)}</span>
+            <span class="me-hostcard-text">
+              <b>${HOST_FALLBACK}</b>
+              <small>Người tổ chức · chưa có ảnh bìa</small>
+            </span>
+          </div>
+          <p class="me-note">“Chưa đặt tên” là chuỗi thật của Account.jsx cho organizer chưa có tên; chữ lồng cũng là cách app lấy hai chữ đầu.</p>` : ''}
+
+          <p class="me-note">Mục “Đang chờ bạn” không có: không vé, không thanh toán, không hoàn tiền, không tranh chấp. Không giữ chỗ bằng badge.</p>
+          <p class="me-foot">Của tôi · Tài khoản · một tài khoản thật, không ảnh mẫu</p>
+        </div>
+        ${accountAsideSparse()}
+      </div>
+    </section>`;
+  }
+
+  function accountAsideSparse() {
+    return `<aside class="me-aside" aria-label="Tóm tắt">
+      <p class="me-kicker">Tóm tắt</p>
+      <ul class="me-aside-list">
+        <li><span>Đã lưu</span><b>${savedIds().length} sự kiện</b></li>
+        <li><span>Hội thoại</span><b>${THREADS.length}</b></li>
+        <li><span>Vé</span><b>0</b></li>
+        <li><span>Thông báo</span><b>0</b></li>
+        <li><span>Ảnh đại diện</span><b class="me-absent">chưa có</b></li>
+        <li><span>Handle</span><b class="me-absent">chưa có</b></li>
+      </ul>
+      <p class="me-note">Không có số nào được thêm cho đẹp. Trống thì ghi trống.</p>
+      <hr class="me-aside-rule">
+      <p class="me-kicker">Đi tiếp</p>
+      <a class="me-link" href="../discover/index.html#b1" data-app="https://www.banbe.app/">Khám phá sự kiện ${FWD()}</a>
+      ${state.host ? `<br>${appLink(`Khu vực host ${FWD()}`)}` : ''}
+    </aside>`;
+  }
+
+  function accountPaneGuest() {
+    return `<section class="me-pane" aria-label="Khách">
+      <div class="me-pane-grid">
+        <div class="me-pane-main">
+          <div class="me-pane-head">
+            <p class="me-kicker">Tài khoản · Khách</p>
+            <h2 class="me-pane-title">Chưa<br>đăng nhập</h2>
+            <p class="me-pane-sub">Không có hồ sơ, vé hay hộp thư để hiện. Đây là chỗ app mời đăng nhập, không phải chỗ giả vờ có dữ liệu.</p>
+          </div>
+          ${stateBand(STEPS[lastStep].info)}
+
+          <div class="me-welcome">
+            <p class="me-welcome-k">Màn chào thật · Welcome.jsx</p>
+            <h3>Tìm những buổi gặp gỡ nhỏ đáng để đi</h3>
+            <p>Supper club, triển lãm, nhạc và pop-up quanh bạn. Giữ chỗ chỉ trong vài chạm.</p>
+            <div class="me-welcome-acts">
+              <a class="me-btn" href="../onboarding/index.html" data-app="https://www.banbe.app/welcome">Khám phá sự kiện ${FWD()}</a>
+              <a class="me-btn me-btn-quiet" href="../onboarding/index.html" data-app="https://www.banbe.app/welcome">Tạo tài khoản</a>
+              <a class="me-link" href="../onboarding/index.html" data-app="https://www.banbe.app/welcome">Đã có tài khoản? Đăng nhập</a>
+            </div>
+          </div>
+
+          <div class="me-prompt" role="group" aria-label="Hộp xin đăng nhập thật">
+            <p class="me-dialog-k">Hộp xin đăng nhập thật · guestAccess.js, context “account”</p>
+            <h3>Tài khoản của bạn</h3>
+            <p>Đăng nhập để xem vé, tin nhắn, lịch và cài đặt của bạn.</p>
+            <ul class="me-benefits">
+              <li><span aria-hidden="true">${ic('heart', 16)}</span>Lưu sự kiện, xem lại trên mọi thiết bị</li>
+              <li><span aria-hidden="true">${ic('tag', 16)}</span>Giữ chỗ trong vài giây, nhận vé QR</li>
+              <li><span aria-hidden="true">${ic('inbox', 16)}</span>Nhắn trực tiếp cho host</li>
+            </ul>
+            <div class="me-prompt-acts">
+              <a class="me-btn" href="../onboarding/index.html" data-app="https://www.banbe.app/welcome">Tiếp tục</a>
+              <a class="me-btn me-btn-quiet" href="../onboarding/index.html" data-app="https://www.banbe.app/welcome">Đăng nhập</a>
+            </div>
+            <a class="me-link" href="../discover/index.html#b1" data-app="https://www.banbe.app/">Để sau, xem tiếp Khám phá ${FWD()}</a>
+            <p class="me-exit-note">“Tiếp tục” = tạo tài khoản; “Đăng nhập” = đăng nhập; “Để sau” không chặn gì. Ba lựa chọn thật, không ngõ cụt.</p>
+          </div>
+
+          <p class="me-note">Hai màn thật đặt cạnh nhau cho bước này: lời chào (màn đầu của khách) và hộp xin đăng nhập (khi khách chạm vào Của tôi). Không có màn mới nào được vẽ.</p>
+          <p class="me-foot">Của tôi · Khách · chưa đăng nhập</p>
+        </div>
+        ${accountAsideGuest()}
+      </div>
+    </section>`;
+  }
+
+  function accountAsideGuest() {
+    return `<aside class="me-aside" aria-label="Vì sao trống">
+      <p class="me-kicker">Vì sao trống</p>
+      <p class="me-aside-num">0<span>dữ liệu cá nhân</span></p>
+      <ul class="me-aside-list">
+        <li><span>Đăng nhập</span><b>Chưa</b></li>
+        <li><span>Vé</span><b>chưa có</b></li>
+        <li><span>Hộp thư</span><b>chưa có</b></li>
+        <li><span>Lịch</span><b>chưa có</b></li>
+        <li><span>Hồ sơ</span><b>chưa có</b></li>
+      </ul>
+      <p class="me-note">Khách chỉ đọc Home, Bản đồ, trang sự kiện, Tìm kiếm và Duyệt theo loại. Đây là giới hạn thật, không phải lỗi.</p>
+      <hr class="me-aside-rule">
+      <a class="me-link" href="../onboarding/index.html" data-app="https://www.banbe.app/welcome">Màn chào đầy đủ ${FWD()}</a>
+    </aside>`;
+  }
+
+  function accountPaneHost() {
+    return `<section class="me-pane" aria-label="Tổ chức">
+      <div class="me-pane-grid">
+        <div class="me-pane-main">
+          <div class="me-pane-head">
+            <p class="me-kicker">Tài khoản · Tổ chức</p>
+            <h2 class="me-pane-title">${HOST_FALLBACK}</h2>
+            <p class="me-pane-sub">${esc(ACCOUNT.name)} · người tổ chức · chưa có sự kiện, chưa có đội</p>
+          </div>
+          ${stateBand(STEPS[lastStep].info)}
+
+          <h3 class="me-h3">Hồ sơ tổ chức</h3>
+          <div class="me-hostcard">
+            <span class="me-monogram" aria-hidden="true" data-wide="1" data-photo="0">${initialOf(HOST_FALLBACK)}</span>
+            <span class="me-hostcard-text">
+              <b>${HOST_FALLBACK}</b>
+              <small>Chọn ảnh bìa, đặt tên và viết vài dòng giới thiệu để khách biết bạn là ai.</small>
+            </span>
+          </div>
+
+          <h3 class="me-h3">Bốn mục của host</h3>
+          <ul class="me-facts">
+            <li><span>Sự kiện</span><b class="me-absent">chưa có</b></li>
+            <li><span>Nhận tiền</span><b>0 khoản</b></li>
+            <li><span>Đội ngũ</span><b>0 người</b></li>
+            <li><span>Báo cáo</span><b class="me-absent">chưa có số liệu</b></li>
+          </ul>
+          <p class="me-note">Badge chỉ hiện khi có mục thật (“N mục mới”). Ở đây 0 nên không badge, và ô “Sự kiện” không có giá trị vì chưa có sự kiện nào — đúng như app, không phải số 0 bịa.</p>
+
+          <h3 class="me-h3">Công cụ host</h3>
+          <div class="me-rows">
+            ${line({ label: 'Khảo sát & ý tưởng sự kiện', sub: 'Hỏi khách muốn gì trước khi mở bán', end: 'chưa có' })}
+            ${line({ label: 'Đăng story', sub: 'Thêm chữ và liên kết, sửa hoặc xóa sau khi đăng', end: 'chưa có' })}
+            ${line({ label: 'Hoàn tiền', sub: 'Yêu cầu và trạng thái', end: 'chưa có' })}
+            ${line({ label: 'Hoá đơn & biên nhận đã phát hành', sub: 'Chứng từ của khách', end: 'chưa có' })}
+            ${line({ label: 'Tài khoản nhận tiền', sub: 'Nơi khách chuyển khoản', end: 'chưa có' })}
+          </div>
+          <p class="me-foot">Của tôi · Tài khoản · Tổ chức · chưa có sự kiện</p>
+        </div>
+        ${accountAsideHost()}
+      </div>
+    </section>`;
+  }
+
+  function accountAsideHost() {
+    return `<aside class="me-aside" aria-label="Tóm tắt host">
+      <p class="me-kicker">Tóm tắt</p>
+      <ul class="me-aside-list">
+        <li><span>Sự kiện</span><b class="me-absent">chưa có</b></li>
+        <li><span>Đội ngũ</span><b>0</b></li>
+        <li><span>Khoản chờ xác nhận</span><b>0</b></li>
+        <li><span>Badge</span><b>không có</b></li>
+        <li><span>Tên tổ chức</span><b>“${HOST_FALLBACK}”</b></li>
+      </ul>
+      <p class="me-note">Badge không được vẽ khi chưa có mục. Tên tổ chức rơi về “${HOST_FALLBACK}” thay vì để trống.</p>
+      <hr class="me-aside-rule">
+      ${appLink(`Mở khu vực Host ${FWD()}`)}
+    </aside>`;
+  }
+
+  function prefsPane() {
+    return `<section class="me-pane" aria-label="Tùy chọn thông báo">
+      <div class="me-pane-grid">
+        <div class="me-pane-main">
+          <div class="me-pane-head">
+            <p class="me-kicker">Tài khoản · Cài đặt</p>
+            <h2 class="me-pane-title">Thông báo</h2>
+            <p class="me-pane-sub">Bốn công tắc thông báo.</p>
+          </div>
+          <div class="me-prefs">
+            ${PREFS.map((pref) => `
+              <button type="button" class="me-pref" data-act="pref" data-key="${pref.key}" role="switch" aria-checked="${state.prefs[pref.key]}">
+                <span class="me-pref-text">
+                  <span class="me-pref-label">${pref.label}</span>
+                  <span class="me-pref-sub">${pref.sub}</span>
+                </span>
+                <span class="me-switch" aria-hidden="true"><i></i></span>
+              </button>`).join('')}
+          </div>
+          <p class="me-note">Nhắc 24 giờ đang bật cho vé đã xác nhận. Email thứ Năm đang tắt. Thông báo đẩy cần bạn cho phép trên thiết bị.</p>
+          <p class="me-note">Bản dựng không gửi thông báo, không ghi vào tài khoản. Công tắc chỉ đổi trong phiên này.</p>
+          <p class="me-foot">Của tôi · Tài khoản · Thông báo · bốn công tắc có thật</p>
+        </div>
+        ${accountAsideSparse()}
+      </div>
+    </section>`;
+  }
+
+  function accountIndex() {
+    if (isGuestRole()) return accountIndexGuest();
+    if (isAdminRole()) return acctTab() === 'admin' ? accountIndexAdmin() : accountIndexSparse();
+    if (isHostRole() && acctTab() === 'host') return accountIndexHost();
+    return accountIndexSparse();
+  }
+
+  function accountPane() {
+    if (isGuestRole()) return accountPaneGuest();
+    if (isAdminRole() && acctTab() === 'admin') return accountPaneAdmin();
+    if (state.accountDetail) return prefsPane();
+    if (isHostRole() && acctTab() === 'host') return accountPaneHost();
+    return accountPaneSparse();
+  }
+
+  /* ── paint ───────────────────────────────────────────────────────── */
+  function captureScroll() {
+    return {
+      scroll: root.querySelector('.me-scroll')?.scrollTop || 0,
+      index: root.querySelector('.me-index')?.scrollTop || 0,
+      pane: root.querySelector('.me-pane')?.scrollTop || 0,
+    };
+  }
+  function restoreScroll(snap) {
+    const scroll = root.querySelector('.me-scroll');
+    if (scroll) scroll.scrollTop = snap.scroll;
+    const index = root.querySelector('.me-index');
+    if (index) index.scrollTop = snap.index;
+    const pane = root.querySelector('.me-pane');
+    if (pane) pane.scrollTop = snap.pane;
+  }
+
+  function bodyHtml() {
+    if (screen === 'account') {
+      if (isGuestRole()) return accountIndexGuest() + accountPaneGuest();
+      return accountIndex() + accountPane();
+    }
+    if (isGuestRole()) {
+      /* Lịch ở 390 vẫn hiện cả cột mục lục lẫn tờ đọc, nên cổng chỉ nằm ở tờ đọc.
+         Hộp thư thì 390 chỉ hiện mục lục, phải mang lời mời ở đó. */
+      return screen === 'schedule' ? guestGatePane('schedule') : guestGateIndex('inbox') + guestGatePane('inbox');
+    }
+    if (screen === 'schedule') return scheduleIndex() + schedulePane();
+    return inboxIndex() + inboxPane();
+  }
+
+  function viewName() {
+    if (screen === 'schedule') return state.eventId ? 'event' : 'page';
+    if (screen === 'inbox') return lastStep === 5 ? 'detail' : 'index';
+    return state.accountDetail ? 'detail' : 'index';
+  }
+
+  /* Mỗi chỗ đứng có một khoá: tuần đang xem (lịch) hoặc thread đang mở
+     (hộp thư). Đổi tuần là một chỗ khác nên bắt đầu ở đầu, quay lại tuần cũ
+     thì về đúng chỗ cũ. Đổi tab/ngày trong cùng tuần thì giữ nguyên. */
+  function scrollKey() {
+    const view = viewName();
+    if (screen === 'schedule') return `${lastStep}:${view}:${mondayOf(state.day)}`;
+    if (screen === 'inbox') return `${lastStep}:${view}:${state.thread || ''}`;
+    return `${lastStep}:${view}`;
+  }
+
+  function playMotion(motion) {
+    if (!motion || motion === 'none') return;
+    const shell = root.firstElementChild;
+    const moving = shell?.querySelector('.me-main');
+    if (!shell || !moving) return;
+    shell.dataset.motion = motion;
+    moving.addEventListener('animationend', () => {
+      if (shell.dataset.motion === motion) delete shell.dataset.motion;
+    }, { once: true });
+  }
+
+  function paint({ keepScroll = false, motion = 'none', scrollToEnd = false } = {}) {
+    const snap = captureScroll();
+    /* Giữ chỗ xa nhất của mỗi view: tuần mới ngắn hơn thì trình duyệt kẹp
+       scroll lại, nhưng quay về tuần cũ vẫn đúng chỗ cũ thay vì về đầu. */
+    if (paintedKey && (!scrollMemo.has(paintedKey) || snap.scroll > scrollMemo.get(paintedKey).scroll)) {
+      scrollMemo.set(paintedKey, snap);
+    }
+    root.innerHTML = `<div class="me-shell sh-shell" data-screen="${screen}" data-view="${viewName()}" data-step="${lastStep}" data-role="${roleKey()}" data-state-kind="${STEPS[lastStep].info.kind}">
+      <div class="me-main">
+        ${bar()}
+        ${roleBand()}
+        <div class="me-scroll"><div class="me-body">${bodyHtml()}</div></div>
+        <p class="me-flash" role="status" aria-live="polite">${esc(flashText)}</p>
+      </div>
+      ${permissionSheet()}
+    </div>`;
+    syncDock();
+    syncRoleSwitch();
+    const emptyCard = root.querySelector('.me-empty');
+    const duplicateEmpty = [...root.querySelectorAll('.me-empty-row')]
+      .find((el) => /0 sự kiện/.test(el.textContent || ''));
+    if (emptyCard && duplicateEmpty) duplicateEmpty.remove();
+    const nextKey = scrollKey();
+    /* Cùng chỗ đứng (đổi tab, đổi ngày, bật công tắc): giữ nguyên scroll đang có.
+       Chỗ khác (mở thread, lùi, sang tuần khác): lấy scroll đã nhớ của chỗ đó,
+       chưa từng tới thì bắt đầu ở đầu. */
+    const wantScroll = (nextKey === paintedKey ? snap : scrollMemo.get(nextKey)) || { scroll: 0, index: 0, pane: 0 };
+    paintedKey = nextKey;
+    /* Đọc offsetHeight trước khi ghi scrollTop: nội dung mới đã có chiều cao
+       thật, nên scroll được kẹp vào đúng độ dài thay vì rơi về 0. */
+    void root.offsetHeight;
+    const restoreKey = paintedKey;
+    restoreScroll(wantScroll);
+    /* Một nhịp nữa sau khi ảnh/font đã đặt chiều cao: cùng giá trị, nên không
+       nhìn thấy cử động, nhưng scroll không bị kẹp về 0 khi nội dung mới ngắn. */
+    requestAnimationFrame(() => {
+      if (paintedKey === restoreKey) restoreScroll(wantScroll);
+    });
+    if (scrollToEnd) {
+      const pane = root.querySelector('.me-pane');
+      if (pane) pane.scrollTop = pane.scrollHeight;
+    }
+    playMotion(motion);
+    if (pendingFocus) {
+      const target = root.querySelector(pendingFocus);
+      pendingFocus = null;
+      /* No scrollIntoView here: focus alone, with preventScroll. The row that
+         regains focus was already put back at the scroll it left (scrollMemo),
+         and scrollIntoView would scroll the page outside the device too — the
+         jump this day removes. */
+      if (target) target.focus({ preventScroll: true });
+    }
+  }
+
+  function render(step) {
+    const entering = !mounted;
+    mounted = true;
+    const prevStep = lastStep;
+    lastStep = Math.max(1, Math.min(9, Number(step) || 1));
+    /* Back bằng nút trình duyệt (hashchange) không đi qua back(), nên b4 phải
+       tự nhận ra nó vừa rời b5 để vẫn đánh dấu và focus đúng dòng. */
+    if (prevStep === 5 && lastStep === 4) returnedThread = true;
+    if (lastStep !== 4) returnedThread = false;
+    const cfg = STEPS[lastStep];
+    screen = cfg.screen;
+    state.mode = cfg.mode || 'mine';
+    state.day = cfg.day || TODAY;
+    state.saved = (cfg.saved || BASE_SAVED).slice();
+    const keep = (lastStep === 5 && pendingThread) || (lastStep === 4 && returnedThread && state.thread);
+    state.thread = keep || cfg.thread || 'maydo';
+    pendingThread = null;
+    state.inboxSelected = !!cfg.inboxSelected;
+    state.emptyInbox = !!cfg.emptyInbox;
+    state.deleted = !!cfg.deleted;
+    state.guest = !!cfg.guest;
+    state.host = !!cfg.host;
+    state.accountTab = pendingAcctTab || cfg.accountTab || 'personal';
+    pendingAcctTab = null;
+    state.accountDetail = false;
+    state.eventId = null;
+    state.tab = 'messages';
+    state.filter = 'all';
+    flashText = '';
+    if (lastStep === 5) state.read[state.thread] = true;
+    if (prevStep === 5 && lastStep === 4) pendingFocus = `[data-act="thread"][data-id="${state.thread}"]`;
+    state.permsOpen = false;
+    persist();
+    paint({ motion: nextMotion || (entering ? 'enter' : 'state') });
+    nextMotion = null;
+  }
+
+  function go(step, motion) {
+    nextMotion = motion || null;
+    if (window.BBStage) window.BBStage.go(step);
+    else render(step);
+  }
+
+  function navigate(step) {
+    if (step === lastStep) { paint(); return; }
+    trail.push({ step: lastStep, label: SCREEN_LABEL[screen] });
+    go(step, 'push');
+  }
+
+  /* „Tuần sau” trượt vào từ phải, „tuần trước” từ trái: hướng nói chiều thời
+     gian, nên mắt không phải đọc lại dải ngày để biết vừa đi đâu. */
+  function motionForDay(nextDay) {
+    return String(nextDay) > String(state.day) ? 'week-next' : 'week-prev';
+  }
+
+  function back() {
+    const target = backTarget();
+    if (!target) return;
+    if (target.kind === 'detail') {
+      if (state.accountDetail) {
+        state.accountDetail = false;
+        pendingFocus = '[data-act="prefs"]';
+        persist();
+        /* Không truyền keepScroll: keepScroll giữ scroll của trang ĐANG mở
+           (bảng công tắc, luôn ở 0), còn muốn quay lại đúng chỗ vừa rời thì
+           phải đọc scrollMemo của view trước. */
+        paint({ motion: 'pop' });
+        return;
+      }
+      if (lastStep === 5) {
+        pendingFocus = `[data-act="thread"][data-id="${state.thread}"]`;
+        returnedThread = true;
+        go(4, 'pop');
+        return;
+      }
+    }
+    if (trail.length) trail.pop();
+    go(target.step, 'pop');
+  }
+
+  /* ── interactions ────────────────────────────────────────────────── */
+  root.addEventListener('click', (event) => {
+    if (event.target.matches('[data-sheet-backdrop]')) { closePerms(); return; }
+    const el = event.target.closest('[data-act]');
+    if (!el || !root.contains(el)) return;
+    const act = el.dataset.act;
+    if (act !== 'flash') flashText = '';
+
+    if (act === 'nav') { navigate(Number(el.dataset.step)); return; }
+    if (act === 'back') { back(); return; }
+    if (act === 'perms') {
+      state.permsOpen = true;
+      pendingFocus = '.me-sheet';
+      persist();
+      paint({ keepScroll: true, motion: 'tab' });
+      return;
+    }
+    if (act === 'permsclose') { closePerms(); return; }
+    if (act === 'role') {
+      setRole(el.dataset.role);
+      pendingFocus = '.me-roleband-btn';
+      return;
+    }
+    if (act === 'adminaccount') {
+      pendingAcctTab = 'admin';
+      navigate(7, 'push');
+      return;
+    }
+    if (act === 'accounttab') {
+      const tab = el.dataset.tab;
+      if (tab === 'admin') {
+        state.accountTab = 'admin';
+        persist();
+        paint({ motion: 'tab' });
+        return;
+      }
+      go(tab === 'host' ? 9 : 7, 'tab');
+      return;
+    }
+    if (act === 'day') {
+      const motion = motionForDay(el.dataset.day);
+      state.day = el.dataset.day;
+      state.eventId = null;
+      persist();
+      paint({ keepScroll: true, motion });
+      return;
+    }
+    if (act === 'saved') {
+      const motion = motionForDay(el.dataset.day);
+      state.day = el.dataset.day;
+      state.eventId = null;
+      persist();
+      paint({ keepScroll: true, motion });
+      return;
+    }
+    if (act === 'shiftweek') {
+      const step = Number(el.dataset.n);
+      state.day = addDays(state.day, step);
+      state.eventId = null;
+      persist();
+      paint({ keepScroll: true, motion: step > 0 ? 'week-next' : 'week-prev' });
+      return;
+    }
+    if (act === 'today') {
+      const motion = motionForDay(TODAY);
+      state.day = TODAY;
+      state.eventId = null;
+      persist();
+      paint({ keepScroll: true, motion });
+      return;
+    }
+    if (act === 'event') {
+      const id = el.dataset.id;
+      state.eventId = state.eventId === id ? null : id;
+      state.day = EV[id].day;
+      persist();
+      paint({ keepScroll: true, motion: 'tab' });
+      const sheet = root.querySelector('.sh-event');
+      if (sheet) sheet.focus({ preventScroll: true });
+      return;
+    }
+    if (act === 'mode') { state.mode = el.dataset.mode; persist(); paint({ motion: 'tab' }); return; }
+    if (act === 'tab') { state.tab = el.dataset.tab; persist(); paint({ motion: 'tab' }); return; }
+    if (act === 'filter') { state.filter = el.dataset.filter; persist(); paint({ motion: 'tab' }); return; }
+    if (act === 'thread') {
+      state.thread = el.dataset.id;
+      pendingThread = el.dataset.id;
+      state.inboxSelected = true;
+      state.read[el.dataset.id] = true;
+      persist();
+      go(5, 'push');
+      return;
+    }
+    if (act === 'prefs') {
+      state.accountDetail = true;
+      persist();
+      paint({ motion: 'push' });
+      return;
+    }
+    if (act === 'pref') {
+      const key = el.dataset.key;
+      state.prefs[key] = !state.prefs[key];
+      flashText = state.prefs[key] ? 'Đã bật. Chỉ đổi trong phiên này, không ghi vào tài khoản.' : 'Đã tắt. Chỉ đổi trong phiên này.';
+      persist();
+      paint({ keepScroll: true });
+      root.querySelector(`[data-act="pref"][data-key="${key}"]`)?.focus({ preventScroll: true });
+      return;
+    }
+    if (act === 'save') {
+      const id = el.dataset.id;
+      if (!state.saved.includes(id)) state.saved.push(id);
+      flashText = 'Đã lưu vào Lịch. Đây chưa phải đặt chỗ.';
+      persist();
+      paint({ keepScroll: true });
+      return;
+    }
+    if (act === 'unsave') {
+      const id = el.dataset.id;
+      state.saved = state.saved.filter((value) => value !== id);
+      flashText = 'Đã bỏ lưu.';
+      persist();
+      paint({ keepScroll: true });
+      return;
+    }
+    if (act === 'cal') {
+      flashText = 'Chọn nơi thêm: Apple Lịch (.ics) hoặc Google Lịch.';
+      paint({ keepScroll: true });
+      return;
+    }
+    if (act === 'flash') {
+      if (!el.dataset.msg) return;
+      flashText = el.dataset.msg;
+      paint({ keepScroll: true });
+      el.focus?.({ preventScroll: true });
+    }
+  });
+
+  root.addEventListener('submit', (event) => {
+    const form = event.target.closest('[data-compose]');
+    if (!form) return;
+    event.preventDefault();
+    const input = form.querySelector('input[name="text"]');
+    const text = (input?.value || '').trim();
+    if (!text) return;
+    const id = form.dataset.compose;
+    state.sent[id] = (state.sent[id] || []).concat({ who: 'me', day: 'Hôm nay', at: '21:07', text });
+    state.read[id] = true;
+    flashText = 'Đã gửi.';
+    persist();
+    paint({ keepScroll: true, scrollToEnd: true });
+    root.querySelector('#me-composer-input')?.focus({ preventScroll: true });
+  });
+
+  root.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      if (state.permsOpen) { event.preventDefault(); closePerms(); return; }
+      const target = backTarget();
+      if (target) { event.preventDefault(); back(); }
+      return;
+    }
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    const items = [...root.querySelectorAll('.me-index [data-act], .me-pane [data-act]')]
+      .filter((node) => node.offsetParent !== null && !node.hasAttribute('disabled'));
+    const at = items.indexOf(document.activeElement);
+    if (at === -1) return;
+    const next = items[at + (event.key === 'ArrowDown' ? 1 : -1)];
+    if (!next) return;
+    event.preventDefault();
+    next.focus();
+  });
+
+  /* On a fresh load nothing inside the screen holds focus, so the root listener
+     above never fires. Escape must still mean Back, with the same target. */
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    if (document.querySelector('[data-overview]:not([hidden])')) return;
+    if (state.permsOpen) { event.preventDefault(); closePerms(); return; }
+    const target = backTarget();
+    if (target) { event.preventDefault(); back(); }
+  });
+
+  function closePerms() {
+    if (!state.permsOpen) return;
+    state.permsOpen = false;
+    pendingFocus = '.me-roleband-btn';
+    persist();
+    paint({ keepScroll: true, motion: 'tab' });
+  }
+
+  function reset() {
+    state = clone(DEFAULT_STATE);
+    screen = 'schedule';
+    trail = [];
+    flashText = '';
+    pendingFocus = null;
+    pendingAcctTab = null;
+    persist();
+  }
+
+  /* ── dải Vai trên stage ────────────────────────────────────────────
+     Nằm ngoài bốn khung nên không bao giờ lọt vào ảnh nộp. Trong màn, dải vai
+     ở đầu mọi màn mới là chỗ đọc được “ai đang xem”. */
+  const roleSwitchEl = document.querySelector('[data-role-switch]');
+  function roleSwitchHTML() {
+    let out = '<span class="bb-roles-label">Vai</span>';
+    let group = '';
+    ROLE_ORDER.forEach((key) => {
+      const meta = ROLES[key];
+      if (meta.group !== group) {
+        group = meta.group;
+        out += `<span class="bb-roles-group">${group}</span>`;
+      }
+      out += `<button type="button" data-role="${key}" aria-pressed="${roleKey() === key}" title="${esc(meta.short)}">${esc(meta.label)}</button>`;
+    });
+    out += `<span class="bb-role-note" data-role-note>${esc(roleMeta().label)} · ${esc(roleMeta().short)}</span>`;
+    return out;
+  }
+  function syncRoleSwitch() {
+    if (!roleSwitchEl) return;
+    if (!roleSwitchEl.dataset.built) {
+      roleSwitchEl.innerHTML = roleSwitchHTML();
+      roleSwitchEl.dataset.built = '1';
+    }
+    roleSwitchEl.querySelectorAll('[data-role]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.role === roleKey()));
+    });
+    const note = roleSwitchEl.querySelector('[data-role-note]');
+    if (note) note.textContent = `${roleMeta().label} · ${roleMeta().short}`;
+  }
+  function setRole(next) {
+    if (!ROLES[next]) return;
+    state.role = next;
+    state.permsOpen = false;
+    persist();
+    paint({ keepScroll: true, motion: 'tab' });
+    syncRoleSwitch();
+  }
+  roleSwitchEl?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-role]');
+    if (!button) return;
+    setRole(button.dataset.role);
+  });
+
+  window.bbScreen = {
+    steps: 9,
+    render,
+    reset,
+  };
+})();

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>banbe prototype · Khám phá — Home · Duyệt · Tìm · Bản đồ</title>
+<link rel="stylesheet" href="../../shared/stage.css">
+<link rel="stylesheet" href="screen.css">
+<link rel="stylesheet" href="../shared/dock.css">
+<script src="../../shared/stage.js" defer></script>
+<script src="../shared/dock.js" defer></script>
+<script src="screen.js" defer></script>
+</head>
+<body class="bb-stage-body">
+
+<header class="bb-bar">
+  <div class="bb-bar-lead">
+    <span class="bb-dot" aria-hidden="true"></span>
+    <span class="bb-kicker">banbe · prototype</span>
+    <span class="bb-crumb">Ngày 2/8 · Cụm 2/5</span>
+  </div>
+  <nav class="bb-clusters" aria-label="Chuyển cụm">
+    <a href="../onboarding/index.html" data-cluster="onboarding">Onboarding</a>
+    <a href="../discover/index.html" data-cluster="discover" aria-current="page">Khám phá</a>
+    <a href="../event/index.html" data-cluster="event">Sự kiện</a>
+    <a href="../me/index.html" data-cluster="me">Của tôi</a>
+    <a href="../host/index.html" data-cluster="host">Host</a>
+  </nav>
+  <div class="bb-controls">
+    <div class="bb-sizes" role="group" aria-label="Khung xem">
+      <button type="button" data-size="390" aria-pressed="true" title="iPhone 390×844">390</button>
+      <button type="button" data-size="834" aria-pressed="false" title="iPad dọc 834×1194">834</button>
+      <button type="button" data-size="1194" aria-pressed="false" title="iPad ngang 1194×834">1194</button>
+      <button type="button" data-size="1440" aria-pressed="false" title="Browser 1440×900">1440</button>
+      <button type="button" data-size="all" aria-pressed="false" title="Xem cả 4 cạnh nhau">Cả 4</button>
+    </div>
+    <button type="button" class="bb-reset" data-reset>Làm lại</button>
+  </div>
+</header>
+
+<main class="bb-stage-main" data-stage data-cluster="discover" data-steps="4">
+  <div class="bb-stage-caption">
+    <span class="bb-size-label" data-size-label>iPhone · 390×844</span>
+    <span class="bb-hint">4 màn · #b2 mở thẳng Duyệt · #b4 Bản đồ · Làm lại = về bước 1 · ?embed=1 xem 1:1</span>
+  </div>
+
+  <div class="bb-fit" data-fit>
+    <div class="bb-device" data-device="390">
+      <div class="bb-screen" id="bb-screen">
+        <div class="sh-app" data-step="1">
+
+          <header class="sh-top" data-top>
+            <button type="button" class="sh-brand" data-go-step="1" aria-label="banbe · về bảng tin">banbe</button>
+            <span class="sh-area"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>Sài Gòn</span>
+            <div class="sh-actions">
+              <button type="button" class="sh-icon" data-search-open aria-label="Tìm sự kiện" title="Tìm sự kiện">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              </button>
+              <button type="button" class="sh-icon" data-go-step="4" aria-label="Bản đồ" title="Bản đồ">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+              </button>
+              <a class="sh-avatar" href="../me/index.html#b4" aria-label="Tài khoản" title="Tài khoản">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.5-5.6 7-5.6s6.2 2 7 5.6"/></svg>
+              </a>
+            </div>
+          </header>
+
+          <div class="sh-frame">
+            <main class="sh-main" data-main></main>
+            <aside class="sh-panel" data-panel aria-label="Chi tiết buổi đang chọn"></aside>
+          </div>
+
+        </div>
+      </div>
+      <div class="dsc-layer" data-layer hidden></div>
+      <div class="bb-dock-layer" data-bb-dock data-cluster="discover" data-dock-active="home"></div>
+    </div>
+  </div>
+
+  <div class="bb-overview" data-overview hidden></div>
+</main>
+
+</body>
+</html>

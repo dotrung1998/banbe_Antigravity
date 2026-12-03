@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe · Ngày 2 · một dock, một band</title>
+<style>
+  :root {
+    --paper: #faf7f1;
+    --white: #fffdf9;
+    --ink: #211f1b;
+    --muted: #6d6559;
+    --line: #d7cfc1;
+    --fill: #efe9dd;
+    --fill-2: #e5dccd;
+    --accent: #a94f2a;
+    --accent-soft: #f3ded2;
+    --radius: 6px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  a { color: var(--accent); }
+  .page-head {
+    padding: 44px max(24px, calc((100vw - 1240px) / 2)) 26px;
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+  }
+  .kicker {
+    margin: 0 0 10px;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+  h1 { margin: 0 0 12px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -.02em; }
+  .lede { max-width: 760px; margin: 0 0 22px; font-size: 16px; color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 11.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 22px; height: 13px; border: 1px solid var(--line); background: var(--fill); border-radius: 3px; }
+  .swatch.lead { border-left: 3px solid var(--accent); background: var(--fill-2); }
+  .swatch.photo { background: repeating-linear-gradient(135deg, #e7dfd1 0 3px, #f4efe5 3px 6px); }
+  .swatch.dash { border-style: dashed; background: transparent; }
+  .swatch.dock { border-radius: 999px; background: var(--white); }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .toc a {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  main { padding: 0 max(24px, calc((100vw - 1240px) / 2)) 80px; }
+  .section { padding: 42px 0 10px; border-bottom: 1px solid var(--line); }
+  .section:last-child { border-bottom: 0; }
+  .section > h2 { margin: 0 0 8px; font-size: 30px; }
+  .section > .sub { max-width: 820px; margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 16px 0 22px; }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    padding: 14px 15px;
+  }
+  .card h3 { margin: 0 0 5px; font-size: 17px; }
+  .card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .card b { font-weight: 650; }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 24px; font-size: 12.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  td b { font-weight: 650; }
+
+  /* ── big anatomy ─────────────────────────────────────────────── */
+  .anatomy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; margin: 16px 0 26px; }
+  @media (max-width: 820px) { .anatomy { grid-template-columns: 1fr; } }
+  .anatomy-box { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); padding: 16px; }
+  .anatomy-box h3 { margin: 0 0 10px; font-size: 18px; }
+  .big-dock {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    width: min(100%, 390px);
+    margin: 0 auto;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    box-shadow: 0 8px 22px rgba(33, 31, 27, .08);
+  }
+  .bd-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 56px;
+    border-radius: 14px;
+    color: var(--muted);
+    font-size: 9.5px;
+  }
+  .bd-slot i { font-style: normal; font-size: 17px; line-height: 1; }
+  .bd-slot b { font-weight: 600; }
+  .bd-slot.on { background: var(--accent-soft); color: var(--accent); }
+  .bd-slot.plus { background: var(--ink); color: var(--white); border-radius: 999px; margin: -9px 4px 0; min-height: 66px; }
+  .big-sheet {
+    width: min(100%, 390px);
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    border-radius: 14px 14px 0 0;
+    background: var(--white);
+    overflow: hidden;
+  }
+  .big-sheet-head { padding: 12px 14px 8px; border-bottom: 1px solid var(--line); }
+  .big-sheet-head b { display: block; font-size: 14px; }
+  .big-sheet-head span { font-size: 10.5px; color: var(--muted); }
+  .big-sheet-row { display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; align-items: center; padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: 11.5px; }
+  .big-sheet-row:last-child { border-bottom: 0; }
+  .big-sheet-row i { font-style: normal; font-size: 14px; }
+  .big-sheet-row small { color: var(--muted); font-size: 10px; }
+  .big-sheet-row.primary { background: var(--accent-soft); }
+  .big-band {
+    display: grid;
+    grid-template-columns: 1.3fr .9fr .6fr .6fr .6fr;
+    gap: 4px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    padding: 6px;
+  }
+  .big-band span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--white);
+    font-size: 9.5px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .big-band span:first-child { font-family: Georgia, serif; font-size: 17px; color: var(--ink); }
+  .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 11px; color: var(--muted); }
+  .swatch-row span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--line); background: var(--fill); }
+  .dot.on { background: var(--accent-soft); border-color: var(--accent); }
+  .dot.off { background: transparent; }
+
+  /* ── cluster + steps ─────────────────────────────────────────── */
+  .cluster { padding: 36px 0 10px; border-top: 1px solid var(--line); }
+  .cluster:first-child { border-top: 0; padding-top: 12px; }
+  .cluster-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; margin-bottom: 4px; }
+  .cluster-head h2 { margin: 0; font-size: 32px; }
+  .cluster-head .kicker { margin: 0; }
+  .cluster-head p { margin: 0; color: var(--muted); font-size: 12.5px; }
+  .cluster-note { max-width: 900px; margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+  .step { padding: 22px 0 18px; border-top: 1px solid var(--line); }
+  .step:first-child { border-top: 0; }
+  .step-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .step-num {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .step-title { flex: 1 1 280px; min-width: 0; }
+  .step-title h3 { margin: 0; font-size: 20px; }
+  .step-title p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 3px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 7px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .badge.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .badge.off { border-style: dashed; }
+
+  .frames { display: flex; align-items: flex-end; gap: 12px; overflow-x: auto; padding: 2px 0 10px; }
+  .frame { flex: 0 0 auto; margin: 0; }
+  .frame figcaption { margin-top: 5px; font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+  .frame figcaption b { color: var(--ink); font-weight: 650; }
+  .device {
+    position: relative;
+    height: 260px;
+    border: 1.5px solid var(--ink);
+    border-radius: 9px;
+    background: var(--white);
+    overflow: hidden;
+  }
+  .device[data-size="390"] { border-radius: 14px; }
+  .app { display: flex; flex-direction: column; height: 100%; width: 100%; background: var(--white); }
+  .app-top { flex: 0 0 auto; padding: 3px; border-bottom: 1px solid var(--line); background: var(--paper); }
+  .app-sub { padding: 0 3px 3px; background: var(--paper); }
+  .topbar { display: flex; align-items: stretch; gap: 2px; }
+  .topbar .blk { min-height: 13px; }
+  .topbar .blk:first-child { flex: 0 0 auto; }
+  .topbar .blk.grow { flex: 1 1 auto; }
+  .band { display: grid; grid-template-columns: 1.3fr .9fr .55fr .55fr .55fr; gap: 2px; }
+  .band .blk { min-height: 13px; }
+  .app-body { flex: 1 1 auto; display: flex; gap: 3px; min-height: 0; padding: 3px; }
+  .col-main, .col-side, .col-panel { display: flex; flex-direction: column; gap: 3px; min-width: 0; min-height: 0; }
+  .col-main { flex: 1 1 auto; }
+  .col-side { flex: 0 0 36%; }
+  .col-panel { flex: 0 0 34%; }
+  .blk {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 12px;
+    padding: 3px 4px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--fill);
+    color: #494238;
+    font-size: 7.5px;
+    line-height: 1.15;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .device[data-size="834"] .blk { font-size: 8.5px; }
+  .device[data-size="1194"] .blk, .device[data-size="1440"] .blk { font-size: 9.5px; }
+  .blk.lead { background: var(--fill-2); border-left: 3px solid var(--accent); font-weight: 600; color: var(--ink); }
+  .blk.photo { background: repeating-linear-gradient(135deg, #e7dfd1 0 4px, #f4efe5 4px 8px); color: var(--muted); }
+  .blk.dash { border-style: dashed; background: transparent; color: var(--muted); }
+  .app-dock { flex: 0 0 9.5%; padding: 3px 3px 4px; background: var(--white); }
+  .dockbar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    align-items: center;
+    height: 100%;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+  }
+  .dock-slot {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 8px;
+    line-height: 1;
+  }
+  .dock-slot.on { background: var(--accent-soft); color: var(--accent); }
+  .dock-slot.plus { background: var(--ink); color: var(--white); border-radius: 999px; }
+  .app-bottom { flex: 0 0 11%; padding: 0 3px 3px; }
+  .app-bottom .blk { height: 100%; background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .frame-note { margin: 0 0 2px; font-size: 10.5px; color: var(--muted); }
+  .device .hidden-note {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    padding: 1px 4px;
+    border: 1px dashed var(--line);
+    border-radius: 3px;
+    background: var(--white);
+    font-size: 7px;
+    color: var(--muted);
+  }
+  .foot { margin: 36px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
+  @media (max-width: 700px) {
+    .page-head { padding-top: 28px; }
+    .section { padding-top: 30px; }
+    .cluster-head h2 { font-size: 26px; }
+    .step-title h3 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <p class="kicker">banbe · prototype · plan · 28.11.2026</p>
+  <h1>Một dock, một band,<br>không link app thật.</h1>
+  <p class="lede">Phác thảo khối cho 5 cụm, <b>30 bước</b>, 4 khung. Chỉ có khối và tên khối — không ảnh, không tên sự kiện, không giá, không dữ liệu app. Đây là bản để duyệt bố cục trước khi dựng.</p>
+  <div class="legend">
+    <span><i class="swatch"></i> khối thường</span>
+    <span><i class="swatch lead"></i> khối chính</span>
+    <span><i class="swatch photo"></i> khối ảnh (không có ảnh)</span>
+    <span><i class="swatch dash"></i> ghi chú / không phải khối app</span>
+    <span><i class="swatch dock"></i> dock</span>
+    <span>hover khối để xem tên đầy đủ</span>
+  </div>
+  <nav class="toc" aria-label="Mục lục">
+    <a href="#rules">Luật chơi</a>
+    <a href="#dock">Dock + sheet</a>
+    <a href="#diff">Trước → sau</a>
+    <a href="#onboarding">Onboarding</a>
+    <a href="#discover">Khám phá</a>
+    <a href="#event">Sự kiện</a>
+    <a href="#me">Của tôi</a>
+    <a href="#host">Host</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="section" id="rules">
+  <h2>1 · Luật chơi</h2>
+  <p class="sub">Một dock duy nhất, không rail cấp app, không hyperlink sang app thật. Ba ngoại lệ có lý do; mọi chỗ còn lại dùng đúng một pill 5 slot.</p>
+  <div class="cards">
+    <article class="card"><h3>Một dock</h3><p>Home · Lịch · <b>+</b> · Hộp thư · Tài khoản. Giữ nguyên ở 390, 834, 1194, 1440. Nút <b>+</b> mở sheet: Tạo sự kiện → Host bước 1, rồi 5 cụm.</p></article>
+    <article class="card"><h3>Không rail</h3><p>Bỏ rail Discover, rail Event, rail 10 mục Host, rail/dock 3+2 của Me, rail App + mục lục 8 bước Onboarding. Chỉ còn stepper/tab cục bộ trong nội dung.</p></article>
+    <article class="card"><h3>Không link app thật</h3><p>0 thẻ điều hướng tới <code>banbe.app</code>, 0 <code>target="_blank"</code>, 0 <code>data-app</code>. Guest links onboarding và nút chia sẻ Event ở lại trong prototype.</p></article>
+    <article class="card"><h3>Không tuần, không panel trùng</h3><p>Bỏ dải tuần ở mọi màn. Bỏ panel “Chỉ mục / Theo loại”; cột phải ≥1194 chỉ còn chi tiết buổi đang chọn, và chỉ ở Home.</p></article>
+  </div>
+
+  <h3>Slot sáng theo bước</h3>
+  <table>
+    <thead><tr><th>Cụm</th><th>Bước</th><th>Slot sáng</th><th>Dock</th></tr></thead>
+    <tbody>
+      <tr><td><b>Khám phá</b></td><td>1–4 · Home, Duyệt, Tìm, Bản đồ</td><td>Home</td><td>Có, mọi khung</td></tr>
+      <tr><td><b>Của tôi</b></td><td>1 · Lịch</td><td>Lịch</td><td>Có, mọi khung</td></tr>
+      <tr><td><b>Của tôi</b></td><td>2 · Hộp thư</td><td>Hộp thư</td><td>Có, mọi khung</td></tr>
+      <tr><td><b>Của tôi</b></td><td>3 · Cuộc trò chuyện</td><td>Hộp thư</td><td>Có, mọi khung</td></tr>
+      <tr><td><b>Của tôi</b></td><td>4 · Tài khoản</td><td>Tài khoản</td><td>Có, mọi khung</td></tr>
+      <tr><td><b>Host</b></td><td>6–10 · Hub, Việc, Đội, Tiền, Quản trị</td><td>Home</td><td>Có, mọi khung</td></tr>
+      <tr><td><b>Onboarding</b></td><td>8 · Đăng nhập</td><td>Không slot nào</td><td>Có, mọi khung</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Ba ngoại lệ không dock</h3>
+  <div class="cards">
+    <article class="card"><h3>Sự kiện · cả 4 bước</h3><p>Là màn đẩy: chỉ có <b>Back</b>. Không dock, không rail, không thanh thử vỏ. Nút chia sẻ chép URL prototype.</p></article>
+    <article class="card"><h3>Host · bước 1–5</h3><p>Create là màn đẩy toàn màn. Stepper 5 bước nằm trong nội dung; lối ra là Back về Khám phá, không phải dock.</p></article>
+    <article class="card"><h3>Onboarding · bước 1–7</h3><p>Tờ giấy đứng riêng; chỉ hiện dock ở bước 8 (đăng nhập), và không slot nào sáng vì chưa vào app.</p></article>
+  </div>
+</section>
+
+<section class="section" id="dock">
+  <h2>2 · Dock + sheet + band</h2>
+  <p class="sub">Ba khối dùng chung. Dock là thứ duy nhất xuất hiện ở cả 5 cụm; band chỉ thuộc Khám phá (Host/Me/Event/Onboarding giữ header riêng).</p>
+  <div class="anatomy">
+    <div class="anatomy-box">
+      <h3>Dock · 5 slot</h3>
+      <div class="big-dock" role="img" aria-label="Dock 5 slot: Home, Lịch, Tạo, Hộp thư, Tài khoản">
+        <span class="bd-slot on"><i aria-hidden="true">⌂</i><b>Home</b></span>
+        <span class="bd-slot"><i aria-hidden="true">▦</i><b>Lịch</b></span>
+        <span class="bd-slot plus"><i aria-hidden="true">+</i><b>Tạo</b></span>
+        <span class="bd-slot"><i aria-hidden="true">✉</i><b>Hộp thư</b></span>
+        <span class="bd-slot"><i aria-hidden="true">◯</i><b>Tài khoản</b></span>
+      </div>
+      <div class="swatch-row">
+        <span><i class="dot on"></i> slot đang sáng</span>
+        <span><i class="dot"></i> slot thường</span>
+        <span><i class="dot off"></i> Onboarding 8: không slot sáng</span>
+      </div>
+      <p class="sub" style="margin:12px 0 0;font-size:11.5px">Điểm chạm ≥44×44; pill cao 64 px; rộng tối đa 360 px; nổi trên nội dung, không che footer. Nút <b>+</b> nhô cao, giữ hình plus.</p>
+    </div>
+    <div class="anatomy-box">
+      <h3>Sheet của nút +</h3>
+      <div class="big-sheet" role="img" aria-label="Sheet chuyển cụm gồm Tạo sự kiện và 5 cụm">
+        <div class="big-sheet-head"><b>Đi đâu?</b><span>Bottom sheet · mọi khung · Esc / scrim để đóng</span></div>
+        <div class="big-sheet-row primary"><i aria-hidden="true">+</i><span><b>Tạo sự kiện</b><br><small>Host · wizard 5 bước</small></span><small>→</small></div>
+        <div class="big-sheet-row"><i aria-hidden="true">01</i><span>Onboarding</span><small>Tờ giấy · 8 bước</small></div>
+        <div class="big-sheet-row"><i aria-hidden="true">02</i><span>Khám phá <b>· đang ở đây</b></span><small>Home · Duyệt · Tìm · Bản đồ</small></div>
+        <div class="big-sheet-row"><i aria-hidden="true">03</i><span>Sự kiện</span><small>Chi tiết · Giữ chỗ · Vé</small></div>
+        <div class="big-sheet-row"><i aria-hidden="true">04</i><span>Của tôi</span><small>Lịch · Hộp thư · Tài khoản</small></div>
+        <div class="big-sheet-row"><i aria-hidden="true">05</i><span>Host</span><small>Hub · Việc · Đội · Tiền · Quản trị</small></div>
+      </div>
+      <p class="sub" style="margin:12px 0 0;font-size:11.5px">Dòng “Tạo sự kiện” đứng đầu; 5 cụm theo sau. Cụm đang đứng ghi “Đang ở đây”. Không có link production.</p>
+    </div>
+  </div>
+
+  <div class="anatomy-box">
+    <h3>Band của Khám phá</h3>
+    <div class="big-band" role="img" aria-label="Band gồm wordmark, khu vực, search, map, avatar">
+      <span>banbe</span><span>khu vực</span><span>⌕ search</span><span>▦ map</span><span>◯ avatar</span>
+    </div>
+    <div class="swatch-row">
+      <span><b>Một hàng, mọi bước.</b></span>
+      <span>Search icon → màn Tìm (ô search nằm trong màn Tìm).</span>
+      <span>Map icon → bước Bản đồ.</span>
+      <span>Avatar → Tài khoản.</span>
+    </div>
+    <p class="sub" style="margin:10px 0 0;font-size:11.5px">Không clock, không “Vé của tôi”, không ô search trong band. Hàng tab Dành cho bạn / Tối nay / Cuối tuần nằm dưới band, trong nội dung Home.</p>
+  </div>
+</section>
+
+<section class="section" id="diff">
+  <h2>3 · Trước → sau</h2>
+  <p class="sub">Bảng này để đối chiếu nhanh với bản day-02 đang có. Cột “trước” chỉ mô tả khối, không phải ảnh.</p>
+  <table>
+    <thead><tr><th>Cụm</th><th>Trước (bản đang có)</th><th>Sau (bản dựng theo Plan)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Onboarding</b></td><td>Header có “Ra app”; rail trái 5 link app + mục lục 8 bước; 9 guest link + demo đều sang production; không dock.</td><td>Header không link app; bỏ rail; guest links + demo trỏ cụm; dock chỉ bước 8, không slot sáng.</td></tr>
+      <tr><td><b>Khám phá</b></td><td>Band có ô search + clock + “Vé của tôi · app thật”; rail 4 đích + tuần + loại; panel “Chỉ mục / Theo loại”; dock 4 mục; dải tuần trong feed.</td><td>Band wordmark · khu vực · search · map · avatar; bỏ rail; bỏ tuần; loại thành chip; panel chỉ còn chi tiết ở Home ≥1194; dock 5 slot.</td></tr>
+      <tr><td><b>Sự kiện</b></td><td>Rail 4 đích + thanh thử “Rail mỏng / Ẩn rail”; dock 390; chia sẻ mở production.</td><td>Chỉ Back; không rail/dock; chia sẻ chép URL prototype; không link production.</td></tr>
+      <tr><td><b>Của tôi</b></td><td>Rail 3 đích + 2 lối ra; dock 3+2; rail chỉ từ 834; link production trong aside.</td><td>Dock 5 slot cả 4 bước; thread vẫn Hộp thư sáng; Tài khoản có Hosting + Quản trị; bỏ rail.</td></tr>
+      <tr><td><b>Host</b></td><td>Rail 10 mục; dock 10 bước; rail 5 bước trong Create; rail 4 tab trong Hub; nhiều link “Hosting trên app thật”.</td><td>Stepper 5 bước + 4 tab Hub trong nội dung; dock 5 slot ở bước 6–10; bước 1–5 không dock; Quản trị vào từ Tài khoản.</td></tr>
+      <tr><td><b>Toàn cục</b></td><td>17 href production trong onboarding; `data-app` fallback ở stage; 5 kiểu nav cấp app.</td><td>0 href production; 0 `data-app`; 1 dock; 3 ngoại lệ có lý do.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section" id="steps">
+  <h2>4 · 30 bước · 4 khung</h2>
+  <p class="sub">Mỗi thẻ là một bước; bốn khung đặt cạnh nhau theo đúng tỉ lệ. Khối xám là vùng nội dung, nhãn là tên khối. Khối gạch chéo là ảnh nhưng <b>không có ảnh thật</b>. Khung hẹp không hiện panel/aside — ghi chú dưới mỗi bước nói rõ.</p>
+  <div id="clusters"></div>
+</section>
+
+<p class="foot">Wireframe chỉ để duyệt bố cục. Không có ảnh, tên sự kiện, giá, người dùng hay dữ liệu production. Bản dựng thật sẽ theo <code>PLAN.md</code>; mỗi bước dừng chờ OK.</p>
+
+</main>
+
+<script>
+  const SIZES = [
+    { id: '390', w: 390, h: 844, label: '390×844', short: '390' },
+    { id: '834', w: 834, h: 1194, label: '834×1194', short: '834' },
+    { id: '1194', w: 1194, h: 834, label: '1194×834', short: '1194' },
+    { id: '1440', w: 1440, h: 900, label: '1440×900', short: '1440' }
+  ];
+  const ORDER = SIZES.map((s) => s.id);
+  const b = (t, o = {}) => ({ t, ...o });
+  const atLeast = (size, min) => ORDER.indexOf(size) >= ORDER.indexOf(min);
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  function blockHTML(item) {
+    const cls = ['blk'];
+    if (item.lead) cls.push('lead');
+    if (item.photo) cls.push('photo');
+    if (item.dash) cls.push('dash');
+    const grow = item.g ? ` style="flex:${item.g} 1 0"` : '';
+    return `<div class="${cls.join(' ')}" title="${esc(item.t)}"${grow}>${esc(item.t)}</div>`;
+  }
+
+  function topHTML(kind, size) {
+    const compact = size.id === '390';
+    if (kind === 'band') {
+      return `<div class="band">
+        <div class="blk" title="wordmark">${compact ? 'b' : 'wordmark'}</div>
+        <div class="blk" title="khu vực">${compact ? 'kv' : 'khu vực'}</div>
+        <div class="blk" title="search" aria-label="search">⌕</div>
+        <div class="blk" title="map" aria-label="map">▦</div>
+        <div class="blk" title="avatar" aria-label="avatar">◯</div>
+      </div>`;
+    }
+    if (kind === 'onboarding') {
+      return `<div class="topbar">
+        <div class="blk" title="banbe">${compact ? 'b' : 'banbe'}</div>
+        <div class="blk grow" title="Onboarding · tờ giấy">${compact ? 'Tờ giấy' : 'Onboarding · tờ giấy'}</div>
+        <div class="blk" title="bước x/8">${compact ? '8' : 'bước'}</div>
+      </div>`;
+    }
+    if (kind === 'event') {
+      return `<div class="topbar">
+        <div class="blk" title="Back">‹</div>
+        <div class="blk grow" title="Sự kiện · tên bước">${compact ? 'Sự kiện' : 'Sự kiện · tên bước'}</div>
+        <div class="blk" title="Lưu">Lưu</div>
+        <div class="blk" title="Chia sẻ">${compact ? '↗' : 'Chia sẻ'}</div>
+      </div>`;
+    }
+    if (kind === 'me') {
+      return `<div class="topbar">
+        <div class="blk" title="Back">‹</div>
+        <div class="blk grow" title="Của tôi · tên màn">${compact ? 'Của tôi' : 'Của tôi · tên màn'}</div>
+        <div class="blk" title="hành động">${compact ? '•' : 'hành động'}</div>
+      </div>`;
+    }
+    if (kind === 'host' || kind === 'hosthub') {
+      const title = kind === 'host' ? 'Tạo sự kiện · bước' : 'Hub · tên màn';
+      return `<div class="topbar">
+        <div class="blk" title="Host">Host</div>
+        <div class="blk grow" title="${title}">${compact ? (kind === 'host' ? 'Tạo' : 'Hub') : title}</div>
+        <div class="blk" title="Nháp">Nháp</div>
+        <div class="blk" title="Gập panel">▤</div>
+        <div class="blk" title="Menu">⋯</div>
+      </div>`;
+    }
+    return '';
+  }
+
+  function dockHTML(active) {
+    const slots = [
+      { k: 'home', l: '⌂', label: 'Home' },
+      { k: 'schedule', l: '▦', label: 'Lịch' },
+      { k: 'plus', l: '+', label: 'Tạo' },
+      { k: 'inbox', l: '✉', label: 'Hộp thư' },
+      { k: 'account', l: '◯', label: 'Tài khoản' }
+    ];
+    return `<div class="app-dock" aria-label="Dock chung"><div class="dockbar">
+      ${slots.map((s) => `<span class="dock-slot ${s.k === 'plus' ? 'plus' : ''} ${active === s.k ? 'on' : ''}" aria-label="${s.label}">${s.l}</span>`).join('')}
+    </div></div>`;
+  }
+
+  function frameHTML(step, size) {
+    const ratio = size.w / size.h;
+    const height = 260;
+    const width = Math.round(height * ratio);
+    const showSide = !!step.side && atLeast(size.id, step.splitAt || '834');
+    const showPanel = !!step.panel && atLeast(size.id, step.panelAt || '1194');
+    const showDock = step.dockVisible !== false;
+    const showBottom = !!step.bottom && size.id === '390';
+    const dockText = showDock ? (step.dock ? `dock · ${step.dock}` : 'dock · không slot sáng') : 'không dock';
+    const extras = [];
+    if (showPanel) extras.push('panel');
+    if (showSide) extras.push('split');
+    if (showBottom) extras.push('bar đáy');
+    const sideHidden = !!step.side && !showSide;
+    const panelHidden = !!step.panel && !showPanel;
+
+    return `<figure class="frame">
+      <div class="device" data-size="${size.id}" style="width:${width}px">
+        <div class="app">
+          <div class="app-top">${topHTML(step.top, size)}</div>
+          <div class="app-body">
+            <div class="col-main">${step.main.map(blockHTML).join('')}</div>
+            ${showSide ? `<div class="col-side">${step.side.map(blockHTML).join('')}</div>` : ''}
+            ${showPanel ? `<div class="col-panel">${step.panel.map(blockHTML).join('')}</div>` : ''}
+          </div>
+          ${showBottom ? `<div class="app-bottom">${blockHTML(b('Bar đáy: giá + CTA'))}</div>` : ''}
+          ${showDock ? dockHTML(step.dock) : ''}
+        </div>
+        ${sideHidden ? '<span class="hidden-note">aside ẩn</span>' : ''}
+        ${panelHidden ? '<span class="hidden-note" style="top:20px">panel ẩn</span>' : ''}
+      </div>
+      <figcaption><b>${size.label}</b> · ${dockText}${extras.length ? ` · ${extras.join(' · ')}` : ''}</figcaption>
+    </figure>`;
+  }
+
+  function stepHTML(step, index) {
+    const badges = [];
+    badges.push(step.dockVisible === false
+      ? '<span class="badge off">không dock</span>'
+      : `<span class="badge on">dock · ${step.dock || 'không slot sáng'}</span>`);
+    if (step.panel) badges.push(`<span class="badge">panel ≥${step.panelAt || '1194'}</span>`);
+    if (step.side) badges.push(`<span class="badge">split ≥${step.splitAt || '834'}</span>`);
+    if (step.bottom) badges.push('<span class="badge">bar đáy 390</span>');
+    badges.push('<span class="badge off">không rail</span>');
+    return `<article class="step" id="${step.slug}">
+      <header class="step-head">
+        <span class="step-num">${index + 1}</span>
+        <div class="step-title"><h3>${esc(step.title)}</h3><p>${esc(step.note || '')}</p></div>
+        <div class="badges">${badges.join('')}</div>
+      </header>
+      <div class="frames">${SIZES.map((size) => frameHTML(step, size)).join('')}</div>
+    </article>`;
+  }
+
+  function clusterHTML(cluster, clusterIndex) {
+    return `<section class="cluster" id="${cluster.id}">
+      <header class="cluster-head">
+        <p class="kicker">Cụm ${clusterIndex + 1}/5 · ${cluster.count}</p>
+        <h2>${esc(cluster.name)}</h2>
+        <p>${esc(cluster.sub)}</p>
+      </header>
+      <p class="cluster-note">${cluster.note}</p>
+      ${cluster.steps.map((s, i) => stepHTML(s, i)).join('')}
+    </section>`;
+  }
+
+  const CLUSTERS = [
+    {
+      id: 'onboarding',
+      name: 'Onboarding',
+      count: '8 bước',
+      sub: 'đứng riêng · không rail · dock chỉ bước 8',
+      note: 'Tờ giấy 8 bước. Không còn link app thật: guest links và demo sự kiện trỏ về cụm. Bước 1–7 không dock; bước 8 có dock nhưng không slot nào sáng.',
+      steps: [
+        {
+          slug: 'onb-1', title: 'Chào', top: 'onboarding', dockVisible: false, splitAt: '834',
+          main: [b('Chương 01 · Chào'), b('Tiêu đề lớn', { lead: true, g: 2 }), b('Lede'), b('Nút Bắt đầu'), b('Nút Xem trước'), b('Guest links: Home · Map · Sự kiện', { dash: true })],
+          side: [b('Tuần này'), b('Danh sách buổi', { g: 3 }), b('Ghi chú dữ liệu', { dash: true })],
+          note: 'Khối collage ảnh chỉ là vùng ảnh; wireframe không lấy ảnh. Không dock.'
+        },
+        {
+          slug: 'onb-2', title: 'Sở thích', top: 'onboarding', dockVisible: false, splitAt: '834',
+          main: [b('Back · 2/8'), b('Tiến độ 8 chấm'), b('Câu hỏi · Sở thích', { lead: true }), b('Lưới 6 loại', { g: 3 }), b('Footer: Tiếp · Bỏ qua')],
+          side: [b('Vì sao hỏi'), b('3 card ví dụ', { g: 2 }), b('Ghi chú')],
+          note: 'Không dock. Rail đã bỏ; tiến độ nằm trong nội dung.'
+        },
+        {
+          slug: 'onb-3', title: 'Thời gian', top: 'onboarding', dockVisible: false, splitAt: '834',
+          main: [b('Back · 3/8'), b('Tiến độ'), b('Câu hỏi · Thời gian', { lead: true }), b('Lưới 4 lựa chọn', { g: 3 }), b('Footer')],
+          side: [b('Vì sao hỏi'), b('Dải tuần 7 ngày'), b('2 card', { g: 2 })],
+          note: 'Dải tuần ở đây thuộc nội dung onboarding, không phải dải tuần Discover đã bỏ.'
+        },
+        {
+          slug: 'onb-4', title: 'Ngân sách', top: 'onboarding', dockVisible: false, splitAt: '834',
+          main: [b('Back · 4/8'), b('Tiến độ'), b('Câu hỏi · Ngân sách', { lead: true }), b('4 mức giá', { g: 2 }), b('Ruler giá'), b('Footer')],
+          side: [b('Vì sao hỏi'), b('3 card', { g: 2 })],
+          note: 'Không dock. Không dùng giá thật trong wireframe.'
+        },
+        {
+          slug: 'onb-5', title: 'Dành cho bạn', top: 'onboarding', dockVisible: false, splitAt: '834',
+          main: [b('Back · 5/8'), b('Tiến độ'), b('Masthead Dành cho bạn', { lead: true }), b('Tóm tắt lựa chọn'), b('Lead card', { photo: true, g: 2 }), b('Danh sách buổi', { g: 2 }), b('Footer + guest links')],
+          side: [b('Tuần của bạn'), b('Dải 6 ngày'), b('Ghi chú giữ ghế')],
+          note: 'Guest links trỏ cụm, không còn nhãn “trên app thật”.'
+        },
+        {
+          slug: 'onb-6', title: 'Bản tin', top: 'onboarding', dockVisible: false, splitAt: '834',
+          main: [b('Back · 6/8'), b('Tiến độ'), b('Tiêu đề', { lead: true }), b('Card consent + switch', { g: 2 }), b('Footer')],
+          side: [b('Preview email'), b('3 dòng', { g: 2 }), b('Ghi chú')],
+          note: 'Không dock. Đây là bước consent, không phải màn đăng nhập.'
+        },
+        {
+          slug: 'onb-7', title: 'Tổ chức', top: 'onboarding', dockVisible: false, splitAt: '834',
+          main: [b('Back · 7/8'), b('Tiến độ'), b('Tiêu đề', { lead: true }), b('Card chế độ tổ chức + switch', { g: 2 }), b('Footer')],
+          side: [b('3 việc có sẵn'), b('Danh sách', { g: 2 })],
+          note: 'Không dock. Bật/tắt chế độ tổ chức không đổi dock.'
+        },
+        {
+          slug: 'onb-8', title: 'Đăng nhập', top: 'onboarding', dockVisible: true, dock: null, splitAt: '834',
+          main: [b('Back · 8/8'), b('Tiến độ'), b('Tiêu đề', { lead: true }), b('Card đăng nhập', { g: 2 }), b('Guest links')],
+          side: [b('4 điều giữ lại'), b('Tóm tắt lựa chọn')],
+          note: 'Dock hiện ở bước 8, không slot nào sáng; không che card đăng nhập.'
+        }
+      ]
+    },
+    {
+      id: 'discover',
+      name: 'Khám phá',
+      count: '4 bước',
+      sub: 'Home · Duyệt · Tìm · Bản đồ · một band',
+      note: 'Band thật: wordmark · khu vực · search · map · avatar. Search field nằm trong màn Tìm. Bỏ rail, bỏ dải tuần, loại thành chip; panel phải chỉ còn chi tiết ở Home ≥1194.',
+      steps: [
+        {
+          slug: 'dis-home', title: 'Home', top: 'band', dockVisible: true, dock: 'home', panelAt: '1194',
+          main: [b('Hàng tab: Dành cho bạn · Tối nay · Cuối tuần'), b('Hàng chip loại'), b('Lead card', { lead: true, photo: true, g: 2 }), b('Danh sách card', { g: 4 })],
+          panel: [b('Chi tiết buổi đang chọn', { lead: true }), b('Ảnh', { photo: true }), b('Giá + chỗ'), b('CTA giữ chỗ')],
+          note: 'Cột phải chỉ từ 1194 và chỉ Home; 390/834 một cột. Không còn “Chỉ mục / Theo loại”.'
+        },
+        {
+          slug: 'dis-browse', title: 'Duyệt theo loại', top: 'band', dockVisible: true, dock: 'home',
+          main: [b('Hàng nội dung: Duyệt theo loại · phạm vi · số buổi', { lead: true }), b('Hàng chip loại'), b('Danh sách theo ngày', { g: 4 })],
+          note: 'Một hàng nội dung dưới band, không phải band thứ hai; không panel.'
+        },
+        {
+          slug: 'dis-search', title: 'Tìm', top: 'band', dockVisible: true, dock: 'home',
+          main: [b('Ô tìm + nút xoá', { lead: true }), b('Chip lọc'), b('Kết quả', { g: 4 })],
+          note: 'Ô search nằm ở đây, không nằm trong band. Icon search ở band đưa sang bước này và focus.'
+        },
+        {
+          slug: 'dis-map', title: 'Bản đồ', top: 'band', dockVisible: true, dock: 'home',
+          main: [b('Bản đồ', { photo: true, g: 4 }), b('Chip lọc'), b('Sheet danh sách trên bản đồ')],
+          note: 'Map là một view của Home; dock Home sáng; không panel phải.'
+        }
+      ]
+    },
+    {
+      id: 'event',
+      name: 'Sự kiện',
+      count: '4 bước',
+      sub: 'màn đẩy · chỉ Back · không dock',
+      note: 'Bỏ rail 4 đích và thanh thử vỏ. Chỉ còn header Back; không dock. Nút chia sẻ chép URL prototype, không mở production.',
+      steps: [
+        {
+          slug: 'ev-1', title: 'Chi tiết', top: 'event', dockVisible: false, panelAt: '834', bottom: true,
+          main: [b('Ảnh cover', { photo: true, g: 3 }), b('Giá + số chỗ'), b('Tab mục 01–04'), b('Nội dung đọc', { g: 4 }), b('Gallery', { photo: true }), b('Cách giữ chỗ')],
+          panel: [b('Card mua', { lead: true }), b('Giá'), b('Chỗ còn'), b('CTA giữ chỗ')],
+          note: '390: panel thu thành bar đáy; 834/1194/1440 panel dính phải. Không dock.'
+        },
+        {
+          slug: 'ev-2', title: 'Giữ chỗ', top: 'event', dockVisible: false, panelAt: '834', bottom: true,
+          main: [b('Journey 3 bước'), b('Form · số vé', { g: 2 }), b('Người tham dự', { g: 2 }), b('Tóm tắt tiền')],
+          panel: [b('Order card + đồng hồ giữ chỗ', { lead: true }), b('Tóm tắt'), b('CTA')],
+          note: 'Không dock; 390 bar đáy giữ giá + CTA.'
+        },
+        {
+          slug: 'ev-3', title: 'Vé · đang giữ', top: 'event', dockVisible: false, panelAt: '834',
+          main: [b('Journey 3 bước'), b('Tờ vé', { photo: true, lead: true, g: 3 }), b('QR khoá + stamp'), b('Pager')],
+          panel: [b('Trạng thái giữ chỗ'), b('Đồng hồ'), b('CTA xác nhận')],
+          note: 'Tờ vé là khối ảnh; wireframe không vẽ QR thật. Không dock.'
+        },
+        {
+          slug: 'ev-4', title: 'Vé · đã xác nhận', top: 'event', dockVisible: false, panelAt: '834',
+          main: [b('Journey 3 bước · xong'), b('Tờ vé · QR mẫu mở', { photo: true, lead: true, g: 3 }), b('What’s next')],
+          panel: [b('Đã xác nhận'), b('Ghi chú QR mẫu')],
+          note: 'Trạng thái thứ tư của cùng tờ vé; không dock, chỉ Back.'
+        }
+      ]
+    },
+    {
+      id: 'me',
+      name: 'Của tôi',
+      count: '4 bước',
+      sub: 'Lịch · Hộp thư · Thread · Tài khoản',
+      note: 'Bỏ rail 3 đích + 2 lối ra và dock 3+2. Dock chung ở cả 4 bước; thread vẫn Hộp thư sáng. Tài khoản có hai dòng Hosting và Quản trị.',
+      steps: [
+        {
+          slug: 'me-1', title: 'Lịch', top: 'me', dockVisible: true, dock: 'schedule', splitAt: '834', panelAt: '1194',
+          main: [b('Lưới tuần'), b('Danh sách ngày', { g: 2 })],
+          side: [b('Chi tiết ngày', { lead: true }), b('Danh sách sự kiện', { g: 2 })],
+          panel: [b('Cột ngữ cảnh'), b('Ghi chú')],
+          note: 'Split từ 834; cột ngữ cảnh từ 1194. Dock Lịch sáng.'
+        },
+        {
+          slug: 'me-2', title: 'Hộp thư', top: 'me', dockVisible: true, dock: 'inbox', splitAt: '834',
+          main: [b('Bộ lọc'), b('Danh sách hội thoại', { g: 3 })],
+          side: [b('Khung chọn hội thoại', { lead: true }), b('Hoặc nội dung đang chọn', { g: 2 })],
+          note: 'Không rail; dock Hộp thư sáng.'
+        },
+        {
+          slug: 'me-3', title: 'Cuộc trò chuyện', top: 'me', dockVisible: true, dock: 'inbox', splitAt: '834',
+          main: [b('Thread tin nhắn', { g: 3 }), b('Composer')],
+          side: [b('Sự kiện của cuộc trò chuyện', { lead: true }), b('Giá · ngày · chỗ')],
+          note: 'Màn đẩy nhưng vẫn có dock; Hộp thư sáng. 390: một cột.'
+        },
+        {
+          slug: 'me-4', title: 'Tài khoản', top: 'me', dockVisible: true, dock: 'account', splitAt: '834', panelAt: '1194',
+          main: [b('Hồ sơ'), b('3 ô đếm'), b('Nhóm Hoạt động'), b('Nhóm Ứng dụng'), b('Nhóm Tổ chức: Hosting · Quản trị', { lead: true }), b('Hỗ trợ')],
+          side: [b('Tóm tắt'), b('Lối sang cụm')],
+          panel: [b('Cột ngữ cảnh')],
+          note: 'Hai dòng Host luôn hiện, kể cả khi công tắc tổ chức tắt; dock Tài khoản sáng.'
+        }
+      ]
+    },
+    {
+      id: 'host',
+      name: 'Host',
+      count: '10 bước',
+      sub: 'Create 1–5 · Hub 6–9 · Quản trị 10',
+      note: 'Bỏ rail 10 mục, dock 10 bước, rail 5 bước và rail 4 tab. Giữ stepper 5 bước + 4 tab Hub trong nội dung. Dock chỉ ở bước 6–10, Home sáng; bước 1–5 không dock.',
+      steps: [
+        {
+          slug: 'host-1', title: 'Create 1 · Người tổ chức', top: 'host', dockVisible: false, panelAt: '834',
+          main: [b('Progress 5 bước', { lead: true }), b('Form · tên host / tên khác / lần trước', { g: 4 }), b('Footer')],
+          panel: [b('Preview sự kiện'), b('Tên · ngày · giá'), b('Ghi chú')],
+          note: 'Không dock; 834 panel gập được; 390 không panel.'
+        },
+        {
+          slug: 'host-2', title: 'Create 2 · Cơ bản', top: 'host', dockVisible: false, panelAt: '834',
+          main: [b('Progress 5 bước', { lead: true }), b('Form · tên · loại · mô tả', { g: 4 }), b('Footer')],
+          panel: [b('Preview sự kiện'), b('Tên · loại'), b('Ghi chú')],
+          note: 'Không dock. Stepper 5 bước là nav duy nhất trong Create.'
+        },
+        {
+          slug: 'host-3', title: 'Create 3 · Giờ & nơi', top: 'host', dockVisible: false, panelAt: '834',
+          main: [b('Progress 5 bước', { lead: true }), b('Form · ngày · giờ · khu vực', { g: 4 }), b('Footer')],
+          panel: [b('Preview sự kiện'), b('Ngày · giờ · nơi'), b('Ghi chú')],
+          note: 'Không dock.'
+        },
+        {
+          slug: 'host-4', title: 'Create 4 · Vé', top: 'host', dockVisible: false, panelAt: '834',
+          main: [b('Progress 5 bước', { lead: true }), b('Form · giá · chỗ · ai được đặt', { g: 4 }), b('Footer')],
+          panel: [b('Preview sự kiện'), b('Giá · chỗ'), b('Ghi chú')],
+          note: 'Không dock.'
+        },
+        {
+          slug: 'host-5', title: 'Create 5 · Ảnh & gửi', top: 'host', dockVisible: false, panelAt: '834',
+          main: [b('Progress 5 bước', { lead: true }), b('Form · ảnh bìa · gallery', { g: 3 }), b('Gửi duyệt'), b('Footer')],
+          panel: [b('Preview sự kiện'), b('Ảnh bìa'), b('Nút gửi')],
+          note: 'Sau khi gửi, footer mở Hub; không dock ở bước này.'
+        },
+        {
+          slug: 'host-6', title: 'Hub · Tổng quan', top: 'hosthub', dockVisible: true, dock: 'home', panelAt: '1194',
+          main: [b('Tab Hub: Tổng quan · Việc · Đội · Tiền', { lead: true }), b('Hero · còn N ngày'), b('3 số'), b('Đang chờ bạn'), b('Dòng thời gian', { g: 3 })],
+          panel: [b('Sidecard'), b('Việc / tiền'), b('Trang sự kiện')],
+          note: 'Dock Home sáng; tab Hub trong nội dung, không rail.'
+        },
+        {
+          slug: 'host-7', title: 'Hub · Việc', top: 'hosthub', dockVisible: true, dock: 'home', panelAt: '1194',
+          main: [b('Tab Hub', { lead: true }), b('Bộ lọc việc'), b('Danh sách việc', { g: 4 })],
+          panel: [b('Sidecard'), b('Việc đang chờ'), b('Người phụ trách')],
+          note: 'Dock Home sáng.'
+        },
+        {
+          slug: 'host-8', title: 'Hub · Đội', top: 'hosthub', dockVisible: true, dock: 'home', panelAt: '1194',
+          main: [b('Tab Hub', { lead: true }), b('Danh sách đội', { g: 3 }), b('Vai trò · lời mời')],
+          panel: [b('Sidecard'), b('Thành viên'), b('Quyền')],
+          note: 'Dock Home sáng.'
+        },
+        {
+          slug: 'host-9', title: 'Hub · Tiền & cổng', top: 'hosthub', dockVisible: true, dock: 'home', panelAt: '1194',
+          main: [b('Tab Hub', { lead: true }), b('Bảng tiền', { g: 4 }), b('Đối soát · hoàn tiền')],
+          panel: [b('Sidecard'), b('Khoản chờ'), b('Đã nhận')],
+          note: 'Bảng cần chiều ngang; dock nổi dưới, không che dòng cuối.'
+        },
+        {
+          slug: 'host-10', title: 'Quản trị sự kiện', top: 'hosthub', dockVisible: true, dock: 'home',
+          main: [b('Toolbar: tìm · lọc'), b('Bảng sự kiện', { g: 4 }), b('Hành động gỡ / khôi phục')],
+          note: 'Vào từ Tài khoản (Tài khoản → Quản trị). Dock Home sáng; Back về Tài khoản.'
+        }
+      ]
+    }
+  ];
+
+  const root = document.getElementById('clusters');
+  root.innerHTML = CLUSTERS.map((cluster, i) => clusterHTML(cluster, i)).join('');
+</script>
+
+</body>
+</html>

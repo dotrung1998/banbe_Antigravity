@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan cải thiện · Ngày 3 · một việc, một màu, một nút</title>
+<style>
+  :root {
+    --paper: #faf7f1;
+    --white: #fffdf9;
+    --ink: #211f1b;
+    --muted: #6d6559;
+    --line: #d7cfc1;
+    --fill: #efe9dd;
+    --fill-2: #e5dccd;
+    --accent: #a94f2a;
+    --accent-soft: #f3ded2;
+    --danger: #9a3e2d;
+    --danger-soft: #f6e4df;
+    --honey: #8a6a1f;
+    --honey-soft: #f6ecd8;
+    --moss: #3f5a43;
+    --radius: 6px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  a { color: var(--accent); }
+  .page-head {
+    padding: 44px max(24px, calc((100vw - 1240px) / 2)) 26px;
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+  }
+  .kicker {
+    margin: 0 0 10px;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+  h1 { margin: 0 0 14px; font-size: clamp(36px, 5vw, 64px); line-height: 1.02; letter-spacing: -.02em; }
+  .lede { max-width: 820px; margin: 0 0 22px; font-size: 16px; color: var(--muted); }
+  .lede b { color: var(--ink); font-weight: 650; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 0 0 20px; }
+  .stats div { display: flex; align-items: baseline; gap: 7px; }
+  .stats b { font-family: Georgia, serif; font-size: 28px; font-weight: 500; }
+  .stats span { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 11.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 22px; height: 13px; border: 1px solid var(--line); background: var(--fill); border-radius: 3px; }
+  .swatch.lead { border-left: 3px solid var(--accent); background: var(--fill-2); }
+  .swatch.photo { background: repeating-linear-gradient(135deg, #e7dfd1 0 3px, #f4efe5 3px 6px); }
+  .swatch.dash { border-style: dashed; background: transparent; }
+  .swatch.cta { background: var(--ink); border-color: var(--ink); }
+  .swatch.alert { background: var(--danger-soft); border-left: 3px solid var(--danger); }
+  .swatch.dock { border-radius: 999px; background: var(--white); }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .toc a, .live-links a {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 12px;
+    text-decoration: none;
+  }
+  .toc a:hover, .live-links a:hover { border-color: var(--accent); color: var(--accent); }
+  .live-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; font-size: 11px; color: var(--muted); }
+  .live-links b { font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 10px; }
+  .verdict { max-width: 920px; margin: 20px 0 0; padding: 13px 16px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--white); }
+  .verdict .kicker { margin: 0 0 5px; }
+  .verdict p:last-child { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .verdict b { color: var(--ink); font-weight: 650; }
+  main { padding: 0 max(24px, calc((100vw - 1240px) / 2)) 80px; }
+  .section { padding: 42px 0 12px; border-bottom: 1px solid var(--line); }
+  .section:last-child { border-bottom: 0; }
+  .section > h2 { margin: 0 0 8px; font-size: 30px; }
+  .section > .sub { max-width: 860px; margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+  .section > .sub b, .cluster-note b { color: var(--ink); font-weight: 650; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 16px 0 22px; }
+  .card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); padding: 14px 15px; }
+  .card h3 { margin: 0 0 5px; font-size: 17px; }
+  .card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .card b { font-weight: 650; }
+  .card .num { display: block; font-family: Georgia, serif; font-size: 32px; line-height: 1; color: var(--accent); margin-bottom: 8px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 24px; font-size: 12.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  td b { font-weight: 650; }
+  .table-wrap { overflow-x: auto; }
+
+  .mark { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; white-space: nowrap; }
+  .mark.ok { color: var(--ink); }
+  .mark.mid { color: var(--honey); }
+  .mark.no { color: var(--danger); }
+  .mark em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 10.5px; }
+
+  /* rubric + grill */
+  .rubric { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 8px 0 20px; }
+  .rubric .card h3 { font-size: 18px; }
+  .rubric .card .q { font-family: Georgia, serif; font-size: 20px; line-height: 1.15; margin-bottom: 8px; }
+  .measure { border: 1px dashed var(--line); border-radius: var(--radius); padding: 12px 14px; font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+  .measure b { color: var(--ink); }
+  .grill { border: 1px solid var(--ink); border-radius: var(--radius); background: var(--white); padding: 18px 20px; margin: 8px 0 4px; }
+  .grill h3 { margin: 0 0 6px; font-size: 22px; }
+  .grill-intro { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .q { border-top: 1px solid var(--line); padding: 12px 0 4px; }
+  .q:first-of-type { border-top: 0; }
+  .q-k { margin: 0 0 4px; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .q p { margin: 0 0 6px; font-size: 13px; }
+  .q p b { font-weight: 650; }
+  .q-a { padding: 7px 10px; border-left: 3px solid var(--accent); background: var(--accent-soft); font-size: 12.5px; }
+  .grill-foot { margin: 11px 0 0; font-size: 11.5px; color: var(--muted); }
+
+  /* findings */
+  .group-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin: 30px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .group-title h3 { margin: 0; font-size: 22px; }
+  .group-title span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .finding { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--white); padding: 14px 16px; margin: 0 0 10px; }
+  .f-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-bottom: 6px; }
+  .f-head h4 { margin: 0; font-family: Georgia, serif; font-weight: 500; font-size: 19px; }
+  .tag { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; padding: 2px 6px; border: 1px solid var(--ink); border-radius: 999px; font-size: 10px; font-variant-numeric: tabular-nums; }
+  .f-ev, .f-fix { margin: 0 0 4px; font-size: 12.5px; }
+  .f-ev { color: var(--muted); }
+  .f-ev b, .f-fix b { color: var(--ink); font-weight: 650; }
+  .f-fix { padding-top: 5px; border-top: 1px dashed var(--line); }
+  .f-fix b { color: var(--accent); }
+
+  /* palette */
+  .pal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 8px 0 20px; }
+  .pal { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--white); }
+  .pal .sw { height: 48px; border-bottom: 1px solid var(--line); }
+  .pal .pal-body { padding: 9px 10px; }
+  .pal b { display: block; font-size: 12.5px; }
+  .pal code { font-size: 10.5px; color: var(--muted); }
+  .pal span { display: block; margin-top: 5px; font-size: 11px; color: var(--muted); }
+  .pal.cut { opacity: .62; }
+  .pal.cut b { text-decoration: line-through; text-decoration-color: var(--danger); }
+  .meaning { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 8px 0 22px; }
+  .meaning div { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; background: var(--white); }
+  .meaning .big { display: block; width: 100%; height: 10px; border-radius: 99px; margin-bottom: 8px; }
+  .meaning b { display: block; font-size: 13px; }
+  .meaning span { font-size: 11.5px; color: var(--muted); }
+
+  /* button ladder + docket */
+  .ladder { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); margin: 8px 0 20px; overflow: hidden; }
+  .ladder-row { display: grid; grid-template-columns: 150px minmax(0, 260px) minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); }
+  .ladder-row:first-child { border-top: 0; }
+  .ladder-row .role { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .ladder-row p { margin: 0; font-size: 12px; color: var(--muted); }
+  .demo-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; justify-self: start; border-radius: 999px; padding: 9px 15px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .demo-btn.solid { background: var(--ink); color: var(--white); }
+  .demo-btn.outline { border: 1px solid var(--line); background: var(--white); color: var(--ink); }
+  .demo-btn.quiet { padding-left: 0; padding-right: 0; color: var(--accent); text-decoration: underline; font-weight: 500; }
+  .demo-btn.menu { border: 1px solid var(--line); background: var(--white); color: var(--danger); font-weight: 500; }
+  .docket-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 20px; }
+  .docket { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--white); }
+  .docket .d-head { padding: 9px 12px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .docket .d-body { padding: 12px; font-size: 12px; }
+  .docket.before .d-body { background: var(--honey-soft); border-left: 10px solid var(--honey-soft); }
+  .docket.after .d-body { border-left: 3px solid var(--danger); }
+  .docket .d-body b { display: block; font-family: Georgia, serif; font-size: 17px; font-weight: 500; margin-bottom: 3px; }
+  .docket .d-body p { margin: 0 0 5px; color: var(--muted); }
+  .docket .d-rule { margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--line); font-size: 11px; color: var(--muted); }
+
+  /* cluster + frames */
+  .cluster { padding: 34px 0 8px; border-top: 1px solid var(--line); }
+  .cluster:first-child { border-top: 0; padding-top: 10px; }
+  .cluster-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 4px; }
+  .cluster-head h2 { margin: 0; font-size: 32px; }
+  .cluster-head .kicker { margin: 0; }
+  .cluster-head p { margin: 0; color: var(--muted); font-size: 12.5px; }
+  .cluster-note { max-width: 940px; margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+  .step { padding: 20px 0 16px; border-top: 1px solid var(--line); }
+  .step:first-of-type { border-top: 0; padding-top: 4px; }
+  .step-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 9px; margin-bottom: 9px; }
+  .step-num { flex: 0 0 auto; display: grid; place-items: center; min-width: 34px; height: 22px; padding: 0 6px; border: 1px solid var(--ink); border-radius: 999px; font-size: 10px; font-variant-numeric: tabular-nums; }
+  .step-title { flex: 1 1 340px; min-width: 0; }
+  .step-title h3 { margin: 0; font-size: 20px; }
+  .step-title p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 2px; }
+  .badge { display: inline-flex; align-items: center; padding: 3px 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--muted); font-size: 10px; white-space: nowrap; }
+  .badge.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .badge.off { border-style: dashed; }
+
+  .frames { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; padding: 2px 0 8px; }
+  .frame { flex: 0 0 auto; margin: 0; }
+  .frame figcaption { margin-top: 5px; font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+  .frame figcaption b { color: var(--ink); font-weight: 650; }
+  .device { position: relative; border: 1.5px solid var(--ink); border-radius: 9px; background: var(--white); overflow: hidden; }
+  .device[data-size="390"] { border-radius: 15px; }
+  .app { display: flex; flex-direction: column; height: 100%; width: 100%; background: var(--white); }
+  .wtop { flex: 0 0 auto; }
+  .wband { display: flex; align-items: stretch; gap: 2px; padding: 2px; border-bottom: 1px solid var(--line); background: var(--paper); }
+  .wband span { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 12px; padding: 1px 2px; border: 1px solid var(--line); border-radius: 3px; background: var(--white); font-size: 5.2px; color: var(--muted); text-align: center; overflow: hidden; white-space: nowrap; }
+  .wband .wbrand { flex: 0 0 24px; font-family: Georgia, serif; font-size: 7px; color: var(--ink); }
+  .wband .wmid { font-family: Georgia, serif; font-size: 6.5px; color: var(--ink); }
+  .wbody { flex: 1 1 auto; display: flex; gap: 2px; min-height: 0; padding: 2px; }
+  .wrail { flex: 0 0 30px; display: flex; flex-direction: column; gap: 2px; }
+  .wrail-slot { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); font-size: 6px; line-height: 1; color: var(--muted); }
+  .wrail-slot b { font-size: 4.4px; font-weight: 500; }
+  .wrail-slot.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .wrail-slot.plus { background: var(--ink); border-color: var(--ink); color: var(--white); }
+  .wmain { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; min-height: 0; }
+  .wpanel { flex: 0 0 29%; display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-left: 3px; border-left: 1px solid var(--line); }
+  .blk { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; min-height: 10px; padding: 2px 3px; border: 1px solid var(--line); border-radius: 3px; background: var(--fill); color: #494238; font-size: 6px; line-height: 1.12; text-align: center; overflow: hidden; text-overflow: ellipsis; }
+  .device[data-size="1440"] .blk { font-size: 7px; }
+  .blk.lead { background: var(--fill-2); border-left: 3px solid var(--accent); font-weight: 600; color: var(--ink); }
+  .blk.photo { background: repeating-linear-gradient(135deg, #e7dfd1 0 3px, #f4efe5 3px 6px); color: var(--muted); }
+  .blk.dash { border-style: dashed; background: transparent; color: var(--muted); }
+  .blk.cta { background: var(--ink); border-color: var(--ink); color: var(--white); font-weight: 600; }
+  .blk.alert { background: var(--danger-soft); border-left: 3px solid var(--danger); color: #6b2a20; font-weight: 600; }
+  .blk.empty { border-style: dashed; background: var(--paper); font-family: Georgia, serif; font-size: 7.5px; }
+  .wsticky { flex: 0 0 18px; margin: 0 2px 2px; display: flex; align-items: center; justify-content: center; border-radius: 3px; background: var(--ink); color: var(--white); font-size: 5.4px; font-weight: 600; text-align: center; padding: 0 3px; }
+  .wdock { flex: 0 0 24px; margin: 0 2px 2px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; padding: 1px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); }
+  .wdockslot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 999px; font-size: 5.6px; line-height: 1; color: var(--muted); }
+  .wdockslot b { font-size: 3.9px; font-weight: 500; }
+  .wdockslot.on { background: var(--accent-soft); color: var(--accent); }
+  .wdockslot.plus { background: var(--ink); color: var(--white); }
+
+  /* priority */
+  .priority { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 8px 0 22px; }
+  .priority .card h3 { font-size: 16px; }
+  .priority ol { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); }
+  .priority li { margin-bottom: 6px; }
+  .priority li b { color: var(--ink); font-weight: 650; }
+  .prio-tag { display: inline-block; margin-bottom: 6px; padding: 2px 7px; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 10px; letter-spacing: .08em; }
+  .prio-tag.p1 { background: var(--accent); }
+  .prio-tag.p2 { background: var(--muted); }
+  .notdoing { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px 18px; font-size: 12px; color: var(--muted); margin: 4px 0 18px; }
+  .notdoing span::before { content: "—"; color: var(--accent); margin-right: 6px; }
+  .foot { margin: 36px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
+  .foot code { font-size: 11px; }
+  @media (max-width: 900px) {
+    .page-head { padding-top: 28px; }
+    .section { padding-top: 30px; }
+    .cluster-head h2 { font-size: 26px; }
+    .step-title h3 { font-size: 18px; }
+    .f-ev, .f-fix { font-size: 12px; }
+    .ladder-row { grid-template-columns: 110px minmax(0, 1fr); }
+    .ladder-row p { grid-column: 1 / -1; }
+    .docket-demo { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .frames { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 12px; }
+    .frame { flex: 0 0 auto; }
+    .stats b { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <p class="kicker">banbe · prototype · plan cải thiện · ngày 3/8 · 29.11.2026</p>
+  <h1>Một việc,<br>một màu,<br>một nút.</h1>
+  <p class="lede">Review 5 cụm ở 4 khung. Không dựng lại nhịp giấy và serif: bỏ những thứ đang tranh chỗ với việc chính. Mục tiêu duy nhất: trên điện thoại, người xem thấy <b>giá, chỗ còn, và một nút giữ chỗ</b> trong ba giây — hoặc biết rõ vì sao không được và đi đâu tiếp.</p>
+  <div class="stats">
+    <div><b>5</b><span>cụm đã review</span></div>
+    <div><b>12</b><span>chỗ rối, đo được</span></div>
+    <div><b>14</b><span>màn sau khi sửa</span></div>
+    <div><b>2</b><span>câu hỏi cho bạn</span></div>
+  </div>
+  <div class="legend">
+    <span><i class="swatch"></i> khối thường</span>
+    <span><i class="swatch lead"></i> khối chính</span>
+    <span><i class="swatch photo"></i> ảnh (không có ảnh)</span>
+    <span><i class="swatch cta"></i> một nút đặc</span>
+    <span><i class="swatch alert"></i> trạng thái / cảnh báo</span>
+    <span><i class="swatch dash"></i> ghi chú / không phải app</span>
+    <span><i class="swatch dock"></i> dock / rail</span>
+  </div>
+  <nav class="toc" aria-label="Mục lục">
+    <a href="#luat">Ba câu con nít</a>
+    <a href="#diem">Điểm 5 cụm</a>
+    <a href="#roi">12 chỗ rối</a>
+    <a href="#mau">Màu &amp; nút</a>
+    <a href="#truoc-sau">Trước → sau</a>
+    <a href="#cum">14 màn sau</a>
+    <a href="#lam">Thứ tự làm</a>
+  </nav>
+  <nav class="live-links" aria-label="Bản đang có">
+    <b>Bản đang có</b>
+    <a href="onboarding/index.html">Onboarding</a>
+    <a href="discover/index.html">Khám phá</a>
+    <a href="event/index.html">Sự kiện</a>
+    <a href="me/index.html">Của tôi</a>
+    <a href="host/index.html">Host</a>
+  </nav>
+  <div class="verdict">
+    <p class="kicker">Kết luận một câu</p>
+    <p><b>Bố cục không rối vì thiếu chỗ, mà vì thừa chỗ.</b> Review chrome + trạng thái lặp + năm họ màu chiếm màn đầu; đường đặt đã đúng ở Sự kiện nhưng thiếu hẳn ở Khám phá. Sửa hai chỗ đó là màn vừa sạch hơn vừa dễ bấm đặt hơn.</p>
+  </div>
+</header>
+
+<main>
+
+<section class="section" id="luat">
+  <h2>1 · Ba câu con nít hỏi</h2>
+  <p class="sub">Đây là cách đo, không phải gu. Ba câu trả lời được bằng mắt thường và bằng số, nên không cần tranh luận “đẹp hay không đẹp”.</p>
+  <div class="rubric">
+    <article class="card">
+      <span class="num">01</span>
+      <h3>“Màn này bảo con bấm cái gì?”</h3>
+      <p>Đúng <b>một nút đặc</b>. Hai nút cùng nặng thì không nút nào là chính. Không chỉ được trong ba giây là màn đang bận.</p>
+    </article>
+    <article class="card">
+      <span class="num">02</span>
+      <h3>“Con đếm được mấy màu?”</h3>
+      <p>Tối đa <b>hai màu có nghĩa</b>, cộng giấy và mực. Khi mọi trạng thái đều có màu riêng, không màu nào còn nghĩa “đi”.</p>
+    </article>
+    <article class="card">
+      <span class="num">03</span>
+      <h3>“Giá và chỗ có trên màn đầu không?”</h3>
+      <p>Trên 390, nếu phải cuộn mới thấy giá và nút giữ chỗ, việc đặt vé đang ở trong phòng khác.</p>
+    </article>
+  </div>
+  <p class="measure"><b>Cách đo.</b> Frame 29.11.2026, 390×844 và 1440×900; đếm phần tử bấm trong màn đầu; đếm họ màu từ computed style; đọc vị trí thẻ đầu; đọc số lần một trạng thái được nói lại. Không đo cảm giác.</p>
+
+  <div class="grill">
+    <h3>Hai câu hỏi, kiểu con nít cũng hiểu</h3>
+    <p class="grill-intro">Trả lời “có/không” cũng được. Hai câu này đổi đúng hai khối trong plan; phần còn lại không phụ thuộc.</p>
+    <div class="q">
+      <p class="q-k">❓ Q1 · Màn đầu điện thoại</p>
+      <p><b>“Con có thấy giá và nút Giữ chỗ ngay không?”</b> Nếu có, phải bỏ dải trạng thái ra khỏi màn và thu hero còn hai dòng. Nếu không, giữ hero biên tập lớn và chấp nhận giá ở thẻ đầu, khoảng 620 px.</p>
+      <p class="q-a">➡️ Có. Giá + chỗ + Giữ chỗ trong màn đầu; hero hai dòng.</p>
+    </div>
+    <div class="q">
+      <p class="q-k">❓ Q2 · Số màu</p>
+      <p><b>“Chỉ tô hai màu có nghĩa: màu đất là đi, đỏ gạch là dừng. Bỏ xanh lá, vàng mật, ô-liu, tím, xanh biển khỏi nút và nhãn?”</b> Vàng mật chỉ còn ở chỗ “tiền đang chờ” của host; xanh lá chỉ còn trong ảnh; icon loại thành mực.</p>
+      <p class="q-a">➡️ Đúng. Hai màu có nghĩa, phần còn lại là giấy và mực.</p>
+    </div>
+    <p class="grill-foot">Nếu bạn trả lời khác, chỉ bảng màu và các màn trạng thái đổi; bố cục 14 màn giữ nguyên.</p>
+  </div>
+</section>
+
+<section class="section" id="diem">
+  <h2>2 · Điểm 5 cụm</h2>
+  <p class="sub">Chấm theo đúng ba câu trên. Ký hiệu: <b>✓</b> đạt · <b>~</b> nửa · <b>×</b> chưa · <b>—</b> không áp dụng. Cột cuối là bằng chứng nhìn thấy được, không phải cảm nhận.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Cụm</th><th>Một việc, một nút</th><th>≤ 3 màu</th><th>Giá / chỗ / CTA màn đầu</th><th>Bằng chứng</th></tr></thead>
+    <tbody>
+      <tr><td><b>Onboarding</b></td><td><span class="mark ok">✓</span></td><td><span class="mark ok">✓ <em>≤3</em></span></td><td><span class="mark mid">~</span></td><td>Nút trắng trên nền đen là thứ sáng duy nhất; nhưng ở màn Dành cho bạn, nút đặc là “Tiếp tục” sang bản tin, không phải mở buổi.</td></tr>
+      <tr><td><b>Khám phá</b></td><td><span class="mark no">×</span></td><td><span class="mark no">× <em>5 + focus</em></span></td><td><span class="mark no">×</span></td><td>Không có nút đặt nào; panel chỉ có Lưu và “Xem nhanh trong lớp sự kiện”; tên thẻ đầu ở 718/844, giá dưới màn.</td></tr>
+      <tr><td><b>Sự kiện</b></td><td><span class="mark ok">✓</span></td><td><span class="mark mid">~ <em>4</em></span></td><td><span class="mark ok">✓</span></td><td>“Giữ chỗ · 380.000₫” luôn thấy ở đáy 390; nhưng hết chỗ và huỷ lặp trạng thái ba lần, thêm hai họ màu.</td></tr>
+      <tr><td><b>Của tôi</b></td><td><span class="mark ok">✓</span></td><td><span class="mark ok">✓ <em>≤3</em></span></td><td><span class="mark mid">—</span></td><td>Không có giao dịch; hai empty nói cùng một câu; ghi chú prototype nằm trong thread; dock 5 mục khác ba cụm còn lại.</td></tr>
+      <tr><td><b>Host</b></td><td><span class="mark mid">~</span></td><td><span class="mark no">× <em>6</em></span></td><td><span class="mark ok">✓</span></td><td>Tiền nằm trong h1 và nút chuyển tiền nằm trong màn; nhưng “Xoá” đỏ là nút to thứ hai, và dòng mã code nằm trên mặt màn.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="measure"><b>Ghi chú phạm vi.</b> <code>states.md</code> còn ghi onboarding và me “chưa có bản day-3”, nhưng repo đã có <code>index.html</code> + frame cho cả hai. Plan này review cả 5 cụm; chỗ nào bản dựng chưa có trạng thái thì không bịa thêm trạng thái.</p>
+
+  <div class="cards">
+    <article class="card"><h3>Giữ · nhịp giấy + serif</h3><p>Nền ấm, tiêu đề serif, nhãn caps nhỏ. Đây là thứ làm banbe khác một trang listing; không đụng.</p></article>
+    <article class="card"><h3>Giữ · tờ vé</h3><p>Vé giấy, stamp, QR chỉ khi vé sống. Chỉ bỏ trạng thái lặp và màu trang trí.</p></article>
+    <article class="card"><h3>Giữ · panel giá + chỗ</h3><p>Ở Sự kiện, panel đã đúng: giá, 10 chỗ, CTA. Đem đúng ngữ pháp đó sang Khám phá.</p></article>
+    <article class="card"><h3>Giữ · empty 0 lớn</h3><p>Số 0 cỡ poster + một câu + lối ra. Giữ; chỉ bỏ empty thứ hai và lời giải thích kỹ thuật.</p></article>
+  </div>
+</section>
+
+<section class="section" id="roi">
+  <h2>3 · 12 chỗ rối</h2>
+  <p class="sub">Mỗi mục có bằng chứng đo được và một cách sửa. Không có mục nào là “làm lại cho đẹp”; tất cả đều là bỏ thứ đang tranh chỗ với việc chính.</p>
+
+  <div class="group-title"><h3>A · Vỏ</h3><span>ba nơi học lại đường đi</span></div>
+
+  <article class="finding">
+    <div class="f-head"><span class="tag">A1</span><h4>Ba cái dock, một app</h4></div>
+    <p class="f-ev"><b>Bằng chứng.</b> 390: Khám phá có Home · Lịch · + · Hộp thư · Tài khoản; Sự kiện có Khám phá · Lịch · Hộp thư · Tài khoản (không +); Của tôi có Lịch · Hộp thư · Tài khoản · Khám phá · Host (không Home). Cùng một app, ba thanh điều hướng.</p>
+    <p class="f-fix"><b>Sửa.</b> Một nav toàn cục: đúng 5 slot Home · Lịch · + · Hộp thư · Tài khoản ở 390/834; đúng 5 mục đó thành rail mảnh ở 1194/1440. Sự kiện là màn đẩy: chỉ Back, không dock. Bỏ rail 7 trạng thái của Host ra khỏi khung.</p>
+  </article>
+
+  <article class="finding">
+    <div class="f-head"><span class="tag">A2</span><h4>Dải trạng thái đang là UI</h4></div>
+    <p class="f-ev"><b>Bằng chứng.</b> 10 pill (3 lens + 7 trạng thái) cao 107 px ở 390; cộng band 61 px là 168 px, 20% màn hình trước nội dung. Ở 1440 nó nằm đè lên hàng lọc của bản đồ. Sự kiện, Của tôi và Onboarding để trạng thái ở caption (đúng); Discover nhét dải vào màn, Host dựng rail 7 trạng thái trong màn.</p>
+    <p class="f-fix"><b>Sửa.</b> Đưa “Xem như” + “Trạng thái” vào caption của stage, ngoài khung, vẫn giữ #bN. Ảnh chụp <code>?embed=1</code> không còn một pixel review nào. Trong khung chỉ còn UI mà khách thật sẽ thấy.</p>
+  </article>
+
+  <article class="finding">
+    <div class="f-head"><span class="tag">A3</span><h4>Chữ review nằm trong màn</h4></div>
+    <p class="f-ev"><b>Bằng chứng.</b> Host: <code>events.status='draft' · PHOTO_COUNT_INVALID (109)</code> ngay dưới tiêu đề. Của tôi: hộp nét đứt “GHI CHÚ PROTOTYPE · 5/9”. Sự kiện: “Nút thật trong app…”. Lịch: “Lối ra thật của app…”.</p>
+    <p class="f-fix"><b>Sửa.</b> Một drawer “Vì sao” ngoài khung, cạnh nút Làm lại. Trong khung chỉ giữ câu mà người dùng thật sẽ đọc; mã lỗi, migration và “app thật” không bao giờ nằm trên mặt màn.</p>
+  </article>
+
+  <div class="group-title"><h3>B · Màu &amp; nút</h3><span>không còn biển chỉ đường</span></div>
+
+  <article class="finding">
+    <div class="f-head"><span class="tag">B1</span><h4>Năm họ màu trên một màn</h4></div>
+    <p class="f-ev"><b>Bằng chứng.</b> Home 390: đất <code>#a2542f / #8a4526</code> (18 lần), mật <code>#8a6a1f</code> (6), rêu <code>#3f5a43</code> (4), mận <code>#6b4a63</code> (4), teal <code>#2f5563</code> (4), cộng vòng focus tím. Host 1440: đất, đỏ, ô-liu, mật, lục, xám-lục — 6 họ.</p>
+    <p class="f-fix"><b>Sửa.</b> Đất = đi. Đỏ gạch = dừng. Mật chỉ còn “tiền đang chờ” ở Host. Rêu, ô-liu, mận, teal rời khỏi nút và nhãn; icon loại về mực 70%; sao vàng chỉ còn 12 px ở dấu đã lưu.</p>
+  </article>
+
+  <article class="finding">
+    <div class="f-head"><span class="tag">B2</span><h4>Đen là màu của mọi hành động</h4></div>
+    <p class="f-ev"><b>Bằng chứng.</b> Cùng một viên đen cho “Giữ chỗ · 380.000₫” (mua), “Nhắn để vào danh sách chờ” (chat), “Gửi Banbe duyệt” (gửi), “Đã chuyển · đánh dấu đã hoàn” (tiền). Ở màn hết chỗ, chat trông giống hệt nút mua.</p>
+    <p class="f-fix"><b>Sửa.</b> Mỗi màn đúng một nút đặc, và nó là việc của màn. Chat = viền + glyph. Xem trước = viền. Xoá = chữ trong ⋯ và một lần xác nhận. Nút phá huỷ không bao giờ đặc cạnh nút chính.</p>
+  </article>
+
+  <article class="finding">
+    <div class="f-head"><span class="tag">B3</span><h4>Trạng thái nói ba lần</h4></div>
+    <p class="f-ev"><b>Bằng chứng.</b> Hết chỗ: badge trên hero + docket mật + tiêu đề panel “10/10 chỗ đã có người”. Huỷ: badge + chip + docket + tiêu đề panel. Nháp: chip header + kicker + rail.</p>
+    <p class="f-fix"><b>Sửa.</b> Trạng thái nói một lần, trong một docket một dòng: nhãn caps + một câu + một hành động. Panel chỉ nói “bây giờ bạn làm được gì”, không nhắc lại trạng thái.</p>
+  </article>
+
+  <div class="group-title"><h3>C · Đường đặt</h3><span>từ xem sang giữ chỗ</span></div>
+
+  <article class="finding">
+    <div class="f-head"><span class="tag">C1</span><h4>Khám phá không có nút đặt</h4></div>
+    <p class="f-ev"><b>Bằng chứng.</b> Panel phải ở Home chỉ có “Lưu sự kiện” và “Xem nhanh trong lớp sự kiện”; thẻ sự kiện không có giá, chỗ hay CTA. Những pill đặc duy nhất trên màn là bộ lọc.</p>
+    <p class="f-fix"><b>Sửa.</b> Panel: giá + 10 chỗ + nút đặc “Giữ chỗ · 380.000₫”; Lưu thành icon. Thẻ: giá, “10 chỗ”, một pill viền “Giữ chỗ” (thẻ dẫn đầu dùng bản đặc). Bỏ hẳn câu “Xem nhanh trong lớp sự kiện”.</p>
+  </article>
+
+  <article class="finding">
+    <div class="f-head"><span class="tag">C2</span><h4>Giá nằm dưới màn hình đầu</h4></div>
+    <p class="f-ev"><b>Bằng chứng.</b> 390, trạng thái khách: tên thẻ sự kiện đầu ở 718/844; giá và chỗ nằm dưới dock. Trước đó là band 61 + dải trạng thái 107 + banner khách + hero chữ 38 px + tabs + 6 chip loại; 70 phần tử bấm trong màn đầu.</p>
+    <p class="f-fix"><b>Sửa.</b> Khách thành một dòng trong band; hero hai dòng; tabs một dòng; 6 chip loại gộp thành một nút “Loại”. Mục tiêu: thẻ đầu trọn vẹn trước 760, có giá + chỗ + Giữ chỗ.</p>
+  </article>
+
+  <article class="finding">
+    <div class="f-head"><span class="tag">C3</span><h4>Onboarding: nút to nhất không mở buổi nào</h4></div>
+    <p class="f-ev"><b>Bằng chứng.</b> Màn Dành cho bạn 390: nút đặc “Tiếp tục” dẫn sang bản tin; lối mở buổi là một link chữ nhỏ “Xem sự kiện →”. Quanh đó còn 3 pill khách, 3 link “Sửa” và một nút viền đăng nhập.</p>
+    <p class="f-fix"><b>Sửa.</b> Nút đặc = “Vào Home xem 4 buổi” (giá trị ngay). Bản tin và chế độ tổ chức thành “Thiết lập thêm” một dòng, vẫn hỏi được nhưng không giữ nút lớn. Thẻ buổi đầu là lối mở chính; 3 pill khách gộp một dòng.</p>
+  </article>
+
+  <div class="group-title"><h3>D · Trạng thái xấu</h3><span>lỗi không được nói to hơn việc</span></div>
+
+  <article class="finding">
+    <div class="f-head"><span class="tag">D1</span><h4>Nút xoá to hơn nút chính</h4></div>
+    <p class="f-ev"><b>Bằng chứng.</b> Nháp: “Xoá bản nháp” tô đất đặc, nằm cạnh “Gửi Banbe duyệt” đen. Đã gỡ: “Xoá vĩnh viễn…” tô đỏ đặc, to hơn “Khôi phục” viền.</p>
+    <p class="f-fix"><b>Sửa.</b> Xoá vào ⋯ hoặc link chữ trong một lần xác nhận. Trên màn Đã gỡ, Khôi phục là nút đặc; xoá vĩnh viễn là chữ. Không tô đỏ một nút hành động phá huỷ.</p>
+  </article>
+
+  <article class="finding">
+    <div class="f-head"><span class="tag">D2</span><h4>Hai empty nói cùng một câu</h4></div>
+    <p class="f-ev"><b>Bằng chứng.</b> Lịch 390: “0 sự kiện. Chưa có gì để mở trong tuần này.” rồi thẻ nét đứt “Ngày này còn trống! Chưa có kế hoạch nào…”. Hai lần “không có gì” trong một màn.</p>
+    <p class="f-fix"><b>Sửa.</b> Một empty cho một cấp. Tuần trống thì không vẽ thẻ ngày trống; chỉ một câu + hai lối ra. Nếu đã chọn một ngày có dữ liệu thì empty của tuần biến mất.</p>
+  </article>
+
+  <article class="finding">
+    <div class="f-head"><span class="tag">D3</span><h4>Khách bị nhắc hai lần</h4></div>
+    <p class="f-ev"><b>Bằng chứng.</b> Home 390: banner khách full-width nằm ngay dưới dải trạng thái, trước cả hero; sau đó người dùng gặp lại lời nhắc đăng nhập khi bấm lưu hoặc giữ chỗ.</p>
+    <p class="f-fix"><b>Sửa.</b> Một dòng trong band: “Khách · Đăng nhập”. Lời nhắc chỉ xuất hiện đúng lúc hành động cần tài khoản. Không có banner thứ hai trước nội dung.</p>
+  </article>
+</section>
+
+<section class="section" id="mau">
+  <h2>4 · Màu &amp; nút</h2>
+  <p class="sub">Màu không phải trang trí; nó là biển chỉ đường. Hôm nay mỗi trạng thái tự mở một họ màu, nên không màu nào còn nghĩa. Luật mới chỉ có hai màu có nghĩa, cộng giấy và mực.</p>
+
+  <h3>Bảng màu</h3>
+  <div class="pal-grid">
+    <div class="pal"><div class="sw" style="background:#211f1b"></div><div class="pal-body"><b>Mực</b><code>#211f1b</code><span>Chữ, một nút đặc. Giữ.</span></div></div>
+    <div class="pal"><div class="sw" style="background:#faf7f1"></div><div class="pal-body"><b>Giấy</b><code>#faf7f1</code><span>Nền. Giữ.</span></div></div>
+    <div class="pal"><div class="sw" style="background:#a94f2a"></div><div class="pal-body"><b>Đất</b><code>#a94f2a</code><span>Đi: link, viền khối chính, nhãn chọn. Giữ.</span></div></div>
+    <div class="pal"><div class="sw" style="background:#9a3e2d"></div><div class="pal-body"><b>Đỏ gạch</b><code>#9a3e2d</code><span>Dừng: huỷ, quá hạn, lỗi. Giữ, chỉ một tín hiệu.</span></div></div>
+    <div class="pal cut"><div class="sw" style="background:#8a6a1f"></div><div class="pal-body"><b>Mật</b><code>#8a6a1f</code><span>Hết chỗ, cảnh báo, sao. Chỉ còn “tiền đang chờ” ở Host.</span></div></div>
+    <div class="pal cut"><div class="sw" style="background:#3f5a43"></div><div class="pal-body"><b>Rêu</b><code>#3f5a43</code><span>Chỗ còn, đã gửi. Rời UI; chỉ còn trong ảnh.</span></div></div>
+    <div class="pal cut"><div class="sw" style="background:#7a6320"></div><div class="pal-body"><b>Ô-liu</b><code>#7a6320</code><span>Cảnh báo phụ. Bỏ.</span></div></div>
+    <div class="pal cut"><div class="sw" style="background:#6b4a63"></div><div class="pal-body"><b>Mận / teal</b><code>#6b4a63 · #2f5563</code><span>Icon loại. Đổi icon sang mực 70%.</span></div></div>
+    <div class="pal cut"><div class="sw" style="background:#cc9e29"></div><div class="pal-body"><b>Sao vàng</b><code>#cc9e29</code><span>Đã lưu. Chỉ còn dấu 12 px, không tô nền.</span></div></div>
+  </div>
+
+  <h3>Bốn nghĩa, sau khi sửa</h3>
+  <div class="meaning">
+    <div><span class="big" style="background:#a94f2a"></span><b>Đi</b><span>Một nút đặc, link, khối đang chọn. Không dùng cho trạng thái.</span></div>
+    <div><span class="big" style="background:#9a3e2d"></span><b>Dừng</b><span>Huỷ, quá hạn, lỗi. Một đường 3 px hoặc một nhãn, không tô cả màn.</span></div>
+    <div><span class="big" style="background:#8a6a1f"></span><b>Chờ tiền</b><span>Chỉ ở Host: khoản đang chờ, sắp quá hạn. Không dùng cho hết chỗ.</span></div>
+    <div><span class="big" style="background:#211f1b"></span><b>Mọi thứ khác</b><span>Mực trên giấy: trạng thái, nhãn, ghi chú, đã xong. Đây là màu của sự thật.</span></div>
+  </div>
+
+  <h3>Thang nút</h3>
+  <div class="ladder">
+    <div class="ladder-row"><span class="role">Một nút đặc / màn</span><span class="demo-btn solid">Giữ chỗ · 380.000₫</span><p>Việc của màn. Trên màn hết chỗ, nút đặc là “Tìm buổi khác”, không phải chat.</p></div>
+    <div class="ladder-row"><span class="role">Viền · lựa chọn khác</span><span class="demo-btn outline">Nhắn Nhà Chung</span><p>Chat, xem trước, mở bản đồ. Không bao giờ là hành động phá huỷ.</p></div>
+    <div class="ladder-row"><span class="role">Chữ · lối thoát</span><span class="demo-btn quiet">Về bảng tin</span><p>Đi tiếp, bỏ qua, tìm buổi khác. Không cạnh tranh với nút đặc.</p></div>
+    <div class="ladder-row"><span class="role">Trong ⋯ · phá huỷ</span><span class="demo-btn menu">Xoá bản nháp</span><p>Luôn sau một lần xác nhận; không tô đỏ, không đứng cạnh nút chính.</p></div>
+    <div class="ladder-row"><span class="role">Nhãn trạng thái</span><span class="demo-btn outline">10/10 chỗ</span><p>Chữ + một đường 3 px. Không dùng nút để kể trạng thái.</p></div>
+  </div>
+
+  <h3>Docket trạng thái</h3>
+  <div class="docket-demo">
+    <div class="docket before">
+      <div class="d-head">Hôm nay · hết chỗ</div>
+      <div class="d-body">
+        <b>10 chỗ đã có người giữ.</b>
+        <p>Sự kiện vẫn diễn ra. Nhắn Nhà Chung để xin vào danh sách chờ; app chỉ có chat, chưa có bảng danh sách chờ.</p>
+        <p>Nhắn Nhà Chung → &nbsp; Tìm buổi khác →</p>
+        <div class="d-rule">Rồi panel bên phải lặp lại “10/10 chỗ đã có người” + một nút đen thứ hai. Tổng cộng trạng thái được nói 3 lần, trên nền mật full-width.</div>
+      </div>
+    </div>
+    <div class="docket after">
+      <div class="d-head">Sau · một dòng</div>
+      <div class="d-body">
+        <b>Hết chỗ · 10/10</b>
+        <p>Nhắn Nhà Chung nếu muốn chờ. Không có danh sách chờ tự động.</p>
+        <p>Nhắn Nhà Chung (viền)</p>
+        <div class="d-rule">Panel chỉ còn một câu: “Buổi khác gần đây” + “Tìm buổi khác” là nút đặc duy nhất. Không tô nền, không lặp.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Chữ</h3>
+  <div class="cards">
+    <article class="card"><h3>Một kicker / màn</h3><p>Không lặp trạng thái ở kicker, header và rail. Một dòng ngữ cảnh, một tiêu đề serif, một câu dẫn.</p></article>
+    <article class="card"><h3>Một cỡ cho việc</h3><p>h1 34–56; tiêu đề mục 20–24; thân 12,5–14; nhãn caps 10–11. Không dùng chữ 9 px cho nội dung thật.</p></article>
+    <article class="card"><h3>Không mã trong khung</h3><p>Mã lỗi, ID, migration, “app thật” chỉ ở drawer ngoài. Người dùng không bao giờ phải đọc <code>refund_claims.status</code>.</p></article>
+  </div>
+</section>
+
+<section class="section" id="truoc-sau">
+  <h2>5 · Trước → sau</h2>
+  <p class="sub">Không phải làm lại màn; là bỏ đúng thứ đang chiếm chỗ của giá, chỗ và nút giữ chỗ.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Cụm</th><th>Hôm nay</th><th>Sau</th><th>Vì sao giúp bấm đặt</th></tr></thead>
+    <tbody>
+      <tr><td><b>Onboarding</b></td><td>3 cột, 2 công tắc, 5 lối ra trước câu hỏi đầu; màn Dành cho bạn đẩy sang bản tin.</td><td>1 dòng trạng thái, 2 cột; nút đặc mở 4 buổi; bản tin thành thiết lập thêm.</td><td>Lựa chọn gắn với một buổi cụ thể, không với một form.</td></tr>
+      <tr><td><b>Khám phá</b></td><td>10 pill trạng thái + 6 chip loại; 5 họ màu; panel không có đặt; giá dưới màn.</td><td>1 hàng lọc; 2 màu; panel giữ chỗ; thẻ có giá, chỗ, Giữ chỗ.</td><td>Từ “xem” sang “giữ chỗ” trong một cú bấm, không cần mở chi tiết để biết giá.</td></tr>
+      <tr><td><b>Sự kiện</b></td><td>CTA đúng nhưng trạng thái lặp 3 lần; 4–6 màu; dock 4 mục.</td><td>1 docket; 2 màu; chỉ Back; CTA đáy là việc duy nhất.</td><td>Không nút nào tranh với “Giữ chỗ”; khi hết chỗ, việc đúng là đi tìm buổi khác.</td></tr>
+      <tr><td><b>Của tôi</b></td><td>2 empty trùng; ghi chú prototype trong thread; dock khác 3 cụm.</td><td>1 empty; review ra ngoài; dock chuẩn 5 slot.</td><td>Biết mình đang ở đâu và mở đúng việc, không đọc chú thích kỹ thuật.</td></tr>
+      <tr><td><b>Host</b></td><td>6 màu; code trên mặt màn; xoá đỏ to hơn khôi phục.</td><td>2 màu; không code; 1 nút đặc; xoá trong ⋯.</td><td>Tiền và việc kế tiếp là thứ duy nhất nổi; không sợ bấm nhầm.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="section" id="cum">
+  <h2>6 · 14 màn sau</h2>
+  <p class="sub">Mỗi màn vẽ ở 390 và 1440, chỉ có khối và tên khối. Không ảnh, không giá thật, không dữ liệu production. 390 có dock đúng 5 slot; 1440 có rail 5 mục, trừ Sự kiện là màn đẩy (chỉ Back).</p>
+  <div id="clusters"></div>
+</section>
+
+<section class="section" id="lam">
+  <h2>7 · Làm theo thứ tự</h2>
+  <p class="sub">P0 là thứ phải xong trước khi review lại; P1 làm cùng lúc được; P2 là dọn cuối. Không mục nào sửa <code>src/</code>, <code>ios/</code>, migration hay deploy.</p>
+
+  <div class="priority">
+    <article class="card">
+      <span class="prio-tag">P0 · trước khi review lại</span>
+      <ol>
+        <li><b>Đưa review chrome ra ngoài khung:</b> trạng thái, lens, “lấy từ code”, ghi chú prototype. Giữ #bN trong caption.</li>
+        <li><b>Một nav:</b> 5 slot ở 390/834; rail 5 mục ở 1194/1440; Sự kiện chỉ Back.</li>
+        <li><b>Đường đặt ở Khám phá:</b> panel có “Giữ chỗ · 380.000₫”; thẻ có giá + chỗ + Giữ chỗ; bỏ “Xem nhanh trong lớp sự kiện”.</li>
+        <li><b>Màn đầu 390:</b> khách thành một dòng; hero 2 dòng; 6 chip loại thành một nút.</li>
+        <li><b>Một nút đặc / màn;</b> xoá vào ⋯; không nút phá huỷ đặc.</li>
+      </ol>
+    </article>
+    <article class="card">
+      <span class="prio-tag p1">P1 · cùng lúc</span>
+      <ol>
+        <li><b>Bảng màu:</b> bỏ rêu/ô-liu/mận/teal khỏi UI; icon loại về mực; sao vàng 12 px.</li>
+        <li><b>Docket trạng thái:</b> hết chỗ, huỷ, đã xong, hết hạn — một dòng, một hành động.</li>
+        <li><b>Bỏ empty thứ hai</b> ở Lịch; bỏ banner khách full-width.</li>
+        <li><b>Onboarding:</b> đổi nút đặc sang “Vào Home xem 4 buổi”; bản tin/tổ chức thành “Thiết lập thêm”.</li>
+        <li><b>Host:</b> bỏ dòng code; Khôi phục là nút đặc; xoá vĩnh viễn thành chữ.</li>
+      </ol>
+    </article>
+    <article class="card">
+      <span class="prio-tag p2">P2 · dọn cuối</span>
+      <ol>
+        <li><b>Chữ:</b> một từ cho một trạng thái (Đã huỷ / Đã gỡ / Đã xong), một kicker / màn, nhãn caps không lặp.</li>
+        <li><b>Panel Của tôi:</b> 6 dòng sự kiện → 4 dòng + một lối ra.</li>
+        <li><b>Bản đồ:</b> thẻ 0 pin ngắn lại, bỏ khoảng trống dưới.</li>
+        <li><b>Contrast:</b> kiểm lại cặp chữ 11 px trên giấy; focus 2 px thấy được.</li>
+      </ol>
+    </article>
+  </div>
+
+  <h3>Kiểm sau khi dựng</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Kiểm</th><th>Ngưỡng</th><th>Cách đo</th></tr></thead>
+    <tbody>
+      <tr><td>Giá + chỗ + CTA trong màn 390 đầu</td><td>Có, không cuộn</td><td>Ảnh 390: thẻ đầu trọn vẹn trước dock, có giá và “Giữ chỗ”.</td></tr>
+      <tr><td>Nút đặc mỗi màn</td><td>= 1</td><td>Đếm nút nền mực; nút phá huỷ không được đặc.</td></tr>
+      <tr><td>Họ màu có nghĩa</td><td>≤ 2</td><td>Đếm swatch trên ảnh, trừ ảnh và focus ring.</td></tr>
+      <tr><td>Review chrome trong khung</td><td>= 0</td><td><code>?embed=1</code> không còn nút trạng thái/lens/ghi chú.</td></tr>
+      <tr><td>Dock 390</td><td>Đúng 5 slot</td><td>Cả 5 cụm, cùng thứ tự Home · Lịch · + · Hộp thư · Tài khoản.</td></tr>
+      <tr><td>Trạng thái lặp</td><td>1 lần / màn</td><td>Grep câu trạng thái; badge + docket + panel không cùng kể.</td></tr>
+      <tr><td>Tràn ngang</td><td>0</td><td><code>scrollWidth === clientWidth</code> ở 4 khung, 5 cụm.</td></tr>
+      <tr><td>Chữ review</td><td>0 dòng</td><td>Không <code>migration</code>, <code>_INVALID</code>, “app thật”, “prototype” trong khung.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Không làm trong lượt này</h3>
+  <div class="notdoing">
+    <span>Không sửa app thật, iOS, migration.</span>
+    <span>Không deploy, không thêm dependency.</span>
+    <span>Không bịa trạng thái app chưa có.</span>
+    <span>Không đổi dữ liệu, giá hay sự kiện.</span>
+    <span>Không thêm illustration hay màu mới.</span>
+    <span>Không làm dark mode.</span>
+    <span>Không đổi luồng giữ chỗ 30 phút.</span>
+    <span>Không thêm màn hình mới ngoài 14 màn đã có.</span>
+  </div>
+</section>
+
+<p class="foot">Plan để duyệt bố cục và luật màu, không phải bản app thu nhỏ. Số đo lấy từ frame ngày 29.11.2026 (390×844, 1440×900) và computed style của 5 cụm. Phương pháp: <b>Impeccable · critique</b> (hierarchy, colour semantics, action priority) + <b>grill-me</b> (2 câu, hỏi kiểu con nít cũng hiểu). Chưa kiểm: Safari 16.2, screen reader, zoom 200%, bàn phím qua toàn bộ thứ tự. Bản dựng thật theo plan này; mỗi cụm dừng chờ OK.</p>
+
+</main>
+
+<script>
+  const SIZES = [
+    { id: '390', label: '390×844', fw: 176, fh: 380 },
+    { id: '1440', label: '1440×900', fw: 480, fh: 300 }
+  ];
+  const SLOTS = [
+    { k: 'home', i: '⌂', l: 'Home' },
+    { k: 'schedule', i: '▦', l: 'Lịch' },
+    { k: 'plus', i: '+', l: '+' },
+    { k: 'inbox', i: '✉', l: 'Hộp thư' },
+    { k: 'account', i: '◯', l: 'TK' }
+  ];
+  const b = (t, o = {}) => ({ t, ...o });
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  function topHTML(step, compact) {
+    if (!step.top) return '';
+    if (step.top === 'band') {
+      return `<div class="wband"><span class="wbrand">${compact ? 'b' : 'banbe'}</span><span>${compact ? 'kv' : 'khu vực'}</span><span>${compact ? '⌕' : '⌕ tìm'}</span><span>${compact ? '▦' : '▦ map'}</span><span>◯</span></div>`;
+    }
+    if (step.top === 'paper') {
+      return `<div class="wband"><span class="wbrand">banbe</span><span class="wmid">${esc(step.topLabel || '')}</span><span>${compact ? (step.topRight || '1/8') : 'first-run'}</span></div>`;
+    }
+    const left = step.top === 'back' ? '‹ Khám phá' : step.top === 'me' ? 'Của tôi' : step.top === 'host' ? 'Nhà Chung' : '';
+    const right = step.top === 'back' ? '♡ ↗' : step.top === 'me' ? (step.topRight || 'Hôm nay') : step.top === 'host' ? '⋯' : '';
+    return `<div class="wband"><span>${left}</span><span class="wmid">${esc(step.topLabel || '')}</span><span>${right}</span></div>`;
+  }
+
+  function railHTML(active) {
+    return `<div class="wrail">${SLOTS.map((s) => `<span class="wrail-slot ${s.k === active ? 'on' : ''} ${s.k === 'plus' ? 'plus' : ''}">${s.i}<b>${s.l}</b></span>`).join('')}</div>`;
+  }
+
+  function dockHTML(active) {
+    return `<div class="wdock" aria-label="Dock 5 slot">${SLOTS.map((s) => `<span class="wdockslot ${s.k === active ? 'on' : ''} ${s.k === 'plus' ? 'plus' : ''}">${s.i}<b>${s.l}</b></span>`).join('')}</div>`;
+  }
+
+  function blockHTML(item, size) {
+    const cls = ['blk'];
+    if (item.lead) cls.push('lead');
+    if (item.photo) cls.push('photo');
+    if (item.dash) cls.push('dash');
+    if (item.cta) cls.push('cta');
+    if (item.alert) cls.push('alert');
+    if (item.empty) cls.push('empty');
+    const label = size === '390' && item.short ? item.short : item.t;
+    const grow = item.g ? ` style="flex:${item.g} 1 0"` : '';
+    return `<div class="${cls.join(' ')}" title="${esc(item.t)}"${grow}>${esc(label)}</div>`;
+  }
+
+  function frameHTML(step, size) {
+    const compact = size.id === '390';
+    const main = (compact ? step.m390 : step.m1440) || [];
+    const panel = compact ? null : step.panel1440;
+    const rail = !compact && step.rail;
+    const body = `<div class="wbody">${rail ? railHTML(step.rail) : ''}<div class="wmain">${main.map((x) => blockHTML(x, size.id)).join('')}</div>${panel ? `<div class="wpanel">${panel.map((x) => blockHTML(x, size.id)).join('')}</div>` : ''}</div>`;
+    const sticky = compact && step.sticky ? `<div class="wsticky">${esc(step.sticky)}</div>` : '';
+    const dock = compact && step.dock ? dockHTML(step.dock) : '';
+    const caption = compact
+      ? (step.dock ? `dock · ${SLOTS.find((s) => s.k === step.dock).l}` : 'không dock') + (step.sticky ? ' · bar đáy' : '')
+      : (step.rail ? 'rail 5 mục' : 'không rail') + (step.panel1440 ? ' · panel' : '');
+    return `<figure class="frame">
+      <div class="device" data-size="${size.id}" style="width:${size.fw}px;height:${size.fh}px" role="img" aria-label="Wireframe ${esc(step.title)} · ${size.label}">
+        <div class="app">
+          <div class="wtop">${topHTML(step, compact)}</div>
+          ${body}
+          ${sticky}
+          ${dock}
+        </div>
+      </div>
+      <figcaption><b>${size.label}</b> · ${caption}</figcaption>
+    </figure>`;
+  }
+
+  function stepHTML(step) {
+    return `<article class="step" id="${step.id}">
+      <header class="step-head">
+        <span class="step-num">${step.n}</span>
+        <div class="step-title"><h3>${esc(step.title)}</h3><p>${esc(step.note)}</p></div>
+        <div class="badges">${step.badges.map((x) => `<span class="badge on">${esc(x)}</span>`).join('')}</div>
+      </header>
+      <div class="frames">${SIZES.map((s) => frameHTML(step, s)).join('')}</div>
+    </article>`;
+  }
+
+  function clusterHTML(c) {
+    return `<section class="cluster" id="${c.id}">
+      <header class="cluster-head">
+        <p class="kicker">${c.kicker} · ${c.steps.length} màn</p>
+        <h2>${esc(c.name)}</h2>
+        <p>${esc(c.sub)}</p>
+      </header>
+      <p class="cluster-note">${c.before}</p>
+      ${c.steps.map(stepHTML).join('')}
+    </section>`;
+  }
+
+  const CLUSTERS = [
+    {
+      id: 'cum-onboarding', kicker: 'Cụm 1/5', name: 'Onboarding', sub: 'chào → 3 câu → Dành cho bạn → đăng nhập',
+      before: '<b>Giữ:</b> bìa tối, collage ảnh thật, serif lớn, một câu hỏi mỗi màn. <b>Đổi:</b> bỏ cột nháp 3 câu + 2 công tắc khỏi màn chào; màn Dành cho bạn lấy nút đặc về phía mở buổi. Màu đã đúng (mực + sao vàng): chỉ cần bố cục.',
+      steps: [
+        {
+          id: 'onb-1', n: '1.1', title: 'Chào', top: 'paper', topLabel: '01 · Chào',
+          note: 'Một dòng trạng thái thay cột nháp; hai cột thay ba; vẫn giữ bìa tối, collage và serif.',
+          badges: ['1 nút đặc', '2 màu', 'không dock'],
+          m390: [b('01 · Chào', { dash: 1 }), b('Collage 3 ảnh', { photo: 1, g: 2 }), b('Những buổi nhỏ…', { lead: 1, g: 1.4 }), b('1 dòng: 3 câu · 1 phút'), b('Bắt đầu · 3 câu', { cta: 1 }), b('Bỏ qua · 1 dòng', { dash: 1 }), b('Khách: Home · Map', { dash: 1 })],
+          m1440: [b('0/3 câu · bản tin tắt · tổ chức tắt', { dash: 1 }), b('Collage 3 ảnh', { photo: 1, g: 2 }), b('Những buổi nhỏ…', { lead: 1, g: 1.2 }), b('1 dòng: 3 câu · 1 phút'), b('Bắt đầu · 3 câu', { cta: 1 }), b('Bỏ qua · 1 dòng', { dash: 1 })],
+          panel1440: [b('Bốn ngày tới', { lead: 1 }), b('4 buổi thật · 4 dòng', { g: 3 }), b('Nguồn: dữ liệu 27.11', { dash: 1 })]
+        },
+        {
+          id: 'onb-2', n: '1.2', title: 'Dành cho bạn', top: 'paper', topLabel: '05 · Dành cho bạn', topRight: '5/8',
+          note: 'Nút đặc đổi sang “Vào Home xem 4 buổi”; bản tin/tổ chức thành “Thiết lập thêm”. Banner quay lại chỉ hiện khi thật sự quay lại.',
+          badges: ['1 nút đặc', '2 màu', 'giá trong màn 1'],
+          m390: [b('‹ Ngân sách · 5/8', { dash: 1 }), b('4 buổi, một phút', { lead: 1 }), b('3 câu trả lời + Sửa', { g: 1 }), b('Buổi đầu · giá · chỗ', { photo: 1, g: 2 }), b('3 buổi còn lại', { g: 2 }), b('Vào Home xem 4 buổi', { cta: 1 }), b('Đăng nhập để giữ lựa chọn'), b('Khách · 1 dòng', { dash: 1 })],
+          m1440: [b('Dành cho bạn · 30.11', { dash: 1 }), b('4 buổi, một phút', { lead: 1 }), b('3 câu trả lời + Sửa', { g: 1 }), b('Buổi đầu · giá · chỗ', { photo: 1, g: 2 }), b('3 buổi còn lại', { g: 2 }), b('Vào Home xem 4 buổi', { cta: 1 }), b('Đăng nhập · quiet', { dash: 1 })],
+          panel1440: [b('Bốn ngày', { lead: 1 }), b('Dải 4 ngày', { g: 1 }), b('Giữ ghế 30 phút', { dash: 1 })]
+        }
+      ]
+    },
+    {
+      id: 'cum-discover', kicker: 'Cụm 2/5', name: 'Khám phá', sub: 'Home · Browse · Map · một band',
+      before: '<b>Giữ:</b> band, card ảnh-trên, empty 0 lớn, bản đồ + danh sách cùng một tập. <b>Đổi:</b> bỏ dải 10 pill và 6 chip loại khỏi màn; panel có nút giữ chỗ; thẻ có giá và chỗ. Đây là cụm duy nhất đang thiếu đường đặt.',
+      steps: [
+        {
+          id: 'dis-1', n: '2.1', title: 'Home · thành viên', top: 'band', dock: 'home', rail: 'home',
+          note: 'Không còn dải trạng thái/lens trong màn. Khách thành một dòng trong band. Thẻ dẫn đầu có giá, chỗ và “Giữ chỗ”; panel phải là nút giữ chỗ.',
+          badges: ['1 nút đặc', '2 màu', 'giá trong màn 1'],
+          m390: [b('Khách · Đăng nhập', { dash: 1 }), b('Chín buổi, một tuần', { lead: 1 }), b('Dành cho bạn · Tối nay · Cuối tuần', { dash: 1 }), b('Bộ lọc · Loại · 9', { dash: 1 }), b('Thẻ 1 · giá · 10 chỗ · Giữ chỗ', { photo: 1, lead: 1, g: 2.4 }), b('Thẻ 2 · giá · chỗ', { photo: 1, g: 1 })],
+          m1440: [b('Chín buổi, một tuần', { lead: 1 }), b('Dành cho bạn · Tối nay · Cuối tuần', { dash: 1 }), b('Bộ lọc · Loại · 9', { dash: 1 }), b('Thẻ 1 · giá · 10 chỗ · Giữ chỗ', { photo: 1, lead: 1, g: 2.2 }), b('Thẻ 2 · giá · chỗ', { photo: 1 }), b('Thẻ 3', { photo: 1 })],
+          panel1440: [b('Đang chọn · 1/9', { lead: 1 }), b('Ảnh', { photo: 1, g: 1.4 }), b('380.000₫ · 10 chỗ', { g: 1 }), b('Giữ chỗ · 380.000₫', { cta: 1 }), b('Lưu ♡ · Chia sẻ', { dash: 1 })]
+        },
+        {
+          id: 'dis-2', n: '2.2', title: 'Browse · Gò Vấp 0', top: 'band', dock: 'home', rail: 'home',
+          note: 'Một hàng lọc thay hai hàng chip. Empty nói một lần, ba lối ra; nút đặc là lối thoát khỏi 0.',
+          badges: ['1 nút đặc', '2 màu', '1 empty'],
+          m390: [b('Gò Vấp · 0 buổi', { lead: 1 }), b('Bộ lọc · Loại · Khu vực', { dash: 1 }), b('0 · Gò Vấp trống', { empty: 1, lead: 1, g: 2 }), b('Xem tất cả 9 buổi', { cta: 1 }), b('Mở bản đồ · Về bảng tin'), b('Đã lưu 0 · 1 dòng', { dash: 1 })],
+          m1440: [b('Gò Vấp · 0 buổi', { lead: 1 }), b('Bộ lọc · Loại · Khu vực', { dash: 1 }), b('0 · Gò Vấp trống · 1 câu', { empty: 1, lead: 1, g: 3 }), b('Xem tất cả 9 buổi', { cta: 1 })]
+        },
+        {
+          id: 'dis-3', n: '2.3', title: 'Map · 0 pin', top: 'band', dock: 'home', rail: 'home',
+          note: 'Dải trạng thái không còn đè lên hàng lọc bản đồ. Thẻ 0 pin ngắn lại, một nút đặc để bỏ lọc.',
+          badges: ['1 nút đặc', '2 màu', '0 pin'],
+          m390: [b('Bản đồ', { photo: 1, g: 4 }), b('Gò Vấp · 0 điểm · Bộ lọc', { dash: 1 }), b('0 pin · 1 câu', { empty: 1, g: 1.6 }), b('Bỏ lọc khu vực', { cta: 1 }), b('Về bảng tin')],
+          m1440: [b('Bản đồ', { photo: 1, g: 4 }), b('Gò Vấp · 0 điểm · Bộ lọc', { dash: 1 }), b('0 pin · 1 câu', { empty: 1, g: 1.6 }), b('Bỏ lọc khu vực', { cta: 1 })]
+        }
+      ]
+    },
+    {
+      id: 'cum-event', kicker: 'Cụm 3/5', name: 'Sự kiện', sub: 'Chi tiết · Giữ chỗ · Vé',
+      before: '<b>Giữ:</b> hero ảnh thật, panel giá + 10 chỗ, tờ vé giấy, QR chỉ khi vé sống. <b>Đổi:</b> trạng thái nói một lần; chỉ Back; nút đặc là việc của màn. Sự kiện là màn đẩy, không dock — ngoại lệ duy nhất của luật nav.',
+      steps: [
+        {
+          id: 'ev-1', n: '3.1', title: 'Chi tiết · còn vé', top: 'back', topLabel: 'Sự kiện', sticky: '380.000₫ · Giữ chỗ',
+          note: 'Chỉ Back, không dock; đáy 390 là một CTA duy nhất. Panel 1440 giữ đúng giá, chỗ và nút; bỏ chip “30 phút” trùng dòng phí.',
+          badges: ['1 nút đặc', '2 màu', 'không dock'],
+          m390: [b('Hero · tên · giờ', { photo: 1, lead: 1, g: 2.6 }), b('380.000₫ · 10 chỗ', { g: 1 }), b('Ngày · Giờ · Nơi', { g: 1.2 }), b('1 câu serif'), b('Về buổi này', { g: 2 })],
+          m1440: [b('Hero · tên · giờ', { photo: 1, lead: 1, g: 2.6 }), b('Tabs: Ngày giờ · Vé · Bao gồm · Chủ nhà', { dash: 1 }), b('Ngày · Giờ · Nơi', { g: 1.2 }), b('Nội dung đọc', { g: 2 })],
+          panel1440: [b('Giữ chỗ', { lead: 1 }), b('380.000₫ · mỗi vé'), b('10 chỗ còn lại', { g: 1 }), b('Giữ chỗ · 380.000₫', { cta: 1 }), b('Nhà Chung · chủ nhà')]
+        },
+        {
+          id: 'ev-2', n: '3.2', title: 'Chi tiết · hết chỗ', top: 'back', topLabel: 'Sự kiện', sticky: 'Tìm buổi khác',
+          note: 'Trạng thái một lần. Không còn nút đen giả giọng “đặt”; chat là viền, đi tìm buổi khác là nút đặc.',
+          badges: ['1 nút đặc', '2 màu', '1 docket'],
+          m390: [b('Hero · nhãn Hết chỗ', { photo: 1, lead: 1, g: 2 }), b('10/10 chỗ · Nhắn Nhà Chung', { alert: 1 }), b('Ngày · Giờ · Nơi', { g: 1.2 }), b('1 câu serif')],
+          m1440: [b('Hero', { photo: 1, lead: 1, g: 2 }), b('Dòng trạng thái · 1 câu', { alert: 1 }), b('Tabs', { dash: 1 }), b('Ngày · Giờ · Nơi', { g: 1.2 }), b('Đọc', { g: 2 })],
+          panel1440: [b('Hết chỗ', { lead: 1 }), b('10/10 chỗ'), b('Nhắn Nhà Chung'), b('Tìm buổi khác', { dash: 1 })]
+        },
+        {
+          id: 'ev-3', n: '3.3', title: 'Chi tiết · đã huỷ', top: 'back', topLabel: 'Sự kiện', sticky: 'Nhắn về hoàn tiền · Tìm buổi khác',
+          note: 'Bỏ dải hồng full-width và tiêu đề lặp trong panel. Panel chỉ hiện khi người xem thật sự đã trả; người chưa đặt không thấy khối hoàn tiền.',
+          badges: ['1 docket', '2 màu', 'panel có điều kiện'],
+          m390: [b('Hero · chip Đã huỷ', { photo: 1, g: 2 }), b('Buổi này không diễn ra · 1 câu', { alert: 1 }), b('Ngày · Giờ · Nơi', { g: 1.2 }), b('Về chủ nhà')],
+          m1440: [b('Hero', { photo: 1, g: 2 }), b('Đã huỷ · 1 dòng', { alert: 1 }), b('Tabs', { dash: 1 }), b('Ngày · Giờ · Nơi', { g: 1.2 }), b('Đọc', { g: 2 })],
+          panel1440: [b('Tiền của bạn', { lead: 1 }), b('Đã trả 380.000₫'), b('Nhà Chung hoàn tiền'), b('Nhắn về hoàn tiền')]
+        },
+        {
+          id: 'ev-4', n: '3.4', title: 'Vé · hết hạn giữ', top: 'back', topLabel: 'Vé', sticky: 'Giữ lại chỗ',
+          note: 'Vé chết là giấy + một lý do + một nút đặc. Không QR, mã bị che; không nút xác nhận nào mở được.',
+          badges: ['1 nút đặc', '2 màu', 'không QR'],
+          m390: [b('Tờ vé · HẾT HẠN', { photo: 1, lead: 1, g: 3 }), b('Mã che · QR không mở', { alert: 1 }), b('1 dòng: chỗ đã được nhả'), b('Về sự kiện', { dash: 1 })],
+          m1440: [b('Tờ vé · HẾT HẠN', { photo: 1, lead: 1, g: 4 }), b('Mã che · QR không mở', { alert: 1 })],
+          panel1440: [b('Đã hết 30 phút', { lead: 1 }), b('Chỗ đã được nhả'), b('Giữ lại chỗ', { cta: 1 }), b('Về sự kiện', { dash: 1 })]
+        }
+      ]
+    },
+    {
+      id: 'cum-me', kicker: 'Cụm 4/5', name: 'Của tôi', sub: 'Lịch · Hộp thư · Tài khoản',
+      before: '<b>Giữ:</b> lưới tuần, thread ba cột, cột ngữ cảnh sự kiện. <b>Đổi:</b> một empty cho một cấp; review chrome ra ngoài; một dock 5 slot. Cụm này vốn đã ít màu — chỉ cần dọn chỗ.',
+      steps: [
+        {
+          id: 'me-1', n: '4.1', title: 'Lịch · trống', top: 'me', topLabel: 'Lịch', dock: 'schedule', rail: 'schedule',
+          note: 'Một empty cho cả tuần; bỏ dòng “0 sự kiện” + thẻ ngày trống thứ hai. Dock giữ đúng 5 slot, Home ở vị trí đầu.',
+          badges: ['1 empty', '3 màu', 'dock chuẩn'],
+          m390: [b('Tháng 11 · tuần 23–29', { g: 1 }), b('Đã lưu 0', { dash: 1 }), b('Tuần này trống · 1 câu', { empty: 1, lead: 1, g: 2 }), b('Khám phá tuần này', { cta: 1 }), b('Mở bản đồ')],
+          m1440: [b('Tháng 11 · tuần 23–29', { g: 1 }), b('Tuần này trống · 1 câu', { empty: 1, lead: 1, g: 2 }), b('Khám phá tuần này', { cta: 1 })],
+          panel1440: [b('Đã lưu 0'), b('2 lối ra', { g: 2 })]
+        },
+        {
+          id: 'me-2', n: '4.2', title: 'Hộp thư · một thread', top: 'me', topLabel: 'Hộp thư', topRight: 'Tìm', dock: 'inbox', rail: 'inbox',
+          note: 'Ghi chú prototype ra khỏi thread. Cột phải còn 3 dòng + một lối ra; không nhắc lại “đây là chat, không phải đặt chỗ”.',
+          badges: ['0 nút đặc', '3 màu', 'dock chuẩn'],
+          m390: [b('Sự kiện · Một Buổi May Đo · 650.000₫', { dash: 1 }), b('Tin nhắn', { g: 3 }), b('Composer')],
+          m1440: [b('Danh sách hội thoại', { g: 2 }), b('Thread', { g: 3 }), b('Composer')],
+          panel1440: [b('Sự kiện', { lead: 1 }), b('T5 03.12 · 15:00'), b('650.000₫ · 6 chỗ'), b('Mở trang sự kiện')]
+        }
+      ]
+    },
+    {
+      id: 'cum-host', kicker: 'Cụm 5/5', name: 'Host', sub: 'Create · Hub · Money & door',
+      before: '<b>Giữ:</b> tiền trong h1, băng tiền, ba khoản hoàn, cột “ai đang chờ ai”. <b>Đổi:</b> màu về hai tín hiệu; code ra ngoài; một nút đặc cho việc kế tiếp; xoá vào ⋯. Rail 7 trạng thái là review chrome, không phải nav app.',
+      steps: [
+        {
+          id: 'host-1', n: '5.1', title: 'Nháp', top: 'host', topLabel: 'Nháp', dock: 'home', rail: 'home',
+          note: 'Bỏ dòng code khỏi màn. Xoá bản nháp vào ⋯; một nút đặc là “Gửi Banbe duyệt”. Checklist chỉ dùng mực và một dấu cảnh báo.',
+          badges: ['1 nút đặc', '2 màu', '0 code'],
+          m390: [b('Nháp — chỉ bạn thấy', { lead: 1 }), b('Thẻ sự kiện · 28.11 · 10 chỗ', { g: 2 }), b('Còn thiếu: 1 ảnh · địa chỉ', { alert: 1 }), b('Gửi Banbe duyệt', { cta: 1 }), b('Xem trước'), b('⋯ Xoá bản nháp', { dash: 1 })],
+          m1440: [b('Nháp — chỉ bạn thấy', { lead: 1 }), b('Thẻ sự kiện', { g: 1.4 }), b('Còn thiếu: 1 ảnh · địa chỉ', { alert: 1 }), b('Gửi Banbe duyệt · Xem trước', { cta: 1 })],
+          panel1440: [b('Bước tiếp theo', { lead: 1 }), b('Thêm 1 ảnh'), b('Xác minh địa chỉ'), b('Gửi duyệt')]
+        },
+        {
+          id: 'host-2', n: '5.2', title: 'Huỷ + hoàn tiền', top: 'host', topLabel: 'Đã huỷ', dock: 'home', rail: 'home',
+          note: 'Chỉ khoản quá hạn có tín hiệu đỏ và nút đặc; các khoản khác là mực. Ba khoản vẫn đọc được, nhưng chỉ một việc nổi.',
+          badges: ['1 nút đặc', '2 màu', 'tiền trong h1'],
+          m390: [b('1.900.000₫ đang về · 3 khoản', { lead: 1 }), b('Băng tiền · 4 dòng', { g: 2 }), b('Khách A · quá hạn · Đánh dấu đã', { alert: 1, lead: 1 }), b('Khách B · chờ tài khoản', { dash: 1 }), b('Khách C · đã gửi', { dash: 1 })],
+          m1440: [b('1.900.000₫ đang về', { lead: 1 }), b('Băng tiền', { g: 1.4 }), b('3 khoản · 1 nút đặc', { g: 2 })],
+          panel1440: [b('Ai đang chờ ai', { lead: 1 }), b('Bạn → Khách A', { alert: 1 }), b('Khách B → bạn'), b('Bước tiếp theo')]
+        },
+        {
+          id: 'host-3', n: '5.3', title: 'Đã gỡ', top: 'host', topLabel: 'Đã gỡ', dock: 'home', rail: 'home',
+          note: 'Khôi phục là nút đặc; xoá vĩnh viễn vào ⋯; bỏ hộp “đề xuất” khỏi mặt màn. Trang sự kiện vẫn ẩn với khách, nói một dòng.',
+          badges: ['1 nút đặc', '2 màu', 'không nút đỏ'],
+          m390: [b('Banbe đã gỡ · 1 câu', { lead: 1 }), b('Lý do · Gỡ lúc · Trạng thái', { g: 2 }), b('Khôi phục', { cta: 1 }), b('Xin xem lại (đề xuất)'), b('⋯ Xoá vĩnh viễn', { dash: 1 })],
+          m1440: [b('Banbe đã gỡ · 1 câu', { lead: 1 }), b('Lý do · Gỡ lúc · Trạng thái', { g: 2 }), b('Khôi phục', { cta: 1 })],
+          panel1440: [b('Điều không xảy ra', { lead: 1 }), b('Trang sự kiện ẩn'), b('Khôi phục · solid')]
+        }
+      ]
+    }
+  ];
+
+  document.getElementById('clusters').innerHTML = CLUSTERS.map(clusterHTML).join('');
+</script>
+
+</body>
+</html>

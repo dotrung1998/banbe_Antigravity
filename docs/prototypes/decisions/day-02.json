@@ -1,0 +1,36 @@
+{
+  "day": 2,
+  "updated_at": "2026-11-28T16:32:55+07:00",
+  "answers": {
+    "onb-shell": {
+      "choice": "alone",
+      "choice_label": "Đứng riêng, toàn màn",
+      "note": "",
+      "at": "2026-11-28T16:29:29+07:00"
+    },
+    "dis-shell": {
+      "choice": "two",
+      "choice_label": "Hai cột + rail",
+      "note": "",
+      "at": "2026-11-28T16:30:22+07:00"
+    },
+    "evt-shell": {
+      "choice": "sticky",
+      "choice_label": "Panel dính bên phải",
+      "note": "",
+      "at": "2026-11-28T16:31:09+07:00"
+    },
+    "host-shell": {
+      "choice": "split-steps",
+      "choice_label": "Cột bước + preview",
+      "note": "",
+      "at": "2026-11-28T16:32:20+07:00"
+    },
+    "me-shell": {
+      "choice": "split",
+      "choice_label": "Split: danh sách + nội dung",
+      "note": "",
+      "at": "2026-11-28T16:32:55+07:00"
+    }
+  }
+}

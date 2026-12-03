@@ -200,3 +200,9 @@ dist-ssr
 # Format: BANBE_UI_TEST_EMAIL=... / BANBE_UI_TEST_PASSWORD=... (one per line), then
 # `set -a; source apps/ios/.env.uitest; set +a` before xcodebuild. Never commit it.
 /apps/ios/.env.uitest
+
+# Prototype frames/photos: large local binaries. The prototype code and notes stay tracked.
+/docs/prototypes/**/*.png
+/docs/prototypes/**/*.jpg
+/docs/prototypes/**/*.jpeg
+/docs/prototypes/**/*.webp
