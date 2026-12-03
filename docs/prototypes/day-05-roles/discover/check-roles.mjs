@@ -133,7 +133,7 @@ for (const [w, h] of SIZES) {
   const h = await open(browser, 390, 844, 'host', 7);
   check('host: 7 hàng đều "Bạn tổ chức"', (await h.page.locator('.rrow .rr-meta', { hasText: 'Bạn tổ chức' }).count()) === 7);
   check('host: không có tim trên buổi mình', (await h.page.locator('.rrow .hbtn').count()) === 0);
-  check('host: link Host #b1 nói rõ cụm và state', (await h.page.locator('[data-host-strip] .host-link').innerText()).includes('Host #b1'));
+  check('host: link #b1 nói rõ cụm và state', (await h.page.locator('[data-host-strip] .host-link').innerText()).includes('Quản lý buổi của bạn #b1'));
   await h.ctx.close();
 
   for (const role of ['host', 'manager']) {
@@ -148,8 +148,17 @@ for (const [w, h] of SIZES) {
     const t = await open(browser, 390, 844, role, 7);
     const strip = await t.page.locator('[data-team-strip]').innerText();
     const label = { manager: 'Manager', finance: 'Finance', lane: 'Lane lead', helper: 'Helper' }[role];
-    check(`${role}: dải nói rõ vai`, strip.includes(`Bạn là ${label}`), strip.slice(0, 80));
-    check(`${role}: hàng mang nhãn đội`, (await t.page.locator('.rrow .rr-meta', { hasText: `Đội · ${label}` }).count()) === 7);
+    check(`${role}: dải nói rõ dự án`, strip.includes('Dự án Nhà Chung'), strip.slice(0, 80));
+    check(`${role}: hàng mang nhãn đội`, (await t.page.locator('.rrow .rr-meta', { hasText: 'Đội của bạn' }).count()) === 7);
+    const roleOnce = await t.page.evaluate((label) => {
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let n, c = 0;
+      while ((n = w.nextNode())) {
+        if (n.nodeValue.trim() === label && n.parentElement.checkVisibility()) c += 1;
+      }
+      return c;
+    }, label);
+    check(`${role}: tên vai chỉ ở dải`, roleOnce === 1, String(roleOnce));
     check(`${role}: không có tim trên buổi dự án`, (await t.page.locator('.rrow .hbtn').count()) === 0);
     await t.page.locator('.rrow[data-ev="saxsang"]').click();
     await t.page.waitForTimeout(150);
@@ -157,7 +166,7 @@ for (const [w, h] of SIZES) {
     await t.page.locator('[data-gate="edit"]').click();
     await t.page.waitForTimeout(150);
     const gate = await t.page.locator('.ev-gate').innerText();
-    check(`${role}: gate nói vì sao + tên vai`, gate.includes('cần quyền host') && gate.includes(label));
+    check(`${role}: gate nói vì sao + việc của vai`, gate.includes('cần quyền host') && gate.includes('Vai này'));
     await t.ctx.close();
   }
 }
@@ -271,12 +280,12 @@ for (const [w, h] of SIZES) {
   }
   check('ít nhất 1 link cụm sống trong repo', localAlive >= 1, localAlive);
 
-  /* A missing sibling must land on the real app, not on a blocked pop-up or a 404. */
+  /* All five clusters exist now, so the event link must open the prototype
+     Event page, not a blocked pop-up or a 404. */
   const f = await open(browser, 390, 844, 'guest', 1, { embed: false });
-  await f.page.route('https://www.banbe.app/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>app</body></html>' }));
   await f.page.locator('.bb-clusters a[data-cluster="event"]').click();
-  await f.page.waitForURL('https://www.banbe.app/event/bunchay', { timeout: 5000 }).catch(() => {});
-  check('link cụm thiếu rơi về app thật, không 404', f.page.url() === 'https://www.banbe.app/event/bunchay', f.page.url());
+  await f.page.waitForURL(/\/day-05-roles\/event\/index\.html#b/, { timeout: 5000 }).catch(() => {});
+  check('link cụm event mở prototype, không 404', /\/day-05-roles\/event\/index\.html#b/.test(f.page.url()), f.page.url());
   await f.ctx.close();
 }
 

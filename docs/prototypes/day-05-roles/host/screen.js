@@ -25,7 +25,7 @@
   /* Bảng quyền: chép nguyên 19 hàng của src/lib/projectRoleMatrix.js (mỗi ô là một canProject()).
      yes · no · lane (chỉ hạng mục của mình) · grant (host cấp mới có) · propose (đề xuất, host duyệt). */
   const COLS = ['host', 'manager', 'finance', 'lane_lead', 'helper'];
-  const ROLE_NAME = { host: 'Host', manager: 'Manager', finance: 'Finance & door', lane_lead: 'Lane lead', helper: 'Helper' };
+  const ROLE_NAME = { host: 'Host', manager: 'Manager', finance: 'Finance', lane_lead: 'Lane lead', helper: 'Helper' };
   const MATRIX = [
     ['Xem mọi thứ (trừ tiền)', ['yes', 'yes', 'yes', 'yes', 'yes']],
     ['Cập nhật việc của mình', ['yes', 'yes', 'yes', 'yes', 'yes']],
@@ -65,13 +65,20 @@
     });
   }
   const CELL_TEXT = { yes: 'Được', no: 'Không', lane: 'Chỉ hạng mục của mình', grant: 'Host cấp mới có', propose: 'Đề xuất, Host duyệt' };
-  const ROLE_LINE = {
-    host: 'người tạo sự kiện. Không phải một vai lưu trong DB; luôn có toàn quyền trong dự án.',
-    manager: 'điều hành thay Host: việc, chủ đề, mời người. Không đổi vai, không đụng tiền, không huỷ sự kiện.',
-    finance: 'tiền và cổng mặc định; vẫn cần Host cấp cho các việc khác.',
-    lane_lead: 'chỉ hạng mục mình phụ trách; đề xuất chứ không tự chốt ngoài hạng mục.',
-    helper: 'làm việc được giao, hỏi và bỏ phiếu; không tạo việc, không mời, không xoá bài.',
-  };
+  /* Mobile reads eight key actions; the other eleven stay one tap away.
+     Keyed by label, not row number, so reordering the matrix cannot silently
+     change which eight actions a phone shows. */
+  const ROLE_KEY_LABELS = [
+    'Xem mọi thứ (trừ tiền)',
+    'Tạo, giao, sửa, xoá việc',
+    'Chốt quyết định',
+    'Mời người',
+    'Đổi vai, cấp quyền',
+    'Xem tiền, xác nhận thanh toán',
+    'Check-in khách',
+    'Đổi tài khoản nhận tiền, huỷ sự kiện',
+  ];
+  const CELL_SHORT = { yes: 'được', no: 'không', lane: 'hạng mục', grant: 'Host cấp', propose: 'đề xuất' };
 
   const screen = $('#bb-screen');
   const sections = $$('.st[data-step]');
@@ -163,15 +170,22 @@
   function paintRole(role) {
     $$('.st-role').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.role === role)));
     const line = $('[data-role-line]');
-    if (line) { const r = ROLE_LINE[role]; line.innerHTML = `Đang xem: <b>${ROLE_NAME[role]}</b>. ${r.charAt(0).toUpperCase()}${r.slice(1)}`; }
+    if (line) line.innerHTML = `Đang xem quyền: <b>${ROLE_NAME[role]}</b>`;
     const list = $('[data-rolelist]');
     if (!list) return;
     const idx = COLS.indexOf(role);
-    list.innerHTML = MATRIX.map(([label, cells]) => {
+    const row = ([label, cells]) => {
       const c = cells[idx];
-      return `<li class="is-${c}"><span class="st-cell" aria-hidden="true">${mark(c, 16)}</span>${label}<span>${CELL_TEXT[c]}</span></li>`;
-    }).join('');
+      return `<li class="is-${c}" aria-label="${label}: ${CELL_TEXT[c]}"><span class="st-cell" aria-hidden="true">${mark(c, 16)}</span><span class="st-rl-label">${label}</span>${c === 'yes' ? '' : `<span class="st-rl-v">${CELL_SHORT[c]}</span>`}</li>`;
+    };
+    const key = ROLE_KEY_LABELS.map((label) => MATRIX.find(([l]) => l === label)).filter(Boolean);
+    const rest = MATRIX.filter(([label]) => !ROLE_KEY_LABELS.includes(label));
+    list.innerHTML = key.map(row).join('')
+      + `<li class="st-rl-more"><details><summary>${rest.length} việc khác</summary><ul class="st-rolelist-rest">${rest.map(row).join('')}</ul></details></li>`;
   }
+  /* roles.js switches the active role; let the mobile comparison list follow it
+     instead of staying on Host while the band and tab card say Manager. */
+  window.bbRoleView = paintRole;
 
   /* ── hoàn tiền: một mô hình cho #b4 (A, B, C) và #b9 (E) ──
      Trạng thái một khoản: owed / overdue (chờ bạn chuyển) → watching (đã sao chép, chờ sao kê)
@@ -624,7 +638,17 @@
     }
 
     const role = event.target.closest('.st-role');
-    if (role) { paintRole(role.dataset.role); return; }
+    if (role) {
+      /* A comparison chip is a real role switch: band, tab card, facts and URL
+         must follow the role whose permission list is shown. */
+      const next = role.dataset.role === 'lane_lead' ? 'lane' : role.dataset.role;
+      if (window.bbRoles && ['host', 'manager', 'finance', 'lane', 'helper'].includes(next)) {
+        window.bbRoles.set(next);
+      } else {
+        paintRole(role.dataset.role);
+      }
+      return;
+    }
   }
 
   function onInput(event) {

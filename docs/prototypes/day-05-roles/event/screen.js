@@ -50,7 +50,7 @@
   const ROLES = {
     guest: { label: 'Khách', group: 'Cá nhân', short: 'chỉ xem · lưu và giữ chỗ cần tài khoản', ribbon: 'Giá và chỗ công khai. Tên khách, doanh thu và tài khoản nhận tiền bị ẩn.' },
     member: { label: 'Thành viên', group: 'Cá nhân', short: 'xem, lưu, giữ chỗ · vé QR trong tài khoản', ribbon: 'Bạn giữ chỗ 30 phút; vé QR chỉ mở sau khi chủ nhà xác nhận.' },
-    host: { label: 'Chủ nhà', group: 'Chủ sự kiện', short: 'toàn quyền trên buổi mình tổ chức', ribbon: 'Nhà Chung · 10 chỗ, 0 đã đặt (27.11). Chủ nhà không tự giữ chỗ buổi mình.' },
+    host: { label: 'Host', group: 'Chủ sự kiện', short: 'toàn quyền trên buổi mình tổ chức', ribbon: 'Nhà Chung · 10 chỗ, 0 đã đặt (27.11). Chủ nhà không tự giữ chỗ buổi mình.' },
     manager: { label: 'Manager', group: 'Đội dự án', short: 'việc đội · check-in khi được cấp', ribbon: 'Nhà Chung · check-in được cấp; xem tiền cần chủ nhà cấp thêm.' },
     finance: { label: 'Finance', group: 'Đội dự án', short: 'tiền và cửa vào · không sửa nội dung', ribbon: 'Nhà Chung · xác nhận tiền và cửa vào; không sửa nội dung, giá.' },
     lane: { label: 'Lane lead', group: 'Đội dự án', short: 'check-in khu của mình · không xem tiền', ribbon: 'Nhà Chung · check-in khu Sân khấu; không xem tiền, không sửa giá.' },
@@ -159,13 +159,13 @@
     },
   };
   const ROLE_NOTES = {
-    guest: { k: 'Bạn đang xem với tư cách khách', t: 'Giá và chỗ công khai. Tên khách, doanh thu và tài khoản nhận tiền không hiện ở đây.' },
-    host: { k: 'Bạn tổ chức buổi này', t: '10 chỗ, 0 đã đặt (dữ liệu 27.11.2026). Khách thấy đúng trang này, trừ dữ liệu chủ nhà.' },
-    manager: { k: 'Bạn là Manager · Nhà Chung', t: 'Check-in đang được cấp; tiền chưa được cấp. Nội dung và giá thuộc chủ nhà.' },
-    finance: { k: 'Bạn là Finance · Nhà Chung', t: 'Bạn xác nhận tiền và cửa vào; không sửa nội dung, giá hay thời gian.' },
-    lane: { k: 'Bạn là Lane lead · khu Sân khấu', t: 'Bạn check-in vé trong khu của mình; không xem tiền, không sửa giá.' },
-    helper: { k: 'Bạn là Helper · Nhà Chung', t: 'Bạn chỉ xem. Check-in chỉ mở khi Lane lead hoặc chủ nhà giao.' },
-    admin: { k: 'Admin · banbe', t: 'Gỡ được khi không còn vé, hoàn tiền hay tranh chấp. Dữ liệu chủ nhà không hiện ở đây.' },
+    guest: { k: 'Đang xem công khai', t: 'Giá và chỗ công khai. Tên khách, doanh thu và tài khoản nhận tiền không hiện ở đây.' },
+    host: { k: 'Bạn tổ chức buổi này', t: '10 chỗ, 0 đã đặt (dữ liệu 27.11.2026). Khách thấy đúng trang này, trừ dữ liệu người tổ chức.' },
+    manager: { k: 'Đội · Nhà Chung', t: 'Quét cổng đang được cấp; tiền chưa được cấp. Nội dung và giá thuộc người tổ chức.' },
+    finance: { k: 'Đội · Nhà Chung', t: 'Bạn xác nhận tiền và cửa vào; không sửa nội dung, giá hay thời gian.' },
+    lane: { k: 'Khu Sân khấu', t: 'Bạn quét cổng vé trong khu của mình; không xem tiền, không sửa giá.' },
+    helper: { k: 'Đội · Nhà Chung', t: 'Bạn chỉ xem. Quét cổng chỉ mở khi Lane lead hoặc người tổ chức giao.' },
+    admin: { k: 'Quản trị · banbe', t: 'Gỡ được khi không còn vé, hoàn tiền hay tranh chấp. Dữ liệu người tổ chức không hiện ở đây.' },
   };
   const APP = {
     onboarding: 'https://www.banbe.app/welcome',
@@ -507,7 +507,7 @@
     soldout: { k: 'Muốn chờ chỗ trống?', t: 'Sự kiện vẫn diễn ra. Nhắn Nhà Chung để được báo khi có người nhả chỗ.' },
     cancelled: { k: 'Hoàn tiền 100%', t: 'Nếu bạn đã chuyển tiền, tiền hoàn về đúng tài khoản đã trả. Nhà Chung chuyển hoàn cho bạn.' },
     ended: { k: 'Biên nhận', t: 'Vé không còn dùng để vào cửa. Biên nhận (nếu có) nằm trong Của tôi.' },
-    host: { k: 'Bạn là chủ nhà', t: 'Khách thấy đúng trang này. 10 chỗ, 0 đã đặt.' },
+    host: { k: 'Bạn tổ chức', t: 'Khách thấy đúng trang này. 10 chỗ, 0 đã đặt.' },
   };
 
   function countdownText() {
@@ -702,11 +702,9 @@
 
   function roleBandHTML() {
     const meta = roleMeta();
-    return `<div class="roleband-in">
-      <span class="roleband-chip">Vai · <b>${esc(meta.label)}</b></span>
-      <p class="roleband-line">${esc(roleRibbon(cfgNow()))}</p>
-      ${roleNow() === 'invited' ? '' : '<button type="button" class="roleband-perms" data-role-open aria-haspopup="dialog">Bảng quyền</button>'}
-    </div>`;
+    return `<span class="rb-band-id"><span class="rb-band-k">Vai ·</span><b class="rb-band-name">${esc(meta.label)}</b></span>
+      <p class="rb-band-line">${esc(roleRibbon(cfgNow()))}</p>
+      ${roleNow() === 'invited' ? '' : '<button type="button" class="roleband-perms rb-band-perms" data-role-open aria-haspopup="dialog">Bảng quyền</button>'}`;
   }
 
   const capRow = (k, v, why, tone) => `<div class="rolecap"><span class="rolecap-k">${k}</span><span class="rolecap-v" data-tone="${tone}">${v}</span><span class="rolecap-w">${why}</span></div>`;

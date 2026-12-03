@@ -44,70 +44,20 @@
 .bb-roles button:disabled { opacity: 0.45; cursor: not-allowed; }
 .bb-role-note { flex-basis: 100%; text-align: center; font-size: 12px; }
 
-/* ── dải vai trong trang ────────────────────────────────────────────── */
+/* ── dải vai trong trang · hình dùng chung ở ../shared/roleband.css ───
+   Không tô nền theo vai: chữ mới là tín hiệu quyền, không phải màu. */
 .roleband {
+  --rb-paper: var(--ev-paper);
+  --rb-ink: var(--ev-ink);
+  --rb-muted: var(--ev-ink2);
+  --rb-rule: var(--ev-rule);
+  --rb-bg: color-mix(in srgb, var(--ev-ink) 3%, var(--ev-table));
+  --rb-pad: max(20px, calc((100% - 1200px) / 2 + 20px));
   position: relative;
   z-index: 4;
-  border-bottom: 1px solid var(--ev-rule);
-  background: var(--ev-table);
-  color: var(--ev-ink);
 }
 .roleband[hidden] { display: none; }
-.roleband-in {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 6px 10px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 10px 20px 11px;
-}
-.roleband-chip {
-  grid-column: 1;
-  grid-row: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  justify-self: start;
-  min-height: 28px;
-  padding: 0 10px;
-  border-radius: 999px;
-  background: var(--ev-ink);
-  color: var(--ev-paper);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-.roleband-chip b { font-weight: 700; }
-.roleband-line {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--ev-ink2);
-  text-wrap: pretty;
-}
-.roleband-perms {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: end;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--ev-rule);
-  border-radius: 999px;
-  background: var(--ev-surface);
-  color: var(--ev-ink);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 650;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.roleband-perms:hover { background: var(--ev-field); }
-.roleband-perms:active { transform: scale(0.98); }
-.roleband-perms:focus-visible,
+.roleband-perms { align-self: center; }
 .rolepanel-actions a:focus-visible,
 .rolepanel-actions button:focus-visible,
 .rolesheet button:focus-visible,
@@ -117,12 +67,6 @@
   outline: 2px solid var(--ev-clay-ink);
   outline-offset: 2px;
 }
-.roleband[data-role="guest"] { background: var(--ev-honey-bg); }
-.roleband[data-role="admin"] { background: var(--ev-alert-bg); }
-.roleband[data-role="manager"],
-.roleband[data-role="finance"],
-.roleband[data-role="lane"],
-.roleband[data-role="helper"] { background: var(--ev-moss-bg); }
 
 /* ── thẻ việc của vai ───────────────────────────────────────────────── */
 .rolepanel {
@@ -573,13 +517,6 @@
 
 /* ── khung lớn ──────────────────────────────────────────────────────── */
 @container screen (min-width: 700px) {
-  .roleband-in {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    padding: 10px 24px;
-    column-gap: 12px;
-  }
-  .roleband-line { grid-column: 2; grid-row: 1; }
-  .roleband-perms { grid-column: 3; grid-row: 1; }
   .rolepanel { margin-top: 18px; padding: 16px 18px 18px; }
   .rolecap { grid-template-columns: 130px 110px minmax(0, 1fr); align-items: baseline; }
   .rolecap-w { grid-column: auto; }
@@ -599,14 +536,9 @@
   .ci-row button { grid-column: auto; justify-self: end; }
 }
 @container screen (min-width: 1100px) {
-  .roleband-in { padding: 10px 0; }
   .rolepanel { margin-top: 40px; padding: 18px 20px 20px; }
   .rolepanel h2 { font-size: 24px; }
   .rolesheet-card { width: 720px; }
-}
-@container screen (min-width: 1440px) {
-  .roleband-in { padding: 11px 0; }
-  .roleband-line { font-size: 13px; }
 }
 
 /* Small screens: the band + bar + permission sheet carry the role. The full panel would be

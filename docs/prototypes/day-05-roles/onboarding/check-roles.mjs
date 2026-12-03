@@ -1,13 +1,14 @@
 // Kiểm lớp vai của cụm onboarding (ngày 5) ở 390 và 1440.
 //   npx --yes serve docs/prototypes -l 4173
-//   node docs/prototypes/day-05-roles/onboarding/check-roles.mjs
+//   BASE=http://127.0.0.1:4173/day-05-roles/onboarding/index.html \
+//     node docs/prototypes/day-05-roles/onboarding/check-roles.mjs
 //
 // Mỗi vai phải: giữ đủ 9 section V3, đổi chữ/trạng thái ở màn 1 · 7 · 8 · 9,
 // không tràn ngang, không lỗi console, không ảnh gãy, và không nút nào mở
 // hành động bị khoá mà thiếu lý do ngay trong khối.
 import { chromium } from 'playwright';
 
-const BASE = process.env.BB_BASE || 'http://127.0.0.1:4173/day-05-roles/onboarding/index.html';
+const BASE = process.env.BASE || process.env.BB_BASE || 'http://127.0.0.1:4173/day-05-roles/onboarding/index.html';
 const SIZES = { 390: [390, 844], 834: [834, 1194], 1194: [1194, 834], 1440: [1440, 900] };
 const ROLES = ['guest', 'member', 'host', 'team', 'admin'];
 const STEPS = [1, 7, 8, 9];
@@ -44,7 +45,7 @@ try {
 
         process.stdout.write(`· ${size} ${role} b${step}\n`);
         await page.goto(url(role, step), { waitUntil: 'load', timeout: 30000 });
-        await page.waitForFunction(() => document.documentElement.dataset.stageReady === '1', null, { timeout: 10000 });
+        await page.waitForFunction(() => document.documentElement.dataset.stageReady === '1', null, { timeout: 30000 });
         await page.waitForTimeout(150);
 
         const data = await page.evaluate(() => {
@@ -127,7 +128,7 @@ try {
         }
         if (step === 9) {
           ok(data.step9Visible, `${tag}: màn xong hiện`);
-          ok(data.roleDd.length > 0, `${tag}: bảng tóm tắt có vai`);
+          ok(data.roleDd === '', `${tag}: bảng tóm tắt không lặp vai`);
           ok(data.finPrimary.length > 0, `${tag}: CTA cuối`);
           ok(/admin/i.test(data.finText) === (role === 'admin'), `${tag}: chỉ admin thấy lý do admin`);
         }
@@ -175,7 +176,7 @@ try {
       locked: document.querySelector('[data-toggle=hosting]').disabled,
       chip: document.querySelector('[data-role-chip]').textContent.trim(),
     }));
-    ok(gate.text.includes(label), `team ${team}: gate gọi đúng vai`);
+    ok(gate.text.includes('Không cần chế độ tổ chức'), `team ${team}: gate nói vì sao`);
     ok(gate.locked, `team ${team}: công tắc khoá`);
     ok(gate.chip === label, `team ${team}: chip đúng vai`);
     await context.close();

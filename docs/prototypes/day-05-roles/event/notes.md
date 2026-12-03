@@ -176,3 +176,9 @@ Frame chụp **sau** ngày diễn ra. Vì vậy `#b1` (còn vé), `#b3` (đang g
 - `notes.md` — file này.
 
 `shared/` (fixture, icons, dock, v2) copy từ day-04; `stage.js/css` dùng bản chung `docs/prototypes/shared/`, không sửa.
+
+## 2026-12-03 · review UI/UX
+
+- Dải vai dùng chung; nhãn `Chủ nhà` đổi thành `Host` cho cùng từ vựng với 4 cụm. Band 71 px ở 390, 63 px ở 1440; không tràn.
+- Không đổi ribbon: dữ liệu prototype là supper club 10 chỗ, còn persona 120 chỗ chỉ là lăng kính review.
+- Đo lại bằng Playwright; không có check script riêng cho cụm event.

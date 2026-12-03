@@ -281,3 +281,9 @@ không thêm `100vh`/`position: fixed`. Ảnh 4 khung ở `frames/host-01|06|08|
   (V3 #b2, #b3, #b5, #b7). Đây là link sống sang cụm Event.
 - `../me/index.html#b2` — “Xem vé của tôi” ở #b5 (khi không phải khách). Link sống sang cụm Me.
 - Không thêm link 404; cụm Host trong thanh 5 cụm tự trỏ `aria-current`.
+
+## 2026-12-03 · review UI/UX
+
+- Dải vai dùng chung: bold vai (`Host`, `Manager`, `Finance`, `Admin`), tên người ở header và `aria-label` avatar; bỏ nhãn `Finance & door`/`Banbe` để cùng tên vai với 4 cụm.
+- Câu quyền rút còn 2 dòng; band 198 px ở 390 (có 4 chip) và 96 px ở 1440. `esc` helper đã có, không còn page error.
+- `check-roles.mjs` 348/348 trên server Node 4180; đã đổi `LABEL.finance`/`LABEL.admin`.

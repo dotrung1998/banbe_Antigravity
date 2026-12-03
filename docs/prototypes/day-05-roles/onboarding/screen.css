@@ -834,7 +834,6 @@
 .switch[aria-checked="true"] .switch-knob { left: 23px; }
 .switch-text b { display: block; font-size: 13px; }
 .switch-text small { display: block; margin-top: 1px; font-size: 11px; color: var(--ob-muted); }
-.consent-card-host { border-left: 3px solid var(--ob-gold); }
 
 .digest {
   margin: 16px 0 0;
@@ -2573,76 +2572,76 @@ html[data-embed] .bb-device { position: relative; }
    tổ chức, 8 đăng nhập, 9 CTA cuối). Không đổi lưới, type hay nhịp V3:
    chỉ thêm chữ, trạng thái khoá và một việc tiếp theo khác nhau. */
 
+/* Dải vai · hình dùng chung ở ../shared/roleband.css. Onboarding không
+   có bảng quyền nên dải chỉ có tên vai + một câu; ở 1194 thêm dòng lý do. */
 .ob-rolebar {
+  --rb-paper: var(--bb-paper);
+  --rb-ink: var(--bb-ink);
+  --rb-muted: var(--ob-muted);
+  --rb-rule: var(--ob-line);
+  --rb-bg: var(--bb-paper);
+  --rb-pad: 20px;
   flex: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 34px;
-  padding: 6px 20px;
-  border-bottom: 1px solid var(--ob-line);
-  background: var(--bb-paper);
+  min-height: 0;
 }
-.role-chip {
-  flex: none;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--bb-ink);
-  color: var(--bb-paper);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
+/* specificity 0,2,0: file roleband.css nạp sau, nên luật lưới của cụm phải
+   mạnh hơn .rb-band để không bị lưới 3 cột mặc định đè. */
+.bb-screen .ob-rolebar {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "id" "line";
+  gap: 1px;
+  padding: 6px var(--rb-pad);
 }
-.role-line {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-size: 11px;
-  line-height: 1.35;
-  color: var(--ob-muted);
+@container screen (min-width: 700px) {
+  .bb-screen .ob-rolebar {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "id line";
+    gap: 2px 14px;
+  }
 }
 .role-why { display: none; }
-.bb-screen[data-role-lens=admin] .role-chip { background: var(--bb-clay-ink); }
+
+/* Màn chào là nền tối: dải phải tối theo, không phải một vệt giấy trắng
+   cắt ngang ảnh. :has() có từ Safari 15.4, dưới mức sàn 16.2 của app. */
+.bb-screen:has(.ob-welcome:not([hidden])) .ob-rolebar {
+  --rb-bg: var(--ob-night);
+  --rb-ink: #f7f4ec;
+  --rb-muted: rgba(247, 244, 236, 0.72);
+  --rb-rule: rgba(247, 244, 236, 0.16);
+}
 
 @container screen (min-width: 834px) {
-  .ob-rolebar { padding-inline: 24px; }
+  .ob-rolebar { --rb-pad: 24px; }
   .role-gate { margin-top: 16px; padding: 14px; }
 }
 
-/* 390: lý do phải nằm trên footer ngay lần đầu, không phải cuộn mới thấy.
-   Bỏ dòng kicker (đã có nhãn trong thẻ consent ở trên) và nén 4 khoảng. */
-@container screen (max-width: 833px) {
-  .role-gate { padding: 10px 12px; }
-  .role-gate-k { display: none; }
-  .role-gate-t { margin-top: 0; font-size: 18px; }
-  .role-gate-c { margin-top: 6px; font-size: 12.5px; line-height: 1.45; }
-  .role-gate-a { margin-top: 8px; }
-  .role-gate-a .btn { min-height: 44px; }
-  .role-gate-n { margin-top: 6px; padding-top: 6px; }
-}
 @container screen (min-width: 1194px) {
-  .ob-rolebar { padding-inline: 32px; }
+  .bb-screen .ob-rolebar {
+    --rb-pad: 32px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "id line why";
+    gap: 2px 14px;
+  }
   .role-why {
     display: block;
-    flex: 0 0 auto;
+    grid-area: why;
     max-width: 34ch;
-    margin-left: 12px;
     font-size: 11px;
     line-height: 1.35;
-    color: var(--ob-muted);
+    color: var(--rb-muted);
     text-align: right;
   }
 }
 
 /* 1 · chữ chào: quyền bỏ qua được nói ngay dưới lời mời */
 .w-role-note {
-  max-width: 42ch;
+  max-width: 46ch;
   margin: 12px 0 0;
-  padding: 8px 0 0 10px;
-  border-left: 2px solid var(--ob-gold);
+  padding: 0;
+  border: 0;
   font-size: 12px;
-  line-height: 1.45;
-  color: var(--bb-ink);
+  line-height: 1.5;
+  color: var(--ob-muted);
 }
 /* Màn chào của V3 là nền tối: ghi chú vai phải dùng chữ sáng, không phải ink. */
 .ob-welcome .w-role-note { color: rgba(247, 244, 236, 0.84); }
@@ -2759,6 +2758,9 @@ html[data-embed] .bb-device { position: relative; }
   .role-gate-a { margin-top: 8px; }
   .role-gate-a .btn { min-height: 44px; }
   .role-gate-n { margin-top: 6px; padding-top: 6px; }
+  /* Bớt 10 px đệm trên của footer để cả hộp lý do nằm trên footer ở 390,
+     không chỉ dòng chữ cuối. Nút vẫn ở đúng chỗ vì footer neo đáy. */
+  .ob-foot { padding-top: 10px; }
 }
 
 /* 1194 (iPad ngang, cao 834): khối lý do dài hơn 4px so với footer sticky.

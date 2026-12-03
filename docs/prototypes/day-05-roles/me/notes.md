@@ -255,3 +255,10 @@ Vì vậy 3 state × 4 khung + 1 overview là đúng chuẩn; không cần 9 b�
 4. **`?role=` không phải deep link.** Chỉ `#bN` được chia sẻ; role là công cụ soát.
 5. **Cụm host chưa dựng.** Khi host có `index.html`, thay các link app thật bằng `../host/index.html#b1` và giữ nhãn
    `app thật` chỉ cho cụm còn thiếu.
+
+## 2026-12-03 · review UI/UX
+
+- Dải vai dùng chung `../shared/roleband.css`: `Vai · Thành viên` + một câu quyền + nút `Bảng quyền` 44 px; 62 px ở 390, 63 px ở 1440. Không còn gạch clay 3 px, chữ hoa hay link gạch chân.
+- Khối việc `.me-rol` và kênh đội `.me-channels` bỏ sọc 3 px; kicker 11 px chữ thường, màu muted. Host/Manager/Finance/Lane/Helper/Admin đọc bằng chữ, không bằng màu.
+- Sửa trùng số: host ghi `4 buổi sắp tới`; admin bỏ số tuyệt đối, chỉ `Toàn hệ thống`. Finance ghi rõ `hoàn tiền cần Host duyệt`.
+- Đo 390/1440: band 62–72 px, không tràn, không page error. Chưa có check script cho cụm me; xem `../roles.md` và `../research/hermes-bot-review.md`.

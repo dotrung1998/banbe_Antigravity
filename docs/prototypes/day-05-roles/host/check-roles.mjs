@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 const BASE = process.env.BASE || 'http://127.0.0.1:4202/day-05-roles/host/index.html';
 const SIZES = [[390, 844], [834, 1194], [1194, 834], [1440, 900]];
 const ROLES = ['guest', 'member', 'host', 'manager', 'finance', 'lane', 'helper', 'admin'];
-const LABEL = { guest: 'Khách', member: 'Thành viên', host: 'Host', manager: 'Manager', finance: 'Finance & door', lane: 'Lane lead', helper: 'Helper', admin: 'Banbe' };
+const LABEL = { guest: 'Khách', member: 'Thành viên', host: 'Host', manager: 'Manager', finance: 'Finance', lane: 'Lane lead', helper: 'Helper', admin: 'Admin' };
 const results = [];
 let failures = 0;
 function check(name, ok, detail = '') {

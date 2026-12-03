@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../shared/stage.css">
 <link rel="stylesheet" href="screen.css">
 <link rel="stylesheet" href="../shared/v2.css">
+<link rel="stylesheet" href="../shared/roleband.css">
 <script src="../../shared/stage.js" defer></script>
 <script src="../shared/icons.js" defer></script>
 <script src="../shared/fixture.js" defer></script>
@@ -25,11 +26,11 @@
     <span class="bb-crumb">Ngày 5/8 · Cụm 1/5 · Vai</span>
   </div>
   <nav class="bb-clusters" aria-label="Chuyển cụm">
-    <a href="../onboarding/index.html" data-cluster="onboarding" data-app="https://www.banbe.app/welcome" aria-current="page">Onboarding</a>
-    <a href="../discover/index.html" data-cluster="discover" data-app="https://www.banbe.app/">Khám phá</a>
-    <a href="../event/index.html" data-cluster="event" data-app="https://www.banbe.app/">Sự kiện</a>
-    <a href="../me/index.html#b2" data-cluster="me" data-app="https://www.banbe.app/schedule">Của tôi</a>
-    <a href="../host/index.html" data-cluster="host" data-app="https://www.banbe.app/projects">Host</a>
+    <a href="../onboarding/index.html" data-cluster="onboarding" aria-current="page">Onboarding</a>
+    <a href="../discover/index.html" data-cluster="discover">Khám phá</a>
+    <a href="../event/index.html" data-cluster="event">Sự kiện</a>
+    <a href="../me/index.html#b2" data-cluster="me">Của tôi</a>
+    <a href="../host/index.html" data-cluster="host">Host</a>
   </nav>
   <div class="bb-controls">
     <div class="bb-sizes" role="group" aria-label="Khung xem">
@@ -92,9 +93,9 @@
         <p class="ob-sr" role="status" aria-live="polite" data-live>Chào</p>
 
         <div class="app-shell" data-shell>
-          <div class="ob-rolebar" data-rolebar role="status" aria-label="Vai đang xem bản này">
-            <span class="role-chip" data-role-chip>Khách</span>
-            <span class="role-line" data-role-line>Chưa đăng nhập · xem Home, Map, Event · giữ ghế và nhắn host cần tài khoản</span>
+          <div class="ob-rolebar rb-band" data-rolebar role="status" aria-label="Vai đang xem bản này">
+            <span class="rb-band-id"><span class="rb-band-k">Vai ·</span><b class="rb-band-name" data-role-chip>Khách</b></span>
+            <p class="rb-band-line" data-role-line>Chưa đăng nhập · xem Home, Map, Event · giữ ghế và nhắn host cần tài khoản</p>
             <span class="role-why" data-role-why>Vai chỉ đổi chữ và quyền, không đổi 9 màn</span>
           </div>
           <div class="app-body">
@@ -480,7 +481,6 @@
                 <div><dt>Ngân sách</dt><dd>Bỏ qua</dd></div>
                 <div><dt>Bản tin thứ Năm</dt><dd>Không hỏi · Tắt</dd></div>
                 <div><dt>Chế độ tổ chức</dt><dd data-role-hosting-dd>Không hỏi · Tắt</dd></div>
-                <div><dt>Vai</dt><dd data-role-dd>Khách</dd></div>
               </dl>
 
               <footer class="ob-foot fin-actions" data-role-finish>

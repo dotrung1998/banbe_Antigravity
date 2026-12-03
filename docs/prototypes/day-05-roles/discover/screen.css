@@ -1169,50 +1169,20 @@ body.v2-discover .map-stage[data-empty="true"] .map-sheet { max-height: var(--sh
 }
 .bb-role-note { flex-basis: 100%; text-align: center; font-size: 12px; }
 
-/* the role band on every app screen; negative margin cancels the parent gutter
-   on Browse/Search and supplies the gutter itself on edge-to-edge Home */
+/* Dải vai · hình dùng chung ở ../shared/roleband.css.
+   Browse/Search nằm trong gutter của .sh-main: huỷ gutter rồi trả lại
+   đúng gutter để dải vẫn chạm hai mép như Home. */
 .roleband {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
+  --rb-paper: var(--paper);
+  --rb-ink: var(--ink);
+  --rb-muted: var(--muted);
+  --rb-rule: var(--rule-soft);
+  --rb-bg: color-mix(in srgb, var(--ink) 3%, var(--paper));
+  --rb-pad: var(--gutter, 16px);
   margin: 0;
-  padding: 8px var(--gutter, 16px);
-  border-bottom: 1px solid var(--rule-soft);
-  background: var(--paper-2);
 }
-/* Browse and Search already sit inside .sh-main's gutter: cancel it, then add
-   the same gutter back. Home is edge to edge and needs no negative margin. */
 .view-browse > .roleband,
 .view-search > .roleband { margin: 0 calc(-1 * var(--gutter, 16px)); }
-.rb-who {
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 8px;
-  min-width: 0;
-  font-size: 12px;
-  line-height: 1.35;
-  color: var(--muted);
-}
-.rb-kicker { color: var(--clay-ink); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
-.rb-who b { color: var(--ink); font-size: 14px; }
-.rb-line { min-width: 0; }
-.rb-perms {
-  flex: none;
-  min-height: 44px;
-  padding: 0 2px;
-  border: 0;
-  background: none;
-  color: var(--clay-ink);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
 .role-notice {
   display: flex;
   align-items: center;
@@ -1228,24 +1198,28 @@ body.v2-discover .map-stage[data-empty="true"] .map-sheet { max-height: var(--sh
 .role-notice span { flex: 1; min-width: 0; }
 .role-notice .rb-link {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
   min-height: 44px;
-  padding: 0 2px;
-  border: 0;
-  background: none;
+  padding: 0 12px;
+  border: 1px solid var(--dc-rule);
+  border-radius: 999px;
+  background: var(--dc-paper);
   color: var(--clay-ink);
   font: inherit;
   font-size: 12px;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-weight: 650;
+  text-decoration: none;
   cursor: pointer;
 }
+.role-notice .rb-link:hover { background: color-mix(in srgb, var(--ink) 6%, var(--dc-paper)); }
+.role-notice .rb-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-/* host / team / admin strips share one paper card. The first line names the role,
-   so the difference survives greyscale and colour-blind reading. */
-.team-strip,
-.admin-strip { border-left: 3px solid var(--clay); }
-.admin-strip { border-left-color: var(--ink); }
+/* host / team / admin strips share one paper card. The role is already named
+   in the band; the strip names the project or the admin scope, so the two do
+   not repeat each other. No role-coded left stripe. */
 .team-strip b,
 .admin-strip b { font-size: 15px; }
 
@@ -1366,9 +1340,6 @@ body.v2-discover .map-stage[data-empty="true"] .map-sheet { max-height: var(--sh
 .map-toast button { flex: none; min-height: 44px; border: 0; background: none; color: var(--clay-ink); font: inherit; font-size: 12px; font-weight: 700; text-decoration: underline; cursor: pointer; }
 
 @container screen (min-width: 700px) {
-  .roleband { padding-top: 10px; padding-bottom: 10px; }
-  .rb-who { flex-wrap: nowrap; align-items: baseline; gap: 8px; }
-  .rb-line { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .perm-card { align-self: center; width: 640px; max-height: 88%; margin: auto; border-radius: 20px; }
   .perm-head { padding: 24px 24px 12px; }
   .perm-scroll { padding: 16px 24px 24px; }

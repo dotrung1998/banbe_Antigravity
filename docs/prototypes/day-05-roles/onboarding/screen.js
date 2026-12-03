@@ -613,8 +613,8 @@
   /* Dòng “Chế độ tổ chức” phải khớp với vai: host đang bật sẵn, team do host cấp,
      admin không áp dụng. Không thể để “Tắt” cạnh thẻ phiên “Host”. */
   function hostingSummary() {
-    if (role === 'host') return 'Bật · theo vai host';
-    if (role === 'team') return 'Host của dự án';
+    if (role === 'host') return 'Bật · theo quyền tổ chức';
+    if (role === 'team') return 'Theo quyền dự án';
     if (role === 'admin') return 'Không áp dụng';
     return state.skippedAll ? 'Không hỏi · Tắt' : state.hosting ? 'Bật' : 'Tắt';
   }
@@ -1062,19 +1062,19 @@
       why: 'Vai chỉ đổi chữ và quyền, không đổi 9 màn',
       welcomeTitle: 'Những buổi nhỏ,<br>đáng để ra ngoài.',
       welcomeLede: 'Mỗi buổi vài chỗ, do người thật tổ chức.',
-      welcomeNote: 'Bạn là khách: xem được Home, Map và trang sự kiện ngay. Giữ ghế, nhận vé và nhắn host cần đăng nhập.',
+      welcomeNote: 'Xem được Home, Map và trang sự kiện ngay. Giữ ghế, nhận vé và nhắn host cần đăng nhập.',
       welcomeFootnote: 'Không cần tài khoản để xem. Chỉ cần khi giữ ghế.',
       skip: 'Bỏ qua, xem sự kiện ngay',
-      loginEyebrow: 'Bước cuối · khách',
+      loginEyebrow: 'Bước cuối · chưa đăng nhập',
       loginTitle: 'Giữ lựa chọn,<br>nhận vé.',
-      loginSub: 'Bạn đang xem với tư cách khách. Tạo tài khoản để giữ ba câu trả lời, nhận vé và nhắn host. Không cần tài khoản để xem sự kiện.',
+      loginSub: 'Chưa đăng nhập: xem được sự kiện. Tạo tài khoản để giữ ba câu trả lời, nhận vé và nhắn host. Không cần tài khoản để xem sự kiện.',
       session: '',
       finishEyebrow: 'Đã bỏ qua 3 câu',
       finishSub: 'Bạn chưa chọn sở thích nào, nên Home hiện mọi buổi. Muốn gợi ý sát hơn thì trả lời 3 câu lúc nào cũng được.',
       gate: `
         <p class="role-gate-k">Chế độ tổ chức · theo vai</p>
         <p class="role-gate-t">Bị khoá: cần tài khoản</p>
-        <p class="role-gate-c">Chế độ tổ chức gắn với tài khoản, nên công tắc này bị khoá khi bạn là khách. Bạn vẫn xem Home, Map và trang sự kiện.</p>
+        <p class="role-gate-c">Chế độ tổ chức gắn với tài khoản, nên công tắc này bị khoá khi chưa đăng nhập. Bạn vẫn xem Home, Map và trang sự kiện.</p>
         <div class="role-gate-a"><button type="button" class="btn btn-quiet" data-go="8" data-testid="gate-signin">Đăng nhập để bật</button></div>
         <p class="role-gate-n">Vì sao khoá: chưa có phiên đăng nhập.</p>`,
       finish: `
@@ -1093,26 +1093,26 @@
         line: 'Đã đăng nhập · vé và tin nhắn ở Của tôi',
         welcomeTitle: 'Chào lại.<br>Bạn đã có tài khoản.',
         welcomeLede: 'Bỏ qua phần hỏi; vé và tin nhắn vẫn ở Của tôi.',
-        welcomeNote: 'Bạn là thành viên: bỏ qua chỉ bỏ ba câu lần này. Tài khoản, vé và tin nhắn không đổi.',
+        welcomeNote: 'Bỏ qua chỉ bỏ ba câu lần này. Tài khoản, vé và tin nhắn không đổi.',
         welcomeFootnote: 'Không cần tạo tài khoản lần nữa.',
         skip: 'Bỏ qua, vào Home',
         gate: `
           <p class="role-gate-k">Chế độ tổ chức · theo vai</p>
           <p class="role-gate-t">Bật được ngay</p>
-          <p class="role-gate-c">Tài khoản thành viên bật được chế độ tổ chức. Không có sự kiện nào được tạo cho tới khi bạn bấm tạo.</p>
-          <p class="role-gate-n">Vì sao mở: tài khoản thành viên có thể bật chế độ tổ chức mà không cần quyền đặc biệt. Tắt lại bất cứ lúc nào trong Tài khoản.</p>`,
-        loginEyebrow: 'Bước cuối · thành viên',
+          <p class="role-gate-c">Tài khoản này bật được chế độ tổ chức. Không có sự kiện nào được tạo cho tới khi bạn bấm tạo.</p>
+          <p class="role-gate-n">Vì sao mở: tài khoản có thể bật chế độ tổ chức mà không cần quyền đặc biệt. Tắt lại bất cứ lúc nào trong Tài khoản.</p>`,
+        loginEyebrow: 'Bước cuối · tài khoản',
         loginTitle: 'Bạn đã<br>đăng nhập.',
         loginSub: 'Không cần nhập email lại. Mọi lựa chọn trong phiên này gắn với tài khoản của bạn.',
         session: `
           <p class="role-session-tag">Phiên đang mở</p>
-          <p class="role-session-t">Thành viên</p>
+          <p class="role-session-t">Tài khoản</p>
           <p class="role-session-c">Mọi lựa chọn trong phiên này gắn với tài khoản này.</p>
           <div class="role-session-a">
             ${roleLink('home', 'btn btn-primary', 'Vào Home', 'session-home')}
             ${roleLink('tickets', 'btn btn-quiet', 'Xem vé của tôi', 'session-tickets')}
           </div>`,
-        finishEyebrow: 'Xong · thành viên',
+        finishEyebrow: 'Xong · đã bỏ qua',
         finishSub: 'Bạn bỏ qua ba câu lần này. Tài khoản, vé và tin nhắn không đổi.',
         finish: `
           ${roleLink('tickets', 'btn btn-primary', 'Xem vé của tôi', 'skipped-tickets')}
@@ -1125,30 +1125,30 @@
       return {
         ...base,
         label: 'Host',
-        line: 'Đã đăng nhập · host · Hosting và buổi đang mở không đổi',
-        welcomeTitle: 'Chào lại.<br>Bạn đang là host.',
-        welcomeLede: 'Chế độ tổ chức đã mở sẵn.',
-        welcomeNote: 'Bạn là host: bỏ qua chỉ bỏ phần hỏi sở thích, không đụng Hosting hay buổi đang mở.',
-        welcomeFootnote: 'First-run này không đổi quyền host.',
+        line: 'Đã đăng nhập · Hosting và buổi đang mở không đổi',
+        welcomeTitle: 'Chào lại.<br>Hosting đã mở sẵn.',
+        welcomeLede: 'First-run chỉ hỏi sở thích.',
+        welcomeNote: 'Bỏ qua chỉ bỏ phần hỏi sở thích, không đụng Hosting hay buổi đang mở.',
+        welcomeFootnote: 'First-run này không đổi quyền tổ chức.',
         skip: 'Bỏ qua, vào Hosting',
         gate: `
           <p class="role-gate-k">Chế độ tổ chức · theo vai</p>
-          <p class="role-gate-t">Đang bật vì bạn là host</p>
-          <p class="role-gate-c">Tài khoản này đã là host. Tắt ở đây không xoá buổi đang mở, chỉ ẩn công cụ tổ chức khỏi Home.</p>
+          <p class="role-gate-t">Đang bật sẵn</p>
+          <p class="role-gate-c">Tài khoản này đã có quyền tổ chức. Tắt ở đây không xoá buổi đang mở, chỉ ẩn công cụ tổ chức khỏi Home.</p>
           <div class="role-gate-a">${roleLink('hosting', 'btn btn-quiet', 'Mở Hosting', 'gate-hosting')}</div>
-          <p class="role-gate-n">Vì sao khoá công tắc: trạng thái host do tài khoản quyết định, không do first-run.</p>`,
-        loginEyebrow: 'Bước cuối · host',
-        loginTitle: 'Bạn đã đăng nhập<br>với vai host.',
+          <p class="role-gate-n">Vì sao khoá công tắc: trạng thái tổ chức do tài khoản quyết định, không do first-run.</p>`,
+        loginEyebrow: 'Bước cuối · tổ chức',
+        loginTitle: 'Bạn đã đăng nhập<br>vào Hosting.',
         loginSub: 'Hosting đã mở. First-run này không tạo thêm quyền.',
         session: `
           <p class="role-session-tag">Phiên đang mở</p>
-          <p class="role-session-t">Host</p>
+          <p class="role-session-t">Tổ chức</p>
           <p class="role-session-c">Chế độ tổ chức đang bật trên tài khoản này. Buổi đang mở vẫn nguyên.</p>
           <div class="role-session-a">
             ${roleLink('hosting', 'btn btn-primary', 'Vào Hosting', 'session-hosting')}
             ${roleLink('home', 'btn btn-quiet', 'Vào Home', 'session-home')}
           </div>`,
-        finishEyebrow: 'Xong · host',
+        finishEyebrow: 'Xong · đã bỏ qua',
         finishSub: 'Bạn bỏ qua ba câu. Buổi đang mở và Hosting không đổi.',
         finish: `
           ${roleLink('hosting', 'btn btn-primary', 'Vào Hosting', 'skipped-hosting')}
@@ -1161,30 +1161,30 @@
       return {
         ...base,
         label: team.label,
-        line: `Đã đăng nhập · ${team.label} trong một dự án · chỉ thấy quyền được cấp`,
+        line: 'Đã đăng nhập · một dự án · chỉ thấy quyền được cấp',
         welcomeTitle: 'Chào lại.<br>Bạn vào với tư cách đội.',
-        welcomeLede: `Bạn là ${team.label} trong một dự án.`,
-        welcomeNote: `Bạn không phải host: quyền trong dự án do host cấp. Bạn ${team.scope}.`,
+        welcomeLede: 'Quyền trong dự án do người tổ chức cấp.',
+        welcomeNote: `Quyền trong dự án do người tổ chức cấp. Bạn ${team.scope}.`,
         welcomeFootnote: 'Việc được giao nằm trong Dự án, không ở first-run.',
         skip: 'Bỏ qua, mở Dự án',
         gate: `
           <p class="role-gate-k">Chế độ tổ chức · theo vai</p>
           <p class="role-gate-t">Không cần bật</p>
-          <p class="role-gate-c">Bạn là ${team.label}: ${team.scope}. Không cần chế độ tổ chức.</p>
+          <p class="role-gate-c">${team.scope.charAt(0).toUpperCase() + team.scope.slice(1)}. Không cần chế độ tổ chức.</p>
           <div class="role-gate-a">${roleLink('project', 'btn btn-quiet', 'Mở Dự án', 'gate-project')}</div>
-          <p class="role-gate-n">Vì sao không bật: quyền trong dự án do host cấp.</p>`,
-        loginEyebrow: `Bước cuối · ${team.label}`,
-        loginTitle: `Bạn đã đăng nhập<br>với vai ${team.label}.`,
+          <p class="role-gate-n">Vì sao không bật: quyền trong dự án do người tổ chức cấp.</p>`,
+        loginEyebrow: 'Bước cuối · dự án',
+        loginTitle: 'Bạn đã đăng nhập<br>vào dự án.',
         loginSub: 'Bạn chỉ thấy việc và dữ liệu được giao trong dự án.',
         session: `
           <p class="role-session-tag">Phiên đang mở</p>
-          <p class="role-session-t">${team.label}</p>
+          <p class="role-session-t">Dự án</p>
           <p class="role-session-c">${team.scope.charAt(0).toUpperCase() + team.scope.slice(1)}. Quyền tạo sự kiện thuộc host.</p>
           <div class="role-session-a">
             ${roleLink('project', 'btn btn-primary', 'Mở Dự án', 'session-project')}
             ${roleLink('home', 'btn btn-quiet', 'Vào Home', 'session-home')}
           </div>`,
-        finishEyebrow: `Xong · ${team.label}`,
+        finishEyebrow: 'Xong · đã bỏ qua',
         finishSub: 'Bạn bỏ qua ba câu. Quyền trong dự án không đổi.',
         finish: `
           ${roleLink('project', 'btn btn-primary', 'Mở Dự án', 'skipped-project')}
@@ -1197,35 +1197,35 @@
       return {
         ...base,
         label: 'Admin',
-        line: 'Ngoại lệ · quyền admin banbe · chỉ hiện khi có lý do',
-        why: 'Lý do: tài khoản có quyền admin banbe.',
-        welcomeTitle: 'Chào.<br>Bạn xem bản này với quyền admin.',
+        line: 'Ngoại lệ · quyền quản trị banbe · chỉ hiện khi có lý do',
+        why: 'Lý do: tài khoản có quyền quản trị banbe.',
+        welcomeTitle: 'Chào.<br>Bạn xem bản này với quyền quản trị.',
         welcomeLede: 'Màn này không có trong first-run của người thường.',
-        welcomeNote: 'Chỉ hiện vì tài khoản này có quyền admin banbe. Người thường không thấy dòng này.',
+        welcomeNote: 'Chỉ hiện vì tài khoản này có quyền quản trị banbe. Người thường không thấy dòng này.',
         welcomeFootnote: 'Không có quyền nào được tạo ở đây.',
-        skip: 'Bỏ qua, vào Admin',
+        skip: 'Bỏ qua, vào Quản trị',
         gate: `
           <p class="role-gate-k">Chế độ tổ chức · theo vai</p>
-          <p class="role-gate-t">Không áp dụng cho admin</p>
-          <p class="role-gate-c">Tài khoản banbe này không tổ chức buổi. Dòng này chỉ hiện vì tài khoản có quyền admin.</p>
-          <p class="role-gate-n">Lý do hiện: quyền admin banbe.</p>`,
-        loginEyebrow: 'Bước cuối · admin',
-        loginTitle: 'Bạn đã đăng nhập<br>với quyền admin.',
-        loginSub: 'Chỉ hiện vì tài khoản có quyền admin banbe. Người thường không thấy màn này.',
+          <p class="role-gate-t">Không áp dụng cho quyền quản trị</p>
+          <p class="role-gate-c">Tài khoản banbe này không tổ chức buổi. Dòng này chỉ hiện vì tài khoản có quyền quản trị.</p>
+          <p class="role-gate-n">Lý do hiện: quyền quản trị banbe.</p>`,
+        loginEyebrow: 'Bước cuối · quyền quản trị',
+        loginTitle: 'Bạn đã đăng nhập<br>với quyền quản trị.',
+        loginSub: 'Chỉ hiện vì tài khoản có quyền quản trị banbe. Người thường không thấy màn này.',
         session: `
           <p class="role-session-tag">Phiên đang mở · ngoại lệ</p>
-          <p class="role-session-t">Admin banbe</p>
-          <p class="role-session-c">Không có quyền host. Chỉ hiện ở đây vì tài khoản có quyền admin.</p>
+          <p class="role-session-t">Quản trị banbe</p>
+          <p class="role-session-c">Không có quyền tổ chức. Chỉ hiện ở đây vì tài khoản có quyền quản trị.</p>
           <div class="role-session-a">
             ${roleLink('admin', 'btn btn-primary', 'Mở Admin', 'session-admin')}
             ${roleLink('home', 'btn btn-quiet', 'Vào Home', 'session-home')}
           </div>`,
-        finishEyebrow: 'Xong · admin',
-        finishSub: 'Chỉ hiện vì tài khoản có quyền admin banbe. Người thường không thấy màn này với vai admin.',
+        finishEyebrow: 'Xong · đã bỏ qua',
+        finishSub: 'Chỉ hiện vì tài khoản có quyền quản trị banbe. Người thường không thấy màn này với quyền quản trị.',
         finish: `
           ${roleLink('admin', 'btn btn-primary', 'Mở Admin', 'skipped-admin')}
           ${roleLink('home', 'btn btn-quiet', 'Vào Home', 'skipped-home')}
-          <div class="fin-links"><span class="fin-note">Ngoại lệ: chỉ hiện khi tài khoản có quyền admin.</span></div>`,
+          <div class="fin-links"><span class="fin-note">Ngoại lệ: chỉ hiện khi tài khoản có quyền quản trị.</span></div>`,
       };
     }
 
@@ -1338,7 +1338,7 @@
     }
 
     /* 8 · đăng nhập: khách nhập, người đã có phiên thì không */
-    setText('[data-role-hosting-kicker]', role === 'team' ? 'Host của dự án' : role === 'host' ? 'Đang có' : role === 'guest' ? 'Khi có tài khoản' : role === 'admin' ? 'Không áp dụng' : 'Nếu bật');
+    setText('[data-role-hosting-kicker]', role === 'team' ? 'Theo quyền dự án' : role === 'host' ? 'Đang có' : role === 'guest' ? 'Khi có tài khoản' : role === 'admin' ? 'Không áp dụng' : 'Nếu bật');
 
     /* 8 · đăng nhập: khách nhập, người đã có phiên thì không */
     setText('[data-role-login-eyebrow]', copy.loginEyebrow);
@@ -1360,7 +1360,6 @@
     setText('[data-role-fin-sub]', copy.finishSub);
     const fin = $('[data-role-finish]');
     if (fin) fin.innerHTML = copy.finish;
-    setText('[data-role-dd]', copy.label);
     setText('[data-role-hosting-dd]', hostingSummary());
 
     paintIcons();

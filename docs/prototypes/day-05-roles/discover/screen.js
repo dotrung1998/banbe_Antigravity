@@ -224,14 +224,14 @@ The same seven V3 states and the same nine records, now under a role lens:
   };
   /* Ngày 5 · lớp vai. One sentence per role, not a colour. */
   const ROLES = {
-    guest: { label: 'Khách', group: 'Cá nhân', short: 'chỉ xem · lưu và giữ chỗ cần tài khoản', map: 'chỉ xem' },
-    member: { label: 'Thành viên', group: 'Cá nhân', short: 'xem, lưu, giữ chỗ · sửa chỉ khi là host', map: 'lưu được' },
-    host: { label: 'Host', group: 'Cá nhân', short: 'xem, sửa buổi mình · không tự lưu buổi mình', map: '7 buổi' },
-    manager: { label: 'Manager', group: 'Đội dự án', short: 'xem, sửa việc đội · không sửa giá', map: 'đội dự án' },
-    finance: { label: 'Finance', group: 'Đội dự án', short: 'xem, xác nhận tiền · không sửa nội dung', map: 'đội dự án' },
-    lane: { label: 'Lane lead', group: 'Đội dự án', short: 'xem, check-in lane · không sửa giá', map: 'đội dự án' },
-    helper: { label: 'Helper', group: 'Đội dự án', short: 'xem · check-in khi được giao', map: 'đội dự án' },
-    admin: { label: 'Admin', group: 'banbe', short: 'xem tất cả · remove có điều kiện', map: '9 bản ghi' },
+    guest: { label: 'Khách', group: 'Cá nhân', short: 'chỉ xem; giữ chỗ cần tài khoản', map: 'chỉ xem' },
+    member: { label: 'Thành viên', group: 'Cá nhân', short: 'lưu, giữ chỗ; sửa khi là host', map: 'lưu được' },
+    host: { label: 'Host', group: 'Cá nhân', short: 'sửa buổi mình; không tự lưu buổi mình', map: '7 buổi' },
+    manager: { label: 'Manager', group: 'Đội dự án', short: 'sửa việc đội; không sửa giá', map: 'đội dự án' },
+    finance: { label: 'Finance', group: 'Đội dự án', short: 'xác nhận tiền vào, cửa vào; hoàn tiền cần Host duyệt', map: 'đội dự án' },
+    lane: { label: 'Lane lead', group: 'Đội dự án', short: 'quét cổng khu mình; không sửa giá', map: 'đội dự án' },
+    helper: { label: 'Helper', group: 'Đội dự án', short: 'quét cổng khi được cấp', map: 'đội dự án' },
+    admin: { label: 'Admin', group: 'banbe', short: 'xem tất cả; gỡ có điều kiện', map: '9 bản ghi' },
   };
   const ROLE_ORDER = ['guest', 'member', 'host', 'manager', 'finance', 'lane', 'helper', 'admin'];
   const CAPS = [
@@ -351,10 +351,10 @@ The same seven V3 states and the same nine records, now under a role lens:
   const savedOnly = () => currentStep === 6;
   const scoped = (list) => list.filter((ev) => ((isHost() || isTeam()) ? ev.own : true) && (!savedOnly() || isSaved(ev)));
   const roleTag = (ev) => {
-    if (isAdmin()) return 'Admin';
+    if (isAdmin()) return 'Duyệt & gỡ';
     if (!ev.own) return '';
     if (isHost()) return 'Bạn tổ chức';
-    if (isTeam()) return `Đội · ${ROLES[role()].label}`;
+    if (isTeam()) return 'Đội của bạn';
     return '';
   };
   const removeBlock = (ev) => {
@@ -523,13 +523,12 @@ The same seven V3 states and the same nine records, now under a role lens:
     return `<div class="host-strip" data-host-strip data-role="host">
       <b>Bạn tổ chức · Nhà Chung</b>
       <span>${mine.length} buổi đang mở trong tuần này · ${today.length} buổi hôm nay</span>
-      <a class="host-link" ${cross('host', '../host/index.html', '#b1')}>Quản lý buổi của bạn · Host #b1 ${ICON.arrow}</a>
+      <a class="host-link" ${cross('host', '../host/index.html', '#b1')}>Quản lý buổi của bạn #b1 ${ICON.arrow}</a>
     </div>`;
   }
-  /* The four team roles share the project but not the pen: each strip names the role and the line
-     it may cross. Same paper card as the host strip, so the grammar does not move. */
+  /* The four team roles share the project but not the pen: each strip names the project scope
+     and the line it may cross. Same paper card as the host strip, so the grammar does not move. */
   function teamStrip() {
-    const meta = roleMeta();
     const mine = activeEvents().filter((ev) => ev.own);
     const today = mine.filter((ev) => dayKey(ev.startMs) === TODAY_KEY);
     const copy = {
@@ -539,8 +538,8 @@ The same seven V3 states and the same nine records, now under a role lens:
       helper: ['Chỉ xem. Check-in khi Lane lead giao, không sửa gì.', '#b6', 'Mở đội & quyền'],
     }[role()];
     return `<div class="host-strip team-strip" data-team-strip data-role="${role()}">
-      <b>Bạn là ${meta.label} · Nhà Chung</b>
-      <span>${mine.length} buổi của dự án · ${today.length} buổi hôm nay. ${copy[0]}</span>
+      <b>Dự án Nhà Chung</b>
+      <span>${mine.length} buổi của dự án, ${today.length} buổi hôm nay. ${copy[0]}</span>
       <a class="host-link" ${cross('host', '../host/index.html', copy[1])}>${copy[2]} · Host ${copy[1]} ${ICON.arrow}</a>
     </div>`;
   }
@@ -549,8 +548,8 @@ The same seven V3 states and the same nine records, now under a role lens:
     const blocked = all.filter((ev) => removeBlock(ev));
     const names = blocked.slice(0, 2).map((ev) => ev.name).join(', ');
     return `<div class="host-strip admin-strip" data-admin-strip data-role="admin">
-      <b>Admin · banbe</b>
-      <span>${all.length} bản ghi toàn hệ thống · ${blocked.length ? `${blocked.length} remove đang chặn (${esc(names)})` : 'không remove nào bị chặn'} · mọi remove cần lý do.</span>
+      <b>Quản trị banbe</b>
+      <span>${all.length} bản ghi toàn hệ thống. ${blocked.length ? `${blocked.length} thao tác gỡ đang chặn (${esc(names)})` : 'Không thao tác gỡ nào bị chặn'}. Mọi thao tác gỡ cần lý do.</span>
       <a class="host-link" ${cross('admin', '../host/index.html', '#b5')}>Quản lý sự kiện · Host #b5 ${ICON.arrow}</a>
     </div>`;
   }
@@ -565,9 +564,10 @@ The same seven V3 states and the same nine records, now under a role lens:
      the label, the one-line right it has, and a real link to the five-word table. */
   function roleBandHTML() {
     const meta = roleMeta();
-    return `<div class="roleband" data-roleband data-role="${role()}">
-      <span class="rb-who"><span class="rb-kicker">Vai</span><b>${meta.label}</b><span class="rb-line">${meta.short}</span></span>
-      <button type="button" class="rb-perms" data-perms aria-haspopup="dialog">Bảng quyền</button>
+    return `<div class="roleband rb-band" data-roleband data-role="${role()}">
+      <span class="rb-band-id"><span class="rb-band-k">Vai ·</span><b class="rb-band-name">${meta.label}</b></span>
+      <p class="rb-band-line">${meta.short}</p>
+      <button type="button" class="rb-perms rb-band-perms" data-perms aria-haspopup="dialog">Bảng quyền</button>
     </div>${noticeHTML()}`;
   }
   function savedLine() {
@@ -1148,7 +1148,7 @@ The same seven V3 states and the same nine records, now under a role lens:
           : ownTeam
             ? `<a class="btn-ink" ${cross('host', '../host/index.html', teamCopy[1])}>${teamCopy[0]} ${ICON.arrow}</a>
                <button type="button" class="btn-line" data-gate="edit">Sửa buổi</button>
-               <p class="ev-note">Bạn là ${roleMeta().label}. ${teamCopy[2]} <b>Không sửa được ở đây.</b></p>`
+               <p class="ev-note">${teamCopy[2]} <b>Không sửa được ở đây.</b></p>`
             : guest
               ? `<button type="button" class="btn-ink" data-guest-prompt="reserve">${ctaWord(ev)}</button>
                  ${saveBtn('btn-line')}
@@ -1162,10 +1162,10 @@ The same seven V3 states and the same nine records, now under a role lens:
           ? `<figure class="ev-photo"><img src="${ev.photo}" alt="Ảnh cover của ${esc(ev.name)}">${close}</figure>`
           : `<figure class="ev-photo ev-band" data-status="${status}"><span class="card-stamp">${status === 'cancelled' ? 'Đã huỷ' : 'Hết chỗ'}</span>${close}</figure>`}
         <div class="ev-body">
-          <p class="card-kicker">${esc(TYPES[ev.type].label)} · ${esc(ev.area)}${own ? ` · ${esc(roleTag(ev))}` : isAdmin() ? ' · Admin' : ''}</p>
+          <p class="card-kicker">${esc(TYPES[ev.type].label)} · ${esc(ev.area)}${own ? ` · ${esc(roleTag(ev))}` : isAdmin() ? ` · ${esc(roleTag(ev))}` : ''}</p>
           <h2 id="ev-title">${esc(ev.name)}</h2>
           <p class="ev-when">${whenLine(ev)}</p>
-          <p class="ev-price">${status === 'live' ? (own ? `${roleTag(ev)} · ${price(ev.price)}` : isAdmin() ? `Admin · ${price(ev.price)}` : priceSeats(ev)) : price(ev.price)}</p>
+          <p class="ev-price">${status === 'live' ? (own ? `${roleTag(ev)} · ${price(ev.price)}` : isAdmin() ? `${roleTag(ev)} · ${price(ev.price)}` : priceSeats(ev)) : price(ev.price)}</p>
           ${stateBlock}
           ${ev.price && status === 'live' && !own && !isAdmin() ? `<p class="ev-note">Giữ ${FX_EVENT.holdMinutes || 30} phút, chuyển khoản trực tiếp cho ${esc(ev.host)}.</p>` : ''}
           <div class="ev-actions">${actions}</div>
@@ -1251,10 +1251,10 @@ The same seven V3 states and the same nine records, now under a role lens:
     state.sheet = null;
     state.guest = false;
     const copy = {
-      manager: ['Sửa buổi này cần quyền host', 'Bạn là Manager. Manager sửa việc đội, mô tả đội và lời mời; giá, nội dung và thời gian của buổi do host quyết định.', 'Mở Project Hub', '#b6'],
-      finance: ['Sửa buổi này cần quyền host', 'Bạn là Finance. Finance xác nhận tiền vào, hoàn tiền và cửa vào; nội dung, giá và thời gian của buổi do host quyết định.', 'Mở Money & door', '#b4'],
-      lane: ['Sửa buổi này cần quyền host', 'Bạn là Lane lead. Lane lead check-in lane của mình trong ngày diễn ra; giá, nội dung và thời gian của buổi do host quyết định.', 'Mở đội & quyền', '#b6'],
-      helper: ['Sửa buổi này cần quyền host', 'Bạn là Helper. Helper chỉ xem và check-in khi được Lane lead giao; không sửa nội dung, giá hay thời gian.', 'Mở đội & quyền', '#b6'],
+      manager: ['Sửa buổi này cần quyền host', 'Vai này sửa việc đội, mô tả đội và lời mời; giá, nội dung và thời gian của buổi do host quyết định.', 'Mở Project Hub', '#b6'],
+      finance: ['Sửa buổi này cần quyền host', 'Vai này xác nhận tiền vào, hoàn tiền và cửa vào; nội dung, giá và thời gian của buổi do host quyết định.', 'Mở Money & door', '#b4'],
+      lane: ['Sửa buổi này cần quyền host', 'Vai này quét cổng khu mình trong ngày diễn ra; giá, nội dung và thời gian của buổi do host quyết định.', 'Mở đội & quyền', '#b6'],
+      helper: ['Sửa buổi này cần quyền host', 'Vai này chỉ xem và quét cổng khi được Lane lead giao; không sửa nội dung, giá hay thời gian.', 'Mở đội & quyền', '#b6'],
     }[role()] || ['Sửa buổi này cần quyền host', 'Chỉ host của buổi sửa được nội dung, giá và đội.', 'Mở Project Hub', '#b6'];
     layerEl.innerHTML = `<button type="button" class="ev-scrim" data-close-layer aria-label="Đóng"></button>
       <article class="ev-card ev-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" tabindex="-1">

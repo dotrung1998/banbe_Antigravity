@@ -334,3 +334,10 @@ danh sách 55 tệp cụ thể nằm trong `frames/capture.md` và
 `discover/capture-discover.md`.
 
 Không có migration, không có thay đổi `src/`/`ios/`, không deploy.
+
+## 2026-12-03 · review UI/UX
+
+- Dải vai dùng chung `../shared/roleband.css`; câu vai viết lại bỏ chuỗi `·` và từ `remove`/`check-in`, dùng `quét cổng`.
+- Dải team/admin không lặp tên vai nữa: dòng đầu là `Dự án Nhà Chung` / `Quản trị banbe`; bỏ sọc 3 px. `Hoàn tác` thành pill 44 px thay link gạch chân.
+- Check `check-roles.mjs` đổi bài "cụm thiếu → app thật" thành "link event mở prototype" vì cả 5 cụm đã có; chạy 4180: **315/315**.
+- Đo 390: band 62 px (Finance dài 2 dòng), không tràn; xem `../research/hermes-bot-review.md`.

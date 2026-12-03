@@ -90,14 +90,14 @@
      lead/Helper) · admin. Mỗi vai nói bằng một câu việc được làm, không
      bằng màu; chỗ nào chỉ ẩn UI thì ghi rõ. */
   const ROLES = {
-    guest: { label: 'Khách', group: 'Cá nhân', short: 'chỉ đọc Home, Map, Sự kiện', line: 'chưa đăng nhập · lưu, giữ chỗ và nhắn tin cần tài khoản' },
-    member: { label: 'Thành viên', group: 'Cá nhân', short: 'lưu, giữ chỗ, nhắn host', line: 'lịch, vé và hộp thư của riêng bạn' },
-    host: { label: 'Host', group: 'Cá nhân', short: 'tổ chức 4 buổi · 2 hôm nay', line: 'hộp thư khách, Hosting, đội dự án của bạn' },
-    manager: { label: 'Manager', group: 'Đội dự án', short: 'việc đội, lời mời, lane', line: 'Quản lý · sửa việc đội, không sửa giá hay nội dung' },
-    finance: { label: 'Finance', group: 'Đội dự án', short: 'tiền & cửa vào', line: 'Finance · xác nhận tiền vào, hoàn tiền, cửa vào' },
-    lane: { label: 'Lane lead', group: 'Đội dự án', short: 'check-in lane của mình', line: 'Lane lead · check-in lane được giao trong ngày diễn ra' },
-    helper: { label: 'Helper', group: 'Đội dự án', short: 'check-in khi được giao', line: 'Helper · chỉ xem, check-in khi Lane lead giao' },
-    admin: { label: 'Admin', group: 'banbe', short: 'toàn hệ thống · remove có điều kiện', line: 'banbe · quản trị sự kiện, remove có điều kiện' },
+    guest: { label: 'Khách', group: 'Cá nhân', short: 'chỉ đọc Home, Map, Sự kiện', fact: '', line: 'chỉ xem; giữ chỗ cần tài khoản' },
+    member: { label: 'Thành viên', group: 'Cá nhân', short: 'lưu, giữ chỗ, nhắn host', fact: '', line: 'lịch, vé và hộp thư của riêng bạn' },
+    host: { label: 'Host', group: 'Cá nhân', short: 'tổ chức 4 buổi · 2 hôm nay', fact: 'Bạn tổ chức · 4 buổi sắp tới', line: 'tổ chức buổi của mình; giữ quyền cuối' },
+    manager: { label: 'Manager', group: 'Đội dự án', short: 'việc đội, lời mời, lane', fact: 'Bữa Chay Sân Gạch', line: 'sửa việc đội; không sửa giá hay nội dung' },
+    finance: { label: 'Finance', group: 'Đội dự án', short: 'tiền & cửa vào', fact: 'Bữa Chay Sân Gạch', line: 'xác nhận tiền vào, cửa vào; hoàn tiền cần Host duyệt' },
+    lane: { label: 'Lane lead', group: 'Đội dự án', short: 'quét cổng khu của mình', fact: 'Bữa Chay Sân Gạch · Bếp', line: 'quét cổng khu của mình; không xem tiền' },
+    helper: { label: 'Helper', group: 'Đội dự án', short: 'làm việc được giao', fact: 'Bữa Chay Sân Gạch', line: 'làm việc được giao; quét cổng khi được cấp' },
+    admin: { label: 'Admin', group: 'banbe', short: 'toàn hệ thống · gỡ có điều kiện', fact: 'Toàn hệ thống', line: 'xem toàn hệ thống; gỡ sự kiện có điều kiện' },
   };
   const ROLE_ORDER = ['guest', 'member', 'host', 'manager', 'finance', 'lane', 'helper', 'admin'];
   const TEAM_ROLES = ['manager', 'finance', 'lane', 'helper'];
@@ -106,12 +106,12 @@
   const PERM_ROWS = [
     { key: 'guest', yes: 'Đọc sự kiện công khai trên Home, Map, Sự kiện', no: 'Lịch, vé, hộp thư, Hosting, đội dự án, quản trị' },
     { key: 'member', yes: 'Lịch và vé của bạn, lưu, giữ chỗ, nhắn host, hồ sơ cá nhân', no: 'Hộp thư khách của host, kênh đội, Hosting, quản trị' },
-    { key: 'host', yes: 'Bốn buổi của Nhà Chung, hộp thư khách, Hosting, đội dự án, báo cáo', no: 'Quản trị banbe; remove sự kiện' },
-    { key: 'manager', yes: 'Việc đội, lời mời Lane lead/Helper, lane, kênh đội, đọc dự án', no: 'Sửa giá hay nội dung buổi, tiền, remove' },
-    { key: 'finance', yes: 'Xác nhận tiền vào, hoàn tiền, cửa vào, kênh đội', no: 'Sửa nội dung hay giá, quản lý đội, remove' },
-    { key: 'lane', yes: 'Check-in lane được giao trong ngày diễn ra, kênh đội', no: 'Lane khác, sửa giá hay nội dung, tiền, remove' },
+    { key: 'host', yes: 'Bốn buổi của Nhà Chung, hộp thư khách, Hosting, đội dự án, báo cáo', no: 'Quản trị banbe; gỡ sự kiện' },
+    { key: 'manager', yes: 'Việc đội, lời mời Lane lead/Helper, lane, kênh đội, đọc dự án', no: 'Sửa giá hay nội dung buổi, tiền, gỡ sự kiện' },
+    { key: 'finance', yes: 'Xác nhận tiền vào, hoàn tiền, cửa vào, kênh đội', no: 'Sửa nội dung hay giá, quản lý đội, gỡ sự kiện' },
+    { key: 'lane', yes: 'Quét cổng khu được giao trong ngày diễn ra, kênh đội', no: 'Khu khác, sửa giá hay nội dung, tiền, gỡ sự kiện' },
     { key: 'helper', yes: 'Đọc dự án, kênh đội, check-in khi được Lane lead giao', no: 'Tự nhận việc, sửa nội dung, tiền, mời người' },
-    { key: 'admin', yes: 'Toàn hệ thống, quản lý sự kiện, remove có điều kiện, công tắc tính năng', no: 'Dữ liệu riêng tư ngoài phạm vi RPC; remove khi còn vé, hoàn tiền hay tranh chấp' },
+    { key: 'admin', yes: 'Toàn hệ thống, quản lý sự kiện, gỡ có điều kiện, công tắc tính năng', no: 'Dữ liệu riêng tư ngoài phạm vi RPC; gỡ khi còn vé, hoàn tiền hay tranh chấp' },
   ];
   const UI_ONLY = [
     { where: 'Dải vai và hàng quản trị', how: 'Tab Quản trị chỉ hiện khi accountType = admin (Account.jsx). Việc bên trong gọi RPC admin; ẩn tab không phải là quyền.' },
@@ -321,6 +321,8 @@
   let pendingThread = null;
   /* Một tab tài khoản cần mở sau render (đường “Mở Quản trị” từ Hộp thư). */
   let pendingAcctTab = null;
+  /* A phone reader's choice to open the saved list survives repaints. */
+  let savedOpen = null;
   const root = document.getElementById('bb-screen');
 
   /* ?role= là công cụ duyệt bài cho ảnh 4 khung; #bN vẫn là deep link công khai. */
@@ -440,6 +442,7 @@
   function backTarget() {
     /* Cổng khách không phải màn đã đẩy: không có lịch sử trong màn để lùi. */
     if (isGuestRole()) return null;
+    if (state.eventId) return { kind: 'event', step: lastStep, label: 'Lịch' };
     if (state.accountDetail) return { kind: 'detail', step: lastStep, label: 'Tài khoản' };
     /* A thread is a push at 390; from 834 the list never left, so CSS hides it. */
     if (lastStep === 5) return { kind: 'detail', step: 4, label: 'Hộp thư' };
@@ -477,7 +480,7 @@
     if (screen === 'account' && isGuestRole()) {
       shown = { kind: 'guest', kindLabel: 'Khách', title: `State ${lastStep}/9 nằm sau cổng đăng nhập`, source: 'guestAccess.js: khách chỉ đọc Home, Map, Sự kiện, Tìm kiếm, Duyệt theo loại. Của tôi cần tài khoản.', body: 'Đây vẫn là bước của state gốc; lớp vai chỉ cho thấy phần khách được thấy.' };
     } else if (lastStep === 9 && isTeamRole()) {
-      shown = { kind: 'host', kindLabel: 'Host · không thuộc vai này', title: 'Team không thấy tab Tổ chức', source: 'Account.jsx: tab Tổ chức chỉ có khi organizer mode bật. Team vào dự án qua Project Hub, không qua Hosting.', body: 'State 9 vẫn là state host. Đổi vai cho thấy phần vai đó được phép thấy, không xoá state.' };
+      shown = { kind: 'host', kindLabel: 'Host · không thuộc vai này', title: 'Đội dự án không thấy tab Tổ chức', source: 'Account.jsx: tab Tổ chức chỉ có khi organizer mode bật. Đội dự án vào dự án qua Project Hub, không qua Hosting.', body: 'State 9 vẫn là state host. Đổi vai cho thấy phần vai đó được phép thấy, không xoá state.' };
     } else if (lastStep === 9 && isAdminRole()) {
       shown = { kind: 'host', kindLabel: 'Host · xem bằng Quản trị', title: 'Admin không mượn tab Tổ chức', source: 'Account.jsx: tab Quản trị chỉ hiện khi accountType = admin; tab Tổ chức là của organizer mode.', body: 'State 9 vẫn là state host. Admin thấy việc quản trị ở tab riêng, không giả làm host.' };
     } else if (lastStep === 9 && !isHostRole()) {
@@ -494,15 +497,17 @@
   /* ── lớp vai · dải vai, cổng khách, bảng quyền ──────────────────── */
   function roleBand() {
     const meta = roleMeta();
-    const who = isHostRole() ? `Bạn tổ chức · ${EVENTS.length} buổi`
-      : isTeamRole() ? `Bạn là ${meta.label} · dự án Bữa Chay Sân Gạch`
-        : isAdminRole() ? `Bạn là Admin · ${EVENTS.length} sự kiện toàn hệ thống`
-          : isGuestRole() ? 'Bạn đang xem với tư cách khách'
-            : 'Bạn là thành viên';
-    return `<div class="me-roleband" data-roleband data-role="${roleKey()}">
-      <p class="me-roleband-k">Vai · ${esc(meta.label)}</p>
-      <p class="me-roleband-l"><b>${esc(who)}</b> <span class="me-roleband-dot" aria-hidden="true">·</span> <span>${esc(meta.line)}</span></p>
-      <button type="button" class="me-roleband-btn" data-act="perms" aria-haspopup="dialog">Bảng quyền</button>
+    const fact = isHostRole() ? `Bạn tổ chức · ${EVENTS.length} buổi sắp tới`
+      : isAdminRole() ? 'Toàn hệ thống'
+        : meta.fact;
+    return `<div class="me-roleband rb-band" data-roleband data-role="${roleKey()}">
+      <span class="rb-band-id">
+        <span class="rb-band-k">Vai ·</span>
+        <b class="rb-band-name">${esc(meta.label)}</b>
+        ${fact ? `<span class="rb-band-fact">${esc(fact)}</span>` : ''}
+      </span>
+      <p class="rb-band-line">${esc(meta.line)}</p>
+      <button type="button" class="me-roleband-btn rb-band-perms" data-act="perms" aria-haspopup="dialog">Bảng quyền</button>
     </div>`;
   }
 
@@ -603,7 +608,7 @@
         <ul class="me-uionly">
           ${UI_ONLY.map((row) => `<li><b>${esc(row.where)}</b><span>${esc(row.how)}</span></li>`).join('')}
         </ul>
-        <p class="me-sheet-note">Chặn thật đang có: RLS hộp thư và dữ liệu cá nhân; RPC admin; remove sự kiện kiểm vé, hoàn tiền và tranh chấp ở server (migration 188); RLS organizer chỉ mở cột công khai — trừ lỗ hổng cột ngân hàng ghi ở trên.</p>
+        <p class="me-sheet-note">Chặn thật đang có: RLS hộp thư và dữ liệu cá nhân; RPC admin; gỡ sự kiện kiểm vé, hoàn tiền và tranh chấp ở server (migration 188); RLS organizer chỉ mở cột công khai — trừ lỗ hổng cột ngân hàng ghi ở trên.</p>
         <div class="me-sheet-foot">
           <button type="button" class="me-btn" data-act="permsclose">Đóng</button>
           <span class="me-quiet">Vai hiện tại: ${esc(roleMeta().label)} · bước ${lastStep}/9</span>
@@ -644,23 +649,22 @@
       </div>
       <p class="me-tz">Giờ Sài Gòn (GMT+7)</p>
 
-      ${saved.length ? `<div class="me-sec-head">
-        <h2>Đã lưu</h2>
-        <span>${saved.length} sự kiện</span>
-      </div>
-      <div class="me-rows">
-        ${saved.map((ev) => `
-          <button type="button" class="me-row" data-act="saved" data-id="${ev.id}" data-day="${ev.day}"
-            aria-pressed="${ev.day === state.day}" aria-label="Mở ngày ${esc(ev.title)}">
-            <img class="me-thumb" src="${ev.photo}" alt="" width="42" height="42">
-            <span class="me-row-text">
-              <span class="me-row-title">${esc(ev.title)}</span>
-              <span class="me-row-meta">${shortDate(ev.day)} · ${ev.time} · ${esc(ev.area)}</span>
-            </span>
-            <span class="me-row-end">${esc(ev.price)}<span class="me-stamp">đã lưu</span></span>
-          </button>`).join('')}
-      </div>
-      <p class="me-note">Sự kiện bạn lưu hiện ở đây trên mọi thiết bị. Lưu không phải là vé.</p>` : ''}
+      ${saved.length ? `<details class="me-saved">
+        <summary class="me-sec-head"><h2>Đã lưu</h2><span>${saved.length} sự kiện</span></summary>
+        <div class="me-rows">
+          ${saved.slice(0, 3).map((ev) => `
+            <button type="button" class="me-row" data-act="saved" data-id="${ev.id}" data-day="${ev.day}"
+              aria-pressed="${ev.day === state.day}" aria-label="Mở ngày ${esc(ev.title)}">
+              <img class="me-thumb" src="${ev.photo}" alt="" width="42" height="42">
+              <span class="me-row-text">
+                <span class="me-row-title">${esc(ev.title)}</span>
+                <span class="me-row-meta">${shortDate(ev.day)} · ${ev.time} · ${esc(ev.area)} · ${esc(ev.price)}</span>
+              </span>
+            </button>`).join('')}
+        </div>
+        ${saved.length > 3 ? `<p class="me-note">+${saved.length - 3} buổi nữa. Chọn ngày có chấm để xem.</p>` : ''}
+        <p class="me-note">Lưu trên mọi thiết bị. Lưu không phải vé.</p>
+      </details>` : ''}
     </section>`;
   }
 
@@ -668,40 +672,46 @@
     return `<div class="me-nowbar" aria-label="${NOW_TEXT}"><span>${NOW_TEXT}</span><span aria-hidden="true"></span></div>`;
   }
 
+  /* Một kế hoạch là một dòng thời gian, không phải một tấm thẻ. Card cũ cao
+     ~200 px cho mỗi sự kiện; hàng này 56–72 px, nên một ngày 6 buổi vẫn đọc
+     được trong một khung. Chi tiết, .ics và trang sự kiện nằm sau nút ⋯. */
   function scheduleCard(ev, mode) {
     const saved = isSaved(ev.id);
     const discover = mode === 'discover';
-    return `<div class="me-slot" data-saved="${saved && !discover ? '1' : '0'}">
+    const open = state.eventId === ev.id;
+    const meta = `${esc(ev.cat)} · ${esc(ev.area)} · ${esc(ev.price)}`;
+    return `<div class="me-slot" data-saved="${saved ? '1' : '0'}">
       <span class="me-slot-time">${ev.time}</span>
       <span class="me-slot-rail" aria-hidden="true"><i></i></span>
-      <article class="me-card ${discover ? 'me-card-disc' : ''}">
-        <div class="me-card-head">
-          <p class="me-kicker">${discover ? 'Gợi ý khám phá' : `<span class="me-kicker-type">${catGlyph(ev.type)}${esc(ev.cat)}</span>`}</p>
-          ${saved && !discover ? '<span class="me-stamp">đã lưu</span>' : ''}
-        </div>
-        <h3 class="me-card-title">${esc(ev.title)}</h3>
-        <p class="me-card-meta">${esc(ev.area)} · ${ev.seats} chỗ · ${esc(ev.price)} · ${shortDate(ev.day)}</p>
-        <p class="me-card-note">${esc(ev.note)}</p>
-        <p class="me-source">Nguồn: ${discover ? 'sự kiện công khai (chưa lưu)' : 'Đã lưu · favorites, note 99'} — ${discover ? 'không phải vé' : 'không phải vé'}</p>
-        <div class="me-card-acts">
-          <button type="button" class="me-link" data-act="event" data-id="${ev.id}" aria-expanded="${state.eventId === ev.id}">${state.eventId === ev.id ? 'Đang mở' : 'Chi tiết trong lịch'}</button>
-          ${discover
-            ? (saved
-              ? `<button type="button" class="me-link" data-act="unsave" data-id="${ev.id}">Bỏ lưu</button>`
-              : `<button type="button" class="me-link" data-act="save" data-id="${ev.id}"><span class="me-ic" aria-hidden="true">${ic('heart', 16)}</span> Lưu vào lịch banbe</button>`)
-            : `<button type="button" class="me-link" data-act="cal" data-id="${ev.id}">Thêm vào lịch (.ics)</button>`}
-          <a class="me-link" href="${eventHref(ev)}" data-app="${ev.url}">${eventLinkLabel(ev, 'Trang sự kiện')} ${EXT()}</a>
-        </div>
+      <article class="me-ev ${discover ? 'is-disc' : ''}">
+        <button type="button" class="me-ev-main" data-act="event" data-id="${ev.id}" aria-expanded="${open}">
+          <span class="me-ev-title">${esc(ev.title)}</span>
+          <span class="me-ev-meta" title="${meta}">${catGlyph(ev.type)}${meta}</span>
+        </button>
+        <span class="me-ev-side">
+          ${discover ? `<button type="button" class="me-ev-icon ${saved ? 'is-on' : ''}" data-act="${saved ? 'unsave' : 'save'}" data-id="${ev.id}" aria-pressed="${saved}" aria-label="${saved ? 'Bỏ lưu' : 'Lưu vào lịch'}: ${esc(ev.title)}" title="${saved ? 'Bỏ lưu' : 'Lưu vào lịch'}"><span class="me-ic" aria-hidden="true">${ic('heart', 18)}</span></button>` : ''}
+          <details class="me-ev-more">
+            <summary aria-label="Tuỳ chọn cho ${esc(ev.title)}" title="Tuỳ chọn">⋯</summary>
+            <div class="me-ev-menu">
+              <button type="button" data-act="event" data-id="${ev.id}">${open ? 'Đóng chi tiết' : 'Chi tiết trong lịch'}</button>
+              ${discover
+                ? `<button type="button" data-act="${saved ? 'unsave' : 'save'}" data-id="${ev.id}">${saved ? 'Bỏ lưu' : 'Lưu vào lịch banbe'}</button>`
+                : `<button type="button" data-act="cal" data-id="${ev.id}">Thêm vào lịch (.ics)</button>`}
+              <a href="${eventHref(ev)}" data-app="${ev.url}">${eventLinkLabel(ev, 'Trang sự kiện')} ${EXT()}</a>
+            </div>
+          </details>
+        </span>
       </article>
     </div>`;
   }
 
   function scheduleLedger() {
     const zeros = lastStep === 1;
-    return `<div class="me-ledger">
-      <p class="me-kicker">Sổ trạng thái</p>
+    const n = savedEvents().length;
+    return `<details class="me-ledger me-fold">
+      <summary><span class="me-kicker">Sổ trạng thái</span><span class="me-fold-n">Đã lưu ${n} · vé 0</span></summary>
       <ul>
-        <li><span>Đã lưu</span><b>${savedEvents().length}</b></li>
+        <li><span>Đã lưu</span><b>${n}</b></li>
         <li><span>Vé / đặt chỗ</span><b>0</b></li>
         <li><span>Đang giữ chỗ</span><b>0</b></li>
         <li><span>Chờ host xác nhận</span><b>0</b></li>
@@ -710,10 +720,10 @@
         <li><span>Đã hết chỗ</span><b>0</b><em>vẫn hiện, không phải vé</em></li>
       </ul>
       <p class="me-note">${zeros
-        ? 'Tài khoản mới nên mọi dòng bằng 0 — đây là số thật của trạng thái trống, không phải badge giữ chỗ.'
-        : 'Số 0 là thật: không có đặt chỗ nào, không buổi nào bị huỷ hay hết chỗ trong bộ dữ liệu này.'}</p>
-      <p class="me-rule-src">Luật: <code>schedulePresentation.js</code> — giữ chỗ hết hạn không phải kế hoạch (:37); sự kiện huỷ rời lịch (:61); kế hoạch chưa có giờ được đếm riêng (:64).</p>
-    </div>`;
+        ? 'Tài khoản mới: mọi số bằng 0, đúng dữ liệu.'
+        : 'Số 0 là thật: không có đặt chỗ, buổi huỷ hay buổi hết chỗ.'}</p>
+      <p class="me-rule-src">Luật: <code>schedulePresentation.js</code> :37, :61, :64.</p>
+    </details>`;
   }
 
   function scheduleAside() {
@@ -724,12 +734,11 @@
       <ul class="me-aside-list">
         ${saved.map((ev) => `<li><span>${shortDate(ev.day)}</span><b>${esc(ev.title)}</b></li>`).join('')}
         <li><span>Vé sắp tới</span><b>0</b></li>
-        <li><span>Thông báo</span><b>0</b></li>
       </ul>
       ${scheduleLedger()}
       <hr class="me-aside-rule">
       <a class="me-link" href="../discover/index.html#b1" data-app="https://www.banbe.app/">Tìm thêm buổi khác ${EXT()}</a>
-      <p class="me-note">Giờ và giá lấy từ production ngày 27.11.2026. Giá là VND, price_vnd là đơn vị nhỏ.</p>
+      <p class="me-note">Giờ, giá: production 27.11.2026.</p>
     </aside>`;
   }
 
@@ -739,56 +748,47 @@
       const next = own.length ? null : nextDiscoverDay(state.day);
       return `<div class="me-rol estrip" data-rol="host" aria-label="Việc host trong ngày">
         <p class="me-rol-k">Hosting · bạn tổ chức</p>
-        <h3 class="me-rol-t">${own.length ? `${own.length} buổi của bạn hôm nay` : 'Hôm nay bạn không tổ chức buổi nào'}</h3>
-        ${own.length ? `<ul class="me-rol-rows">${own.map((ev) => `<li><span>${ev.time}</span><b>${esc(ev.title)}</b><em>${ev.seats} chỗ · ${esc(ev.area)}</em></li>`).join('')}</ul>`
-          : `<p class="me-rol-p">${next ? `Buổi gần nhất của bạn: ${shortDate(next)}.` : 'Chưa có buổi công khai nào sắp tới.'} Lịch đã lưu bên dưới vẫn là lịch cá nhân của bạn.</p>`}
+        <h3 class="me-rol-t">${own.length ? `${own.length} buổi ${ownDayLabel()} · ${own.map((ev) => ev.time).join(' & ')}` : `Bạn không tổ chức buổi nào ${ownDayLabel()}`}</h3>
+        <p class="me-rol-p">${own.length ? own.map((ev) => esc(ev.title)).join(' · ') : (next ? `Buổi gần nhất: ${shortDate(next)}.` : 'Chưa có buổi công khai sắp tới.')}</p>
         <div class="me-rol-acts">
-          <a class="me-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">Mở Hosting ${EXT()} <span class="me-app-note">app thật</span></a>
-          <a class="me-link" href="../event/index.html#b1">Xem buổi ở cụm Sự kiện ${EXT()}</a>
-          <span class="me-rol-note">Không tự lưu buổi mình tổ chức — host quản lý, không mua vé của mình.</span>
+          <a class="me-link" href="../host/index.html#b1">Mở Hosting</a>
+          <a class="me-link" href="../event/index.html#b1">Xem ở cụm Sự kiện ${EXT()}</a>
         </div>
       </div>`;
     }
     if (isTeamRole()) {
-      const meta = roleMeta();
       const can = {
-        manager: 'Sửa việc đội, lane, lời mời Lane lead và Helper',
-        finance: 'Xác nhận tiền vào, hoàn tiền, mở cửa vào',
-        lane: 'Check-in lane được giao trong ngày diễn ra',
-        helper: 'Check-in khi Lane lead giao việc',
+        manager: 'Sửa việc đội, mời Lane lead và Helper',
+        finance: 'Xác nhận tiền, hoàn tiền, mở cổng',
+        lane: 'Quét cổng khu Bếp',
+        helper: 'Quét cổng khi được giao',
       }[roleKey()];
       const cannot = {
-        manager: 'Sửa giá, nội dung hay thời gian của buổi',
-        finance: 'Sửa nội dung buổi hoặc quản lý đội',
-        lane: 'Check-in lane khác, sửa giá hay nội dung',
-        helper: 'Tự nhận việc, sửa nội dung hay mời người',
+        manager: 'Giá, nội dung, thời gian',
+        finance: 'Nội dung buổi, đội',
+        lane: 'Khu khác, giá, nội dung',
+        helper: 'Tự nhận việc, nội dung, lời mời',
       }[roleKey()];
       return `<div class="me-rol estrip team" data-rol="${roleKey()}" aria-label="Việc của đội trong ngày">
         <p class="me-rol-k">Đội dự án · Bữa Chay Sân Gạch</p>
-        <h3 class="me-rol-t">${esc(meta.label)} · ${ownDayLabel()}</h3>
+        <h3 class="me-rol-t">Việc đội · ${ownDayLabel()}</h3>
         <ul class="me-rol-rows">
           <li><span>Được</span><b>${esc(can)}</b></li>
           <li><span>Không</span><b>${esc(cannot)}</b></li>
-          <li><span>Lịch host</span><b>Không hiện ở đây. Việc của bạn nằm trong Project Hub.</b></li>
         </ul>
         <div class="me-rol-acts">
-          <a class="me-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">Mở Project Hub ${EXT()} <span class="me-app-note">app thật</span></a>
-          <a class="me-link" href="../event/index.html#b1">Xem buổi ở cụm Sự kiện ${EXT()}</a>
-          <span class="me-rol-note">Ngày diễn ra 28.11 · 18:30, giờ Sài Gòn.</span>
+          <a class="me-link" href="../host/index.html#b6">Mở Project Hub</a>
+          <a class="me-link" href="../event/index.html#b1">Xem buổi ${EXT()}</a>
         </div>
       </div>`;
     }
     if (isAdminRole()) {
       return `<div class="me-rol estrip admin" data-rol="admin" aria-label="Việc quản trị trong ngày">
         <p class="me-rol-k">Quản trị · toàn hệ thống</p>
-        <h3 class="me-rol-t">${EVENTS.length} sự kiện trong bộ dữ liệu · 0 tranh chấp mở · 0 khoản chờ</h3>
-        <ul class="me-rol-rows">
-          <li><span>Sự kiện</span><b>4 buổi của Nhà Chung, 2 buổi hôm nay</b></li>
-          <li><span>Remove</span><b>0 đang chặn — không có vé, hoàn tiền hay tranh chấp mở</b></li>
-          <li><span>Lịch bên dưới</span><b>Là lịch cá nhân của bạn, không phải dữ liệu quản trị</b></li>
-        </ul>
+        <h3 class="me-rol-t">${EVENTS.length} sự kiện · 0 tranh chấp · 0 khoản chờ</h3>
+        <p class="me-rol-p">${eventsOn(state.day).length} buổi ${ownDayLabel()}. Lịch bên dưới là lịch cá nhân của bạn.</p>
         <div class="me-rol-acts">
-          <a class="me-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">Quản lý sự kiện ${EXT()} <span class="me-app-note">app thật</span></a>
+          <a class="me-link" href="../host/index.html#b1">Quản lý sự kiện</a>
           <button type="button" class="me-link" data-act="perms">Xem bảng quyền</button>
         </div>
       </div>`;
@@ -797,7 +797,7 @@
   }
 
   function ownDayLabel() {
-    return state.day === TODAY ? 'hôm nay' : `ngày ${shortDate(state.day)}`;
+    return state.day === TODAY ? 'hôm nay' : `ngày ${shortDate(state.day).split(' ').pop()}`;
   }
 
   function schedulePane() {
@@ -823,7 +823,7 @@
             </div>
           </div>
 
-          ${nowBar()}
+          ${state.day === TODAY ? nowBar() : ''}
 
           ${state.eventId ? eventSheet(EV[state.eventId]) : ''}
 
@@ -874,8 +874,9 @@
           : `<button type="button" class="me-link" data-act="save" data-id="${ev.id}"><span class="me-ic" aria-hidden="true">${ic('heart', 16)}</span> Lưu vào lịch banbe</button>`}
         <button type="button" class="me-link" data-act="cal" data-id="${ev.id}">Thêm vào lịch (.ics)</button>
         <a class="me-link" href="${eventHref(ev)}" data-app="${ev.url}">${eventLinkLabel(ev, 'Trang sự kiện')} ${EXT()}</a>
+        <button type="button" class="me-link" data-act="event" data-id="${ev.id}">Đóng</button>
       </div>
-      <p class="me-note">Tờ này nằm trong Lịch. Đóng bằng Back để về đúng ngày và đúng dòng vừa rời. Giữ chỗ vẫn ở trang sự kiện.</p>
+      <p class="me-note">Đóng để về đúng ngày và đúng dòng. Giữ chỗ vẫn ở trang sự kiện.</p>
     </article>`;
   }
 
@@ -893,7 +894,7 @@
         <li><b>Google Meet</b><span>Họp trước giờ</span><em>kênh mẫu</em></li>
       </ul>
       <p class="me-note">Link do Host đặt trong Project Hub. Kênh ngoài banbe: ai có URL đều vào được — đây không phải quyền.</p>
-      <a class="me-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">Mở kênh trong Project Hub ${EXT()} <span class="me-app-note">app thật</span></a>
+      <a class="me-link" href="../host/index.html#b6">Mở kênh trong Project Hub</a>
     </div>`;
   }
 
@@ -907,11 +908,10 @@
       </div>${teamChannels()}`;
     }
     if (isTeamRole()) {
-      const meta = roleMeta();
       return `<div class="me-rol estrip team" data-rol="${roleKey()}" aria-label="Hộp thư của đội">
-        <p class="me-rol-k">Đội dự án · ${esc(meta.label)}</p>
-        <h3 class="me-rol-t">Team không đọc hộp thư khách của host</h3>
-        <p class="me-rol-p">Hai thread bên dưới là hộp thư cá nhân của chính bạn. Việc của đội nằm ở kênh đội và Project Hub, không ở hộp thư khách.</p>
+        <p class="me-rol-k">Đội dự án · hộp thư</p>
+        <h3 class="me-rol-t">Đội dự án không đọc hộp thư khách của host</h3>
+        <p class="me-rol-p">Hai cuộc trò chuyện bên dưới là hộp thư cá nhân của chính bạn. Việc của đội nằm ở kênh đội và Project Hub, không ở hộp thư khách.</p>
       </div>${teamChannels()}`;
     }
     if (isAdminRole()) {
@@ -1191,7 +1191,7 @@
     /* Team không có tab Tổ chức; admin có tab Quản trị thay cho tab Tổ chức.
        Đây là lớp vai nhìn thấy được, không phải chỉ ẩn một hàng. */
     if (isTeamRole()) {
-      return `<p class="me-tab-absence">Chỉ tab Cá nhân. ${esc(roleMeta().label)} không có Hosting riêng.</p>`;
+      return `<p class="me-tab-absence">Chỉ tab Cá nhân. Vai này không có Hosting riêng.</p>`;
     }
     if (isAdminRole()) {
       return `<div class="me-seg" role="tablist" aria-label="Cá nhân hoặc Quản trị">
@@ -1212,7 +1212,7 @@
         <h2>Hosting</h2>
         <div class="me-locked" role="note">
           <b>Bạn không tạo hay sửa sự kiện</b>
-          <span>Chỉ Host của buổi được sửa nội dung, giá và thời gian. Bạn là ${esc(meta.label)} — quyền của bạn nằm trong dự án.</span>
+          <span>Chỉ Host của buổi được sửa nội dung, giá và thời gian. Quyền của bạn nằm trong dự án.</span>
         </div>
         <p class="me-note">Nút không bị mờ đi rồi im lặng: hàng này nói rõ vì sao không có, và mở đúng chỗ bạn có việc.</p>
       </div>`;
@@ -1226,7 +1226,7 @@
         ${line({ label: 'Đội dự án', sub: 'Manager, Finance, Lane lead, Helper', end: 'chưa mở dự án' })}
         ${line({ label: 'Tiền & cửa vào', sub: 'Khoản chờ xác nhận, hoàn tiền, check-in', end: '0 khoản' })}
         ${line({ label: 'Báo cáo', sub: 'Số liệu tổ chức', end: 'chưa có' })}
-        <a class="me-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">Mở Hosting ${EXT()} <span class="me-app-note">app thật</span></a>
+        <a class="me-link" href="../host/index.html#b1">Mở Hosting</a>
       </div>`;
     }
     return `<div class="me-group" data-rol="member">
@@ -1241,38 +1241,36 @@
 
   function teamProjectBlock() {
     if (!isTeamRole()) return '';
-    const meta = roleMeta();
     const caps = {
-      manager: 'Việc đội, lane, lời mời · không sửa giá',
-      finance: 'Tiền vào, hoàn tiền, cửa vào · không sửa nội dung',
-      lane: 'Check-in lane được giao · không sửa giá',
-      helper: 'Xem, check-in khi được giao · không sửa gì',
+      manager: 'Việc đội, lời mời · không sửa giá',
+      finance: 'Tiền vào, cửa vào · hoàn tiền cần Host duyệt',
+      lane: 'Quét cổng khu được giao · không sửa giá',
+      helper: 'Xem, quét cổng khi được cấp · không sửa gì',
     }[roleKey()];
     return `<div class="me-group" data-rol="team" aria-label="Dự án bạn ở">
       <h2>Dự án bạn ở</h2>
       <div class="me-project">
         <p class="me-kicker">Bữa Chay Sân Gạch · 28.11 · 18:30</p>
-        <b>${esc(meta.label)} · đội Nhà Chung</b>
+        <b>Đội Nhà Chung</b>
         <ul class="me-facts">
-          <li><span>Vai</span><b>${esc(meta.label)}</b></li>
           <li><span>Lane</span><b>Host giao trong Project Hub</b></li>
           <li><span>Quyền</span><b>${esc(caps)}</b></li>
           <li><span>Kênh đội</span><b>2 kênh mẫu</b></li>
         </ul>
-        <a class="me-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">Mở Project Hub ${EXT()} <span class="me-app-note">app thật</span></a>
+        <a class="me-link" href="../host/index.html#b6">Mở Project Hub</a>
       </div>
-      <p class="me-note">Team vào dự án qua Project Hub, không qua hộp thư khách hay tab Tổ chức. Đổi vai ở dải Vai để so.</p>
+      <p class="me-note">Đội dự án vào dự án qua Project Hub, không qua hộp thư khách hay tab Tổ chức. Đổi vai ở thanh cụm để so.</p>
     </div>`;
   }
 
   const ADMIN_ROWS = [
     ['Duyệt & kiểm duyệt', 'Sự kiện chờ duyệt, báo cáo vi phạm', '0 mục'],
     ['Đội ngũ quản trị', 'Lời mời và quyền admin', '0 lời mời'],
-    ['Quản lý sự kiện', 'Remove, khôi phục, lý do và lịch sử', '4 buổi'],
+    ['Quản lý sự kiện', 'Gỡ, khôi phục, lý do và lịch sử', '4 buổi'],
     ['Số liệu & báo cáo', 'Số liệu toàn hệ thống', 'chưa có'],
     ['Công tắc tính năng', 'Bật tắt tính năng theo nhóm', 'mở'],
     ['Tài khoản thử nghiệm', 'Tìm, kiểm tra, xoá tài khoản TEST', 'mở'],
-    ['Hướng dẫn quản trị', 'Cách xử lý tranh chấp và remove', 'mở'],
+    ['Hướng dẫn quản trị', 'Cách xử lý tranh chấp và gỡ sự kiện', 'mở'],
   ];
 
   function adminGroup() {
@@ -1290,7 +1288,7 @@
         <span class="me-monogram" aria-hidden="true" data-photo="0">${initialOf(ACCOUNT.name)}</span>
         <span>
           <span class="me-name">${esc(ACCOUNT.name)}</span>
-          <span class="me-role">Quản trị viên</span>
+          <span class="me-role">Quản trị banbe</span>
           <span class="me-email">${esc(ACCOUNT.email)}</span>
         </span>
       </div>
@@ -1313,13 +1311,13 @@
           <div class="me-pane-head">
             <p class="me-kicker">Tài khoản · Quản trị</p>
             <h2 class="me-pane-title">Quản trị</h2>
-            <p class="me-pane-sub">Toàn hệ thống · remove có điều kiện · mọi việc đều gọi RPC admin, không chỉ ẩn nút.</p>
+            <p class="me-pane-sub">Toàn hệ thống · gỡ có điều kiện · mọi việc đều gọi RPC admin, không chỉ ẩn nút.</p>
           </div>
           ${stateBand(STEPS[lastStep].info)}
           <h3 class="me-h3">Số thật của bộ dữ liệu</h3>
           <ul class="me-facts">
             <li><span>Sự kiện toàn hệ thống</span><b>${EVENTS.length}</b></li>
-            <li><span>Remove đang chặn</span><b>0</b></li>
+            <li><span>Gỡ đang chặn</span><b>0</b></li>
             <li><span>Tranh chấp mở</span><b>0</b></li>
             <li><span>Khoản chờ xác nhận</span><b>0</b></li>
             <li><span>Tài khoản thử nghiệm</span><b class="me-absent">chưa đếm</b></li>
@@ -1329,7 +1327,7 @@
             ${ADMIN_ROWS.map(([label, sub, end]) => line({ label, sub, end })).join('')}
           </div>
           <h3 class="me-h3">Chỗ chỉ là ẩn UI</h3>
-          <p class="me-quiet">Tab Quản trị chỉ hiện khi accountType = admin. Remove thật kiểm vé, hoàn tiền và tranh chấp ở server; nhưng cột ngân hàng của organizer đang đọc được bằng anon key (note 48) — đó là chỗ ẩn UI không đủ.</p>
+          <p class="me-quiet">Tab Quản trị chỉ hiện khi accountType = admin. Gỡ thật kiểm vé, hoàn tiền và tranh chấp ở server; nhưng cột ngân hàng của organizer đang đọc được bằng anon key (note 48) — đó là chỗ ẩn UI không đủ.</p>
           <button type="button" class="me-link" data-act="perms">Mở bảng quyền đầy đủ ${FWD()}</button>
           <p class="me-foot">Của tôi · Tài khoản · Quản trị · 0 mục chờ</p>
         </div>
@@ -1339,22 +1337,22 @@
           <ul class="me-aside-list">
             <li><span>Chờ duyệt</span><b>0</b></li>
             <li><span>Tranh chấp</span><b>0</b></li>
-            <li><span>Remove đang chặn</span><b>0</b></li>
+            <li><span>Gỡ đang chặn</span><b>0</b></li>
             <li><span>Sự kiện</span><b>${EVENTS.length} buổi</b></li>
           </ul>
           <p class="me-note">Con số đếm từ bộ dữ liệu thật của cụm, không phải badge mẫu.</p>
           <hr class="me-aside-rule">
-          <a class="me-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">Quản lý sự kiện ${EXT()} <span class="me-app-note">app thật</span></a>
+          <a class="me-link" href="../host/index.html#b1">Quản lý sự kiện</a>
         </aside>
       </div>
     </section>`;
   }
 
   function accountRoleLine() {
-    if (isAdminRole()) return 'Quản trị viên';
-    if (isTeamRole()) return `Đội dự án · ${roleMeta().label}`;
-    if (isHostRole()) return `Người tổ chức · ${HOST_FALLBACK}`;
-    return 'Thành viên';
+    if (isAdminRole()) return 'Quản trị banbe';
+    if (isTeamRole()) return 'Đội dự án · Nhà Chung';
+    if (isHostRole()) return 'Tổ chức · Nhà Chung';
+    return 'Tài khoản cá nhân';
   }
 
   function accountIndexSparse() {
@@ -1433,7 +1431,7 @@
         <span class="me-monogram" aria-hidden="true" data-photo="0">${initialOf(ACCOUNT.name)}</span>
         <span>
           <span class="me-name">${esc(ACCOUNT.name)}</span>
-          <span class="me-role">Người tổ chức · ${HOST_FALLBACK}</span>
+          <span class="me-role">Tổ chức · Nhà Chung</span>
         </span>
       </div>
       ${accountTabs()}
@@ -1476,9 +1474,9 @@
     </section>`;
   }
 
-  /* The Host cluster exists in V2; keep the account hand-off in the prototype. */
+  /* The Host cluster exists in this prototype; keep the hand-off local. */
   function appLink(label) {
-    return `<a class="me-link me-app-link" href="https://www.banbe.app/projects" target="_blank" rel="noreferrer">${label} <span class="me-app-note">app thật</span></a>`;
+    return `<a class="me-link me-app-link" href="../host/index.html#b1">${label}</a>`;
   }
 
   function inlineHost() {
@@ -1841,6 +1839,15 @@
     </div>`;
     syncDock();
     syncRoleSwitch();
+    /* Saved list: open beside the day, a fold on a phone. Keep a phone reader's
+       choice across repaints; only they can open it there. */
+    const savedFold = root.querySelector('details.me-saved');
+    if (savedFold) {
+      savedFold.open = root.clientWidth >= 834 || savedOpen === true;
+      savedFold.addEventListener('toggle', () => {
+        if (root.clientWidth < 834) savedOpen = savedFold.open;
+      });
+    }
     const emptyCard = root.querySelector('.me-empty');
     const duplicateEmpty = [...root.querySelectorAll('.me-empty-row')]
       .find((el) => /0 sự kiện/.test(el.textContent || ''));
@@ -1935,6 +1942,14 @@
   function back() {
     const target = backTarget();
     if (!target) return;
+    if (target.kind === 'event') {
+      const id = state.eventId;
+      state.eventId = null;
+      pendingFocus = `[data-act="event"][data-id="${id}"]`;
+      persist();
+      paint({ keepScroll: true, motion: 'pop' });
+      return;
+    }
     if (target.kind === 'detail') {
       if (state.accountDetail) {
         state.accountDetail = false;
@@ -1959,6 +1974,11 @@
 
   /* ── interactions ────────────────────────────────────────────────── */
   root.addEventListener('click', (event) => {
+    /* One row menu at a time; a tap anywhere else closes the open one before
+       it can swallow the next row's ⋯ button. */
+    root.querySelectorAll('details.me-ev-more[open]').forEach((d) => {
+      if (!d.contains(event.target)) d.open = false;
+    });
     if (event.target.matches('[data-sheet-backdrop]')) { closePerms(); return; }
     const el = event.target.closest('[data-act]');
     if (!el || !root.contains(el)) return;
@@ -2112,6 +2132,8 @@
 
   root.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
+      const openMore = root.querySelector('details.me-ev-more[open]');
+      if (openMore) { event.preventDefault(); openMore.open = false; return; }
       if (state.permsOpen) { event.preventDefault(); closePerms(); return; }
       const target = backTarget();
       if (target) { event.preventDefault(); back(); }

@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="../shared/dock.css">
 <link rel="stylesheet" href="../shared/v2.css">
 <link rel="stylesheet" href="roles.css">
+<link rel="stylesheet" href="../shared/roleband.css">
 <script src="../../shared/stage.js" defer></script>
 <script src="../shared/dock.js" defer></script>
 <script src="../shared/icons.js" defer></script>
@@ -29,11 +30,11 @@
     <span class="bb-crumb">Ngày 5/8 · Cụm 5/5 · Vai</span>
   </div>
   <nav class="bb-clusters" aria-label="Chuyển cụm">
-    <a href="../onboarding/index.html" data-cluster="onboarding" data-app="https://www.banbe.app/welcome">Onboarding</a>
-    <a href="../discover/index.html" data-cluster="discover" data-app="https://www.banbe.app/">Khám phá</a>
-    <a href="../event/index.html" data-cluster="event" data-app="https://www.banbe.app/">Sự kiện</a>
-    <a href="../me/index.html#b2" data-cluster="me" data-app="https://www.banbe.app/schedule">Của tôi</a>
-    <a href="../host/index.html" data-cluster="host" data-app="https://www.banbe.app/projects" aria-current="page">Host</a>
+    <a href="../onboarding/index.html" data-cluster="onboarding">Onboarding</a>
+    <a href="../discover/index.html" data-cluster="discover">Khám phá</a>
+    <a href="../event/index.html" data-cluster="event">Sự kiện</a>
+    <a href="../me/index.html#b2" data-cluster="me">Của tôi</a>
+    <a href="../host/index.html" data-cluster="host" aria-current="page">Host</a>
   </nav>
   <div class="bb-controls">
     <div class="bb-sizes" role="group" aria-label="Khung xem">
@@ -470,9 +471,8 @@
         <section class="hx st" data-step="6" aria-labelledby="st-h6" hidden>
           <div class="st-scroll">
             <header class="st-head">
-              <h1 class="st-title" id="st-h6" tabindex="-1" data-st-title>Bốn vai, mười chín việc, một bảng</h1>
-              <p class="st-lede">Khi sự kiện đã huỷ hoặc bị gỡ, dự án thành chỉ đọc và quyền tiền của đội hết hạn. Bảng này nói ai còn thấy gì.</p>
-              <p class="st-src"><span class="st-src-k">Lấy từ code</span> <code>src/lib/projectRoleMatrix.js</code> (19 hàng × 5 cột, mỗi ô gắn một <code>canProject()</code>) · <code>read_only_at</code> · quyền tiền hết sau ngày diễn ra + 7 ngày</p>
+              <h1 class="st-title" id="st-h6" tabindex="-1" data-st-title>Ai làm được gì</h1>
+              <p class="st-lede">Host và Finance mặc định có tiền và cổng; vai khác phải được cấp.</p>
             </header>
 
             <div class="st-cols st-cols-wide">
@@ -508,18 +508,13 @@
                   <p class="st-wait-chip is-wait">Đề xuất chờ duyệt</p>
                   <div class="st-wait-row"><span class="st-who">Finance</span><span class="st-arrow" data-icon="forward" data-icon-size="16"></span><span class="st-who">Host</span></div>
                   <p class="st-wait-chip is-wait">Khoản hoàn chờ duyệt (mặc định)</p>
-                  <div class="st-wait-row"><span class="st-who">Khách</span><span class="st-arrow" data-icon="forward" data-icon-size="16"></span><span class="st-who">Host</span></div>
-                  <p class="st-wait-chip is-alert">Tiền chỉ host đổi được</p>
                 </section>
                 <section class="st-card">
-                  <p class="st-card-k">Khi sự kiện đã huỷ / bị gỡ</p>
+                  <p class="st-card-k">Khi huỷ hoặc bị gỡ</p>
                   <ul class="st-plain">
-                    <li><b>Host</b>: còn thấy dự án, còn tiền &amp; hoàn tiền.</li>
-                    <li><b>Manager</b>: đọc được, không sửa (chỉ-đọc).</li>
-                    <li><b>Finance</b>: nhận tiền đến hết ngày diễn ra + 7 ngày, sau đó khoá.</li>
-                    <li><b>Lane lead / Helper</b>: chỉ đọc, không mời, không quyết.</li>
+                    <li><b>Host</b>: còn dự án, còn tiền &amp; hoàn tiền.</li>
+                    <li><b>Finance</b>: tiền mở đến hết ngày diễn ra + 7 ngày; vai khác chỉ đọc.</li>
                   </ul>
-                  <p class="st-note">Không ai ngoài Host đổi được tài khoản nhận tiền hay huỷ sự kiện, xem hàng “Đổi tài khoản nhận tiền, huỷ sự kiện” trong bảng.</p>
                 </section>
               </aside>
             </div>

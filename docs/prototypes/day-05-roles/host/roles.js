@@ -11,6 +11,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const PREFIX = 'bb:host:';
   const icon = (name, size = 16) => (window.BBIcon ? window.BBIcon(name, size) : '');
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const ROLE_GROUPS = [
     ['Cá nhân / ngoài dự án', ['guest', 'member', 'host']],
@@ -30,49 +31,49 @@
     member: {
       label: 'Thành viên', av: 'MH', who: 'Minh · thành viên',
       sub: 'Đã đăng nhập · không thuộc đội của sự kiện',
-      line: 'Bạn đã đăng nhập, nhưng không nằm trong đội của Bữa Chay Sân Gạch. Người ngoài dự án không mở được Hub.',
+      line: 'Bạn đã đăng nhập nhưng không thuộc đội của dự án này. Người ngoài không mở được Hub.',
       facts: [['Dự án', 'không thuộc', false], ['Tiền', 'không', false], ['Cổng', 'không', false]],
       tabs: '0/6', money: '—', door: '—', moneyShort: 'không', doorShort: 'không',
     },
     host: {
       label: 'Host', av: 'NC', who: 'Nhà Chung · Host',
       sub: 'Chủ sự kiện · toàn quyền trong dự án',
-      line: 'Bạn tạo sự kiện và giữ quyền cuối: nội dung, đội, tiền, cổng, huỷ. Luật hoàn tiền của banbe thì không đổi được.',
+      line: 'Bạn tạo sự kiện và giữ quyền cuối.',
       facts: [['Tab', '6/6', true], ['Tiền', 'xem + xác nhận', true], ['Cổng', 'quét', true], ['Huỷ sự kiện', 'có', true]],
       tabs: '6/6', money: 'Xem + xác nhận', door: 'Quét', moneyShort: 'xem + xác nhận', doorShort: 'quét',
     },
     manager: {
       label: 'Manager', av: 'LH', who: 'Linh · Manager',
       sub: 'Đội của Nhà Chung · điều hành dự án',
-      line: 'Bạn điều hành việc, chủ đề và lời mời. Nội dung sự kiện do Host; tiền và cổng chỉ mở khi Host cấp.',
+      line: 'Bạn điều hành việc và lời mời. Tiền, cổng chỉ mở khi Host cấp.',
       facts: [['Tab', '6/6 · Tiền khoá', false], ['Tiền', 'chưa cấp', false], ['Cổng', 'chưa cấp', false], ['Việc', 'tạo được', true]],
       tabs: '6/6 · Tiền khoá', money: 'Chưa cấp', door: 'Chưa cấp', moneyShort: 'chưa cấp', doorShort: 'chưa cấp',
     },
     finance: {
-      label: 'Finance & door', av: 'HY', who: 'Huy · Finance & door',
+      label: 'Finance', av: 'HY', who: 'Huy · Finance',
       sub: 'Đội của Nhà Chung · tiền và cổng',
-      line: 'Bạn xác nhận tiền vào và quét cổng. Không huỷ sự kiện, không đổi tài khoản nhận tiền; hoàn tiền cần Host duyệt.',
+      line: 'Bạn xác nhận tiền vào và quét cổng. Hoàn tiền cần Host duyệt.',
       facts: [['Tab', '6/6', true], ['Tiền', 'xem + xác nhận', true], ['Cổng', 'quét', true], ['Hoàn tiền', 'Host duyệt', false]],
       tabs: '6/6', money: 'Xem + xác nhận', door: 'Quét', moneyShort: 'xem + xác nhận', doorShort: 'quét',
     },
     lane: {
       label: 'Lane lead', av: 'MT', who: 'Mai · Lane lead · Bếp',
       sub: 'Đội của Nhà Chung · hạng mục Bếp',
-      line: 'Bạn chỉ làm trong hạng mục Bếp: việc của Bếp, quét cổng Bếp. Không thấy tiền, không sửa sự kiện.',
+      line: 'Bạn làm trong hạng mục Bếp: việc và cổng của Bếp. Không thấy tiền.',
       facts: [['Tab', '6/6 · Tiền khoá', false], ['Tiền', 'không', false], ['Cổng', 'Bếp', true], ['Việc', 'chỉ Bếp', true]],
       tabs: '6/6 · Tiền khoá', money: 'Không', door: 'Quét Bếp', moneyShort: 'không', doorShort: 'quét Bếp',
     },
     helper: {
       label: 'Helper', av: 'TT', who: 'Trang · Helper',
       sub: 'Đội của Nhà Chung · việc được giao',
-      line: 'Bạn làm việc được giao, hỏi và bỏ phiếu. Không tạo việc, không mời, không thấy tiền, chưa được quét cổng.',
+      line: 'Bạn làm việc được giao, hỏi và bỏ phiếu. Chưa được quét cổng.',
       facts: [['Tab', '6/6 · Tiền khoá', false], ['Tiền', 'không', false], ['Cổng', 'chưa cấp', false], ['Việc', 'được giao', true]],
       tabs: '6/6 · Tiền khoá', money: 'Không', door: 'Chưa cấp', moneyShort: 'không', doorShort: 'chưa cấp',
     },
     admin: {
-      label: 'Banbe', av: 'BB', who: 'Banbe · quản trị',
+      label: 'Admin', av: 'BB', who: 'Banbe · quản trị',
       sub: 'Nền tảng · ngoài dự án của host',
-      line: 'Bạn duyệt, gỡ và khôi phục sự kiện; thấy tranh chấp khách mở. Không thấy tiền, không quét cổng, không làm thay host.',
+      line: 'Bạn duyệt, gỡ và khôi phục sự kiện; thấy tranh chấp khách mở.',
       facts: [['Tab dự án', '0/6', false], ['Duyệt / gỡ', 'có', true], ['Tiền host', 'không', false], ['Cổng', 'không', false]],
       tabs: '0/6', money: 'Không có màn', door: 'Không quét', moneyShort: 'không', doorShort: 'không',
     },
@@ -184,7 +185,7 @@
   function paintSwitch() {
     $$('[data-role-switch] [data-role]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.role === role)));
     const live = $('[data-live]');
-    if (live) live.textContent = `${STATE[visibleStep()].name} · vai ${ROLES[role].label}`;
+    if (live) live.textContent = STATE[visibleStep()].name;
     if (stage) stage.dataset.role = role;
   }
 
@@ -205,20 +206,21 @@
   function bandHTML() {
     const meta = ROLES[role];
     const facts = meta.facts.map(([k, v, on]) => `<span class="rb-fact ${on ? '' : 'is-off'}"><b>${k}</b> ${v}</span>`).join('');
-    const demo = role === 'finance' ? '<span class="rb-fact is-off"><b>Uỷ quyền</b> BẬT (demo)</span>' : '';
-    return `<span class="rb-id"><span class="rb-av" aria-hidden="true">${meta.av}</span>`
-      + `<span class="rb-idb"><span class="rb-kicker">Vai đang xem · ${meta.label}</span><b>${meta.who}</b><small>${meta.sub}</small></span></span>`
-      + `<p class="rb-line"><b>Bạn thấy gì:</b> ${meta.line}</p>`
-      + `<p class="rb-facts"><span class="rb-fact is-on"><b>Màn</b> ${STATE[visibleStep()].surface}</span>${facts}${demo}</p>`
-      + `<div class="rb-actions"><button type="button" class="rb-switch" data-role-menu aria-haspopup="menu" aria-expanded="false">Đổi vai <span class="rb-caret" aria-hidden="true">▾</span></button>`
-      + `<button type="button" class="rb-perms" data-perms-go>Bảng quyền</button></div>`;
+    const demo = role === 'finance' ? '<span class="rb-fact is-off rb-fact-demo"><b>Uỷ quyền</b> BẬT (demo)</span>' : '';
+    return `<span class="rb-band-id">`
+      + `<span class="rb-av" role="img" aria-label="${meta.who.split(' · ')[0]}">${meta.av}</span>`
+      + `<span class="rb-band-who"><span class="rb-band-k">Vai ·</span><b class="rb-band-name">${meta.label}</b></span></span>`
+      + `<p class="rb-band-line">${esc(meta.line)}</p>`
+      + `<p class="rb-facts" aria-label="Quyền trong một dòng">${facts}${demo}</p>`
+      + `<div class="rb-band-actions"><button type="button" class="rb-switch rb-band-action" data-role-menu aria-haspopup="menu" aria-expanded="false">Đổi vai <span class="rb-caret" aria-hidden="true">▾</span></button>`
+      + `<button type="button" class="rb-perms rb-band-perms" data-perms-go>Bảng quyền</button></div>`;
   }
 
   function bandEl() {
     let el = $('[data-rb]');
     if (!el) {
       el = document.createElement('div');
-      el.className = 'rb';
+      el.className = 'rb rb-band';
       el.dataset.rb = '1';
       el.setAttribute('aria-label', 'Vai đang xem và quyền của vai');
     }
@@ -371,10 +373,10 @@
         + '<ol class="cr-steps"><li class="is-done">Host<span>Nhà Chung</span></li><li class="is-done">Cơ bản<span>Tên, loại</span></li>'
         + '<li class="is-now">Vé &amp; giá<span>đang ở đây</span></li><li>Ảnh &amp; gửi<span>3 ảnh</span></li></ol>'
         + '<p class="cr-line"><b>380.000₫</b> · 10 chỗ · VND · T7 28.11 · 18:30–21:00</p>'
-        + '<p class="cr-foot">Bạn là Host: sửa được mọi bước. Gửi khi đủ 3 ảnh và địa chỉ đã xác minh (cổng 109/105).</p>';
+        + '<p class="cr-foot">Sửa được mọi bước. Gửi khi đủ 3 ảnh và địa chỉ đã xác minh (cổng 109/105).</p>';
     } else {
-      el.innerHTML = `<div class="cr-top"><p class="cr-k" id="cr-h">Tạo sự kiện · chỉ Host</p><span class="cr-now">${admin ? 'Banbe' : ROLES[role].label}</span></div>`
-        + `<p class="cr-line">${admin ? 'Banbe duyệt và gỡ sự kiện, không tạo thay host.' : 'Sự kiện do Host tạo và sửa. ' + ROLES[role].label + ' điều hành phần sau khi sự kiện mở.'}</p>`
+      el.innerHTML = `<div class="cr-top"><p class="cr-k" id="cr-h">Tạo sự kiện · cần quyền tổ chức</p><span class="cr-now">${admin ? 'Quản trị' : 'Chỉ xem'}</span></div>`
+        + `<p class="cr-line">${admin ? 'Quyền quản trị duyệt và gỡ sự kiện, không tạo thay người tổ chức.' : 'Sự kiện do người tổ chức tạo và sửa. Vai này điều hành phần sau khi sự kiện mở.'}</p>`
         + `<p class="cr-foot">${admin ? 'Quyền nền tảng nằm ở Quản lý sự kiện (#b5).' : 'Bạn vẫn thấy bản nháp để hiểu việc đang chờ, nhưng không có nút sửa hay gửi.'}</p>`;
     }
     main.prepend(el);
@@ -391,10 +393,10 @@
     if (role === 'admin') {
       el.innerHTML = '<p class="st-card-k" id="rgtabs-h">Banbe · quyền nền tảng, không phải vai dự án</p>'
         + '<ul class="rgtabs">'
-        + '<li><b>Duyệt / trả lại sự kiện</b><span class="rgtabs-v is-on">có</span><small>Admin › Duyệt &amp; Kiểm duyệt (state #b2)</small></li>'
-        + '<li><b>Gỡ / khôi phục / xoá vĩnh viễn</b><span class="rgtabs-v is-on">có ĐK</span><small>188/189: chặn khi còn vé, hoàn tiền hoặc tranh chấp (state #b5)</small></li>'
-        + '<li><b>Xem tiền của host</b><span class="rgtabs-v is-off">không</span><small>Manage events chỉ trả số đếm và giá vé, không có sổ tiền</small></li>'
-        + '<li><b>Quét cổng của host</b><span class="rgtabs-v is-off">không</span><small>Cổng thuộc Host và người được cấp <code>checkin</code></small></li>'
+        + '<li class="is-on"><b>Duyệt / trả lại</b><span class="rgtabs-v">có</span></li>'
+        + '<li class="is-on"><b>Gỡ / khôi phục</b><span class="rgtabs-v">có ĐK</span></li>'
+        + '<li class="is-off"><b>Xem tiền host</b><span class="rgtabs-v">không</span></li>'
+        + '<li class="is-off"><b>Quét cổng host</b><span class="rgtabs-v">không</span></li>'
         + '</ul>'
         + '<p class="adminnote">Cột “Banbe” trong bảng dưới là để so, không phải một vai trong <code>projectRoleMatrix</code>.</p>';
     } else {
@@ -412,9 +414,11 @@
                 ['Đội', 'mở', 'đọc'], ['Tiền & cổng', 'khoá', 'không có quyền tiền'], ['Ngày G', 'mở', 'đọc']]
               : [['Tổng quan', 'mở', 'đọc'], ['Việc', 'mở', 'tạo, giao, xoá'], ['Chủ đề', 'mở', 'chốt quyết định'],
                 ['Đội', 'mở', 'mời Lane lead / Helper'], ['Tiền & cổng', 'khoá', 'chưa cấp <code>caps.money</code>'], ['Ngày G', 'mở', 'sửa chương trình']];
-      el.innerHTML = `<p class="st-card-k" id="rgtabs-h">Tab bạn mở được · ${ROLES[role].tabs}</p>`
-        + `<ul class="rgtabs">${rows.map(([t, st, why]) => `<li class="${st === 'mở' ? 'is-on' : 'is-off'}"><b>${t}</b><span class="rgtabs-v">${st}</span><small>${why}</small></li>`).join('')}</ul>`
-        + `<p class="adminnote">Tab vẫn hiện cho mọi thành viên (dòng “Xem mọi thứ, trừ tiền”); cái khoá là hành động bên trong. Nguồn: <code>projectRoleMatrix.js</code> 1–19.</p>`;
+      const plain = (s) => String(s).replace(/<[^>]*>/g, '');
+      const openCount = rows.filter(([, st]) => st === 'mở').length;
+      el.innerHTML = `<p class="st-card-k" id="rgtabs-h">${openCount}/6 tab mở</p>`
+        + `<ul class="rgtabs">${rows.map(([t, st, why]) => `<li class="${st === 'mở' ? 'is-on' : 'is-off'}" aria-label="${t}: ${st}. ${plain(why)}" title="${plain(why)}"><b>${t}</b>${st === 'mở' ? '' : `<span class="rgtabs-v">${st}</span>`}</li>`).join('')}</ul>`
+        + '<p class="adminnote">Tab hiện với mọi thành viên; khoá nằm ở hành động bên trong.</p>';
     }
     const mode = $('.st-rolemode', main);
     if (mode) main.insertBefore(el, mode); else main.prepend(el);
@@ -431,10 +435,10 @@
     const el = document.createElement('section');
     el.className = 'st-card mdx';
     el.setAttribute('aria-labelledby', 'mdx-h');
-    const moneyWhy = role === 'host' ? 'Bạn là chủ sự kiện: <code>organizerAccount</code> mở cả tiền và cổng.'
-      : role === 'finance' ? 'Finance: <code>memberCaps</code> giữ tiền + cổng; hoàn tiền vẫn cần Host duyệt.'
-        : role === 'admin' ? 'Banbe không có màn tiền của host; chỉ thấy tranh chấp khách mở.'
-          : role === 'manager' ? 'Host chưa cấp <code>caps.money</code> / <code>caps.checkin</code>.'
+    const moneyWhy = role === 'host' ? 'Quyền tổ chức: <code>organizerAccount</code> mở cả tiền và cổng.'
+      : role === 'finance' ? 'Quyền tài chính: <code>memberCaps</code> giữ tiền + cổng; hoàn tiền vẫn cần người tổ chức duyệt.'
+        : role === 'admin' ? 'Quyền quản trị không có màn tiền của người tổ chức; chỉ thấy tranh chấp khách mở.'
+          : role === 'manager' ? 'Người tổ chức chưa cấp <code>caps.money</code> / <code>caps.checkin</code>.'
             : role === 'lane' ? 'Bạn có <code>checkin</code> cho hạng mục Bếp; không có tiền.'
               : 'Bạn chưa được cấp quyền tiền hay cổng.';
     el.innerHTML = '<p class="st-card-k" id="mdx-h">Money &amp; door · cùng một tab, khác vai</p>'
@@ -615,7 +619,7 @@
     const wrap = $('.st-matrixwrap');
     if (wrap && !$('[data-admin-col-note]')) {
       const cap = $('caption', table);
-      if (cap) cap.textContent = 'Ai làm được gì trong dự án của sự kiện · cột Banbe để so, không phải vai dự án';
+      if (cap) cap.textContent = 'Trong dự án của sự kiện · cột Banbe để so';
       wrap.insertAdjacentHTML('beforeend', '<p class="adminnote" data-admin-col-note>Banbe không nằm trong <code>projectRoleMatrix</code>: mọi ô ở cột Banbe là “không”. Quyền nền tảng (duyệt, gỡ, khôi phục) ở Quản lý sự kiện.</p>');
     }
   }
@@ -684,7 +688,13 @@
     const teamNoMoney = role === 'manager' || role === 'lane' || role === 'helper';
 
     if (step === 1) createStrip();
-    if (step === 6) { tabsCard(); addAdminColumn(); }
+    if (step === 6) {
+      tabsCard();
+      addAdminColumn();
+      /* Keep the phone comparison list on the active role. */
+      const viewRole = role === 'lane' ? 'lane_lead' : ['host', 'manager', 'finance', 'helper'].includes(role) ? role : 'host';
+      if (typeof window.bbRoleView === 'function') window.bbRoleView(viewRole);
+    }
     if (step === 8) { mdxCard(); doorCard(); }
     if (step === 7 && (role === 'lane' || role === 'helper')) myTasks();
     if (admin) adminBand();
@@ -694,8 +704,8 @@
       if (step === 1) {
         hide($('[data-send]', sec));
         hide($('[data-confirm-open="delDraft"]', sec));
-        const g = gate($('.st-actions', main), admin ? 'Banbe không sửa sự kiện' : 'Tạo và gửi sự kiện thuộc Host',
-          admin ? 'Banbe duyệt và gỡ, không tạo thay host. Mở Quản lý sự kiện để duyệt.' : `Bạn là ${ROLES[role].label}: đọc được bản nháp và trạng thái, không sửa nội dung hay gửi duyệt.`,
+        const g = gate($('.st-actions', main), admin ? 'Quản trị không sửa sự kiện' : 'Tạo và gửi sự kiện thuộc Host',
+          admin ? 'Quyền quản trị duyệt và gỡ, không tạo thay người tổ chức. Mở Quản lý sự kiện để duyệt.' : 'Vai này đọc được bản nháp và trạng thái, không sửa nội dung hay gửi duyệt.',
           { action: admin ? 'adm-manage' : null, actionLabel: admin ? 'Mở Quản lý sự kiện (#b5)' : '', prop: false });
         if (g && !admin) g.querySelector('.rg-b').insertAdjacentHTML('beforeend', '<br><span class="adminnote">“Xem trước trang sự kiện” vẫn mở được.</span>');
       }
@@ -735,7 +745,7 @@
           if (hostView) hide(hostView);
           const block = $('section[aria-labelledby="st-admin-side"]', sec);
           if (block && !$('[data-admin-top]', block)) {
-            block.insertAdjacentHTML('afterbegin', '<p class="adminnote" data-admin-top>Bạn là Banbe: khôi phục được, xoá vĩnh viễn chỉ khi chưa từng có đặt chỗ (189).</p>');
+            block.insertAdjacentHTML('afterbegin', '<p class="adminnote" data-admin-top>Quyền quản trị: khôi phục được, xoá vĩnh viễn chỉ khi chưa từng có đặt chỗ (189).</p>');
           }
         }
       }

@@ -215,3 +215,9 @@ docs/prototypes/day-05-roles/frames/
   onboarding-overview-1440.png
   capture.md                                       69 dòng, chỉ cụm onboarding, mỗi ảnh một dòng
 ```
+
+## 2026-12-03 · review UI/UX
+
+- Dải vai dùng chung; lưới của cụm được scope `.bb-screen .ob-rolebar` để không thua file shared nạp sau: 1 cột ở 390, 2 cột từ 700, `id line why` từ 1194. Dòng quyền dùng 12 px như 4 cụm.
+- Band 48 px (khách 66) ở 390 và 30 px ở 1440; nền tối trên màn chào giữ nguyên.
+- Check `check-roles.mjs` **1117/1117** trên server Node 4180; cờ đúng là `BB_BASE`, không phải `BASE`. Check bắt một lỗi thật: hộp lý do 390 guest b7 chạm footer 8 px; đã bớt 10 px đệm trên của `.ob-foot` ở 390, hộp lý do còn cách footer 2,1 px.
