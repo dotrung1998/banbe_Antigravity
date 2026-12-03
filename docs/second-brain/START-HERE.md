@@ -72,7 +72,7 @@ If a generated note disagrees with the file it points at, the file wins. Say so,
 | Path | What it is |
 | --- | --- |
 | `START-HERE.md` | this file — the first thing an agent opens |
-| `graph/` | generated code map: `Code map.md` + one note per area |
+| `graph/` | generated code map: [[graph/Code map|Code map]] + one note per area |
 | `Home.md` | human index of the vault |
 | `wiki/` | durable knowledge (`Project map`, `Conventions`, synthesis, PRDs) |
 | `Decisions.md` | one row per decision, linked to `.claude/notes/` |

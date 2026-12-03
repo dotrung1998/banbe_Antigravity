@@ -3,7 +3,7 @@ tags: [code-graph]
 ---
 # Project Tasks & Day-of (iOS)
 
-`code-graph` · area `24` · **123 symbols** across **1 files** · 0.7% of the graph.
+`code-graph` · area `24` · **123 symbols** across **1 files** · 0.6% of the graph.
 
 **Start with:** `apps/ios/BanbeApp/Models/EventProject.swift:6` — `ProjectSnapshot`
 
@@ -17,10 +17,9 @@ tags: [code-graph]
 
 ## Connected areas
 
-- [[graph/pressablebuttonstyle|PressableButtonStyle]] — 53 edges
-- [[graph/browse-rules-ios|Browse rules (iOS)]] — 14 edges
-- [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] — 8 edges
-- [[graph/v23eventrules-swift|V23EventRules.swift]] — 1 edges
+- [[graph/pressablebuttonstyle|PressableButtonStyle]] — 72 edges
+- [[graph/params|Params]] — 29 edges
+- [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] — 13 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]

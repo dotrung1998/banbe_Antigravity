@@ -3,7 +3,7 @@ tags: [code-graph]
 ---
 # Schema & migrations (SQL)
 
-`code-graph` · area `29` · **243 symbols** across **66 files** · 1.3% of the graph.
+`code-graph` · area `29` · **243 symbols** across **66 files** · 1.2% of the graph.
 
 **Start with:** `supabase/migrations/20261025000113_113_strict_invite_only_events.sql:25` — `event_invites`
 
@@ -25,8 +25,7 @@ tags: [code-graph]
 
 ## Connected areas
 
-- [[graph/rewards-schema-sql|Rewards schema (SQL)]] — 15 edges
-- [[graph/20261231000210-210-event-project-core-sql|20261231000210_210_event_project_core.sql]] — 10 edges
+- [[graph/rewards-schema-sql|Rewards schema (SQL)]] — 25 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]

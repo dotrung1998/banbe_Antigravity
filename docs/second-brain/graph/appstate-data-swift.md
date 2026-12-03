@@ -1,9 +1,9 @@
 ---
 tags: [code-graph]
 ---
-# Secondary screens (iOS)
+# AppState+Data.swift
 
-`code-graph` · area `13` · **306 symbols** across **1 files** · 1.6% of the graph.
+`code-graph` · area `13` · **306 symbols** across **1 files** · 1.5% of the graph.
 
 **Start with:** `apps/ios/BanbeApp/State/AppState+Data.swift:2337` — `.openNotification()`
 
@@ -17,12 +17,12 @@ tags: [code-graph]
 
 ## Connected areas
 
-- [[graph/browse-rules-ios|Browse rules (iOS)]] — 306 edges
-- [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] — 31 edges
-- [[graph/homeview-swift|HomeView.swift]] — 14 edges
-- [[graph/createeventview|CreateEventView]] — 13 edges
-- [[graph/eventdetailview|EventDetailView]] — 7 edges
-- [[graph/swipesafebutton|SwipeSafeButton]] — 7 edges
+- [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] — 312 edges
+- [[graph/appnotification|AppNotification]] — 34 edges
+- [[graph/url|URL]] — 26 edges
+- [[graph/accountview|AccountView]] — 18 edges
+- [[graph/appstate-payments-swift|AppState+Payments.swift]] — 18 edges
+- [[graph/eventdetailview|EventDetailView]] — 14 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]

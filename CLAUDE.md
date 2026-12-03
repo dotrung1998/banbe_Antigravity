@@ -5,7 +5,8 @@
 Open `docs/second-brain/START-HERE.md` before searching this repository. It points at
 `docs/second-brain/graph/Code map.md` — a generated map of the code graph (~18k symbols, one note per area) where you pick
 an area, read its `file:line`, and only then grep. Refresh with `graphify update .` then
-`node scripts/second-brain-code-graph.mjs`; Obsidian (`docs/second-brain` is the vault) renders the same notes as a
+`node scripts/second-brain-code-graph.mjs` (the area set is sticky via `docs/second-brain/graph/areas.json`,
+so a re-index does not reshuffle the map — delete that file to re-rank); Obsidian (`docs/second-brain` is the vault) renders the same notes as a
 live graph. Search when the map has no answer, then record the gap in `docs/second-brain/raw/inbox/`.
 
 ## Commits

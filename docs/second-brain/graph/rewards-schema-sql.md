@@ -3,7 +3,7 @@ tags: [code-graph]
 ---
 # Rewards schema (SQL)
 
-`code-graph` · area `40` · **232 symbols** across **23 files** · 1.2% of the graph.
+`code-graph` · area `40` · **326 symbols** across **24 files** · 1.6% of the graph.
 
 **Start with:** `supabase/migrations/20261212000165_165_rewards_badges_streaks.sql:61` — `public.reward_ledger`
 
@@ -13,6 +13,7 @@ tags: [code-graph]
 
 | File | Symbols |
 | --- | ---: |
+| `supabase/migrations/20261231000210_210_event_project_core.sql` | 94 |
 | `supabase/migrations/20261212000165_165_rewards_badges_streaks.sql` | 53 |
 | `supabase/migrations/20261104000123_123_phone_dob_gate_and_promo_consent.sql` | 23 |
 | `supabase/migrations/20261218000177_177_user_reward_timezone.sql` | 16 |
@@ -20,13 +21,11 @@ tags: [code-graph]
 | `supabase/tests/123_gate/00_stub_supabase.sql` | 13 |
 | `supabase/migrations/20261203000153_153_r2_public_media.sql` | 12 |
 | `supabase/migrations/20261211000164_164_profile_keychain.sql` | 11 |
-| `supabase/migrations/20261228000192_192_rewards_v2_weeks_tiers_goal.sql` | 11 |
-| _+15 more files_ | |
+| _+16 more files_ | |
 
 ## Connected areas
 
-- [[graph/20261231000210-210-event-project-core-sql|20261231000210_210_event_project_core.sql]] — 25 edges
-- [[graph/schema-migrations-sql|Schema & migrations (SQL)]] — 15 edges
+- [[graph/schema-migrations-sql|Schema & migrations (SQL)]] — 25 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]

@@ -17,10 +17,10 @@ tags: [code-graph]
 
 ## Connected areas
 
-- [[graph/browse-rules-ios|Browse rules (iOS)]] — 31 edges
-- [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] — 21 edges
-- [[graph/homeview-swift|HomeView.swift]] — 4 edges
-- [[graph/secondary-screens-ios|Secondary screens (iOS)]] — 3 edges
+- [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] — 68 edges
+- [[graph/homeshellv5views-swift|HomeShellV5Views.swift]] — 4 edges
+- [[graph/accountview|AccountView]] — 3 edges
+- [[graph/appstate-data-swift|AppState+Data.swift]] — 3 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]

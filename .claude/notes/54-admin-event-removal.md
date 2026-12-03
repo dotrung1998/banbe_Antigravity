@@ -126,7 +126,7 @@ events back and keeps the `auto_withdraw_photo_count` fix. The 188 enum value ca
   - Dark mode / VI screenshots.
 
 ## Follow-up (2026-10-22): stranded payment dispute chats + blocker wording — migration 190
-**Status:** IMPLEMENTED LOCALLY, not committed. **190 NOT applied remotely.** 188/189 ARE live on the remote (checked
+**Status:** IMPLEMENTED LOCALLY, not committed. **190 NOT applied remotely (when this section was written; SUPERSEDED: note 58:76-80 records `supabase migration list --linked` on 2026-10-22 showing 190 applied on production, same as the status at the top of this note).** 188/189 ARE live on the remote (checked
 2026-10-22: Reminder tests were removed on 2026-10-20 and restored on 2026-10-22 11:02 UTC).
 
 - **Symptom:** Manage events refused to remove *Test v2.2* (`test-v2-2-85895a`), saying "1 open dispute — the host must

@@ -3,34 +3,34 @@ tags: [code-graph]
 ---
 # PressableButtonStyle
 
-`code-graph` · area `66` · **239 symbols** across **12 files** · 1.3% of the graph.
+`code-graph` · area `100` · **277 symbols** across **11 files** · 1.4% of the graph.
 
-**Start with:** `apps/ios/BanbeApp/State/AppState+ProjectMoney.swift:7` — `ProjectMoneySummary`
+**Start with:** `apps/ios/BanbeApp/Views/Project/ProjectSheets.swift:5` — `ProjectSheet`
 
-**Key symbols:** `.display()` · `BanbeTheme` · `ProjectPostSheet` · `ProjectRosGrid` · `ProjectComposeSheet` · `.form()` · `ProjectDayOfTab` · `.content()` · `GlassSegmentedControl` · `ProjectChip` · `ProjectRowsCard` · `EventDetailsSheet` · `GlassSegment` · `.actions()`
+**Key symbols:** `.display()` · `BanbeTheme` · `ProjectPostSheet` · `ProjectSheet` · `ProjectTaskSheet` · `ProjectHubView` · `ProjectComposeSheet` · `.content()` · `ProjectInviteSheet` · `.form()` · `ProjectMemberSheet` · `ProjectNewLaneSheet` · `ProjectRoleMatrixView` · `ProjectTextField`
 
 ## Files
 
 | File | Symbols |
 | --- | ---: |
-| `apps/ios/BanbeApp/State/AppState+ProjectMoney.swift` | 43 |
+| `apps/ios/BanbeApp/Views/Project/ProjectSheets.swift` | 63 |
 | `apps/ios/BanbeApp/Views/Project/ProjectPostSheets.swift` | 32 |
+| `apps/ios/BanbeApp/Views/Project/ProjectTeamTab.swift` | 31 |
 | `apps/ios/BanbeApp/Views/Project/ProjectComponents.swift` | 30 |
-| `apps/ios/BanbeApp/Views/Project/ProjectDayOfTab.swift` | 25 |
+| `apps/ios/BanbeApp/Views/Project/ProjectTeamSheets.swift` | 24 |
 | `apps/ios/BanbeApp/Views/Project/ProjectTopicsTab.swift` | 23 |
-| `apps/ios/BanbeApp/State/AppState+ProjectTopics.swift` | 17 |
-| `apps/ios/BanbeApp/Views/Project/ProjectRosGrid.swift` | 17 |
-| `apps/ios/BanbeApp/State/AppState+ProjectTeam.swift` | 16 |
-| _+4 more files_ | |
+| `apps/ios/BanbeApp/Views/Project/ProjectHubView.swift` | 22 |
+| `apps/ios/BanbeApp/Views/Project/ProjectTasksTab.swift` | 16 |
+| _+3 more files_ | |
 
 ## Connected areas
 
-- [[graph/browse-rules-ios|Browse rules (iOS)]] — 244 edges
-- [[graph/project-tasks-day-of-ios|Project Tasks & Day-of (iOS)]] — 53 edges
-- [[graph/components-swift|Components.swift]] — 22 edges
-- [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] — 18 edges
-- [[graph/homeview-swift|HomeView.swift]] — 11 edges
-- [[graph/createeventview|CreateEventView]] — 8 edges
+- [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] — 162 edges
+- [[graph/params|Params]] — 100 edges
+- [[graph/project-tasks-day-of-ios|Project Tasks & Day-of (iOS)]] — 72 edges
+- [[graph/components-swift|Components.swift]] — 43 edges
+- [[graph/eventdetailview|EventDetailView]] — 15 edges
+- [[graph/url|URL]] — 14 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]
