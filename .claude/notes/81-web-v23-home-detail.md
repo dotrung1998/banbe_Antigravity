@@ -289,3 +289,31 @@ The first pass only changed the stub and the bar inside the V8 page. The owner l
 
 ### Pending
 - UI phases a–f (plan in `~/.claude/plans/ethereal-crunching-tulip.md`). Migration 218 (`home_v23` switch) and 219 (per-person cap) to be written, NOT applied without a yes.
+
+### 2026-12-03 22:16 UTC · test data revive round 2 applied (owner asked: "làm sống lại các sự kiện của app thật")
+- Why: the round-1 window ended. At 22:16 venue time production had 34 `ended`, 1 `live` (maydo, started 15:00
+  already past its end) and 1 `cancelled`, so Home, Browse and the Map had nothing upcoming to show.
+- Script: `supabase/drafts/v23-testdata/revive-round2.sql` (ends in ROLLBACK = dry run; applied as a `.scratch` copy
+  ending in COMMIT). Only `event_date`, `starts_at`, `status` on 33 rows. `event_time`/`end_time`/`tz`/price/capacity
+  untouched, no DELETE, no booking, refund, dispute, chat, photo or attendee row touched.
+- Rollback: `supabase/rollbacks/v23_testdata_revive2_rollback.sql` (exact old date + status per key; `starts_at` is
+  recomputed with the 195 rule, which the script asserts held for every row before it ran).
+- Backup: `supabase db dump --linked --data-only -f tmp/backups/2026-12-03-pre-events-revive/data.sql`
+  (826,774 bytes, sha256 `967f965f35e15abb1b9cf965242c48d3d6ba1702aba80e35392132c17da26ba9`).
+- Left as they were, on purpose: `test-s-ki-n-8444c8` (11 bookings, 5 refund claims, 6 closed disputes),
+  `aeie` (open refund claim; its clone `aeie-2` stands in) and `sonmai` (cancelled; its clone `sonmai-2` stands in).
+  `banrieng` stays `visibility = 'invite'`.
+- Plan: 33 events, Fri 4 Dec → Thu 24 Dec, at least one every day, three each Saturday. `maydo` moved from today to
+  Thu 17 Dec (it was still `live`), every other row was `ended`.
+- Guards that ran: plan/key count match, only `ended`/`live` rows, `starts_at = (event_date + event_time) AT TIME ZONE tz`
+  for all 33, and no new start within 2 h of now (so 167's 12 h rule cannot end anything again). `reward_user_badges`
+  4 → 4. Diff printed before COMMIT: every row `ended → live` (maydo `live → live`), `too_soon` false everywhere.
+- After: 33 `live`, 2 `ended`, 1 `cancelled`; 32 live public upcoming (`banrieng` is invite-only); anon (RLS as `anon`)
+  reads them, first three `giayin` 04 Dec 16:00, `bangcoi` 04 Dec 20:00, `vaicu` 05 Dec 14:00.
+- Checked on the deployed app (www.banbe.app, guest, read-only): Welcome → "Skip, show me everything" → Home lists
+  "All events 32", "See all 32", a card for giayin / bangcoi / vaicu / compound, the live line running, and
+  Browse-by-type counts 9 gallery / 8 supper / 8 fashion / 8 music / 1 pop-up.
+- Found again, not fixed: a catalogue event that shares a key with a real row (compound, bepnho, fanci …) shows its
+  start in the BROWSER's zone (Compound 17:00 venue reads 11:00 in a CET browser) because Home treats it as a demo item
+  with no `tz` — the pre-existing bug already recorded in phase c.
+- Not done: no commit (the user asked for the data change only); the two files above are in the working tree.
