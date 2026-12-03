@@ -15,6 +15,24 @@ Index for the banbe second brain. Keep this page short: it is a map, not a note.
 - [[kanban/README|Mission Kanban]] — TODO · DOING · DONE cho audit và apply
 - [[AGENTS]] — the rules agents follow in this vault
 
+## Bot sources
+
+Chín bot Hermes ghi nguồn thô vào thư mục riêng, đã gitignore nhưng mở được ngay trong Obsidian:
+
+| Bot | Nguồn |
+| --- | --- |
+| `lead` | [[raw/inbox/bots/lead/INDEX\|lead]] |
+| `writer` | [[raw/inbox/bots/writer/INDEX\|writer]] |
+| `ios` | [[raw/inbox/bots/ios/INDEX\|ios]] |
+| `historian` | [[raw/inbox/bots/historian/INDEX\|historian]] |
+| `frontend` | [[raw/inbox/bots/frontend/INDEX\|frontend]] |
+| `auditor` | [[raw/inbox/bots/auditor/INDEX\|auditor]] |
+| `finder` | [[raw/inbox/bots/finder/INDEX\|finder]] |
+| `banker` | [[raw/inbox/bots/banker/INDEX\|banker]] |
+| `devops` | [[raw/inbox/bots/devops/INDEX\|devops]] |
+
+Quy ước và guard đọc/ghi: [[AGENTS#Bot source folders]].
+
 ## Live areas
 
 | Area | Canonical note |

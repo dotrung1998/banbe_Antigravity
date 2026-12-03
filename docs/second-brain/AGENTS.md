@@ -27,6 +27,21 @@ Never write directly into `wiki/` from a scheduled job. Jobs write `raw/`; a hum
 copying the useful three lines and linking the source. This is the whole point of the split: automation cannot quietly
 rewrite what you believe.
 
+## Bot source folders
+
+The nine Hermes Discord bots (`lead`, `writer`, `ios`, `historian`, `frontend`, `auditor`, `finder`, `banker`,
+`devops`) each own `raw/inbox/bots/<bot>/` with an `INDEX.md`. This is their **only writable repo path**; it stays
+gitignored, so raw sources never enter a commit. A settled source is promoted by a human into `wiki/bots/<bot>.md`;
+the bots never write `wiki/`.
+
+The bots' code access is read-only: browser and cron are off the Discord toolset, terminal is limited to one delete
+command, and a fail-closed `pre_tool_call` hook (`~/.hermes/agent-hooks/guard-bot-writes.py`) blocks
+`write_file`/`patch` outside that bot's source inbox, its `~/.hermes/profiles/<bot>/attachments/` and `cache/`. They
+may edit or delete only the files a team member uploaded to them and their own source notes (delete goes through
+`~/.hermes/bin/bot-file delete --profile <bot> <path>`); secrets such as `.env`
+and auth files are blocked from reads. Team members can therefore ask a bot for information without giving it a way to
+change code.
+
 ## Routing — where does a note belong?
 
 | The thing you have | Goes to | Template |

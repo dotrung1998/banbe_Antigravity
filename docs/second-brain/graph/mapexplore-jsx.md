@@ -3,11 +3,11 @@ tags: [code-graph]
 ---
 # MapExplore.jsx
 
-`code-graph` · area `7` · **191 symbols** across **24 files** · 1.0% of the graph.
+`code-graph` · area `7` · **187 symbols** across **23 files** · 0.9% of the graph.
 
 **Start with:** `src/lib/mapDiscovery.js:226` — `cityFor()`
 
-**Key symbols:** `MapExplore()` · `Search()` · `fetchLiveEvents()` · `AreaSheet()` · `cityFor()` · `loadMapKit()` · `buildLocationSearchIndex()` · `clusterPins()` · `dayOptions()` · `defaultWindow()` · `eventSlot()` · `fitCamera()` · `hourLabel()` · `MapPreview()`
+**Key symbols:** `MapExplore()` · `fetchLiveEvents()` · `cityFor()` · `loadMapKit()` · `buildLocationSearchIndex()` · `clusterPins()` · `dayOptions()` · `defaultWindow()` · `eventSlot()` · `fitCamera()` · `hourLabel()` · `MapPreview()` · `mercY()` · `searchLocationTree()`
 
 ## Files
 
@@ -17,20 +17,20 @@ tags: [code-graph]
 | `src/lib/locationTree.js` | 29 |
 | `src/lib/mapTimeWindow.js` | 25 |
 | `src/screens/MapExplore.jsx` | 15 |
+| `src/lib/mapLayout.js` | 10 |
 | `src/components/map/MapEventCards.jsx` | 9 |
-| `src/lib/searchBarStore.js` | 9 |
+| `src/lib/mapkitAdapter.js` | 7 |
 | `src/components/map/MapTimeBar.jsx` | 6 |
-| `src/lib/mapRecentSearches.js` | 6 |
-| _+16 more files_ | |
+| _+15 more files_ | |
 
 ## Connected areas
 
-- [[graph/web-app-shell-theme|Web App Shell & Theme]] — 103 edges
-- [[graph/banbecontext-jsx|BanBeContext.jsx]] — 73 edges
-- [[graph/ref-node-assert|ref_node_assert]] — 69 edges
-- [[graph/tour-calendar-sharing-web|Tour, calendar & sharing (web)]] — 39 edges
+- [[graph/web-app-shell-theme|Web App Shell & Theme]] — 93 edges
+- [[graph/banbecontext-jsx|BanBeContext.jsx]] — 59 edges
+- [[graph/ref-node-assert|ref_node_assert]] — 54 edges
+- [[graph/tour-calendar-sharing-web|Tour, calendar & sharing (web)]] — 16 edges
 - [[graph/eventdetail-jsx|EventDetail.jsx]] — 12 edges
-- [[graph/eventonboarding-jsx|EventOnboarding.jsx]] — 10 edges
+- [[graph/events-js|events.js]] — 11 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]

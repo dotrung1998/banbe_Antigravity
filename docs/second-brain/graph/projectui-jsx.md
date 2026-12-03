@@ -3,11 +3,11 @@ tags: [code-graph]
 ---
 # ProjectUI.jsx
 
-`code-graph` · area `85` · **49 symbols** across **5 files** · 0.2% of the graph.
+`code-graph` · area `85` · **50 symbols** across **5 files** · 0.2% of the graph.
 
 **Start with:** `src/components/project/ProjectUI.jsx:202` — `Note()`
 
-**Key symbols:** `Note()` · `pillButton()` · `Sheet()` · `Card()` · `Chip()` · `ChipRow()` · `FieldLabel()` · `ProjectSheetHost()` · `ReasonField()` · `TaskSheet()` · `TextField()` · `dangerButton()` · `reasonOk()` · `MemberSheet()`
+**Key symbols:** `Note()` · `pillButton()` · `Sheet()` · `Card()` · `Chip()` · `ChipRow()` · `FieldLabel()` · `ProjectSheetHost()` · `ReasonField()` · `TaskSheet()` · `TextField()` · `dangerButton()` · `reasonOk()` · `ComposeSheet()`
 
 ## Files
 
@@ -15,14 +15,13 @@ tags: [code-graph]
 | --- | ---: |
 | `src/components/project/ProjectUI.jsx` | 29 |
 | `src/components/project/ProjectSheets.jsx` | 10 |
-| `src/components/project/ProjectTeam.jsx` | 6 |
+| `src/components/project/ProjectTopics.jsx` | 7 |
 | `src/components/project/ProjectDemoPicker.jsx` | 2 |
 | `src/components/project/TicketDemoPicker.jsx` | 2 |
 
 ## Connected areas
 
-- [[graph/web-app-shell-theme|Web App Shell & Theme]] — 57 edges
-- [[graph/eventdetail-jsx|EventDetail.jsx]] — 8 edges
+- [[graph/web-app-shell-theme|Web App Shell & Theme]] — 59 edges
 - [[graph/banbecontext-jsx|BanBeContext.jsx]] — 3 edges
 
 ---

@@ -3,7 +3,7 @@ tags: [code-graph]
 ---
 # Params
 
-`code-graph` · area `70` · **218 symbols** across **9 files** · 1.1% of the graph.
+`code-graph` · area `70` · **236 symbols** across **11 files** · 1.2% of the graph.
 
 **Start with:** `apps/ios/BanbeApp/State/AppState+ProjectRefunds.swift:36` — `ProjectRefundClaim`
 
@@ -21,16 +21,16 @@ tags: [code-graph]
 | `apps/ios/BanbeApp/State/AppState+ProjectTeam.swift` | 16 |
 | `apps/ios/BanbeAppTests/ProjectDemoTests.swift` | 12 |
 | `apps/ios/BanbeApp/State/AppState+ProjectDayOf.swift` | 11 |
-| _+1 more files_ | |
+| _+3 more files_ | |
 
 ## Connected areas
 
-- [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] — 163 edges
-- [[graph/pressablebuttonstyle|PressableButtonStyle]] — 100 edges
-- [[graph/project-tasks-day-of-ios|Project Tasks & Day-of (iOS)]] — 29 edges
-- [[graph/eventdetailview|EventDetailView]] — 8 edges
-- [[graph/appstate-payments-swift|AppState+Payments.swift]] — 4 edges
-- [[graph/catalogevent|CatalogEvent]] — 4 edges
+- [[graph/secondary-screens-ios|Secondary screens (iOS)]] — 168 edges
+- [[graph/pressablebuttonstyle|PressableButtonStyle]] — 146 edges
+- [[graph/url|URL]] — 4 edges
+- [[graph/accountview|AccountView]] — 2 edges
+- [[graph/appstate-data-swift|AppState+Data.swift]] — 2 edges
+- [[graph/appstate-payments-swift|AppState+Payments.swift]] — 2 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]
