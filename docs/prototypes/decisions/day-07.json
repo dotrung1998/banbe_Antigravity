@@ -1,0 +1,36 @@
+{
+  "day": 7,
+  "updated_at": "2026-12-03T18:02:30+07:00",
+  "answers": {
+    "onb-next": {
+      "choice": "for-you",
+      "choice_label": "For You có gu vừa chọn",
+      "note": "",
+      "at": "2026-12-03T18:00:29+07:00"
+    },
+    "dis-next": {
+      "choice": "keep",
+      "choice_label": "Giữ lọc + vị trí",
+      "note": "",
+      "at": "2026-12-03T18:00:47+07:00"
+    },
+    "evt-back": {
+      "choice": "origin",
+      "choice_label": "Đúng chỗ vừa rời, kể cả scroll",
+      "note": "",
+      "at": "2026-12-03T18:00:53+07:00"
+    },
+    "me-ticket": {
+      "choice": "same-object",
+      "choice_label": "Cùng một vé, mở đúng ngày",
+      "note": "",
+      "at": "2026-12-03T18:02:21+07:00"
+    },
+    "host-handoff": {
+      "choice": "contextual",
+      "choice_label": "Mở đúng event trong Hub",
+      "note": "",
+      "at": "2026-12-03T18:02:30+07:00"
+    }
+  }
+}
