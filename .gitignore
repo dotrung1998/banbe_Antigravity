@@ -206,3 +206,7 @@ dist-ssr
 /docs/prototypes/**/*.jpg
 /docs/prototypes/**/*.jpeg
 /docs/prototypes/**/*.webp
+
+# Local Hermes Discord export and ad-hoc scratch work (machine/person-specific).
+/.hermes/Discord channels.md
+/.scratch/
