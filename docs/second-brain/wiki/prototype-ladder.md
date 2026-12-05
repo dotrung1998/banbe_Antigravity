@@ -40,6 +40,7 @@ targets; 103 documented exceptions); `check-keyboard.cjs` **31/31** green; `capt
   `frames/day6-2026-12-05/` + `frames/capture.md` (PNG gitignored).
 - **Not checked**: real iPad/Magic Keyboard, iOS on-screen keyboard, Safari 16.2, rotation mid-flow, 100+ row data.
   The keyboard is a height simulation, not an OS keyboard.
+- **Committed + pushed** 2026-12-05 on `main` (`55a305f0`).
 
 ## Day 5 v3 — what it changed (2026-12-04)
 

@@ -51,7 +51,7 @@ Quy ước và guard đọc/ghi: [[AGENTS#Bot source folders]].
 
 <!-- New captures go in raw/inbox; promote the keepers into the wiki and link them here. -->
 
-- **2026-12-05** — day 6 devices built across all five clusters: Split 597 + simulated keyboard, 255-run frame measurement with 0 issues, 31/31 keyboard checks, five Glance answers in `decisions/day-06.json`; details in [[wiki/prototype-ladder]].
+- **2026-12-05** — day 6 devices built across all five clusters: Split 597 + simulated keyboard, 255-run frame measurement with 0 issues, 31/31 keyboard checks, five Glance answers in `decisions/day-06.json`; committed + pushed `55a305f0`, details in [[wiki/prototype-ladder]].
 - **2026-12-05** — day 5 v3 prototype ("Quiet paper + nón lá") committed; ladder state, checks and the missing day-7 `continuity.md` / day-8 review recorded in [[wiki/prototype-ladder]].
 - **2026-12-03** — day-7 owner answers on record (`docs/prototypes/decisions/day-07.json`): For You có gu, keep filter + position, Back to the exact spot, one ticket per day, Host hand-off into the right Hub event.
 - **2026-12-02** — day 5 role layer reviewed with Hermes `frontend` (`docs/prototypes/days-5-roles_v3/research/hermes-bot-review.md`).
