@@ -43,6 +43,7 @@ Quy ước và guard đọc/ghi: [[AGENTS#Bot source folders]].
 | Map | `72-map-viewport-discovery.md`, `73`, `74`, `79` |
 | Rewards | `36-rewards-badges-…`, `58-rewards-v2-…`, `59-rewards-policy-…` |
 | Event Project Hub | `76-event-project-hub.md` |
+| Prototypes (8-day ladder) | `docs/prototypes/README.md`, [[wiki/prototype-ladder]] — day 1–7 on disk, day 8 not written |
 | Retention / growth | `docs/retention-delight-plan.md` |
 | Platform features | `90-modern-web-guidance-pass.md` (read before adding any web API) |
 
@@ -50,4 +51,6 @@ Quy ước và guard đọc/ghi: [[AGENTS#Bot source folders]].
 
 <!-- New captures go in raw/inbox; promote the keepers into the wiki and link them here. -->
 
-- _nothing yet_
+- **2026-12-05** — day 5 v3 prototype ("Quiet paper + nón lá") committed; ladder state, checks and the missing day-7 `continuity.md` / day-8 review recorded in [[wiki/prototype-ladder]].
+- **2026-12-03** — day-7 owner answers on record (`docs/prototypes/decisions/day-07.json`): For You có gu, keep filter + position, Back to the exact spot, one ticket per day, Host hand-off into the right Hub event.
+- **2026-12-02** — day 5 role layer reviewed with Hermes `frontend` (`docs/prototypes/days-5-roles_v3/research/hermes-bot-review.md`).

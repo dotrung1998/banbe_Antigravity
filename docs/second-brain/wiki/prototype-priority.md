@@ -1,5 +1,8 @@
 # Prototype priority — bộ 4 hiện tại (2026-11-21)
 
+> Bản này là **audit ưu tiên ngày 2026-11-21** (4 prototype cũ). Trạng thái hiện tại của thang prototype 8 ngày:
+> [[prototype-ladder]] (cập nhật 2026-12-05).
+
 Bộ đang dùng chỉ còn **4 prototype**: Home v3.2, Event Detail v2.4, Ticket A v2, Onboarding v5. Các bản Map/Payment/Account/Schedule và các vòng cũ đã xoá khỏi máy; điểm cũ không còn hiệu lực. Chưa sửa app.
 
 Tiêu chí lấy từ `docs/prompts/daily-hermes.md` §D: mỗi màn chấm **0–2** ở bốn tiêu chí, lấy tổng; hòa thì đường tiền trước, rồi effort nhỏ hơn. Mỗi màn một prototype canonical.

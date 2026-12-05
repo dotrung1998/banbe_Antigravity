@@ -9,6 +9,23 @@ an area, read its `file:line`, and only then grep. Refresh with `graphify update
 so a re-index does not reshuffle the map — delete that file to re-rank); Obsidian (`docs/second-brain` is the vault) renders the same notes as a
 live graph. Search when the map has no answer, then record the gap in `docs/second-brain/raw/inbox/`.
 
+## Keep the vault current — every session, not on request
+
+The vault is `docs/second-brain/` ([[START-HERE]] → [[Home]]). It is a living record, so **every change that
+produces durable information updates it in the same session**, before the work is called done:
+
+- a shipped/changed feature, prototype pass, migration or operational run → the owning `.claude/notes/` note **and**
+  the country it changes in the vault: a `wiki/` note for durable knowledge (or the existing wiki note it belongs to),
+  and a line in `Home.md`'s live/current sections;
+- a choice that would be re-argued → one row in `Decisions.md` (long version in `.claude/notes/`);
+- changed code → refresh the graph (`graphify update .` then `node scripts/second-brain-code-graph.mjs`) so the code map
+  is not stale;
+- a session/capture the nightly compile should see → `raw/inbox/YYYY-MM-DD-session-<slug>.md` (gitignored, jobs write
+  `raw/` only; `wiki/` stays human-promoted).
+
+Never leave a finished change with a vault that still describes the day before. Keep the vault's own status
+vocabulary (IMPLEMENTED LOCALLY / committed / pushed / APPLIED / verified) and its applied/not-applied distinction.
+
 ## Commits
 
 Every commit lands on `main` and is pushed to `origin main`. No `Co-Authored-By` line and no bot trailer

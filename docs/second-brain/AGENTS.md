@@ -13,6 +13,14 @@ keep it useful instead of a dump.
 **If the vault has the answer, answer from the vault and cite the note.** Do not answer from training data when a note
 in here covers the question. If the vault is silent, say so, then answer normally and mark the note as a gap.
 
+The second rule is just as binding: **the vault is kept current, continuously.** Anything durable an agent produces —
+a shipped or changed feature, a prototype pass, a migration, an operational run, a new service — updates this vault
+in the same session it happens: the owning `.claude/notes/` note, a `wiki/` note (or the existing one it belongs to),
+and the line in `Home.md` that points at it. A decision that would be re-argued gets a row in `Decisions.md`; changed
+code gets a refreshed `graph/` (`graphify update .` then `node scripts/second-brain-code-graph.mjs`). A session the
+nightly compile should see writes `raw/inbox/YYYY-MM-DD-session-<slug>.md`. "Nobody asked me to" is not a reason to
+leave the vault describing yesterday.
+
 ## Ownership: raw vs wiki
 
 | Folder | Who writes | What goes in | Tracked in git |
