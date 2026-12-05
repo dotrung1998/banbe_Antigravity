@@ -1,0 +1,206 @@
+/* Ngày 6 · thiết bị — split view, bàn phím ảo, vùng chạm.
+ *
+ * Loaded after each cluster's screen.css on purpose: this is the day-6 layer,
+ * not a second design system. Everything here is either a frame the app did
+ * not have (597×834 Split View), a state the OS creates (the soft keyboard
+ * taking the bottom of the viewport), or a measured target-size repair.
+ * Palette, type, spacing and every state stay the day-5 v3 ones.
+ */
+
+/* ---------- 1 · Split View 50/50 ---------- */
+.bb-device[data-device="split"] {
+  --bb-w: 597px;
+  --bb-h: 834px;
+  border-radius: 18px;
+}
+
+/* ---------- 2 · Bàn phím ảo ----------
+ * iOS does not make the page shorter; it covers the bottom. The honest test
+ * for layout is the usable viewport: the app gets `100% - keyboard`, exactly
+ * what the visual viewport leaves. Bottom bars then sit above the keys
+ * instead of under them. */
+.bb-device {
+  --bb-kb: 296px;
+}
+.bb-device[data-device="834"] { --bb-kb: 324px; }
+.bb-device[data-device="1194"] { --bb-kb: 332px; }
+.bb-device[data-device="1440"] { --bb-kb: 340px; }
+
+.bb-device[data-keyboard="1"] .bb-screen {
+  height: calc(100% - var(--bb-kb));
+}
+
+.bb-keyboard {
+  position: absolute;
+  z-index: 200;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--bb-kb);
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 6px 6px;
+  background: #d5d2cc;
+  border-top: 1px solid rgba(27, 25, 22, 0.28);
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.55) inset;
+  font: 500 15px/1 var(--bb-sans, "Be Vietnam Pro", system-ui, sans-serif);
+  color: #1b1916;
+  user-select: none;
+}
+.bb-device[data-keyboard="1"] .bb-keyboard { display: flex; }
+
+.bb-kb-row {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+.bb-kb-key {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background: #fffdf8;
+  box-shadow: 0 1px 0 rgba(27, 25, 22, 0.35);
+  font-size: 13px;
+  color: #1b1916;
+  overflow: hidden;
+}
+.bb-kb-row:nth-child(2) .bb-kb-key { font-size: 12px; }
+.bb-kb-bottom { flex: 1.15 1 0; }
+.bb-kb-space { flex: 4 1 0; }
+.bb-kb-small { flex: 1.6 1 0; font-size: 10px; letter-spacing: 0.02em; }
+.bb-kb-note {
+  flex: none;
+  padding-top: 1px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: rgba(27, 25, 22, 0.62);
+}
+
+/* ---------- 3 · Focus ring that survives both papers ----------
+ * The clusters already draw a clay ring. On the dark onboarding welcome and
+ * on the photo hero a thin clay ring disappears, so the day-6 ring is ink
+ * with a paper halo: readable on #1b1916 and on #f7f3e9. */
+/* `[tabindex="-1"]` is a programmatic heading target, not a keyboard stop:
+   a ring on it paints a black box on the page at load. */
+h1[tabindex="-1"]:focus-visible,
+p[tabindex="-1"]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.bb-screen :is(a, button, input, select, textarea, [tabindex="0"]):focus-visible,
+.dsc-layer :is(a, button, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2.5px solid #1b1916;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(255, 253, 248, 0.92);
+}
+.ob-welcome :is(a, button, input, [tabindex="0"]):focus-visible,
+.v23-hero :is(a, button, [tabindex="0"]):focus-visible,
+.v23-ttl :is(a, button, [tabindex="0"]):focus-visible {
+  outline-color: #fffdf8;
+  box-shadow: 0 0 0 2px #1b1916, 0 0 0 6px rgba(255, 253, 248, 0.9);
+}
+
+/* ---------- 4 · 44 px targets, repaired only where measured ---------- */
+/* Discover: header circles, chips, category tiles and the saved-strip pill. */
+body.v2-discover .sh-icon,
+body.v2-discover a.sh-icon {
+  width: 44px;
+  height: 44px;
+}
+body.v2-discover .sh-area,
+body.v2-discover .chip,
+body.v2-discover .tile,
+body.v2-discover .map-chip {
+  min-height: 44px;
+}
+body.v2-discover .hbtn.hbtn-photo {
+  width: 44px;
+  height: 44px;
+}
+body.v2-discover .ec-pill {
+  height: 40px;
+  padding-inline: 14px;
+}
+/* the 40 px visual pill keeps a 44 px finger area without moving the card */
+body.v2-discover .ec-pill::after {
+  content: "";
+  position: absolute;
+  inset: -2px -3px;
+}
+
+/* Event: the stub's round controls and the quantity chips. */
+body.v2-event .v23-nbtn {
+  width: 44px;
+  height: 44px;
+}
+body.v2-event .v23-chip {
+  min-height: 44px;
+}
+body.v2-event .v23-back {
+  min-height: 44px;
+}
+/* Save-the-date chips stay 32 px visually (they sit on the tear-off lip);
+   the finger area is 44 px through the extension below. */
+body.v2-event .v23-savechip {
+  position: relative;
+}
+body.v2-event .v23-savechip::after {
+  content: "";
+  position: absolute;
+  inset: -6px -2px;
+}
+
+/* Me: segmented control, chips, pills, text links. The 7-day strip is left
+   at 39 px wide because seven 44 px cells cannot fit a 320 px column; it has
+   24 px targets with 6 px gaps (WCAG 2.5.8 minimum + spacing). */
+body.v2-me .me-seg-btn {
+  min-height: 44px;
+}
+body.v2-me .me-chip,
+body.v2-me .me-pill {
+  min-height: 44px;
+}
+/* The premium/v2 layer pins the header pill to 36 and the aside link to 40
+   with three-class selectors; this keeps the measured 44. */
+body.v2-me .me-bar-end .me-pill {
+  min-height: 44px;
+}
+body.v2-me .me-monthnav button {
+  width: 44px;
+  height: 44px;
+}
+body.v2-me .me-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+body.v2-me .me-aside .me-link,
+body.v2-me .me-empty .me-link,
+body.v2-me .me-letter-head .me-link {
+  min-height: 44px;
+}
+body.v2-me .ui-sec-action {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Onboarding: the "Chọn" control in the type sheet and the quick chips. */
+body.v2-onboarding .ob-sheet button,
+body.v2-onboarding .chip button,
+body.v2-onboarding .r-answers .chip button,
+body.v2-onboarding .choice-summary button,
+body.v2-onboarding .ob-index button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* ---------- 5 · Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bb-device[data-keyboard="1"] .bb-screen { transition: none; }
+}

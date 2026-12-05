@@ -1,4 +1,4 @@
-# Prototype ladder — day 1–7 on disk, day 5 v3 is the newest, day 8 not written
+# Prototype ladder — day 1–6 built, day 7 on disk, day 8 not written
 
 Canonical source: `docs/prototypes/README.md` (the ladder, its 6 rules, the missions) and each day's own
 `README.md` / `notes.md`. This page is the vault's summary of **where the ladder stands**, so the next agent
@@ -14,12 +14,32 @@ implemented in the app until a separate apply session.
 | 3 · states | `day-03-states_V3/` | **51 states, the baseline from day 4 on** (V1/V2 are history only) |
 | 4 · motion | `day-04-motion/` | done; copies the V3 clusters and adds rhythm |
 | 5 · roles | `day-05-roles/`, `days-5-roles_v2/`, `days-5-roles_v3/` | **three passes**; `days-5-roles_v3/` (2026-12-04) is the newest |
-| 6 · devices | `day-06-devices/` | folders present; no `devices.md` at its root |
+| 6 · devices | `day-06-devices/` | **done 2026-12-05**: 5 clusters × 5 frames (incl. Split 597), `devices.md`, 255-run measurement, 31/31 keyboard, `decisions/day-06.json` |
 | 7 · continuity | `day-07-continuity/` | clusters present; **`continuity.md` not written** |
 | 8 · review | `day-08-review/` | README + research + frames only: **no review, no APPLY prompt** |
 
 `days-5-roles_v3/` is a presentation revision of day 5, not a new lens: same states, URLs, step order and data
 as v2. It is the "Quiet paper + nón lá" pass.
+
+## Day 6 — devices (2026-12-05)
+
+Built on `days-5-roles_v3/` without touching `src/`, `ios/` or migrations. All **51 states** are kept; the
+new work is the **fifth frame (Split 50/50 597×834)**, a **simulated keyboard** that shrinks `.bb-screen` by
+`--bb-kb`, and the fixes those two exposed.
+
+- **Answers on record** in `decisions/day-06.json`: onboarding `wide`, discover `map` (Split is compact, so
+  map + sheet), event `url-state` (`?qty=` beside `#bN`), me `month-side`, host `side`.
+- **What broke at which frame**: `Chọn` 34 px and `Sửa` 23 px (onboarding), photo button 40 px and no
+  Enter/Esc path (discover), a compact scroll-reveal that left the first section invisible over the buy bar
+  and a lost qty on refresh (event), premium CSS pinning the me pill to 36 and aside link to 40, and a black
+  `h1` focus box plus a non-closing Esc confirm (host). All fixed in `shared/devices.css` / the cluster's
+  `screen.css`/`screen.js`; the three remaining small targets are documented exceptions with a 44 px hit
+  area or 24 px + spacing.
+- **Checks**: `measure-devices.cjs` **255 runs, 0 frame issues** (0 overflow/404/console error, 0 real small
+targets; 103 documented exceptions); `check-keyboard.cjs` **31/31** green; `capture-devices.cjs` writes
+  `frames/day6-2026-12-05/` + `frames/capture.md` (PNG gitignored).
+- **Not checked**: real iPad/Magic Keyboard, iOS on-screen keyboard, Safari 16.2, rotation mid-flow, 100+ row data.
+  The keyboard is a height simulation, not an OS keyboard.
 
 ## Day 5 v3 — what it changed (2026-12-04)
 
@@ -56,11 +76,18 @@ Documented in `days-5-roles_v3/AUDIT-v3.md`, `discover/notes.md` and the folder 
 
 ## Owner answers on record
 
-`decisions/day-01…04.json` and `decisions/day-07.json` exist; **`day-05.json` and `day-06.json` are absent**, so
-the day-5/6 questions on the Glance board are unanswered (the day-5 notes say this explicitly). Day 7 was
+`decisions/day-01…04.json`, `day-06.json` and `day-07.json` exist; **`day-05.json` is absent**, so the day-5
+questions on the Glance board are unanswered (the day-5 notes say this explicitly). Day 6 answered 2026-12-05
+(wide / map / url-state / month-side / side). Day 7 was
 answered 2026-12-03 18:00–18:02 ICT: For You "có gu vừa chọn"; discovery keeps its filter + position; Back
 returns exactly where the viewer left, including scroll; the schedule opens the same ticket on its own day; a
 Host hand-off opens the right event inside the Hub.
+
+## Day 6 evidence lives in
+
+`docs/prototypes/day-06-devices/{devices.md, README.md, research/sources-devices.md}`, each cluster's
+`notes.md` section `## Ngày 6 · Thiết bị`, and the two harnesses in `tools/`. The hub is
+`day-06-devices/index.html`.
 
 ## Where the next agent starts
 

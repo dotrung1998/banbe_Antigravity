@@ -1,0 +1,36 @@
+{
+  "day": 6,
+  "updated_at": "2026-12-05T23:45:00+07:00",
+  "answers": {
+    "onb-device": {
+      "choice": "wide",
+      "choice_label": "Bố cục ngang hai cột",
+      "note": "Giữ nguyên 9 state V3. Từ 834 trở lên, tờ làm bài ở trái và cột bằng chứng (7 buổi thật) ở phải; 597 Split và 390 chỉ còn tờ giấy, không kéo giãn tile. Đây là bố cục V3 đã có, không dựng thêm màn; đổi lại là chấp nhận cột phải trống khi chưa chọn gì, và đã ghi trong notes.",
+      "at": "2026-12-05T23:45:00+07:00"
+    },
+    "dis-device": {
+      "choice": "map",
+      "choice_label": "Map + danh sách",
+      "note": "Split 50/50 (597) là compact width, nên cột sống sót là map + sheet danh sách, không phải list + detail. 834 dọc giữ map + sheet; 1194/1440 mới có map + panel. Không thêm nút Search here giả; số bubble vẫn bằng số dòng list.",
+      "at": "2026-12-05T23:45:00+07:00"
+    },
+    "evt-device": {
+      "choice": "url-state",
+      "choice_label": "URL mang trạng thái chọn vé",
+      "note": "Số vé nằm ở ?qty=2 cạnh #bN, nên refresh hay Back vào khung vẫn giữ lựa chọn; Làm lại xoá cả hai. Bước vẫn do #bN quyết định, không nhét cả state vào query.",
+      "at": "2026-12-05T23:45:00+07:00"
+    },
+    "me-device": {
+      "choice": "month-side",
+      "choice_label": "Lịch tháng + danh sách bên cạnh",
+      "note": "1194×834 giữ lịch tháng ở cột trái và tờ đang đọc ở phải; 1440 thêm cột ngữ cảnh thật (tuần này). 597 và 390 thu về một cột, Back trả đúng dòng và đúng scroll. Không dựng tuần thay tháng vì state V3 đã có tháng + dải tuần.",
+      "at": "2026-12-05T23:45:00+07:00"
+    },
+    "host-device": {
+      "choice": "side",
+      "choice_label": "Bên phải, cập nhật live",
+      "note": "Giữ panel phải ở 834/1194/1440 cho trạng thái đang làm (ai chờ ai, bước tiếp theo); Split 597 và 390 gập panel xuống dưới nội dung. Bảng tiền không cắt số, hàng dài cuộn ngang trong bảng chứ không đẩy cả trang. Prototype host hiện là 9 state vận hành, chưa có form tạo event đầy đủ, nên preview live là quy tắc bố cục cho form ở web, không phải màn mới trong bản này.",
+      "at": "2026-12-05T23:45:00+07:00"
+    }
+  }
+}

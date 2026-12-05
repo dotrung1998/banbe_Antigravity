@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>banbe prototype · Sự kiện · thiết bị · Ngày 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/stage.css">
+<link rel="stylesheet" href="screen.css">
+<link rel="stylesheet" href="../shared/v2.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="roles.css">
+<link rel="stylesheet" href="../shared/roleband.css">
+<script src="../shared/stage.js" defer></script>
+<script src="../shared/icons.js" defer></script>
+<script src="../shared/fixture.js" defer></script>
+<script src="screen.js" defer></script>
+<script src="../shared/v2.js" defer></script>
+<link rel="stylesheet" href="../shared/premium.css">
+<link rel="stylesheet" href="../shared/palette-v3.css">
+<link rel="stylesheet" href="../shared/nonla.css">
+<link rel="stylesheet" href="../shared/devices.css">
+</head>
+<body class="bb-stage-body v2 v2-event">
+
+<header class="bb-bar">
+  <div class="bb-bar-lead">
+    <span class="bb-dot" aria-hidden="true"></span>
+    <span class="bb-kicker">banbe · prototype</span>
+    <span class="bb-crumb">Ngày 6/8 · v3+ · Cụm 3/5 · Thiết bị</span>
+  </div>
+  <nav class="bb-clusters" aria-label="Chuyển cụm">
+    <a href="../onboarding/index.html#b8" data-cluster="onboarding">Onboarding</a>
+    <a href="../discover/index.html" data-cluster="discover">Khám phá</a>
+    <a href="../event/index.html" data-cluster="event" aria-current="page">Sự kiện</a>
+    <a href="../me/index.html#b2" data-cluster="me">Của tôi</a>
+    <a href="../host/index.html#b1" data-cluster="host">Host</a>
+  </nav>
+  <div class="bb-controls">
+    <div class="bb-sizes" role="group" aria-label="Khung xem">
+      <button type="button" data-size="390" aria-pressed="true" title="iPhone 390×844">390</button>
+      <button type="button" data-size="834" aria-pressed="false" title="iPad dọc 834×1194">834</button>
+      <button type="button" data-size="1194" aria-pressed="false" title="iPad ngang 1194×834">1194</button>
+      <button type="button" data-size="1440" aria-pressed="false" title="Browser 1440×900">1440</button>
+      <button type="button" data-size="split" aria-pressed="false" title="iPad Split View 50/50 · 597×834">Split</button>
+      <button type="button" data-size="all" aria-pressed="false" title="Xem cả 5 cạnh nhau">Cả 5</button>
+    </div>
+    <button type="button" class="bb-reset bb-kbtoggle" data-keyboard aria-pressed="false" title="Mô phỏng bàn phím ảo (không dùng ở 1440)"><span class="bb-kb-dot" aria-hidden="true"></span>Bàn phím</button>
+    <button type="button" class="bb-reset" data-reset>Làm lại</button>
+  </div>
+</header>
+
+<main class="bb-stage-main" data-stage data-cluster="event" data-steps="17">
+  <div class="bb-stage-caption">
+    <span class="bb-size-label" data-size-label>iPhone · 390×844</span>
+    <span class="bb-caption-state" data-caption-state>1 · Còn vé</span>
+    <span class="bb-hint">17 state V3 · 1194/1440 cột mua luôn thấy · bàn phím tới Reserve, stepper, QR · Esc lùi · ?qty= giữ lựa chọn vé</span>
+    <nav class="bb-roles" data-role-switch aria-label="Vai người xem"></nav>
+    <button type="button" class="bb-demo-confirm" data-confirm title="Ngoài khung app: thay cho bước chủ nhà xác nhận">Giả lập: chủ nhà xác nhận</button>
+    <button type="button" class="bb-demo-confirm" data-bank-sim title="Ngoài khung app: ngân hàng báo có tiền về, vé tự mở">Giả lập: ngân hàng báo về</button>
+    <button type="button" class="bb-demo-confirm" data-variant hidden></button>
+    <nav class="bb-states" aria-label="Trạng thái của cụm Sự kiện">
+      <div class="bb-state-group" role="group" aria-label="Sự kiện">
+        <span class="bb-state-label">Sự kiện</span>
+        <button type="button" data-state-step="1"><i>1</i>Còn vé</button>
+        <button type="button" data-state-step="5"><i>5</i>Hết vé</button>
+        <button type="button" data-state-step="6"><i>6</i>Đã huỷ</button>
+        <button type="button" data-state-step="7"><i>7</i>Đã kết thúc</button>
+      </div>
+      <div class="bb-state-group" role="group" aria-label="Luồng giữ chỗ">
+        <span class="bb-state-label">Luồng</span>
+        <button type="button" data-state-step="2"><i>2</i>Giữ chỗ</button>
+        <button type="button" data-state-step="3"><i>3</i>Đang giữ</button>
+        <button type="button" data-state-step="4"><i>4</i>Vé sống</button>
+      </div>
+      <div class="bb-state-group" role="group" aria-label="Vé xấu">
+        <span class="bb-state-label">Vé xấu</span>
+        <button type="button" data-state-step="8"><i>8</i>Hết hạn giữ</button>
+        <button type="button" data-state-step="12"><i>12</i>Vé huỷ</button>
+        <button type="button" data-state-step="13"><i>13</i>Vé đã qua</button>
+      </div>
+      <div class="bb-state-group" role="group" aria-label="Ngân hàng">
+        <span class="bb-state-label">Ngân hàng</span>
+        <button type="button" data-state-step="14"><i>14</i>Khớp tiền</button>
+        <button type="button" data-state-step="15"><i>15</i>Sai số tiền</button>
+        <button type="button" data-state-step="16"><i>16</i>Trả trễ</button>
+        <button type="button" data-state-step="17"><i>17</i>Trả hai lần</button>
+      </div>
+      <div class="bb-state-group" role="group" aria-label="Vai">
+        <span class="bb-state-label">Vai</span>
+        <button type="button" data-state-step="9"><i>9</i>Khách</button>
+        <button type="button" data-state-step="10"><i>10</i>Invite-only</button>
+        <button type="button" data-state-step="11"><i>11</i>Host</button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="bb-fit" data-fit>
+    <div class="bb-device" data-device="390">
+      <div class="bb-screen ev-screen" id="bb-screen" data-shell="bare" data-flow="0" data-over="1" data-state="live" data-role="member" data-view="detail">
+
+        <header class="apphead" data-apphead>
+          <a class="headback" data-head-back href="../discover/index.html" aria-label="Về Khám phá">
+            <span class="ev-ico" data-icon="back" data-icon-size="20"></span>
+            <span class="headback-label" data-head-back-label>Khám phá</span>
+          </a>
+          <div class="headtitle">
+            <span class="headkicker" data-head-kicker>Bữa Chay Sân Gạch · 28.11</span>
+            <b data-head-title>Sự kiện</b>
+          </div>
+          <div class="headactions">
+            <button type="button" class="headbtn" data-save aria-pressed="false" aria-label="Lưu sự kiện">
+              <span class="ev-ico" data-icon="heart" data-icon-size="20"></span>
+            </button>
+            <button type="button" class="headbtn" data-share aria-label="Chia sẻ sự kiện">
+              <span class="ev-ico" data-icon="share" data-icon-size="20"></span>
+            </button>
+          </div>
+        </header>
+
+
+        <section class="ev-step detail v23" data-step="1">
+          <div class="v23-scroll" data-detail-scroll>
+            <div class="roleband rb-band" data-roleband></div>
+            <div class="v23-hero" data-hero>
+              <div class="v23-hero-img" data-hero-img role="img" aria-label="Ảnh bìa: Bữa Chay Sân Gạch"></div>
+              <div class="v23-vig" aria-hidden="true"></div>
+              <div class="v23-shade" aria-hidden="true"></div>
+              <div class="v23-ttl" data-hero-title>
+                <div class="v23-pills">
+                  <span class="v23-pill">Supper club</span>
+                  <span class="v23-pill is-out">Từ 16 tuổi</span>
+                  <span class="v23-pill is-out" data-invite-pill hidden>Riêng tư · theo lời mời</span>
+                </div>
+                <h1>Bữa Chay Sân Gạch</h1>
+              </div>
+            </div>
+
+            <div class="v23-col">
+              <div class="v23-aside" data-aside>
+              <article class="v23-stub" data-stub aria-label="Ngày, giờ, nơi và giá">
+                <div class="v23-stub-top">
+                  <div class="v23-date" aria-label="Thứ Bảy 28 tháng 11">
+                    <small>Tháng 11</small><b>28</b><span>Thứ Bảy</span>
+                  </div>
+                  <div class="v23-when">
+                    <div class="v23-time">18:30 – 21:00</div>
+                    <div class="v23-count" data-stub-count><i aria-hidden="true"></i>Hôm nay · còn 6 giờ 30 phút</div>
+                    <div class="v23-where">
+                      <span data-fx-place>Quận 10 · Khu phố 4</span>
+                      <a class="v23-dir" href="#" data-directions aria-label="Chỉ đường tới Quận 10 · Khu phố 4"><span><span class="ev-ico" data-icon="forward" data-icon-size="12"></span>Chỉ đường</span></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="v23-perf" aria-hidden="true"><span></span><span></span></div>
+                <div class="v23-strip" data-strip>
+                  <div class="v23-price"><b data-stub-price>380.000₫</b><span data-stub-per>/ vé</span></div>
+                  <span class="v23-right">
+                    <span class="v23-seat" data-seat-pill><i aria-hidden="true"></i><span data-seat-text>Còn 10 vé</span></span>
+                    <span class="v23-stamp" data-stamp-v23 role="status" hidden><span class="ev-ico" data-stamp-ico></span><b data-stamp-text>Đã giữ</b></span>
+                  </span>
+                  <span class="v23-sheen" aria-hidden="true"></span>
+                </div>
+                <div class="v23-lipwrap" data-lip>
+                  <div class="v23-perf" aria-hidden="true"><span></span><span></span></div>
+                  <div class="v23-lip">
+                    <span class="v23-lip-label"><span class="ev-ico" data-icon="calendar" data-icon-size="16"></span>Lưu ngày</span>
+                    <span class="v23-lip-chips">
+                      <button type="button" class="v23-savechip" data-savechip="banbe" aria-pressed="false"><span class="ev-ico" data-icon="star" data-icon-size="12"></span><span data-savechip-label>banbe</span></button>
+                      <button type="button" class="v23-savechip" data-savechip="phone" aria-pressed="false"><span class="ev-ico" data-icon="calendar" data-icon-size="12"></span><span data-savechip-label>Lịch điện thoại</span></button>
+                    </span>
+                  </div>
+                </div>
+              </article>
+              </div>
+
+              <div class="v23-body">
+                <section class="rolepanel" data-rolepanel aria-label="Quyền của vai đang xem" hidden></section>
+                <section class="v23-sec" id="sec-overview" data-sec="overview">
+                  <div class="v23-note" data-v23-note hidden>
+                    <p class="v23-note-k" data-v23-note-k></p>
+                    <p class="v23-note-t" data-v23-note-t></p>
+                  </div>
+                  <h2 class="v23-h">Cần biết</h2>
+                  <dl class="v23-know">
+                    <div><dt>Tuổi</dt><dd>Từ 16 tuổi.</dd></div>
+                    <div><dt>Đồ uống</dt><dd>Không cồn. Nước rau má hoặc sâm bí đao.</dd></div>
+                    <div><dt>Ăn uống</dt><dd>Toàn bộ thực đơn thuần chay, không món giả thịt.</dd></div>
+                    <div><dt>Đổi ý</dt><dd>Hoàn 100% nếu huỷ trước 48 giờ, 50% từ 48 đến 24 giờ. Dưới 24 giờ không hoàn, bạn có thể nhường vé cho bạn bè. Chủ nhà huỷ thì hoàn 100%.</dd></div>
+                  </dl>
+                  <h2 class="v23-h">Giới thiệu</h2>
+                  <p class="v23-about" data-about>Bữa tối thuần chay trên sân gạch của một căn nhà cũ ở Quận 10. Năm món nấu từ rau chợ sáng, đậu hũ tự làm và nấm rơm, không có món giả thịt. Nước rau má hoặc sâm bí đao, tráng miệng là chè đậu theo mùa. Phù hợp cả với người chưa từng ăn chay cả bữa. Ăn xong ai muốn thì ở lại rửa chén cùng.</p>
+                  <button type="button" class="v23-more" data-about-more aria-expanded="false"><span data-about-more-label>Xem thêm</span><span class="ev-ico" data-icon="down" data-icon-size="12"></span></button>
+                </section>
+
+                <section class="v23-sec" id="sec-menu" data-sec="menu">
+                  <h2 class="v23-h">Bao gồm</h2>
+                  <ol class="v23-inc">
+                    <li><span class="v23-no">01</span><span><b>Năm món chay</b><span>Theo rau chợ sáng, đậu hũ tự làm, nấm rơm</span></span></li>
+                    <li><span class="v23-no">02</span><span><b>Nước mát</b><span>Rau má hoặc sâm bí đao</span></span></li>
+                    <li><span class="v23-no">03</span><span><b>Tráng miệng</b><span>Chè đậu theo mùa</span></span></li>
+                  </ol>
+                </section>
+
+                <section class="v23-sec" id="sec-host" data-sec="host">
+                  <h2 class="v23-h">Chủ nhà</h2>
+                  <div class="v23-host">
+                    <a class="v23-host-row" href="../me/index.html#b4" data-app-fallback="https://www.banbe.app/schedule" aria-label="Chủ nhà Nhà Chung, 7 sự kiện đang mở">
+                      <span class="v23-av">NC</span>
+                      <span class="v23-host-tx"><b>Nhà Chung</b><span>7 sự kiện đang mở · đã xác minh</span></span>
+                    </a>
+                    <a class="v23-msg" data-host-hide href="../me/index.html#b4" data-app-fallback="https://www.banbe.app/inbox"><span class="ev-ico" data-icon="inbox" data-icon-size="16"></span>Nhắn tin</a>
+                  </div>
+                </section>
+
+                <section class="v23-sec" id="sec-photos" data-sec="photos">
+                  <h2 class="v23-h">Hình ảnh · 3</h2>
+                  <div class="v23-photos">
+                    <img src="photos/cover.jpg" alt="Bữa Chay Sân Gạch, ảnh 1" loading="eager">
+                    <img src="photos/gallery-1.jpg" alt="Bữa Chay Sân Gạch, ảnh 2" loading="eager">
+                    <img src="photos/gallery-2.jpg" alt="Bữa Chay Sân Gạch, ảnh 3" loading="eager">
+                  </div>
+                </section>
+
+                <section class="v23-sec" id="sec-safe" data-sec="safe">
+                  <h2 class="v23-h">Đặt chỗ được bảo vệ</h2>
+                  <ol class="v23-steps">
+                    <li><span>1</span><span><b>Giữ chỗ 30 phút</b><span>Chỗ của bạn được giữ trong lúc bạn chuyển khoản.</span></span></li>
+                    <li><span>2</span><span><b>Trả thẳng cho Nhà Chung</b><span>Một nút mở app ngân hàng, điền sẵn số tiền và nội dung. banbe không giữ tiền.</span></span></li>
+                    <li><span>3</span><span><b>Ngân hàng báo, vé tự mở</b><span>Thường trong 1 phút. Không cần ảnh chụp màn hình.</span></span></li>
+                    <li><span>4</span><span><b>Có sự cố? Có kênh tranh chấp</b><span>Trả dư, trả hai lần hay trả trễ thì tiền tự quay về. Không ổn, banbe xử lý.</span></span></li>
+                  </ol>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <a class="v23-back" data-v23-back href="../discover/index.html" aria-label="Về Khám phá"><span class="ev-ico" data-icon="back" data-icon-size="20"></span><span class="v23-back-label">Khám phá</span></a>
+
+          <header class="v23-nav" data-v23-nav aria-hidden="true">
+            <div class="v23-nav-row">
+              <a class="v23-nbtn" href="../discover/index.html" aria-label="Về Khám phá" tabindex="-1" data-nav-ctl><span class="ev-ico" data-icon="back" data-icon-size="20"></span></a>
+              <div class="v23-nav-title">Bữa Chay Sân Gạch</div>
+              <button type="button" class="v23-nbtn" data-save aria-pressed="false" aria-label="Lưu sự kiện" tabindex="-1" data-nav-ctl><span class="ev-ico" data-icon="heart" data-icon-size="20"></span></button>
+              <button type="button" class="v23-nbtn" data-share aria-label="Chia sẻ sự kiện" tabindex="-1" data-nav-ctl><span class="ev-ico" data-icon="share" data-icon-size="20"></span></button>
+              <span class="v23-menuwrap">
+                <button type="button" class="v23-nbtn" data-more aria-haspopup="menu" aria-expanded="false" aria-label="Thêm" tabindex="-1" data-nav-ctl><span class="ev-ico" data-icon="more" data-icon-size="20"></span></button>
+                <span class="v23-menu" role="menu" data-more-menu hidden>
+                  <button type="button" role="menuitem" data-menu-copy><span class="ev-ico" data-icon="copy" data-icon-size="16"></span>Sao chép liên kết</button>
+                  <a role="menuitem" href="../me/index.html#b4" data-host-hide data-app-fallback="https://www.banbe.app/inbox"><span class="ev-ico" data-icon="alert" data-icon-size="16"></span>Báo cáo sự kiện</a>
+                  <a role="menuitem" href="../host/index.html#b1" data-host-only data-app-fallback="https://www.banbe.app/projects" hidden><span class="ev-ico" data-icon="expand" data-icon-size="16"></span>Quản lý sự kiện</a>
+                </span>
+              </span>
+            </div>
+            <nav class="v23-tabs" aria-label="Các mục">
+              <button type="button" data-tab="overview" tabindex="-1" data-nav-ctl>Tổng quan</button>
+              <button type="button" data-tab="menu" tabindex="-1" data-nav-ctl>Bao gồm</button>
+              <button type="button" data-tab="host" tabindex="-1" data-nav-ctl>Chủ nhà</button>
+              <button type="button" data-tab="photos" tabindex="-1" data-nav-ctl>Ảnh</button>
+              <button type="button" data-tab="safe" tabindex="-1" data-nav-ctl>Bảo vệ</button>
+            </nav>
+            <div class="v23-progress" aria-hidden="true"><i data-progress></i></div>
+          </header>
+
+          <div class="v23-bar" data-v23-bar data-compact="true" data-mode="reserve">
+            <span class="v23-bar-fade" aria-hidden="true"></span>
+            <div class="v23-refusal" data-refusal role="status" hidden></div>
+            <!-- reserve: chips + total + one solid button -->
+            <div class="v23-bar-reserve" data-bar-reserve>
+              <div class="v23-chips" role="group" aria-label="Chọn số vé" data-chips>
+                <span class="v23-ink" data-ink aria-hidden="true"></span>
+                <button type="button" class="v23-chip" data-q="1" aria-pressed="true"><span class="c-s">1</span><span class="c-l">1 vé</span></button>
+                <button type="button" class="v23-chip" data-q="2" aria-pressed="false"><span class="c-s">2</span><span class="c-l">2 vé</span></button>
+                <button type="button" class="v23-chip" data-q="3" aria-pressed="false"><span class="c-s">3</span><span class="c-l">3 vé</span></button>
+                <div class="v23-slot" data-slot>
+                  <button type="button" class="v23-chip is-more" data-q-more aria-label="4 đến 6 vé"><span class="c-s">4+</span><span class="c-l">4+ vé</span></button>
+                  <div class="v23-stepper" role="group" aria-label="Số vé" data-stepper hidden>
+                    <button type="button" data-q-step="-1" aria-label="Bớt một vé"><span><span class="ev-ico" data-icon="minus" data-icon-size="12"></span></span></button>
+                    <span class="v23-qnum" aria-live="polite"><b data-qnum>4</b><small>vé</small></span>
+                    <button type="button" data-q-step="1" aria-label="Thêm một vé"><span><span class="ev-ico" data-icon="plus" data-icon-size="12"></span></span></button>
+                  </div>
+                </div>
+              </div>
+              <div class="v23-guestline" data-guestline aria-live="polite" hidden><span class="v23-dots" data-dots aria-hidden="true"></span><span data-guestline-text></span></div>
+              <div class="v23-barrow">
+                <div class="v23-total"><b data-bar-total>380.000₫</b><small data-bar-sub>Tổng · 1 vé</small></div>
+                <button type="button" class="v23-reserve" data-bar-go><span data-bar-go-label>Giữ chỗ</span></button>
+              </div>
+              <p class="v23-trust" data-bar-trust><span class="ev-ico" data-icon="refund" data-icon-size="12"></span><span data-bar-trust-text>Hoàn tiền tự động 100% nếu chủ nhà huỷ</span></p>
+            </div>
+            <!-- every other state: one row, at most one solid button -->
+            <div class="v23-bar-single" data-bar-single hidden>
+              <a class="v23-ghostbtn" data-single-2 href="#"></a>
+              <a class="v23-reserve" data-single-1 href="#"></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="ev-step flow" data-step="2" hidden>
+          <div class="journeybar">
+            <div class="steps3" aria-hidden="true"><i class="done"></i><i class="now"></i><i></i><i></i></div>
+            <ol class="journey" aria-label="Tiến độ đặt chỗ">
+              <li class="done">Sự kiện</li>
+              <li class="now">Giữ chỗ</li>
+              <li>Trả tiền</li>
+              <li>Vé</li>
+            </ol>
+            <span class="journeycount">Bước 2/4</span>
+          </div>
+          <div class="flow-scroll">
+            <div class="reserve-grid">
+              <main class="rform">
+                <div class="rhead">
+                  <p class="rkicker">Bữa Chay Sân Gạch · T7 28.11</p>
+                  <h1>Gần xong rồi.</h1>
+                  <p class="rlede">Chỗ được giữ 30 phút. Trong lúc đó bạn trả thẳng cho Nhà Chung bằng app ngân hàng.</p>
+                </div>
+                <div class="existing" data-existing hidden>
+                  <span data-existing-text></span>
+                  <button type="button" class="linkbtn" data-existing-link data-go="3">Xem vé <span class="ev-ico" data-icon="forward" data-icon-size="16"></span></button>
+                </div>
+                <div class="minievent">
+                  <img src="photos/cover.jpg" alt="" loading="eager">
+                  <div><b>Bữa Chay Sân Gạch</b><span>T7 28.11 · 18:30 – 21:00 · <span data-fx-place>Quận 10 · Khu phố 4</span></span></div>
+                  <span class="minievent-price">380.000₫</span>
+                </div>
+                <div class="fgroup account">
+                  <div class="row2">
+                    <div class="field"><span>Tên</span><b class="readonly">Minh Anh</b></div>
+                    <div class="field"><span>Email</span><b class="readonly">minhanh@example.com</b></div>
+                  </div>
+                  <a class="fieldlink" href="../me/index.html#b7">Tài khoản của bạn · Đổi trong Tài khoản</a>
+                </div>
+                <section class="fgroup">
+                  <div class="fg-head"><h2>Số vé</h2><span class="hint">Tối đa 6 vé mỗi người</span></div>
+                  <div class="qtybox">
+                    <div><b data-qty-label>1 vé</b><span data-qty-total>380.000₫</span></div>
+                    <div class="stepper">
+                      <button type="button" data-qty="-1" aria-label="Bớt một vé">−</button>
+                      <output data-qty-out aria-live="polite">1</output>
+                      <button type="button" data-qty="1" aria-label="Thêm một vé">+</button>
+                    </div>
+                  </div>
+                  <p class="hint"><span data-seats>10 chỗ</span> còn lại · giữ chỗ 30 phút</p>
+                </section>
+                <section class="fgroup">
+                  <div class="fg-head"><h2>Người tham dự</h2><span class="hint">Mỗi vé cần tên và ngày sinh</span></div>
+                  <div class="attendees" data-attendees></div>
+                </section>
+                <p class="refundline"><span class="ev-ico" data-icon="refund" data-icon-size="16"></span><span>Đổi ý: hoàn 100% trước 48 giờ, 50% từ 48 đến 24 giờ, không hoàn dưới 24 giờ (có thể tặng vé cho bạn). Chủ nhà huỷ thì hoàn 100%.</span></p>
+                <p class="holdreason" data-hold-reason hidden></p>
+              </main>
+              <aside class="order">
+                <div class="ordercard">
+                  <div class="orderhead"><span>Tóm tắt giữ chỗ</span><span class="chip">30 phút</span></div>
+                  <div class="orderline"><span data-order-line>1 vé × 380.000₫</span><b data-order-total>380.000₫</b></div>
+                  <div class="orderline"><span>Phí banbe</span><b>0₫</b></div>
+                  <div class="ordertotal"><span>Tổng</span><b data-order-total>380.000₫</b></div>
+                  <div class="holdstrip"><span class="dial">30:00</span><p>Đồng hồ bắt đầu khi bạn bấm giữ chỗ. Chỗ được nhả nếu quá 30 phút.</p></div>
+                  <button type="button" class="cta" data-hold data-hold-label>Giữ 1 chỗ · 30 phút</button>
+                  <p class="fine">Chưa trả tiền ở bước này. banbe không giữ tiền của bạn.</p>
+                </div>
+                <p class="orderfoot">Trả qua app ngân hàng, vé thường mở trong 1 phút.</p>
+              </aside>
+            </div>
+          </div>
+          <div class="bottombar">
+            <div class="bb-price"><b data-order-total>380.000₫</b><span><span data-qty-label>1 vé</span> · giữ 30 phút</span></div>
+            <button type="button" class="cta" data-hold data-hold-label-short>Giữ 1 chỗ</button>
+          </div>
+        </section>
+
+        <section class="ev-step ticketflow" data-step="3" hidden>
+          <div class="journeybar" data-ticket-journey>
+            <div class="steps3" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="now" data-journey-dot></i><i data-journey-dot4></i></div>
+            <ol class="journey" aria-label="Tiến độ đặt chỗ">
+              <li class="done">Sự kiện</li>
+              <li class="done">Giữ chỗ</li>
+              <li class="now" data-journey-pay>Trả tiền</li>
+              <li data-journey-ticket>Vé</li>
+            </ol>
+            <span class="journeycount" data-journey-count>Bước 3/4</span>
+          </div>
+          <div class="ticket-scroll">
+            <div class="statuswrap">
+              <div class="statusstrip is-holding" data-status>
+                <span class="statusdot" aria-hidden="true"></span>
+                <div class="statuscopy"><b data-status-title>Đang giữ 2 chỗ</b><span data-status-sub>Chuyển khoản cho Nhà Chung trước khi hết giờ</span></div>
+                <span class="statustime" data-countdown role="timer" aria-label="Thời gian giữ chỗ còn lại">30:00</span>
+              </div>
+            </div>
+            <div class="ticket-grid">
+              <div class="ticket-main">
+                <div class="pay" data-payview>
+                  <div class="paymoney">
+                    <span class="paymoney-k">Trả cho Nhà Chung</span>
+                    <b data-order-total>380.000₫</b>
+                    <span class="paymoney-s" data-order-line>1 vé × 380.000₫</span>
+                  </div>
+                  <a class="cta aslink bankgo" href="#" data-bank-open><span class="ev-ico" data-icon="bank" data-icon-size="16"></span>Mở app ngân hàng</a>
+                  <button type="button" class="linkbtn qrlink" data-qr-open><span class="ev-ico" data-icon="qr" data-icon-size="16"></span>Hiện mã QR</button>
+                  <p class="payfine">Nút mở app ngân hàng của bạn, điền sẵn tài khoản, số tiền và nội dung. Bạn chỉ cần xác nhận.</p>
+
+                  <section class="guide" aria-labelledby="guide-t">
+                    <div class="guide-head"><h2 id="guide-t">Lần đầu trả trên banbe</h2><span>3 bước</span></div>
+                    <ol class="guide-steps">
+                      <li class="is-done"><span class="gs-n"><span class="ev-ico" data-icon="check" data-icon-size="12"></span></span><div><b>Kiểm tra người nhận</b><p>Tên tài khoản khớp với chủ nhà đã xác minh. Bạn trả thẳng cho Nhà Chung, banbe không giữ tiền.</p></div></li>
+                      <li class="is-now"><span class="gs-n">2</span><div><b>Chuyển <span data-order-total>380.000₫</span> trong app ngân hàng</b><p>Giữ nguyên số tiền và nội dung.</p></div></li>
+                      <li><span class="gs-n">3</span><div><b>banbe tự xác nhận, khoảng 1 phút</b><p>Không cần ảnh chụp màn hình. Vé mở khi ngân hàng báo tiền về.</p></div></li>
+                    </ol>
+                  </section>
+
+                  <section class="copyrows" aria-labelledby="copy-t">
+                    <div class="guide-head"><h2 id="copy-t">Chuyển tay nếu cần</h2><span>Bấm để sao chép</span></div>
+                    <button type="button" class="copyrow" data-copy="Techcombank 3306"><span><small>Người nhận</small><b>NHA CHUNG</b><em>Techcombank ···· 3306</em></span><span class="ev-ico" data-icon="copy" data-icon-size="16"></span></button>
+                    <button type="button" class="copyrow" data-copy-total><span><small>Số tiền</small><b data-order-total>380.000₫</b><em data-order-line>1 vé × 380.000₫</em></span><span class="ev-ico" data-icon="copy" data-icon-size="16"></span></button>
+                    <button type="button" class="copyrow" data-copy-ref><span><small>Nội dung chuyển khoản</small><b class="mono" data-ref-code>BCH-7K4Q</b><em>Giữ nguyên để banbe tìm ra giao dịch</em></span><span class="ev-ico" data-icon="copy" data-icon-size="16"></span></button>
+                  </section>
+
+                  <section class="refnum">
+                    <label class="field"><span>Số tham chiếu ngân hàng (không bắt buộc)</span><input data-bankref inputmode="text" autocomplete="off" placeholder="Ví dụ FT26332 71940" aria-describedby="refnum-hint"></label>
+                    <p class="hint" id="refnum-hint">Số trong app ngân hàng giúp tìm giao dịch nhanh hơn. Ngân hàng kiểm tra được số này, nên banbe không cần ảnh chụp.</p>
+                  </section>
+                  <button type="button" class="ghost" data-go="1">Về sự kiện</button>
+                </div>
+                <div data-ticketview>
+                <div class="tickettoolbar">
+                  <div><p class="eyebrow" data-page-eyebrow>Vé của bạn</p><b data-page-label>Vé 1/2 · Minh Anh</b></div>
+                  <div class="pager">
+                    <button type="button" data-page="-1" aria-label="Vé trước"><span class="ev-ico" data-icon="back" data-icon-size="16"></span></button>
+                    <span data-page-count>1 / 2</span>
+                    <button type="button" data-page="1" aria-label="Vé sau"><span class="ev-ico" data-icon="chevron" data-icon-size="16"></span></button>
+                  </div>
+                </div>
+                <article class="paper" aria-label="Vé vào cửa">
+                  <div class="paper-top">
+                    <div class="paper-brand"><span class="pb-word">banbe</span><span class="pb-kind">Vé vào cửa</span></div>
+                    <span class="stamp is-holding" data-stamp>ĐANG GIỮ</span>
+                  </div>
+                  <div class="paper-main">
+                    <div class="paper-date"><span>Tháng 11</span><b>28</b><span>Thứ Bảy</span><span class="paper-time">18:30</span></div>
+                    <div class="paper-event">
+                      <span class="paper-kicker"><span class="ev-ico" data-icon="tag" data-icon-size="12"></span>Supper club</span>
+                      <h2>Bữa Chay Sân Gạch</h2>
+                      <span class="paper-when">18:30 – 21:00 · <span data-fx-place>Quận 10 · Khu phố 4</span></span>
+                    </div>
+                  </div>
+                  <div class="paper-holder">
+                    <div><span>Người tham dự</span><b data-holder>Minh Anh</b></div>
+                    <div class="ph-right"><span data-page-tag>Vé 1/2</span><b>380.000₫</b></div>
+                  </div>
+                  <div class="perf" aria-hidden="true"><i></i><i></i></div>
+                  <div class="paper-stub">
+                    <div class="qrbox">
+                      <div class="qr-live" data-qr hidden>
+                        <div class="qr-sample"><div class="qr-art" data-qr-art></div><span class="qr-mark" aria-hidden="true">MẪU</span></div>
+                        <span class="qr-note">QR mẫu · không dùng để vào cửa</span>
+                      </div>
+                      <div class="qr-locked" data-qr-locked>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                        <span data-qr-locked-text>QR mở khi<br>Nhà Chung xác nhận</span>
+                      </div>
+                      <div class="qr-void" data-qr-void hidden>
+                        <span class="ev-ico" data-icon="close" data-icon-size="20"></span>
+                        <span>QR không còn<br>hiệu lực</span>
+                      </div>
+                      <div class="qr-void is-past" data-qr-past hidden>
+                        <span class="ev-ico" data-icon="clock" data-icon-size="20"></span>
+                        <span>QR không còn<br>hiệu lực</span>
+                      </div>
+                    </div>
+                    <div class="stubinfo">
+                      <span class="label">Mã vé</span><b class="code" data-ticket-code>•••• ••••</b>
+                      <span class="label">Chủ nhà</span><b>Nhà Chung</b>
+                      <span class="label" data-stamp-label>Giữ đến</span><b data-stamp-time>12:30</b>
+                    </div>
+                  </div>
+                  <p class="paper-foot">banbe không thu tiền · vé mẫu cho bản thiết kế</p>
+                </article>
+                <div class="whatsnext">
+                  <span class="wn-mark" aria-hidden="true"></span>
+                  <p data-whatsnext>Chuyển khoản cho Nhà Chung, rồi chờ xác nhận. Vé mở khi ngân hàng báo tiền về.</p>
+                  <a class="wn-link" data-wn-link href="../me/index.html#b4"><span data-wn-text>Nhắn Nhà Chung</span> <span class="ev-ico" data-icon="forward" data-icon-size="16"></span></a>
+                </div>
+                <section class="refundcard" data-refundcard aria-labelledby="rf-t" hidden></section>
+                <div class="ticket-actions">
+                  <a class="cta aslink" href="../me/index.html#b2" data-when="confirmed">Xem lịch của bạn</a>
+                  <button type="button" class="ghost" data-go="1" data-when="confirmed">Xem sự kiện</button>
+                  <button type="button" class="cta" data-go="2" data-when="expired">Giữ lại chỗ</button>
+                  <button type="button" class="ghost" data-go="1" data-when="expired">Về sự kiện</button>
+                  <a class="cta aslink" href="../me/index.html#b4" data-when="cancelled">Nhắn Nhà Chung về hoàn tiền</a>
+                  <button type="button" class="ghost" data-go="6" data-when="cancelled">Về sự kiện</button>
+                  <a class="cta aslink" href="../me/index.html#b2" data-when="ended">Xem lại trong Của tôi</a>
+                  <button type="button" class="ghost" data-go="7" data-when="ended">Về sự kiện</button>
+                </div>
+                <p class="demo-note" data-demo-note>Nút xác nhận chỉ để đi tiếp trong prototype. App thật chờ chủ nhà xác nhận.</p>
+                </div>
+              </div>
+              <aside class="tside">
+                <div class="sidecard" data-side="holding">
+                  <div class="sideevent">
+                    <img src="photos/cover.jpg" alt="" loading="eager">
+                    <div><b>Bữa Chay Sân Gạch</b><span>T7 28.11 · 18:30 – 21:00</span><span data-fx-place>Quận 10 · Khu phố 4</span></div>
+                  </div>
+                  <p class="eyebrow">Đang chờ tiền về</p>
+                  <h3>Trả cho Nhà Chung</h3>
+                  <div class="sidemoney"><b data-order-total>380.000₫</b><span data-order-line>1 vé × 380.000₫</span></div>
+                  <div class="sideref"><span>Nội dung</span><b data-ref-code>BCH-7K4Q</b></div>
+                  <p class="fine">banbe không giữ tiền. Tiền đi thẳng từ ngân hàng của bạn sang Nhà Chung.</p>
+                  <a class="ghost" href="../me/index.html#b4">Nhắn Nhà Chung</a>
+                </div>
+                <div class="sidecard" data-side="confirmed" hidden>
+                  <div class="sideevent">
+                    <img src="photos/cover.jpg" alt="" loading="eager">
+                    <div><b>Bữa Chay Sân Gạch</b><span>T7 28.11 · 18:30 – 21:00</span><span data-fx-place>Quận 10 · Khu phố 4</span></div>
+                  </div>
+                  <p class="eyebrow">Vé của bạn</p>
+                  <h3><span data-order-qty>2</span> vé · <span data-order-total>760.000₫</span></h3>
+                  <dl>
+                    <div><dt>Ngày</dt><dd>T7 28.11 · 18:30 – 21:00</dd></div>
+                    <div><dt>Khu vực</dt><dd data-fx-place>Quận 10 · Khu phố 4</dd></div>
+                    <div><dt>Chủ nhà</dt><dd>Nhà Chung</dd></div>
+                    <div><dt>Xác nhận</dt><dd data-confirmed-at>25.11 · 20:41</dd></div>
+                  </dl>
+                  <a class="btn" href="../me/index.html#b2">Xem lịch của bạn</a>
+                  <button type="button" class="ghost" data-go="1">Xem sự kiện</button>
+                </div>
+                <div class="sidecard is-alert" data-side="expired" hidden>
+                  <div class="sideevent">
+                    <img src="photos/cover.jpg" alt="" loading="eager">
+                    <div><b>Bữa Chay Sân Gạch</b><span>T7 28.11 · 18:30 – 21:00</span><span data-fx-place>Quận 10 · Khu phố 4</span></div>
+                  </div>
+                  <p class="eyebrow">Hết hạn giữ chỗ</p>
+                  <h3>Chỗ đã được nhả.</h3>
+                  <p class="fine">Bạn chưa chuyển khoản trước khi hết 30 phút, nên chỗ đã mở lại cho người khác. Có thể giữ lại nếu vẫn còn chỗ.</p>
+                  <button type="button" class="btn" data-go="2">Giữ lại chỗ</button>
+                  <button type="button" class="ghost" data-go="1">Về sự kiện</button>
+                </div>
+                <div class="sidecard is-alert" data-side="cancelled" hidden>
+                  <div class="sideevent">
+                    <img src="photos/cover.jpg" alt="" loading="eager">
+                    <div><b>Bữa Chay Sân Gạch</b><span>T7 28.11 · 18:30 – 21:00</span><span data-fx-place>Quận 10 · Khu phố 4</span></div>
+                  </div>
+                  <p class="eyebrow">Việc cần làm</p>
+                  <h3>Chờ Nhà Chung chuyển hoàn</h3>
+                  <p class="fine">Hoàn 100% về tài khoản bạn đã trả. Chưa nhận thì nhắn Nhà Chung.</p>
+                  <a class="btn" href="../me/index.html#b4">Nhắn Nhà Chung</a>
+                  <a class="ghost" href="../discover/index.html">Tìm buổi khác</a>
+                </div>
+                <div class="sidecard" data-side="ended" hidden>
+                  <div class="sideevent">
+                    <img src="photos/cover.jpg" alt="" loading="eager">
+                    <div><b>Bữa Chay Sân Gạch</b><span>T7 28.11 · 18:30 – 21:00</span><span data-fx-place>Quận 10 · Khu phố 4</span></div>
+                  </div>
+                  <p class="eyebrow">Việc cần làm</p>
+                  <h3>Xem lại trong Của tôi</h3>
+                  <p class="fine">Biên nhận (nếu có) vẫn nằm trong Của tôi.</p>
+                  <a class="btn" href="../me/index.html#b2">Xem lại trong Của tôi</a>
+                  <button type="button" class="ghost" data-go="7">Về sự kiện</button>
+                </div>
+                <p class="sidefoot" data-sidefoot>Vé mở khi ngân hàng báo tiền về.</p>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section class="ev-step bankflow" data-step="bank" hidden>
+          <div class="ticket-scroll">
+            <div class="bank-wrap">
+              <div class="bank-main">
+                <div class="bank-mark" data-bank-mark aria-hidden="true"></div>
+                <p class="eyebrow" data-bank-kicker>Ngân hàng báo về</p>
+                <h1 data-bank-title>Đã nhận tiền</h1>
+                <p class="bank-lede" data-bank-lede></p>
+                <dl class="bank-rows" data-bank-rows></dl>
+                <section class="refundcard" data-bank-refund aria-labelledby="rf-t2" hidden></section>
+                <div class="bank-actions">
+                  <button type="button" class="cta" data-bank-primary></button>
+                  <button type="button" class="ghost" data-bank-secondary></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="qrsheet" data-qrsheet hidden>
+          <div class="qrsheet-card" role="dialog" aria-modal="true" aria-labelledby="qrsheet-t">
+            <div class="qrsheet-head"><h2 id="qrsheet-t">Mã QR chuyển khoản</h2><button type="button" class="headbtn" data-qr-close aria-label="Đóng"><span class="ev-ico" data-icon="close" data-icon-size="20"></span></button></div>
+            <div class="qr-sample qrsheet-qr"><div class="qr-art" data-pay-qr-art></div><span class="qr-mark" aria-hidden="true">MẪU</span></div>
+            <p class="qrsheet-money"><b data-order-total>380.000₫</b><span>nội dung <span class="mono" data-ref-code>BCH-7K4Q</span></span></p>
+            <p class="payfine">Mã mẫu cho bản thiết kế. Dùng khi bạn trả bằng điện thoại khác. Mở app ngân hàng, chọn quét mã, giữ nguyên số tiền và nội dung.</p>
+          </div>
+        </div>
+
+        <div class="rolesheet" data-rolesheet hidden>
+          <div class="rolesheet-card" role="dialog" aria-modal="true" aria-labelledby="rolesheet-title" tabindex="-1" data-rolesheet-body></div>
+        </div>
+
+        <p class="ev-toast" data-toast role="status" aria-live="polite" hidden></p>
+
+        <div class="signgate" data-signgate hidden>
+          <div class="signgate-card" role="dialog" aria-modal="true" aria-labelledby="signgate-title">
+            <button type="button" class="signgate-x" data-signgate-close aria-label="Đóng"><span class="ev-ico" data-icon="close" data-icon-size="20"></span></button>
+            <p class="eyebrow" data-signgate-kicker>Cần đăng nhập</p>
+            <h2 id="signgate-title" data-signgate-title>Giữ chỗ của bạn</h2>
+            <p data-signgate-lead>Đăng nhập để giữ chỗ. Bạn sẽ quay lại đúng sự kiện này.</p>
+            <ul class="signgate-list">
+              <li>Giữ chỗ trong vài giây, nhận vé QR</li>
+              <li>Lưu sự kiện, xem lại trên mọi thiết bị</li>
+            </ul>
+            <a class="cta aslink" href="../onboarding/index.html#b8" data-app-fallback="https://www.banbe.app/welcome">Đăng nhập</a>
+            <button type="button" class="ghost" data-signgate-close>Để sau</button>
+            <p class="fine">Lời nhắc thật của app có ba lựa chọn: Tiếp tục (tạo tài khoản), Đăng nhập, Để sau. Bản này mở cụm Onboarding.</p>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div class="bb-overview" data-overview hidden></div>
+</main>
+
+<script src="../shared/premium.js" defer></script>
+<script src="../shared/nonla.js" defer></script>
+</body>
+</html>

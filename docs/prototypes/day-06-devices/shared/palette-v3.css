@@ -1,0 +1,46 @@
+/* Ngày 5 · v3 · QUIET PAPER
+   Một nền giấy, một surface, một mực, một nhấn. Các cụm giữ nguyên bố cục
+   và token riêng; lớp này chỉ đưa paper/surface/field về cùng một họ và bỏ
+   những mảng trang trí thừa. Không đổi màu ngữ nghĩa (alert/honey/moss). */
+
+body {
+  --bb-paper: #f7f3ea;
+  --bb-paper-2: #fcfaf5;
+  --bb-field: #efe8db;
+  --bb-rule: rgba(27, 24, 19, 0.15);
+  --bb-rule-soft: rgba(27, 24, 19, 0.075);
+  --bb-clay: #9b5a3b;
+  --bb-clay-ink: #7d452b;
+}
+
+/* Event / Một cửa: giữ nguyên vai trò, chỉ đổi giấy và nhấn. */
+body .ev-screen {
+  --ev-paper: #f7f3ea;
+  --ev-surface: #fcfaf5;
+  --ev-table: #efe8d9;
+  --ev-field: #efe8db;
+  --ev-clay: #9b5a3b;
+  --ev-clay-ink: #7d452b;
+  --ev-clay-bg: #f2e6dc;
+}
+
+/* Của tôi: bỏ lớp radial trang trí; một nền giấy phẳng như các cụm khác. */
+body .v2-me .bb-screen {
+  --me-paper: #f7f3ea;
+  --me-panel: #f2ece1;
+  --me-surface: #fcfaf5;
+  --me-clay: #9b5a3b;
+  --me-clay-ink: #7d452b;
+  --me-clay-wash: rgba(155, 90, 59, 0.085);
+}
+body .v2-me .me-shell { background: var(--me-paper); }
+
+/* Onboarding: cùng giấy; bảng chờ vẫn là một sắc trầm. */
+body .v2-onboarding .bb-screen {
+  --shell-desk: #e9e2d3;
+  --shell-rail-bg: #f1ebdf;
+  --ob-panel: #f2ece1;
+}
+
+/* Dải vai là thanh trạng thái, không phải một khối màu thứ hai. */
+.roleband.rb-band { background: var(--rb-paper, var(--bb-paper)); }
