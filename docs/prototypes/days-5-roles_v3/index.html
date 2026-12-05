@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngày 5 · v3 · Năm cụm · banbe prototype</title>
+<link rel="stylesheet" href="shared/stage.css">
+<style>
+  :root { color-scheme: light; }
+  body {
+    background: var(--bb-desk, #e7e0cf);
+  }
+  .hub {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    padding: 48px 24px 64px;
+  }
+  .hub-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    color: var(--bb-muted, #5b5548);
+    font-size: 12px;
+  }
+  .hub-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bb-clay, #9c5b3b);
+    flex: none;
+  }
+  .hub-kicker {
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .hub-crumb {
+    padding-left: 10px;
+    border-left: 1px solid var(--bb-rule, rgba(27, 25, 22, 0.16));
+    white-space: nowrap;
+  }
+  .hub h1 {
+    max-width: 760px;
+    margin: 0;
+    font-family: var(--bb-serif, Georgia, serif);
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 500;
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+    color: var(--bb-ink, #1b1916);
+  }
+  .hub-lede {
+    max-width: 620px;
+    margin: 18px 0 0;
+    color: var(--bb-muted, #5b5548);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .hub-lede b { color: var(--bb-ink, #1b1916); font-weight: 600; }
+  .cluster-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 36px;
+  }
+  .cluster-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 214px;
+    padding: 22px;
+    border: 1px solid var(--bb-rule, rgba(27, 25, 22, 0.16));
+    border-radius: 20px;
+    background: var(--bb-surface, #fbf8f1);
+    color: var(--bb-ink, #1b1916);
+    text-decoration: none;
+    box-shadow: 0 10px 28px -24px rgba(27, 25, 22, 0.5);
+    transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+  }
+  .cluster-card:hover { transform: translateY(-2px); background: #fffdf7; border-color: rgba(27, 25, 22, 0.32); }
+  .cluster-card:focus-visible { outline: 2px solid var(--bb-ink, #1b1916); outline-offset: 3px; }
+  .cluster-num {
+    color: var(--bb-clay-ink, #854a2c);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .cluster-card h2 {
+    margin: 12px 0 0;
+    font-family: var(--bb-serif, Georgia, serif);
+    font-size: 29px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .cluster-card p {
+    margin: 8px 0 0;
+    color: var(--bb-muted, #5b5548);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .cluster-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 20px;
+    color: var(--bb-clay-ink, #854a2c);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .cluster-go span { font-size: 16px; line-height: 1; }
+  .hub-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 28px;
+    color: var(--bb-muted, #5b5548);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .hub-note b { color: var(--bb-ink, #1b1916); font-weight: 600; }
+  .hub-foot {
+    margin-top: 34px;
+    padding-top: 16px;
+    border-top: 1px solid var(--bb-rule, rgba(27, 25, 22, 0.16));
+    color: var(--bb-muted, #5b5548);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  @media (max-width: 900px) {
+    .cluster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .hub { padding: 30px 16px 48px; }
+    .hub-top { flex-wrap: wrap; row-gap: 4px; margin-bottom: 22px; }
+    .hub-crumb { padding-left: 0; border-left: 0; }
+    .cluster-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 28px; }
+    .cluster-card { min-height: 170px; padding: 18px; }
+    .cluster-card h2 { font-size: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cluster-card { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="hub">
+  <div class="hub-top">
+    <span class="hub-dot" aria-hidden="true"></span>
+    <span class="hub-kicker">banbe · prototype</span>
+    <span class="hub-crumb">Ngày 5/8 · v3 · Vai + linh vật</span>
+  </div>
+
+  <h1>Một lớp vai,<br>năm cụm.</h1>
+  <p class="hub-lede">
+    Chọn một cụm để mở bản prototype. Đây là bản v3: một nền giấy phẳng hơn,
+    một nhấn đất nung, và linh vật nón lá <b>có mặt ở cả năm cụm</b> — chỉ mở
+    một câu gợi ý ngắn ở bước cần quyết định. Mọi liên kết ở đây ở lại trong
+    <b>prototype</b>; thanh năm cụm trong từng trang cũng mở đúng năm cụm này.
+  </p>
+
+  <nav class="cluster-grid" aria-label="Năm cụm của ngày 5">
+    <a class="cluster-card" href="onboarding/index.html#b1">
+      <span class="cluster-num">01 · ONBOARDING</span>
+      <h2>Bắt đầu</h2>
+      <p>Welcome, câu hỏi For You, đăng nhập và màn xong. Khách, thành viên và Host.</p>
+      <span class="cluster-go">Mở cụm <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cluster-card" href="discover/index.html#b1">
+      <span class="cluster-num">02 · KHÁM PHÁ</span>
+      <h2>Home &amp; bản đồ</h2>
+      <p>Feed, tìm kiếm, khu vực và bản đồ. Cùng một màn, tám vai, quyền khác nhau.</p>
+      <span class="cluster-go">Mở cụm <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cluster-card" href="event/index.html#b1">
+      <span class="cluster-num">03 · SỰ KIỆN</span>
+      <h2>Trang sự kiện</h2>
+      <p>Chi tiết buổi, vé, người tổ chức và lớp quyền của khách, đội và Host.</p>
+      <span class="cluster-go">Mở cụm <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cluster-card" href="me/index.html#b2">
+      <span class="cluster-num">04 · CỦA TÔI</span>
+      <h2>Tài khoản</h2>
+      <p>Lịch, vé, hộp thư và tài khoản. Một người, nhiều phạm vi quyền.</p>
+      <span class="cluster-go">Mở cụm <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cluster-card" href="host/index.html#b1">
+      <span class="cluster-num">05 · HOST</span>
+      <h2>Quản lý buổi</h2>
+      <p>Chín trạng thái vận hành, đội dự án, tiền vào và cửa vào.</p>
+      <span class="cluster-go">Mở cụm <span aria-hidden="true">→</span></span>
+    </a>
+  </nav>
+
+  <p class="hub-note">
+    <span><b>51 state V3</b> · giữ nguyên</span>
+    <span><b>8 vai</b> · khách, thành viên, Host, 4 vai đội, Admin</span>
+    <span><b>Không gọi API</b> · dữ liệu mẫu</span>
+  </p>
+
+  <p class="hub-foot">
+    Ngày 5 · Vai + linh vật · 2026-12-04 · Bản xem trước để soát quyền, giao diện và nhịp gợi ý.
+    Đổi vai ở dải trong từng cụm; thanh cụm ở đầu trang luôn mở năm cụm cục bộ.
+  </p>
+</main>
+</body>
+</html>

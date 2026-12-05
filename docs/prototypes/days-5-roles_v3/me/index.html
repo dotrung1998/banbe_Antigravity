@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>banbe prototype · Ngày 5 · Của tôi · vai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/stage.css">
+<link rel="stylesheet" href="screen.css">
+<link rel="stylesheet" href="../shared/dock.css">
+<link rel="stylesheet" href="../shared/v2.css">
+<link rel="stylesheet" href="../shared/roleband.css">
+<script src="../shared/stage.js" defer></script>
+<script src="../shared/dock.js" defer></script>
+<script src="../shared/icons.js" defer></script>
+<script src="../shared/fixture.js" defer></script>
+<script src="screen.js" defer></script>
+<script src="../shared/v2.js" defer></script>
+<link rel="stylesheet" href="../shared/premium.css">
+<link rel="stylesheet" href="../shared/palette-v3.css">
+<link rel="stylesheet" href="../shared/nonla.css">
+</head>
+<body class="bb-stage-body v2 v2-me">
+
+<header class="bb-bar">
+  <div class="bb-bar-lead">
+    <span class="bb-dot" aria-hidden="true"></span>
+    <span class="bb-kicker">banbe · prototype</span>
+    <span class="bb-crumb">Ngày 5/8 · v3 · Cụm 4/5 · Của tôi · vai</span>
+  </div>
+  <nav class="bb-clusters" aria-label="Chuyển cụm">
+    <a href="../onboarding/index.html" data-cluster="onboarding">Onboarding</a>
+    <a href="../discover/index.html" data-cluster="discover">Khám phá</a>
+    <a href="../event/index.html" data-cluster="event">Sự kiện</a>
+    <a href="../me/index.html#b2" data-cluster="me" aria-current="page">Của tôi</a>
+    <a href="../host/index.html#b1" data-cluster="host">Host</a>
+  </nav>
+  <div class="bb-controls">
+    <div class="bb-sizes" role="group" aria-label="Khung xem">
+      <button type="button" data-size="390" aria-pressed="true" title="iPhone 390×844">390</button>
+      <button type="button" data-size="834" aria-pressed="false" title="iPad dọc 834×1194">834</button>
+      <button type="button" data-size="1194" aria-pressed="false" title="iPad ngang 1194×834">1194</button>
+      <button type="button" data-size="1440" aria-pressed="false" title="Browser 1440×900">1440</button>
+      <button type="button" data-size="all" aria-pressed="false" title="Xem cả 4 cạnh nhau">Cả 4</button>
+    </div>
+    <button type="button" class="bb-reset" data-reset>Làm lại</button>
+  </div>
+</header>
+
+<main class="bb-stage-main" data-stage data-cluster="me" data-steps="9">
+  <div class="bb-stage-caption">
+    <span class="bb-size-label" data-size-label>iPhone · 390×844</span>
+    <span class="bb-hint">9 trạng thái V3 · 8 vai (5 nhóm quyền) · #b1 lịch trống · #b5 một thread · #b8 khách · #b9 host</span>
+    <nav class="bb-roles" data-role-switch aria-label="Vai người xem"></nav>
+    <span class="bb-hint">Đổi vai không đổi bước · khác quyền đọc bằng chữ, không bằng màu · Back luôn về đúng chỗ vừa rời</span>
+    <nav class="bb-states" aria-label="Chuyển trạng thái của cụm">
+      <button type="button" data-step-dot="1" onclick="BBStage.go(1)">1 · Lịch trống</button>
+      <button type="button" data-step-dot="2" onclick="BBStage.go(2)">2 · Lịch có dữ liệu</button>
+      <button type="button" data-step-dot="3" onclick="BBStage.go(3)">3 · Hộp thư trống</button>
+      <button type="button" data-step-dot="4" onclick="BBStage.go(4)">4 · Danh sách thật</button>
+      <button type="button" data-step-dot="5" onclick="BBStage.go(5)">5 · Một thread</button>
+      <button type="button" data-step-dot="6" onclick="BBStage.go(6)">6 · Thread đã xoá</button>
+      <button type="button" data-step-dot="7" onclick="BBStage.go(7)">7 · Thiếu ảnh/tên</button>
+      <button type="button" data-step-dot="8" onclick="BBStage.go(8)">8 · Khách</button>
+      <button type="button" data-step-dot="9" onclick="BBStage.go(9)">9 · Host</button>
+    </nav>
+  </div>
+
+  <div class="bb-fit" data-fit>
+    <div class="bb-device" data-device="390">
+      <div class="bb-screen" id="bb-screen" data-screen-label="Của tôi"></div>
+      <div class="bb-dock-layer" data-bb-dock data-cluster="me" data-dock-active="schedule"></div>
+    </div>
+  </div>
+
+  <div class="bb-overview" data-overview hidden></div>
+</main>
+
+<script src="../shared/premium.js" defer></script>
+<script src="../shared/nonla.js" defer></script>
+</body>
+</html>

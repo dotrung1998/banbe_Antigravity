@@ -1,0 +1,1854 @@
+{
+  "capturedAt": "2026-12-04T21:20:09.010Z",
+  "base": "http://127.0.0.1:4180/days-5-roles_v3",
+  "rows": [
+    {
+      "mode": "peek",
+      "size": 56,
+      "hide": 22,
+      "peek": 34,
+      "cover": 118,
+      "right": 21,
+      "bottom": 54,
+      "tip": 0,
+      "contentEnd": 726,
+      "coverGapToFigure": 8,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 76,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "home",
+      "width": 390,
+      "state": "closed"
+    },
+    {
+      "mode": "peek",
+      "size": 56,
+      "hide": 22,
+      "peek": 56,
+      "cover": 118,
+      "right": 21,
+      "bottom": 76,
+      "tip": 131,
+      "contentEnd": 595,
+      "coverGapToFigure": 117,
+      "hit": [
+        56,
+        56
+      ],
+      "hitBottomGap": 76,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          254,
+          101
+        ],
+        "box": [
+          115,
+          603,
+          369,
+          704
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "home",
+      "width": 390,
+      "state": "open"
+    },
+    {
+      "mode": "peek",
+      "size": 64,
+      "hide": 28,
+      "peek": 36,
+      "cover": 44,
+      "right": 18,
+      "bottom": -28,
+      "tip": 0,
+      "contentEnd": 1150,
+      "coverGapToFigure": 8,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 2,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "home",
+      "width": 834,
+      "state": "closed"
+    },
+    {
+      "mode": "peek",
+      "size": 64,
+      "hide": 28,
+      "peek": 64,
+      "cover": 44,
+      "right": 18,
+      "bottom": 0,
+      "tip": 145,
+      "contentEnd": 1005,
+      "coverGapToFigure": 125,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          536,
+          1013,
+          816,
+          1100
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "none"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "home",
+      "width": 834,
+      "state": "open"
+    },
+    {
+      "mode": "band",
+      "size": 64,
+      "hide": 26,
+      "peek": 38,
+      "cover": 40,
+      "right": 24,
+      "bottom": -26,
+      "tip": 0,
+      "contentEnd": 794,
+      "coverGapToFigure": 2,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 4,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "home",
+      "width": 1194,
+      "state": "closed"
+    },
+    {
+      "mode": "band",
+      "size": 64,
+      "hide": 26,
+      "peek": 64,
+      "cover": 40,
+      "right": 24,
+      "bottom": 0,
+      "tip": 127,
+      "contentEnd": 667,
+      "coverGapToFigure": 103,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          890,
+          675,
+          1170,
+          762
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "home",
+      "width": 1194,
+      "state": "open"
+    },
+    {
+      "mode": "margin",
+      "size": 64,
+      "hide": 0,
+      "peek": 64,
+      "cover": 8,
+      "right": 8,
+      "bottom": 24,
+      "tip": 0,
+      "contentEnd": 892,
+      "coverGapToFigure": -80,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 24,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "home",
+      "width": 1440,
+      "state": "closed"
+    },
+    {
+      "mode": "margin",
+      "size": 64,
+      "hide": 0,
+      "peek": 64,
+      "cover": 8,
+      "right": 8,
+      "bottom": 24,
+      "tip": 183,
+      "contentEnd": 709,
+      "coverGapToFigure": 103,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 24,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          1152,
+          717,
+          1432,
+          804
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "home",
+      "width": 1440,
+      "state": "open"
+    },
+    {
+      "mode": "peek",
+      "size": 56,
+      "hide": 22,
+      "peek": 34,
+      "cover": 120,
+      "right": 18,
+      "bottom": 56,
+      "tip": 0,
+      "contentEnd": 724,
+      "coverGapToFigure": 8,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 78,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "event",
+      "width": 390,
+      "state": "closed"
+    },
+    {
+      "mode": "peek",
+      "size": 56,
+      "hide": 22,
+      "peek": 56,
+      "cover": 120,
+      "right": 18,
+      "bottom": 78,
+      "tip": 112,
+      "contentEnd": 612,
+      "coverGapToFigure": 98,
+      "hit": [
+        56,
+        56
+      ],
+      "hitBottomGap": 78,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          254,
+          82
+        ],
+        "box": [
+          118,
+          620,
+          372,
+          702
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "event",
+      "width": 390,
+      "state": "open"
+    },
+    {
+      "mode": "peek",
+      "size": 64,
+      "hide": 28,
+      "peek": 36,
+      "cover": 44,
+      "right": 18,
+      "bottom": -28,
+      "tip": 0,
+      "contentEnd": 1150,
+      "coverGapToFigure": 8,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 2,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "event",
+      "width": 834,
+      "state": "closed"
+    },
+    {
+      "mode": "peek",
+      "size": 64,
+      "hide": 28,
+      "peek": 64,
+      "cover": 44,
+      "right": 18,
+      "bottom": 0,
+      "tip": 137,
+      "contentEnd": 1013,
+      "coverGapToFigure": 117,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          536,
+          1021,
+          816,
+          1108
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "event",
+      "width": 834,
+      "state": "open"
+    },
+    {
+      "mode": "band",
+      "size": 64,
+      "hide": 26,
+      "peek": 38,
+      "cover": 40,
+      "right": 24,
+      "bottom": -26,
+      "tip": 0,
+      "contentEnd": 794,
+      "coverGapToFigure": 2,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 4,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "event",
+      "width": 1194,
+      "state": "closed"
+    },
+    {
+      "mode": "band",
+      "size": 64,
+      "hide": 26,
+      "peek": 64,
+      "cover": 40,
+      "right": 24,
+      "bottom": 0,
+      "tip": 0,
+      "contentEnd": 794,
+      "coverGapToFigure": -24,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          890,
+          363,
+          1170,
+          450
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "none"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "event",
+      "width": 1194,
+      "state": "open"
+    },
+    {
+      "mode": "margin",
+      "size": 64,
+      "hide": 0,
+      "peek": 64,
+      "cover": 8,
+      "right": 8,
+      "bottom": 24,
+      "tip": 0,
+      "contentEnd": 892,
+      "coverGapToFigure": -80,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 24,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "event",
+      "width": 1440,
+      "state": "closed"
+    },
+    {
+      "mode": "margin",
+      "size": 64,
+      "hide": 0,
+      "peek": 64,
+      "cover": 8,
+      "right": 8,
+      "bottom": 24,
+      "tip": 0,
+      "contentEnd": 892,
+      "coverGapToFigure": -80,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 24,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          1152,
+          363,
+          1432,
+          450
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "none"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "event",
+      "width": 1440,
+      "state": "open"
+    },
+    {
+      "mode": "peek",
+      "size": 56,
+      "hide": 22,
+      "peek": 34,
+      "cover": 42,
+      "right": 6,
+      "bottom": -22,
+      "tip": 0,
+      "contentEnd": 802,
+      "coverGapToFigure": 8,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "ticket",
+      "width": 390,
+      "state": "closed"
+    },
+    {
+      "mode": "peek",
+      "size": 56,
+      "hide": 22,
+      "peek": 56,
+      "cover": 42,
+      "right": 6,
+      "bottom": 0,
+      "tip": 112,
+      "contentEnd": 690,
+      "coverGapToFigure": 98,
+      "hit": [
+        56,
+        56
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          254,
+          82
+        ],
+        "box": [
+          130,
+          698,
+          384,
+          780
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "ticket",
+      "width": 390,
+      "state": "open"
+    },
+    {
+      "mode": "peek",
+      "size": 64,
+      "hide": 28,
+      "peek": 36,
+      "cover": 44,
+      "right": 18,
+      "bottom": -28,
+      "tip": 0,
+      "contentEnd": 1150,
+      "coverGapToFigure": 8,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 2,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "ticket",
+      "width": 834,
+      "state": "closed"
+    },
+    {
+      "mode": "peek",
+      "size": 64,
+      "hide": 28,
+      "peek": 64,
+      "cover": 44,
+      "right": 18,
+      "bottom": 0,
+      "tip": 0,
+      "contentEnd": 1150,
+      "coverGapToFigure": -20,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          536,
+          1035,
+          816,
+          1122
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "ticket",
+      "width": 834,
+      "state": "open"
+    },
+    {
+      "mode": "band",
+      "size": 64,
+      "hide": 26,
+      "peek": 38,
+      "cover": 40,
+      "right": 24,
+      "bottom": -26,
+      "tip": 0,
+      "contentEnd": 794,
+      "coverGapToFigure": 2,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 4,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "ticket",
+      "width": 1194,
+      "state": "closed"
+    },
+    {
+      "mode": "band",
+      "size": 64,
+      "hide": 26,
+      "peek": 64,
+      "cover": 40,
+      "right": 24,
+      "bottom": 0,
+      "tip": 0,
+      "contentEnd": 794,
+      "coverGapToFigure": -24,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          890,
+          675,
+          1170,
+          762
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "ticket",
+      "width": 1194,
+      "state": "open"
+    },
+    {
+      "mode": "margin",
+      "size": 64,
+      "hide": 0,
+      "peek": 64,
+      "cover": 8,
+      "right": 8,
+      "bottom": 24,
+      "tip": 0,
+      "contentEnd": 892,
+      "coverGapToFigure": -80,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 24,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "ticket",
+      "width": 1440,
+      "state": "closed"
+    },
+    {
+      "mode": "margin",
+      "size": 64,
+      "hide": 0,
+      "peek": 64,
+      "cover": 8,
+      "right": 8,
+      "bottom": 24,
+      "tip": 0,
+      "contentEnd": 892,
+      "coverGapToFigure": -80,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 24,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          1152,
+          717,
+          1432,
+          804
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "ticket",
+      "width": 1440,
+      "state": "open"
+    },
+    {
+      "mode": "peek",
+      "size": 56,
+      "hide": 22,
+      "peek": 34,
+      "cover": 118,
+      "right": 21,
+      "bottom": 54,
+      "tip": 0,
+      "contentEnd": 726,
+      "coverGapToFigure": 8,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 76,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "me",
+      "width": 390,
+      "state": "closed"
+    },
+    {
+      "mode": "peek",
+      "size": 56,
+      "hide": 22,
+      "peek": 56,
+      "cover": 118,
+      "right": 21,
+      "bottom": 76,
+      "tip": 112,
+      "contentEnd": 614,
+      "coverGapToFigure": 98,
+      "hit": [
+        56,
+        56
+      ],
+      "hitBottomGap": 76,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          254,
+          82
+        ],
+        "box": [
+          115,
+          622,
+          369,
+          704
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "me",
+      "width": 390,
+      "state": "open"
+    },
+    {
+      "mode": "peek",
+      "size": 64,
+      "hide": 28,
+      "peek": 36,
+      "cover": 44,
+      "right": 18,
+      "bottom": -28,
+      "tip": 0,
+      "contentEnd": 1150,
+      "coverGapToFigure": 8,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 2,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "me",
+      "width": 834,
+      "state": "closed"
+    },
+    {
+      "mode": "peek",
+      "size": 64,
+      "hide": 28,
+      "peek": 64,
+      "cover": 44,
+      "right": 18,
+      "bottom": 0,
+      "tip": 0,
+      "contentEnd": 1150,
+      "coverGapToFigure": -20,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          536,
+          1013,
+          816,
+          1100
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "none"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "me",
+      "width": 834,
+      "state": "open"
+    },
+    {
+      "mode": "band",
+      "size": 64,
+      "hide": 26,
+      "peek": 38,
+      "cover": 40,
+      "right": 24,
+      "bottom": -26,
+      "tip": 0,
+      "contentEnd": 794,
+      "coverGapToFigure": 2,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 4,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "me",
+      "width": 1194,
+      "state": "closed"
+    },
+    {
+      "mode": "band",
+      "size": 64,
+      "hide": 26,
+      "peek": 64,
+      "cover": 40,
+      "right": 24,
+      "bottom": 0,
+      "tip": 0,
+      "contentEnd": 794,
+      "coverGapToFigure": -24,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          890,
+          675,
+          1170,
+          762
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "me",
+      "width": 1194,
+      "state": "open"
+    },
+    {
+      "mode": "band",
+      "size": 64,
+      "hide": 26,
+      "peek": 38,
+      "cover": 40,
+      "right": 24,
+      "bottom": -26,
+      "tip": 0,
+      "contentEnd": 860,
+      "coverGapToFigure": 2,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 4,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "me",
+      "width": 1440,
+      "state": "closed"
+    },
+    {
+      "mode": "band",
+      "size": 64,
+      "hide": 26,
+      "peek": 64,
+      "cover": 40,
+      "right": 24,
+      "bottom": 0,
+      "tip": 0,
+      "contentEnd": 860,
+      "coverGapToFigure": -24,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          1136,
+          741,
+          1416,
+          828
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "me",
+      "width": 1440,
+      "state": "open"
+    },
+    {
+      "mode": "peek",
+      "size": 56,
+      "hide": 22,
+      "peek": 34,
+      "cover": 118,
+      "right": 21,
+      "bottom": 54,
+      "tip": 0,
+      "contentEnd": 726,
+      "coverGapToFigure": 8,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 76,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "host",
+      "width": 390,
+      "state": "closed"
+    },
+    {
+      "mode": "peek",
+      "size": 56,
+      "hide": 22,
+      "peek": 56,
+      "cover": 118,
+      "right": 21,
+      "bottom": 76,
+      "tip": 112,
+      "contentEnd": 614,
+      "coverGapToFigure": 98,
+      "hit": [
+        56,
+        56
+      ],
+      "hitBottomGap": 76,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          254,
+          82
+        ],
+        "box": [
+          115,
+          622,
+          369,
+          704
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "host",
+      "width": 390,
+      "state": "open"
+    },
+    {
+      "mode": "peek",
+      "size": 64,
+      "hide": 28,
+      "peek": 36,
+      "cover": 44,
+      "right": 18,
+      "bottom": -28,
+      "tip": 0,
+      "contentEnd": 1150,
+      "coverGapToFigure": 8,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 2,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "host",
+      "width": 834,
+      "state": "closed"
+    },
+    {
+      "mode": "peek",
+      "size": 64,
+      "hide": 28,
+      "peek": 64,
+      "cover": 44,
+      "right": 18,
+      "bottom": 0,
+      "tip": 0,
+      "contentEnd": 1150,
+      "coverGapToFigure": -20,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          536,
+          1013,
+          816,
+          1100
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "none"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "host",
+      "width": 834,
+      "state": "open"
+    },
+    {
+      "mode": "band",
+      "size": 64,
+      "hide": 26,
+      "peek": 38,
+      "cover": 40,
+      "right": 24,
+      "bottom": -26,
+      "tip": 0,
+      "contentEnd": 794,
+      "coverGapToFigure": 2,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 4,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "host",
+      "width": 1194,
+      "state": "closed"
+    },
+    {
+      "mode": "band",
+      "size": 64,
+      "hide": 26,
+      "peek": 64,
+      "cover": 40,
+      "right": 24,
+      "bottom": 0,
+      "tip": 127,
+      "contentEnd": 667,
+      "coverGapToFigure": 103,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          890,
+          675,
+          1170,
+          762
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "host",
+      "width": 1194,
+      "state": "open"
+    },
+    {
+      "mode": "margin",
+      "size": 64,
+      "hide": 0,
+      "peek": 64,
+      "cover": 8,
+      "right": 8,
+      "bottom": 24,
+      "tip": 0,
+      "contentEnd": 892,
+      "coverGapToFigure": -80,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 24,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "host",
+      "width": 1440,
+      "state": "closed"
+    },
+    {
+      "mode": "margin",
+      "size": 64,
+      "hide": 0,
+      "peek": 64,
+      "cover": 8,
+      "right": 8,
+      "bottom": 24,
+      "tip": 183,
+      "contentEnd": 709,
+      "coverGapToFigure": 103,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 24,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          1152,
+          717,
+          1432,
+          804
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "host",
+      "width": 1440,
+      "state": "open"
+    },
+    {
+      "mode": "peek",
+      "size": 56,
+      "hide": 22,
+      "peek": 34,
+      "cover": 42,
+      "right": 6,
+      "bottom": -22,
+      "tip": 0,
+      "contentEnd": 802,
+      "coverGapToFigure": 8,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "onboarding",
+      "width": 390,
+      "state": "closed"
+    },
+    {
+      "mode": "peek",
+      "size": 56,
+      "hide": 22,
+      "peek": 56,
+      "cover": 42,
+      "right": 6,
+      "bottom": 0,
+      "tip": 112,
+      "contentEnd": 690,
+      "coverGapToFigure": 98,
+      "hit": [
+        56,
+        56
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          254,
+          82
+        ],
+        "box": [
+          130,
+          698,
+          384,
+          780
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "onboarding",
+      "width": 390,
+      "state": "open"
+    },
+    {
+      "mode": "peek",
+      "size": 64,
+      "hide": 28,
+      "peek": 36,
+      "cover": 44,
+      "right": 18,
+      "bottom": -28,
+      "tip": 0,
+      "contentEnd": 1150,
+      "coverGapToFigure": 8,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 2,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "onboarding",
+      "width": 834,
+      "state": "closed"
+    },
+    {
+      "mode": "peek",
+      "size": 64,
+      "hide": 28,
+      "peek": 64,
+      "cover": 44,
+      "right": 18,
+      "bottom": 0,
+      "tip": 0,
+      "contentEnd": 1150,
+      "coverGapToFigure": -20,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          536,
+          1035,
+          816,
+          1122
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "onboarding",
+      "width": 834,
+      "state": "open"
+    },
+    {
+      "mode": "band",
+      "size": 64,
+      "hide": 26,
+      "peek": 38,
+      "cover": 40,
+      "right": 24,
+      "bottom": -26,
+      "tip": 0,
+      "contentEnd": 794,
+      "coverGapToFigure": 2,
+      "hit": [
+        44,
+        44
+      ],
+      "hitBottomGap": 4,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "onboarding",
+      "width": 1194,
+      "state": "closed"
+    },
+    {
+      "mode": "band",
+      "size": 64,
+      "hide": 26,
+      "peek": 64,
+      "cover": 40,
+      "right": 24,
+      "bottom": 0,
+      "tip": 0,
+      "contentEnd": 794,
+      "coverGapToFigure": -24,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 0,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          890,
+          675,
+          1170,
+          762
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "onboarding",
+      "width": 1194,
+      "state": "open"
+    },
+    {
+      "mode": "margin",
+      "size": 64,
+      "hide": 0,
+      "peek": 64,
+      "cover": 8,
+      "right": 8,
+      "bottom": 24,
+      "tip": 0,
+      "contentEnd": 892,
+      "coverGapToFigure": -80,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 24,
+      "hint": {
+        "rect": [
+          20,
+          20
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": null,
+      "painted": [],
+      "errors": [],
+      "name": "onboarding",
+      "width": 1440,
+      "state": "closed"
+    },
+    {
+      "mode": "margin",
+      "size": 64,
+      "hide": 0,
+      "peek": 64,
+      "cover": 8,
+      "right": 8,
+      "bottom": 24,
+      "tip": 0,
+      "contentEnd": 892,
+      "coverGapToFigure": -80,
+      "hit": [
+        64,
+        64
+      ],
+      "hitBottomGap": 24,
+      "hint": {
+        "rect": [
+          0,
+          0
+        ],
+        "targetInset": "-12px"
+      },
+      "bubble": {
+        "rect": [
+          280,
+          87
+        ],
+        "box": [
+          1152,
+          717,
+          1432,
+          804
+        ],
+        "insideFrame": true,
+        "overChrome": false,
+        "overlaps": [],
+        "overlapCount": 0,
+        "textClipped": false,
+        "tail": "point"
+      },
+      "painted": [],
+      "errors": [],
+      "name": "onboarding",
+      "width": 1440,
+      "state": "open"
+    }
+  ]
+}

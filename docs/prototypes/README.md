@@ -42,7 +42,8 @@ copy `shared/template/` — stage, rail 4 khung, nút Làm lại, deep link, tha
 **Từ ngày 4, V3 của ngày 3 là chuẩn.** `day-03-states_V3/` có 51 state trên 5 cụm (onboarding 9 · discover 7 ·
 event 17 · me 9 · host 9), cùng một bộ type/spacing/icon, fixture và dock. Ngày 4 copy nguyên 5 cụm V3 rồi mới thêm
 nhịp; ngày 5–7 copy bản ngày trước. V1 (`day-03-states/`) và V2 (`day-03-states_V2/`) chỉ còn là lịch sử để so,
-không dùng làm baseline mới.
+không dùng làm baseline mới. Bản trình bày mới nhất của ngày 5 là `days-5-roles_v3/` (2026-12-04, "Quiet paper +
+nón lá") — đọc README và `AUDIT-v3.md` trong đó; state/URL/dữ liệu không đổi so với v2.
 
 ## 6 luật
 
@@ -154,3 +155,6 @@ git, còn `decisions/*.json` thì có (quyết định là lịch sử).
 | 2026-11-27 | Tách thành **5 mission/ngày** (mỗi cụm một tin), thêm `STANDARD.md` + `shared/` (stage 4 khung, Làm lại, deep link, capture); mỗi tin có việc riêng của cụm |
 | 2026-11-27 | Thêm `RESEARCH-SOURCES.md`: mỗi cụm 2 nguồn ngoài + 1 trong, và 8 skill đã cài dùng đúng việc; STANDARD §0 bắt buộc ghi nguồn. Glance: nút **↺ Hỏi lại**, tab “Đã cài” mở file local (không 404). Bản ngày 1 cũ bị bỏ, ngày 1 làm lại từ mission mới |
 | 2026-11-30 | Chốt **V3 của ngày 3** (`day-03-states_V3/`, 51 state) làm baseline; mission ngày 4–8 đọc/copy V3 thay V1/V2, câu hỏi Glance ngày 4–8 cập nhật theo state V3 |
+| 2026-12-02 | Ngày 5 bản v2 (`days-5-roles_v2/`): lớp vai 8 danh tính, bảng quyền 5×8, cổng chặn có lý do, admin remove có điều kiện; review UI/UX với Hermes `frontend` (`research/hermes-bot-review.md`) |
+| 2026-12-04 | Ngày 5 bản v3 (`days-5-roles_v3/`, "Quiet paper + nón lá"): một paper/surface, clay chỉ cho trạng thái, bố cục nới ở 1100 px, hàng một sự kiện 680 px từ 700 px, companion nón lá trong chrome (9 biểu cảm, 44×44, bubble không đè chữ); 48 ảnh đo 24 tổ hợp × đóng/mở. Chỉ là trình bày: state/URL/dữ liệu giữ nguyên v2 |
+| 2026-12-05 | Commit `days-5-roles_v3/` (83 tệp text; PNG frame bị gitignore) + ghi trạng thái thang vào vault: `docs/second-brain/wiki/prototype-ladder.md`. Ngày 7 có `decisions/day-07.json` nhưng `continuity.md` chưa viết; ngày 8 chưa review |

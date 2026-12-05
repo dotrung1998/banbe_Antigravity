@@ -1,0 +1,318 @@
+/* Ngày 5 · v3 · linh vật nón lá
+   Một bạn nhỏ **lấp ló** ở góc dưới phải của khung màn (.bb-device): chỉ
+   nhô nón + mặt lên khỏi dock/thanh đáy (hoặc mép dưới màn hình khi không
+   có thanh), phần thân còn lại bị cắt đúng đường mép thanh. Nhờ vậy không
+   cần dải giấy riêng để chứa hình. Ở desktop 1440 hình đứng trọn trong lề
+   giấy phải; 1194 giữ một dải 40 px sát đáy. nonla.js đặt
+   --nl-right/--nl-bottom để nó luôn đứng trên dock, thanh giữ chỗ, chân
+   onboarding hay ô soạn tin, và lùi sang trái một cột đặt vé ghim ở mép
+   phải. Hộp của companion không bắt chạm; chỉ hình nhân vật, nhãn gợi ý
+   và bubble bắt chạm.
+
+   Cỡ theo bề rộng khung: 56px ở 390, 64px từ 752 — một bạn nhỏ nép góc,
+   không phải một nhân vật chiếm nửa cột phải. Không phóng to thêm ở
+   desktop (Hermes `lead`, xem research/hermes-mascot-compact.md).
+   Vị trí là hình học thuần: mép dưới khung, mép phải khung, và đường cắt
+   do dock/thanh đáy hoặc chính mép khung. Không màn nào phải chừa cột
+   hay dải riêng; các cụm chỉ cắt vùng cuộn của mình ở --nl-cover.
+
+   Palette: paper · surface · ink · một nhấn clay đã có. Linh vật giữ bảng
+   màu của non-la-motion-study (rơm, da, áo đất nung). */
+
+/* One size for the figure, shared by .bb-screen (parent of every screen) and
+   .nl-companion (its sibling inside .bb-device). --nl-cover is set by
+   nonla.js on .bb-device: the frame's bottom minus the figure's visible top
+   + 8 px (or the 40 px band at 1194). Screens cut their scroll area to it;
+   it must NOT be declared here, or this value would shadow the device's. */
+.bb-screen,
+.nl-companion {
+  --nl-size: clamp(56px, calc(56px + (100cqw - 390px) * 0.0221), 64px);
+  --nl-hide: 0px;
+  --nl-lift: 0px;
+}
+
+.nl-companion {
+  --nl-paper: #f7f3ea;
+  --nl-surface: #fcfaf5;
+  --nl-ink: #1b1813;
+  --nl-muted: rgba(27, 24, 19, 0.62);
+  --nl-rule: rgba(27, 24, 19, 0.15);
+  --nl-clay: #9b5a3b;
+  /* The hat brim spans the whole sprite box, so the box is the figure's
+     width. Hit-testing still follows the painted shapes only (see below). */
+  --nl-fig-w: var(--nl-size);
+
+  position: absolute;
+  right: var(--nl-right, 10px);
+  bottom: var(--nl-bottom, 10px);
+  z-index: 36; /* above the dock layer (35) and the screen's own bars; below modals (40+). Open sheets/menus hide it (nonla.js). */
+  /* Resting: the top ~55% of the figure shows; --nl-hide is the rest of the
+     body, cut at the dock/bar top or at the screen's bottom edge. */
+  width: var(--nl-fig-w);
+  height: var(--nl-size);
+  pointer-events: none;
+  font-family: var(--bb-sans, "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  color: var(--nl-ink);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    right 280ms cubic-bezier(0.22, 0.8, 0.3, 1),
+    bottom 280ms cubic-bezier(0.22, 0.8, 0.3, 1),
+    opacity 200ms ease,
+    visibility 0s linear 0s;
+}
+/* Tapped: the figure slides up out of its hiding place, then the bubble
+   opens beside its face. Closing puts it back behind the edge. */
+.nl-companion.is-open {
+  bottom: calc(var(--nl-bottom, 10px) + var(--nl-lift, 0px));
+}
+.nl-companion[data-away="true"] {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms ease, visibility 0s linear 160ms;
+}
+.nl-companion > .nl-hint,
+.nl-companion > .nl-bubble { pointer-events: auto; }
+
+/* Embed/capture mode makes the device static; the figure needs a box. */
+html[data-embed] .bb-device:has(> .nl-companion) { position: relative; }
+
+/* ── the figure ───────────────────────────────────────────────────── */
+.nl-mascot {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 40% 40% 24% 24%;
+  background: none;
+  color: var(--nl-ink);
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  -webkit-tap-highlight-color: transparent;
+  /* The square around the character stays click-through: only the painted
+     hat, face, body and legs take the pointer, and the click bubbles up to
+     this button. */
+  pointer-events: none;
+}
+.nl-mascot .nl-figure {
+  --nl-tilt: 0deg;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: block;
+  width: var(--nl-size);
+  height: var(--nl-size);
+  margin-left: calc(var(--nl-size) / -2);
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 50% 92%;
+  filter: drop-shadow(0 6px 11px rgba(27, 24, 19, 0.14));
+  animation: nl-idle 5.6s ease-in-out infinite;
+  -webkit-user-drag: none;
+  user-select: none;
+  clip-path: inset(0 0 var(--nl-hide, 0px) 0);
+  transition:
+    transform 160ms cubic-bezier(0.22, 0.8, 0.3, 1),
+    clip-path 260ms cubic-bezier(0.22, 0.8, 0.3, 1);
+  cursor: pointer;
+}
+.nl-companion.is-open .nl-figure { clip-path: inset(0); }
+/* A 44 px transparent target in front of the visible part. The figure's
+   painted shapes are clipped, so the button alone would only be as tall as
+   the peek (34–38 px); this box reaches 10 px above the hat and stops at the
+   cut line, so it never steals a tap from the dock/bar below. */
+.nl-hit {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  border-radius: 999px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+/* Standing fully in the paper margin: the whole figure is tappable. */
+.nl-companion[data-mode="margin"] .nl-hit,
+.nl-companion.is-open .nl-hit {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin-left: 0;
+  border-radius: 40% 40% 24% 24%;
+}
+.nl-mascot[data-expression="curious"] .nl-figure { --nl-tilt: -1.4deg; }
+.nl-mascot[data-expression="thinking"] .nl-figure { --nl-tilt: 1.2deg; animation-duration: 6.6s; }
+.nl-mascot[data-expression="cozy"] .nl-figure { animation-duration: 7.6s; }
+.nl-mascot[data-expression="cheer"] .nl-figure { animation-duration: 4.6s; }
+.nl-companion.is-open .nl-figure { animation: none; transform: translateY(-1px) rotate(-2deg); }
+.nl-mascot.is-changing .nl-figure { animation: nl-pop 260ms cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+.nl-mascot:hover .nl-figure { transform: translateY(-2px); }
+.nl-mascot:focus-visible { outline: 2px solid var(--nl-ink); outline-offset: 4px; }
+
+/* Breathing + a slow sway; the feet stay planted (origin at the soles). */
+@keyframes nl-idle {
+  0%, 100% { transform: translateY(0) scale(1, 1) rotate(var(--nl-tilt)); }
+  30% { transform: translateY(-0.8px) scale(1.004, 1.012) rotate(calc(var(--nl-tilt) - 0.9deg)); }
+  50% { transform: translateY(-1.2px) scale(1.005, 1.015) rotate(var(--nl-tilt)); }
+  70% { transform: translateY(-0.8px) scale(1.004, 1.012) rotate(calc(var(--nl-tilt) + 0.9deg)); }
+}
+@keyframes nl-pop {
+  0% { transform: scale(0.94) rotate(var(--nl-tilt)); }
+  62% { transform: scale(1.04) rotate(calc(var(--nl-tilt) - 0.8deg)); }
+  100% { transform: scale(1) rotate(var(--nl-tilt)); }
+}
+/* New tip for this step: pop up from the edge, then a little wave. */
+.nl-companion.is-hello .nl-mascot { animation: nl-hello 1.2s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+@keyframes nl-hello {
+  0% { transform: translateY(10%) scale(0.95); }
+  22% { transform: translateY(-4%) scale(1.03); }
+  36% { transform: translateY(0) scale(1) rotate(0deg); }
+  50% { transform: rotate(-5deg); }
+  64% { transform: rotate(4deg); }
+  78% { transform: rotate(-2.5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* ── hint: one “?” badge on the hat at every width ─────────────────────
+   In peek mode the figure is mostly cut away; a floating “Gợi ý” pill next
+   to it would be a second, bigger object than the mascot itself. The badge
+   rides the hat, the bubble's kicker says “Gợi ý”. */
+.nl-hint {
+  position: absolute;
+  top: 8%;
+  right: 4%;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 2px solid var(--nl-surface);
+  border-radius: 999px;
+  background: var(--nl-clay);
+  color: var(--nl-surface);
+  font: 700 10px/1 var(--bb-sans, sans-serif);
+  font-size: 0;
+  box-shadow: 0 6px 14px -8px rgba(27, 24, 19, 0.6);
+  cursor: pointer;
+}
+.nl-hint::before { content: "?"; font-size: 10.5px; line-height: 1; }
+/* Keep a 44px target around the small badge. */
+.nl-hint::after { content: ""; position: absolute; inset: -12px; }
+.nl-hint[hidden] { display: none; }
+.nl-hint:hover { background: var(--nl-ink); }
+.nl-hint:focus-visible { outline: 2px solid var(--nl-ink); outline-offset: 2px; }
+.nl-hint:not([hidden]) { animation: nl-hint-in 220ms cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+.nl-companion.is-open .nl-hint { display: none; }
+@keyframes nl-hint-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ── bubble: beside the figure at face height, tail at the face ──────── */
+.nl-bubble {
+  position: absolute;
+  /* Beside the figure, not on it: the hat brim spans the whole box, so any
+     overlap cuts the brim. The tail (6 px) is the only part that reaches
+     back toward the face. */
+  right: calc(100% + 2px);
+  bottom: calc(var(--nl-size) * 0.3);
+  z-index: 3;
+  box-sizing: border-box;
+  width: 254px;
+  max-width: calc(100cqw - 24px);
+  padding: 12px 34px 12px 14px;
+  border: 1px solid var(--nl-rule);
+  border-radius: 16px;
+  background: var(--nl-surface);
+  box-shadow: 0 18px 40px -24px rgba(27, 24, 19, 0.55);
+  text-align: left;
+  transform-origin: 100% 70%;
+  animation: nl-bubble-in 200ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+.nl-bubble::after {
+  content: "";
+  position: absolute;
+  top: var(--nl-tail-y, calc(100% - 26px));
+  right: -6px;
+  width: 10px;
+  height: 10px;
+  border-right: 1px solid var(--nl-rule);
+  border-top: 1px solid var(--nl-rule);
+  background: var(--nl-surface);
+  transform: rotate(45deg);
+}
+/* Not enough room on the left: sit on the hat, tail pointing down. */
+.nl-companion[data-bubble="above"] .nl-bubble {
+  right: 0;
+  bottom: calc(100% + 8px);
+  transform-origin: 85% 100%;
+}
+.nl-companion[data-tail="none"] .nl-bubble::after { display: none; }
+.nl-companion[data-bubble="above"] .nl-bubble::after {
+  top: auto;
+  bottom: -6px;
+  right: calc(var(--nl-fig-w) / 2 - 5px);
+  border-top: 0;
+  border-bottom: 1px solid var(--nl-rule);
+}
+@keyframes nl-bubble-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+.nl-bubble[hidden] { display: none; }
+.nl-kicker {
+  display: block;
+  margin: 0 0 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--nl-muted);
+}
+.nl-text {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--nl-ink);
+}
+.nl-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--nl-muted);
+  cursor: pointer;
+}
+.nl-close::before { content: ""; position: absolute; inset: -8px; }
+.nl-close:hover { background: rgba(27, 24, 19, 0.06); color: var(--nl-ink); }
+.nl-close:focus-visible { outline: 2px solid var(--nl-ink); outline-offset: 2px; }
+.nl-close svg { display: block; }
+
+@container screen (min-width: 834px) {
+  .nl-bubble { width: 280px; padding: 14px 38px 14px 16px; }
+  .nl-text { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-companion { transition: none; }
+  .nl-mascot .nl-figure { transition: none; }
+  .nl-figure,
+  .nl-mascot,
+  .nl-bubble,
+  .nl-hint:not([hidden]) { animation: none !important; }
+  .nl-companion.is-open .nl-figure,
+  .nl-mascot:hover .nl-figure { transform: none; }
+}

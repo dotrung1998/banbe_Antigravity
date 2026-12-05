@@ -1,0 +1,221 @@
+/* ============================================================
+   Day 4 · Event cluster — motion layer on top of V3.
+   Nothing here moves layout, hides copy, or delays a control:
+   every entrance starts from a readable position with opacity 1.
+   The timings are the contract written in ../motion.md:
+     entrance      380 ms  (bar 160, title 300, stub 280)
+     view change   320 ms
+     press          110 ms
+     QR reveal     180 ms
+     state tint    180 ms
+   ============================================================ */
+.ev-screen {
+  --m-in: 380ms;
+  --m-cta: 160ms;
+  --m-view: 320ms;
+  --m-press: 110ms;
+  --m-qr: 180ms;
+  --m-state: 220ms;
+  --m-ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --m-ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ---------- entrance: the CTA is readable first, the hero settles last ---------- */
+/* The hero clip only trims 5% of the bottom edge; parallax still owns transform.
+   Day-4 decision “subtle”: 24px / 3% at the end of the 260px scroll ramp,
+   lighter than V3's 36px / 4%, and switched off entirely under Reduce Motion. */
+@keyframes evHeroSettle {
+  from { clip-path: inset(0 0 5% 0); }
+  to { clip-path: inset(0); }
+}
+.v23-hero-img {
+  transform: translateY(calc(var(--dp, 0) * 24px)) scale(calc(1 + var(--dp, 0) * 0.03));
+  animation: evHeroSettle var(--m-in) var(--m-ease-soft) both;
+}
+
+/* Title starts 14px low but fully opaque: it can be read during the move. */
+@keyframes evTitleIn {
+  from { translate: 0 14px; }
+  to { translate: 0 0; }
+}
+.v23-ttl {
+  animation: evTitleIn 300ms var(--m-ease-out) 40ms both;
+}
+
+/* The paper stub settles under the hero; it never fades out of legibility. */
+@keyframes evStubIn {
+  from { translate: 0 14px; }
+  to { translate: 0 0; }
+}
+.v23-stub {
+  animation: evStubIn 280ms var(--m-ease-out) both;
+}
+
+/* The floating bar carries the CTA. It is visible from the first frame and
+   finishes in 160 ms, well before the 380 ms hero. */
+@keyframes evBarIn {
+  from { translate: 0 10px; }
+  to { translate: 0 0; }
+}
+.v23-bar[data-wide="false"] {
+  animation: evBarIn var(--m-cta) var(--m-ease-out) both;
+}
+/* At >=1100 the bar lives inside the stub; the stub already carries the settle. */
+.v23-bar[data-wide="true"] {
+  animation: none;
+}
+
+/* ---------- screen change: 300–500 ms, content only ---------- */
+/* The bottom bar on Reserve is a sibling, so the CTA never fades with the form. */
+@keyframes evViewIn {
+  from { opacity: 0.72; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.ev-step.flow:not([hidden]) .flow-scroll,
+.ev-step.ticketflow:not([hidden]) .ticket-scroll {
+  animation: evViewIn var(--m-view) var(--m-ease-out) both;
+}
+
+/* A state card that appears inside the same detail screen: a short, readable settle. */
+@keyframes evNoteIn {
+  from { opacity: 0.78; translate: 0 5px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.v23-note:not([hidden]) {
+  animation: evNoteIn var(--m-state) var(--m-ease-out) both;
+}
+
+/* ---------- state feedback: tint, never a number animation ---------- */
+.statusstrip {
+  transition: background-color var(--m-qr) var(--m-ease-out), border-color var(--m-qr) var(--m-ease-out);
+}
+.stamp {
+  transition: color var(--m-qr) var(--m-ease-out), border-color var(--m-qr) var(--m-ease-out);
+}
+@keyframes evQrState {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+.qr-live:not([hidden]),
+.qr-locked:not([hidden]),
+.qr-void:not([hidden]) {
+  animation: evQrState var(--m-state) var(--m-ease-out) both;
+}
+
+/* ---------- press: visible in 110 ms, no layout shift ---------- */
+.cta,
+.btn,
+.ghost,
+.v23-reserve,
+.v23-ghostbtn,
+.v23-chip,
+.v23-savechip,
+.v23-nbtn,
+.pager button,
+.copyrow {
+  transition:
+    transform var(--m-press) var(--m-ease-out),
+    background-color 120ms linear,
+    border-color 120ms linear,
+    color 120ms linear;
+}
+.cta:active:not(:disabled),
+.btn:active:not(:disabled),
+.ghost:active:not(:disabled),
+.v23-reserve:active:not(:disabled),
+.v23-ghostbtn:active:not(:disabled),
+.v23-chip:active:not(:disabled),
+.v23-savechip:active:not(:disabled),
+.v23-nbtn:active:not(:disabled),
+.pager button:active:not(:disabled),
+.copyrow:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* ---------- QR reveal: the sheet is usable on frame one ---------- */
+@keyframes evScrimIn {
+  from { background-color: rgba(12, 11, 9, 0); }
+  to { background-color: rgba(12, 11, 9, 0.5); }
+}
+@keyframes evSheetIn {
+  from { translate: 0 8px; }
+  to { translate: 0 0; }
+}
+.qrsheet:not([hidden]) {
+  animation: evScrimIn 140ms linear both;
+}
+.qrsheet:not([hidden]) .qrsheet-card {
+  animation: evSheetIn var(--m-qr) var(--m-ease-out) both;
+}
+
+/* ---------- states 14–17: the money result is static ---------- */
+/* No entrance, no counter, no transform on the bank sheet; only the text changes. */
+.ev-step.bankflow,
+.ev-step.bankflow .bank-main,
+.ev-step.bankflow .bank-rows,
+.ev-step.bankflow .bank-rows > div,
+.ev-step.bankflow .bank-actions {
+  animation: none;
+  transition: none;
+}
+
+/* ---------- Reduce Motion: the same screens, no travel ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .v23-hero-img {
+    animation: none !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+  .v23-ttl {
+    animation: none !important;
+    translate: none !important;
+    opacity: 1 !important;
+  }
+  .v23-stub,
+  .v23-bar,
+  .ev-step.flow .flow-scroll,
+  .ev-step.ticketflow .ticket-scroll,
+  .v23-note,
+  .qr-live,
+  .qr-locked,
+  .qr-void {
+    animation: none !important;
+    translate: none !important;
+    opacity: 1 !important;
+  }
+  .qrsheet,
+  .qrsheet:not([hidden]) .qrsheet-card {
+    animation: none !important;
+  }
+  .qrsheet-card {
+    translate: none !important;
+    opacity: 1 !important;
+  }
+  .statusdot {
+    animation: none !important;
+  }
+  .cta,
+  .btn,
+  .ghost,
+  .v23-reserve,
+  .v23-ghostbtn,
+  .v23-chip,
+  .v23-savechip,
+  .v23-nbtn,
+  .pager button,
+  .copyrow {
+    transition: none !important;
+  }
+  .cta:active:not(:disabled),
+  .btn:active:not(:disabled),
+  .ghost:active:not(:disabled),
+  .v23-reserve:active:not(:disabled),
+  .v23-ghostbtn:active:not(:disabled),
+  .v23-chip:active:not(:disabled),
+  .v23-savechip:active:not(:disabled),
+  .v23-nbtn:active:not(:disabled),
+  .pager button:active:not(:disabled),
+  .copyrow:active:not(:disabled) {
+    transform: none;
+  }
+}
