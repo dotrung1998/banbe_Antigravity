@@ -2,13 +2,13 @@
   "version": 2,
   "areas": [
     {
-      "title": "Secondary screens (iOS)",
+      "title": "Inbox & notifications (iOS)",
       "anchors": [
         "apps/ios/BanbeApp/State/AppState.swift",
         "apps/ios/BanbeApp/State/AppState+EventPrefs.swift",
-        "apps/ios/BanbeApp/State/AppState+Following.swift"
+        "apps/ios/BanbeApp/State/AppState+Schedule.swift"
       ],
-      "label": "Secondary screens (iOS)"
+      "label": "Inbox & notifications (iOS)"
     },
     {
       "title": "Web App Shell & Theme",
@@ -23,7 +23,7 @@
       "anchors": [
         "apps/ios/BanbeApp/Views/Project/ProjectSheets.swift",
         "apps/ios/BanbeApp/Views/Project/ProjectPostSheets.swift",
-        "apps/ios/BanbeApp/Views/Project/ProjectComponents.swift"
+        "apps/ios/BanbeApp/Views/Project/ProjectTeamTab.swift"
       ]
     },
     {
@@ -35,10 +35,19 @@
       ]
     },
     {
-      "title": "AppState+Data.swift",
+      "title": "Home.jsx",
       "anchors": [
-        "apps/ios/BanbeApp/State/AppState+Data.swift",
-        "apps/ios/BanbeApp/Services/MediaResolver.swift"
+        "src/lib/mapDiscovery.js",
+        "src/lib/homeDiscovery.js",
+        "src/lib/locationTree.js"
+      ]
+    },
+    {
+      "title": "AppState+Payments.swift",
+      "anchors": [
+        "apps/ios/BanbeApp/State/AppState+Payments.swift",
+        "apps/ios/BanbeApp/Views/PaymentViews.swift",
+        "apps/ios/BanbeApp/Views/VerificationsView.swift"
       ]
     },
     {
@@ -58,25 +67,17 @@
       ]
     },
     {
-      "title": "AppState+Payments.swift",
+      "title": "AppState+Data.swift",
       "anchors": [
-        "apps/ios/BanbeApp/State/AppState+Payments.swift"
+        "apps/ios/BanbeApp/State/AppState+Data.swift"
       ]
     },
     {
-      "title": "EventDetail.jsx",
+      "title": "URL",
       "anchors": [
-        "src/screens/EventDetail.jsx",
-        "src/lib/eventDetailPresentation.js",
-        "src/lib/reserveBarV23.js"
-      ]
-    },
-    {
-      "title": "ref_node_assert",
-      "anchors": [
-        "src/lib/homeDiscovery.js",
-        "src/lib/browse.js",
-        "src/lib/unifiedDiscovery.js"
+        "apps/ios/BanbeApp/Models/BookingAttendee.swift",
+        "apps/ios/BanbeApp/Models/GiftTicket.swift",
+        "apps/ios/BanbeApp/App/UITestFixtures.swift"
       ]
     },
     {
@@ -89,19 +90,11 @@
       "label": "Schema & migrations (SQL)"
     },
     {
-      "title": "Params",
+      "title": "Components.swift",
       "anchors": [
-        "apps/ios/BanbeApp/State/AppState+ProjectRefunds.swift",
-        "apps/ios/BanbeApp/State/AppState+ProjectMoney.swift",
-        "apps/ios/BanbeApp/State/AppState+Project.swift"
-      ]
-    },
-    {
-      "title": "URL",
-      "anchors": [
-        "apps/ios/BanbeApp/Models/BookingAttendee.swift",
-        "apps/ios/BanbeApp/Models/GiftTicket.swift",
-        "apps/ios/BanbeApp/App/UITestFixtures.swift"
+        "apps/ios/BanbeApp/Views/Components.swift",
+        "apps/ios/BanbeApp/Views/EventPreferencesViews.swift",
+        "apps/ios/BanbeApp/Views/RefundAccountsView.swift"
       ]
     },
     {
@@ -114,11 +107,35 @@
       "label": "Tour, calendar & sharing (web)"
     },
     {
+      "title": "CreateEventView",
+      "anchors": [
+        "apps/ios/BanbeApp/Views/OnboardingViews.swift",
+        "apps/ios/BanbeApp/Lib/CreateProgress.swift",
+        "apps/ios/BanbeApp/Lib/CreateFieldGuide.swift"
+      ]
+    },
+    {
+      "title": "ViEn",
+      "anchors": [
+        "apps/ios/BanbeApp/Lib/V23Rules.swift",
+        "apps/ios/BanbeApp/Views/BrowseView.swift",
+        "apps/ios/BanbeApp/Views/HomeV23Sections.swift"
+      ]
+    },
+    {
       "title": "EventDetailView",
       "anchors": [
         "apps/ios/BanbeApp/Views/EventDetailView.swift",
-        "apps/ios/BanbeApp/Views/RefundedView.swift",
-        "apps/ios/BanbeApp/Lib/EventDetailTabs.swift"
+        "apps/ios/BanbeApp/Lib/Haptics.swift",
+        "apps/ios/BanbeApp/Views/RefundedView.swift"
+      ]
+    },
+    {
+      "title": "SupabaseService",
+      "anchors": [
+        "apps/ios/BanbeApp/State/AppState+AdminTeam.swift",
+        "apps/ios/BanbeApp/State/AppState+ProjectRefunds.swift",
+        "apps/ios/BanbeApp/State/AppState+Pulse.swift"
       ]
     },
     {
@@ -126,91 +143,81 @@
       "anchors": [
         "src/state/BanBeContext.jsx",
         "src/lib/eventMarket.js",
-        "src/lib/adminEvents.js"
+        "src/lib/mediaUrls.js"
       ]
     },
     {
-      "title": "AppState+Rewards.swift",
+      "title": "HomeShellV5Views.swift",
       "anchors": [
-        "apps/ios/BanbeApp/State/AppState+Rewards.swift",
-        "apps/ios/BanbeApp/State/AppState+DisputeExport.swift"
-      ]
-    },
-    {
-      "title": "CreateEventView",
-      "anchors": [
-        "apps/ios/BanbeApp/Views/OnboardingViews.swift"
-      ]
-    },
-    {
-      "title": "MapExplore.jsx",
-      "anchors": [
-        "src/lib/mapDiscovery.js",
-        "src/lib/locationTree.js",
-        "src/lib/mapTimeWindow.js"
-      ]
-    },
-    {
-      "title": "events.js",
-      "anchors": [
-        "src/data/events.js",
-        "src/lib/countdown.js",
-        "src/lib/paymentDocument.js"
-      ]
-    },
-    {
-      "title": "Rewards.jsx",
-      "anchors": [
-        "src/lib/rewards.js",
-        "src/screens/sheets/ProfileShareSheet.jsx",
-        "src/lib/keychain.js"
-      ]
-    },
-    {
-      "title": "Components.swift",
-      "anchors": [
-        "apps/ios/BanbeApp/Views/Components.swift",
-        "apps/ios/BanbeApp/Lib/Motion.swift"
-      ]
-    },
-    {
-      "title": "HomeHeroSection",
-      "anchors": [
+        "apps/ios/BanbeApp/Views/HomeView.swift",
         "apps/ios/BanbeApp/Views/HomeShellV5Views.swift",
         "apps/ios/BanbeApp/Views/HomeDiscoveryViews.swift"
+      ]
+    },
+    {
+      "title": "ScheduleScreen",
+      "anchors": [
+        "apps/ios/BanbeApp/Lib/Analytics.swift",
+        "apps/ios/BanbeApp/Views/ScheduleView.swift",
+        "apps/ios/BanbeApp/Lib/PublicEntry.swift"
       ]
     },
     {
       "title": "AccountView",
       "anchors": [
         "apps/ios/BanbeApp/Views/AccountView.swift",
-        "apps/ios/BanbeApp/Lib/ActionCenter.swift",
-        "apps/ios/BanbeApp/Lib/Badges.swift"
+        "apps/ios/BanbeApp/Views/SimpleShellHomeViews.swift",
+        "apps/ios/BanbeApp/Views/AccountGroupView.swift"
       ]
     },
     {
-      "title": "AppState+Team.swift",
+      "title": "EventDetail.jsx",
       "anchors": [
-        "apps/ios/BanbeApp/State/AppState+Team.swift",
-        "apps/ios/BanbeApp/Views/ActivityViews.swift"
+        "src/screens/EventDetail.jsx",
+        "src/lib/reserveBarV23.js",
+        "src/lib/reserveBar.js"
+      ]
+    },
+    {
+      "title": "countdown.js",
+      "anchors": [
+        "src/lib/countdown.js",
+        "src/lib/paymentDocument.js",
+        "src/components/home/HostHome.jsx"
+      ]
+    },
+    {
+      "title": "NotificationsView",
+      "anchors": [
+        "apps/ios/BanbeApp/Views/MessagingViews.swift",
+        "apps/ios/BanbeApp/Views/ActivityViews.swift",
+        "apps/ios/BanbeApp/Lib/SystemMessageLocale.swift"
+      ]
+    },
+    {
+      "title": "EventPlanActions.jsx",
+      "anchors": [
+        "src/screens/sheets/ProfileShareSheet.jsx",
+        "src/lib/analytics.js",
+        "src/screens/EventPlanActions.jsx"
       ]
     },
     {
       "title": "ProjectUI.jsx",
       "anchors": [
         "src/components/project/ProjectUI.jsx",
-        "src/components/project/ProjectSheets.jsx",
-        "src/components/project/ProjectTopics.jsx"
+        "src/components/project/ProjectDayOf.jsx",
+        "src/components/project/ProjectSheets.jsx"
       ]
     },
     {
-      "title": "Inbox & notifications (iOS)",
+      "title": "Secondary screens (iOS)",
       "anchors": [
         "apps/ios/BanbeApp/State/AppState.swift",
-        "apps/ios/BanbeApp/Lib/Analytics.swift",
-        "apps/ios/BanbeApp/State/AppState+Reports.swift"
+        "apps/ios/BanbeApp/State/AppState+EventPrefs.swift",
+        "apps/ios/BanbeApp/State/AppState+Following.swift"
       ],
-      "label": "Inbox & notifications (iOS)"
+      "label": "Secondary screens (iOS)"
     }
   ]
 }

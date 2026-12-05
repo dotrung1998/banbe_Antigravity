@@ -19,12 +19,12 @@ tags: [code-graph]
 
 ## Connected areas
 
-- [[graph/secondary-screens-ios|Secondary screens (iOS)]] — 105 edges
-- [[graph/pressablebuttonstyle|PressableButtonStyle]] — 9 edges
+- [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] — 102 edges
+- [[graph/eventdetailview|EventDetailView]] — 22 edges
+- [[graph/pressablebuttonstyle|PressableButtonStyle]] — 10 edges
 - [[graph/appstate-data-swift|AppState+Data.swift]] — 7 edges
-- [[graph/homeherosection|HomeHeroSection]] — 6 edges
-- [[graph/components-swift|Components.swift]] — 5 edges
-- [[graph/eventdetailview|EventDetailView]] — 4 edges
+- [[graph/components-swift|Components.swift]] — 7 edges
+- [[graph/homeshellv5views-swift|HomeShellV5Views.swift]] — 6 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]
