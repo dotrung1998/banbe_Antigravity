@@ -15,8 +15,8 @@ The vault is `docs/second-brain/` ([[START-HERE]] → [[Home]]). It is a living 
 produces durable information updates it in the same session**, before the work is called done:
 
 - a shipped/changed feature, prototype pass, migration or operational run → the owning `.claude/notes/` note **and**
-  the country it changes in the vault: a `wiki/` note for durable knowledge (or the existing wiki note it belongs to),
-  and a line in `Home.md`'s live/current sections;
+  the vault entry it changes: a `wiki/` note for durable knowledge (or the existing wiki note it belongs to), plus a
+  line in `Home.md`'s live/current sections;
 - a choice that would be re-argued → one row in `Decisions.md` (long version in `.claude/notes/`);
 - changed code → refresh the graph (`graphify update .` then `node scripts/second-brain-code-graph.mjs`) so the code map
   is not stale;
