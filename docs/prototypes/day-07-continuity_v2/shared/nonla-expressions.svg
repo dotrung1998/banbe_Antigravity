@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="nonla-sprite" aria-hidden="true" style="--straw:#EDCB86;--straw-hi:#FCEBC0;--straw-2:#B98A45;--straw-line:rgba(125,82,28,.26);--band:#FFF5DC;--skin:#F7D4AE;--skin-2:#E7B488;--cheek:#EE8468;--hair:#2F241E;--cloth:#C2623D;--cloth-2:#9B4628;--cloth-hi:#D9845E;--pants:#4A3328;--shoe:#3B2A22;--face:#2A1E17;--tongue:#E07A62;--shade:rgba(27,25,22,.16)">
+  <defs>
+    <linearGradient id="nl-straw" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--straw-hi, #FCEBC0)"/>
+      <stop offset="52%" stop-color="var(--straw, #EDCB86)"/>
+      <stop offset="100%" stop-color="var(--straw-2, #B98A45)"/>
+    </linearGradient>
+    <clipPath id="nl-headclip"><circle cx="100" cy="100" r="37"/></clipPath>
+    <clipPath id="nl-bodyclip"><path d="M78 128 C 84 124 116 124 122 128 C 128 140 131 154 129 164 C 112 170 88 170 71 164 C 69 154 72 140 78 128 Z"/></clipPath>
+
+    <g id="nl-body">
+      <ellipse cx="100" cy="184" rx="36" ry="5" fill="var(--shade, rgba(27,25,22,.16))"/>
+      <g>
+        <path d="M90 158 v15" fill="none" stroke="var(--pants, #4A3328)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M80 178 a8 5 0 0 1 16 0 z" fill="var(--shoe, #3B2A22)"/>
+        <rect x="80" y="177" width="16" height="3" rx="1.5" fill="var(--shoe, #3B2A22)"/>
+      </g>
+      <g>
+        <path d="M110 158 v15" fill="none" stroke="var(--pants, #4A3328)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M104 178 a8 5 0 0 1 16 0 z" fill="var(--shoe, #3B2A22)"/>
+        <rect x="104" y="177" width="16" height="3" rx="1.5" fill="var(--shoe, #3B2A22)"/>
+      </g>
+      <path d="M78 128 C 84 124 116 124 122 128 C 128 140 131 154 129 164 C 112 170 88 170 71 164 C 69 154 72 140 78 128 Z" fill="var(--cloth, #C2623D)"/>
+      <g clip-path="url(#nl-bodyclip)">
+        <path d="M112 120 C 126 134 132 152 128 172 L 140 172 L 140 120 Z" fill="var(--cloth-2, #9B4628)" opacity=".45"/>
+        <path d="M80 132 C 76 142 75 152 76 160" fill="none" stroke="var(--cloth-hi, #D9845E)" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+        <path d="M70 163 C 88 169 112 169 130 163" fill="none" stroke="var(--cloth-2, #9B4628)" stroke-width="3"/>
+      </g>
+      <path d="M100 137 V 166" fill="none" stroke="var(--cloth-2, #9B4628)" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="104" cy="147" r="1.7" fill="var(--band, #FFF5DC)"/>
+      <circle cx="104" cy="156" r="1.7" fill="var(--band, #FFF5DC)"/>
+    </g>
+
+    <g id="nl-head">
+      <circle cx="100" cy="100" r="37" fill="var(--skin, #F7D4AE)"/>
+      <g clip-path="url(#nl-headclip)">
+        <ellipse cx="100" cy="150" rx="44" ry="18" fill="var(--skin-2, #E7B488)" opacity=".32"/>
+        <path d="M56 116 C 60 104 63 95 69 90 C 76 92 83 90 87 84 C 92 89 99 90 104 85 C 110 91 121 93 131 90 C 137 95 140 104 144 116 L 144 50 L 56 50 Z" fill="var(--hair, #2F241E)"/>
+        <ellipse cx="100" cy="91" rx="38" ry="5" fill="var(--hair, #2F241E)" opacity=".18"/>
+        <path d="M80 72 C 90 67 104 67 114 70" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <path d="M26 78 C 64 69 136 69 174 78 C 136 96 64 96 26 78 Z" fill="var(--straw-2, #B98A45)"/>
+      <path d="M100 30 C 82 44 54 64 26 78 C 64 92 136 92 174 78 C 146 64 118 44 100 30 Z" fill="url(#nl-straw)"/>
+      <path d="M77.8 44.4 Q 100 50.7 122.2 44.4" fill="none" stroke="var(--straw-line, rgba(125,82,28,.26))" stroke-width="1.3"/>
+      <path d="M61.5 55.0 Q 100 65.9 138.5 55.0" fill="none" stroke="var(--straw-line, rgba(125,82,28,.26))" stroke-width="1.3"/>
+      <path d="M45.2 65.5 Q 100 81.1 154.8 65.5" fill="none" stroke="var(--straw-line, rgba(125,82,28,.26))" stroke-width="1.3"/>
+      <path d="M100 32 L 62 86 M100 32 V 89 M100 32 L 138 86" fill="none" stroke="var(--straw-line, rgba(125,82,28,.26))" stroke-width="1" opacity=".55"/>
+      <path d="M98 33 C 86 44 66 58 46 72 C 56 72 66 70 74 66 C 84 54 92 42 98 33 Z" fill="var(--straw-hi, #FCEBC0)" opacity=".55"/>
+      <path d="M29 79 C 66 92 134 92 171 79" fill="none" stroke="var(--band, #FFF5DC)" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M26 78 C 64 94 136 94 174 78" fill="none" stroke="var(--straw-2, #B98A45)" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="100" cy="30.5" r="2.6" fill="var(--straw-2, #B98A45)"/>
+    </g>
+
+    <g id="nl-arm-down">
+      <path fill="var(--cloth, #C2623D)" d="M73.23 134.71Q65.21 144.56 63.32 151.54L70.56 156.54Q73.77 150.46 82.77 141.29Z"/>
+      <circle r="7.8" fill="var(--skin, #F7D4AE)" stroke="var(--skin-2, #E7B488)" stroke-width="1" cx="66.94" cy="154.04"/>
+      <path fill="var(--cloth, #C2623D)" d="M116.93 140.81Q126.10 152.06 129.21 160.09L136.91 155.83Q135.19 147.01 127.07 135.19Z"/>
+      <circle r="7.8" fill="var(--skin, #F7D4AE)" stroke="var(--skin-2, #E7B488)" stroke-width="1" cx="133.06" cy="157.96"/>
+    </g>
+
+    <g id="nl-arm-up">
+      <path fill="var(--cloth, #C2623D)" d="M78 132 C 72 122 64 110 55 101 L 63 94 C 72 102 79 112 86 124 Z"/>
+      <circle r="7.8" fill="var(--skin, #F7D4AE)" stroke="var(--skin-2, #E7B488)" stroke-width="1" cx="58" cy="95"/>
+      <path fill="var(--cloth, #C2623D)" d="M122 132 C 128 122 136 110 145 101 L 137 94 C 128 102 121 112 114 124 Z"/>
+      <circle r="7.8" fill="var(--skin, #F7D4AE)" stroke="var(--skin-2, #E7B488)" stroke-width="1" cx="142" cy="95"/>
+    </g>
+
+    <g id="nl-arm-chin">
+      <path fill="var(--cloth, #C2623D)" d="M73.23 134.71Q65.21 144.56 63.32 151.54L70.56 156.54Q73.77 150.46 82.77 141.29Z"/>
+      <circle r="7.8" fill="var(--skin, #F7D4AE)" stroke="var(--skin-2, #E7B488)" stroke-width="1" cx="66.94" cy="154.04"/>
+      <path fill="var(--cloth, #C2623D)" d="M119 139 C 126 135 127 127 120 121 L 111 127 C 114 130 113 134 110 137 Z"/>
+      <circle r="7.6" fill="var(--skin, #F7D4AE)" stroke="var(--skin-2, #E7B488)" stroke-width="1" cx="109" cy="120"/>
+    </g>
+
+    <g id="nl-arm-point">
+      <path fill="var(--cloth, #C2623D)" d="M73.23 134.71Q65.21 144.56 63.32 151.54L70.56 156.54Q73.77 150.46 82.77 141.29Z"/>
+      <circle r="7.8" fill="var(--skin, #F7D4AE)" stroke="var(--skin-2, #E7B488)" stroke-width="1" cx="66.94" cy="154.04"/>
+      <path fill="var(--cloth, #C2623D)" d="M119 139 C 128 139 138 137 145 133 L 142 125 C 134 128 127 129 120 129 Z"/>
+      <circle r="7.6" fill="var(--skin, #F7D4AE)" stroke="var(--skin-2, #E7B488)" stroke-width="1" cx="146" cy="129"/>
+      <path d="M152 124 l4 -5 M153 129 l7 -1" fill="none" stroke="var(--straw-2, #B98A45)" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+    </g>
+
+    <g id="nl-arm-fold">
+      <path fill="var(--cloth, #C2623D)" d="M78 134 C 86 140 94 144 100 146 L 100 138 C 94 136 86 133 80 129 Z"/>
+      <path fill="var(--cloth, #C2623D)" d="M122 134 C 114 140 106 144 100 146 L 100 138 C 106 136 114 133 120 129 Z"/>
+      <circle r="7" fill="var(--skin, #F7D4AE)" stroke="var(--skin-2, #E7B488)" stroke-width="1" cx="94" cy="144"/>
+      <circle r="7" fill="var(--skin, #F7D4AE)" stroke="var(--skin-2, #E7B488)" stroke-width="1" cx="106" cy="144"/>
+    </g>
+
+    <g id="nl-arm-fist">
+      <path fill="var(--cloth, #C2623D)" d="M73.23 134.71Q65.21 144.56 63.32 151.54L70.56 156.54Q73.77 150.46 82.77 141.29Z"/>
+      <circle r="7.8" fill="var(--skin, #F7D4AE)" stroke="var(--skin-2, #E7B488)" stroke-width="1" cx="66.94" cy="154.04"/>
+      <path fill="var(--cloth, #C2623D)" d="M119 139 C 127 136 132 130 134 124 L 126 119 C 124 125 121 128 116 130 Z"/>
+      <circle r="7.7" fill="var(--skin, #F7D4AE)" stroke="var(--skin-2, #E7B488)" stroke-width="1" cx="134" cy="121"/>
+    </g>
+
+    <g id="nl-face-calm">
+      <ellipse cx="78" cy="116" rx="6.4" ry="3.8" fill="var(--cheek, #EE8468)" opacity=".38"/>
+      <ellipse cx="122" cy="116" rx="6.4" ry="3.8" fill="var(--cheek, #EE8468)" opacity=".38"/>
+      <ellipse cx="89.31" cy="105.19" rx="4.5" ry="5.8" fill="var(--face, #2A1E17)"/>
+      <circle cx="90.91" cy="102.79" r="1.8" fill="#fff"/>
+      <ellipse cx="113.31" cy="105.19" rx="4.5" ry="5.8" fill="var(--face, #2A1E17)"/>
+      <circle cx="114.91" cy="102.79" r="1.8" fill="#fff"/>
+      <path d="M95 117 q5 5 10 0" fill="none" stroke="var(--face, #2A1E17)" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+
+    <g id="nl-face-warm">
+      <ellipse cx="78" cy="116" rx="7" ry="4" fill="var(--cheek, #EE8468)" opacity=".48"/>
+      <ellipse cx="122" cy="116" rx="7" ry="4" fill="var(--cheek, #EE8468)" opacity=".48"/>
+      <path d="M84 106 q5 -6 10 0 M106 106 q5 -6 10 0" fill="none" stroke="var(--face, #2A1E17)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M93 113 Q100 123 107 113 Q100 118 93 113 Z" fill="var(--face, #2A1E17)"/>
+      <path d="M97 118 Q100 121 103 118 Z" fill="var(--tongue, #E07A62)"/>
+    </g>
+
+    <g id="nl-face-curious">
+      <path d="M82 96 q7 -4 13 -1 M105 95 q7 -2 13 2" fill="none" stroke="var(--face, #2A1E17)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="78" cy="116" rx="6.4" ry="3.8" fill="var(--cheek, #EE8468)" opacity=".38"/>
+      <ellipse cx="122" cy="116" rx="6.4" ry="3.8" fill="var(--cheek, #EE8468)" opacity=".38"/>
+      <ellipse cx="91" cy="104.5" rx="4.4" ry="5.5" fill="var(--face, #2A1E17)"/>
+      <circle cx="92.8" cy="102" r="1.7" fill="#fff"/>
+      <ellipse cx="115" cy="104" rx="4.4" ry="5.5" fill="var(--face, #2A1E17)"/>
+      <circle cx="116.8" cy="101.5" r="1.7" fill="#fff"/>
+      <ellipse cx="101" cy="117" rx="3" ry="2.4" fill="none" stroke="var(--face, #2A1E17)" stroke-width="2"/>
+    </g>
+
+    <g id="nl-face-thinking">
+      <path d="M83 97 q6 -3 12 0 M105 97 q6 -3 12 0" fill="none" stroke="var(--face, #2A1E17)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="78" cy="116" rx="6.4" ry="3.8" fill="var(--cheek, #EE8468)" opacity=".3"/>
+      <ellipse cx="122" cy="116" rx="6.4" ry="3.8" fill="var(--cheek, #EE8468)" opacity=".3"/>
+      <ellipse cx="91" cy="105" rx="4.2" ry="5.2" fill="var(--face, #2A1E17)"/>
+      <circle cx="92.5" cy="102.5" r="1.6" fill="#fff"/>
+      <ellipse cx="115" cy="105" rx="4.2" ry="5.2" fill="var(--face, #2A1E17)"/>
+      <circle cx="116.5" cy="102.5" r="1.6" fill="#fff"/>
+      <path d="M95 118 h10" fill="none" stroke="var(--face, #2A1E17)" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+
+    <g id="nl-face-wink">
+      <ellipse cx="78" cy="116" rx="7" ry="4" fill="var(--cheek, #EE8468)" opacity=".48"/>
+      <ellipse cx="122" cy="116" rx="7" ry="4" fill="var(--cheek, #EE8468)" opacity=".48"/>
+      <ellipse cx="89.31" cy="105.19" rx="4.5" ry="5.8" fill="var(--face, #2A1E17)"/>
+      <circle cx="90.91" cy="102.79" r="1.8" fill="#fff"/>
+      <path d="M107 106 q5 -5 10 0" fill="none" stroke="var(--face, #2A1E17)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M92 113 Q100 122 108 113 Q100 117 92 113 Z" fill="var(--face, #2A1E17)"/>
+      <path d="M97 117 Q100 120 103 117 Z" fill="var(--tongue, #E07A62)"/>
+    </g>
+
+    <g id="nl-face-focus">
+      <path d="M83 99 q6 2 12 5 M117 99 q-6 2 -12 5" fill="none" stroke="var(--face, #2A1E17)" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="78" cy="116" rx="6.4" ry="3.8" fill="var(--cheek, #EE8468)" opacity=".3"/>
+      <ellipse cx="122" cy="116" rx="6.4" ry="3.8" fill="var(--cheek, #EE8468)" opacity=".3"/>
+      <ellipse cx="89.5" cy="106" rx="4.6" ry="3.8" fill="var(--face, #2A1E17)"/>
+      <circle cx="91" cy="104.5" r="1.4" fill="#fff"/>
+      <ellipse cx="113.5" cy="106" rx="4.6" ry="3.8" fill="var(--face, #2A1E17)"/>
+      <circle cx="115" cy="104.5" r="1.4" fill="#fff"/>
+      <path d="M95 118 h10" fill="none" stroke="var(--face, #2A1E17)" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+
+    <g id="nl-face-cheer">
+      <ellipse cx="78" cy="116" rx="7" ry="4" fill="var(--cheek, #EE8468)" opacity=".48"/>
+      <ellipse cx="122" cy="116" rx="7" ry="4" fill="var(--cheek, #EE8468)" opacity=".48"/>
+      <path d="M84 106 q5 -6 10 0 M106 106 q5 -6 10 0" fill="none" stroke="var(--face, #2A1E17)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M92 112 Q100 124 108 112 Q100 117 92 112 Z" fill="var(--face, #2A1E17)"/>
+      <path d="M96 117 Q100 122 104 117 Z" fill="var(--tongue, #E07A62)"/>
+    </g>
+
+    <g id="nl-face-cozy">
+      <ellipse cx="78" cy="116" rx="7" ry="4" fill="var(--cheek, #EE8468)" opacity=".42"/>
+      <ellipse cx="122" cy="116" rx="7" ry="4" fill="var(--cheek, #EE8468)" opacity=".42"/>
+      <path d="M84 106 q5 4 10 0 M106 106 q5 4 10 0" fill="none" stroke="var(--face, #2A1E17)" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="100" cy="119" rx="3.2" ry="4.3" fill="var(--face, #2A1E17)"/>
+      <ellipse cx="100" cy="121" rx="2.2" ry="2" fill="var(--tongue, #E07A62)"/>
+    </g>
+
+    <g id="nl-face-listening">
+      <path d="M83 96 q7 -5 13 -1 M104 95 q7 -3 13 1" fill="none" stroke="var(--face, #2A1E17)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="78" cy="116" rx="6.4" ry="3.8" fill="var(--cheek, #EE8468)" opacity=".36"/>
+      <ellipse cx="122" cy="116" rx="6.4" ry="3.8" fill="var(--cheek, #EE8468)" opacity=".36"/>
+      <ellipse cx="89.31" cy="105.19" rx="4.8" ry="6.2" fill="var(--face, #2A1E17)"/>
+      <circle cx="91" cy="102.5" r="1.9" fill="#fff"/>
+      <ellipse cx="113.31" cy="105.19" rx="4.8" ry="6.2" fill="var(--face, #2A1E17)"/>
+      <circle cx="115" cy="102.5" r="1.9" fill="#fff"/>
+      <path d="M95 117 q5 4 10 0" fill="none" stroke="var(--face, #2A1E17)" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <g id="nl-spark" fill="none" stroke="var(--straw-2, #B98A45)" stroke-width="1.7" stroke-linecap="round">
+      <path d="M47 84 l-6 -4 M55 72 l-2 -7 M145 76 l5 -6 M152 89 l8 -2"/>
+    </g>
+    <g id="nl-dots" fill="var(--straw-2, #B98A45)">
+      <circle cx="145" cy="67" r="2.4"/><circle cx="153" cy="59" r="3.2"/><circle cx="161" cy="49" r="4"/>
+    </g>
+    <g id="nl-zzz" fill="none" stroke="var(--straw-2, #B98A45)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M145 72 h8 l-8 8 h8"/><path d="M155 59 h5 l-5 5 h5" opacity=".7"/>
+    </g>
+  </defs>
+
+  <symbol id="nonla-calm" viewBox="18 24 164 164">
+    <use href="#nl-body"/><use href="#nl-head"/><use href="#nl-face-calm"/><use href="#nl-arm-down"/>
+  </symbol>
+  <symbol id="nonla-warm" viewBox="18 24 164 164">
+    <use href="#nl-body"/><use href="#nl-head"/><use href="#nl-face-warm"/><use href="#nl-arm-down"/>
+  </symbol>
+  <symbol id="nonla-curious" viewBox="18 24 164 164">
+    <use href="#nl-body"/>
+    <g transform="rotate(-6 100 100)"><use href="#nl-head"/><use href="#nl-face-curious"/></g>
+    <use href="#nl-arm-down"/>
+  </symbol>
+  <symbol id="nonla-thinking" viewBox="18 24 164 164">
+    <use href="#nl-body"/>
+    <g transform="rotate(3 100 100)"><use href="#nl-head"/><use href="#nl-face-thinking"/></g>
+    <use href="#nl-arm-chin"/><use href="#nl-dots"/>
+  </symbol>
+  <symbol id="nonla-wink" viewBox="18 24 164 164">
+    <use href="#nl-body"/><use href="#nl-head"/><use href="#nl-face-wink"/><use href="#nl-arm-point"/>
+  </symbol>
+  <symbol id="nonla-focus" viewBox="18 24 164 164">
+    <use href="#nl-body"/><use href="#nl-head"/><use href="#nl-face-focus"/><use href="#nl-arm-fist"/>
+  </symbol>
+  <symbol id="nonla-cheer" viewBox="18 24 164 164">
+    <use href="#nl-body"/><use href="#nl-arm-up"/><use href="#nl-head"/><use href="#nl-face-cheer"/><use href="#nl-spark"/>
+  </symbol>
+  <symbol id="nonla-cozy" viewBox="18 24 164 164">
+    <use href="#nl-body"/>
+    <g transform="rotate(-3 100 100)"><use href="#nl-head"/><use href="#nl-face-cozy"/></g>
+    <use href="#nl-arm-fold"/><use href="#nl-zzz"/>
+  </symbol>
+  <symbol id="nonla-listening" viewBox="18 24 164 164">
+    <use href="#nl-body"/><use href="#nl-head"/><use href="#nl-face-listening"/><use href="#nl-arm-down"/>
+  </symbol>
+</svg>

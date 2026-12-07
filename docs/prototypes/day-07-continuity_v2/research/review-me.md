@@ -1,0 +1,48 @@
+# Review · cụm `me` ("Của tôi") · day-07-continuity
+
+Chụp 390x844 và 1440 (stage chuẩn) cho b1..b9, 3 ảnh cuộn, 5 ảnh click. Ảnh: `/private/tmp/claude-501/s/159719774545/scratchpad/me/`.
+Lưu ý: cụm thật là **Lịch (b1-2), Hộp thư (b3-6), Tài khoản (b7-9)**. Không có state "Vé" riêng, "Đã lưu" chỉ là một khối gập trong Lịch, "Cài đặt" nằm cuối b7 (phải cuộn).
+
+**Verdict**
+- Clarity 6/10: sạch, chữ Việt tự nhiên, nhưng người mới không biết Lịch/Hộp thư/Tài khoản khác gì, và "Vai · Thành viên / Bảng quyền" là thứ của người làm prototype, không phải người dùng.
+- Premium 5.5/10: serif tiêu đề và palette kem đẹp, nhưng màn trống, mascot nón lá là sticker 40px, nhiều khoảng chết, chrome dev chiếm 15% màn.
+- Continuity 6.5/10: Back/dock ổn, nhưng "Khám phá" trong Lịch đổi vai ngầm và b9 tự mâu thuẫn.
+
+## P0
+
+1. **b1-b9 · 390+1440 · Dải "Vai · Thành viên / Bảng quyền" nằm trong app.** Chiếm ~64px dưới tiêu đề ở mọi màn, là công cụ review (bảng 8 vai, "Manager/Finance/Lane lead"), không phải UI sản phẩm. Làm màn trông như tool nội bộ, đẩy nội dung xuống, lặp ở 9/9 state. Fix: ẩn dải trong khung điện thoại (chỉ giữ ở `.bb-caption`/stage), hoặc thu thành chip 28px trong header Tài khoản. File: `shared/roleband.css` (`.v2-roleband` / selector dải vai), render ở `me/screen.js` (tìm "Bảng quyền", ~dòng 1449 khu `roleBand`).
+2. **b1/b2/b3/b4 · 390 · Mascot nón lá là sticker 40px kẹt góc phải-dưới, đè sát dock, có badge "?" nhỏ.** Không có tính cách, không dẫn dắt. Trong b1 và b3 (màn trống) lẽ ra nó là nhân vật chính. Fix: ở empty state b1, b3, b6 đặt nón lá 96-120px, biểu cảm "chờ"/"vẫy" trong thẻ trống thay vì khối chữ; ngoài empty state giữ bubble nhưng dịch lên trên dock ≥12px và hit area 44. File: `shared/nonla.css` (`.nonla`, vị trí fixed), `shared/nonla.js`, `nonla-expressions.svg`.
+3. **b2 · 390 → "Khám phá" (toggle trong Lịch).** Bấm sang Home như **Khách** (dải đổi thành "Vai · Khách", banner "Bạn đang xem với tư cách khách") dù đang là Thành viên. Phá continuity: người dùng đã đăng nhập bị coi là khách, cùng tab "Khám phá" lại nhảy sang cụm khác thay vì lọc tại chỗ. Fix: truyền `?role=` (hoặc sessionStorage vai) khi link sang `../discover/index.html#b1`; hoặc bỏ toggle và thay bằng link "Tìm sự kiện". File: `me/screen.js` (nút Khám phá của segmented, ~dòng 727/818), `shared/continuity.js`.
+4. **b9 · 390 · Tự mâu thuẫn:** dải nói "4 buổi sắp tới", thẻ nói "Chưa có sự kiện, chưa có đội", KPI "chưa có / 0 / 0 / chưa có". Host thấy ngay số liệu giả. Fix: một nguồn dữ liệu; nếu 4 buổi thì hiện "4 sự kiện", "Nhận tiền"/"Đội ngũ" có số thật, bỏ empty card. File: `me/screen.js` (khối host ~1195-1240, dải vai ở `roleband.js`/`isHostRole`).
+
+## P1
+
+5. **b1 · 390 · Màn đầu tiên là một lịch trống 70% màn.** Tuần 7 ngày + "Hôm nay, Thứ Bảy 28 tháng 11" + hộp "Chưa có kế hoạch nào" nhỏ, còn ~170px trống trước dock. Lần đầu mở không thấy lý do để quay lại. Fix: thẻ trống lớn với nón lá + 2 gợi ý buổi thật (ảnh, giờ, giá) + CTA đặc "Tìm sự kiện", bỏ link chữ gạch chân. File: `me/screen.js` (render empty b1, ~960-980), `screen.css` (`.me-empty`).
+6. **b1,b2 · 390 · Nút "Hôm nay" mờ như disabled** (chữ xám 1.5:1 trên kem) dù là điều khiển chính của lịch. Fix: chữ `--ink`, viền 1px, hoặc ẩn khi đã ở hôm nay. File: `screen.css` (`.me-today-btn` / nút đầu header), kiểm `:disabled` style.
+7. **b2 · 390 · "Đã lưu 2 sự kiện +" nằm trên "Hôm nay" nhưng gập mặc định, dấu "+" 10px.** Người dùng không biết Đã lưu là danh sách, tab Vé không tồn tại; "Vé sắp tới 0" ở b7 không dẫn đi đâu. Fix: biến thành segmented 3 phần "Lịch · Vé · Đã lưu", hoặc ít nhất dòng Đã lưu cao 56, chevron 44. File: `me/screen.js` (khối saved, ~dòng 700-730), `screen.css` (`.me-saved-head`).
+8. **b2 · 390 · Một buổi duy nhất trong ngày: cột giờ "18:30" cách tiêu đề ~70px, đường dọc + chấm clay lơ lửng, không có giờ kết thúc, giá "380.000đ" dính dòng phụ.** Rhythm lỏng, ba vùng không thẳng hàng với "⋯" (36px). Fix: dòng 72px: giờ cột 56px canh phải, tiêu đề 17/600, dòng phụ 13 tách "Quận 10" và giá về phải (cột giá canh phải, tabular-nums), "⋯" 44x44. File: `screen.css` (`.me-row`, `.me-time`, `.me-more`).
+9. **b3,b4,b6 · 390 · "Hoạt động · 0 cuộc" + dấu "?" 20px** gọi Hộp thư là "Hoạt động" và đếm "cuộc"; tiêu đề trang là "Hộp thư". Hai từ cho một khái niệm; "cuộc" trơ trọi khó hiểu. Fix: "Tin nhắn", bỏ đếm hoặc "2 cuộc trò chuyện"; "?" ≥ 44 hit area hoặc bỏ. Copy ở `me/screen.js` (tìm "Hoạt động", "cuộc"), `.me-help` trong `screen.css`.
+10. **b3 · 390 · Hộp thư trống: thẻ trắng nhạt viền mảnh, ~140px, nửa dưới màn trống.** Copy "Nhắn cho người tổ chức từ trang sự kiện" đúng nhưng nhạt; link "Tìm sự kiện" 13px gạch chân (chạm <44). Fix: như #5, CTA nút đặc 48px "Xem sự kiện để nhắn host". File: `screen.js` empty b3, `.me-link`.
+11. **b6 · 390 · "Đã xoá với bạn" là tiêu đề to nhưng nó là thông báo, còn thread vẫn hiện bên dưới.** Đọc như lỗi: xoá rồi sao vẫn thấy? Hierarchy ngược (thông báo > danh sách). Fix: toast/banner nhỏ 13px "Đã xoá 1 cuộc · Hoàn tác" phía trên, danh sách còn lại là nội dung chính. File: `me/screen.js` (b6 ~ khối "Đã xoá với bạn").
+12. **b7 · 390 · Tài khoản: "Hồ sơ đang thiếu" là hàng chữ vàng "chưa có" x3 (clay-vàng ~3.4:1 trên kem) và không có hành động.** Là việc cần làm nhưng không có nút, không có tiến độ; Avatar "MA" khối nâu không có chỗ sửa. Fix: thẻ "Hoàn thiện hồ sơ 2/5" với thanh + nút "Thêm ảnh" mỗi dòng (chevron, 56px), chữ trạng thái ≥ 4.5:1. File: `screen.js` (khối `profile gaps`), `.me-missing`, màu `--honey` trong `palette-v3.css`.
+13. **b7 · 390 + scroll · Cài đặt, Hỗ trợ, Ngôn ngữ chìm ở cuối trang dài 1707px** (cuộn 3 màn). Người tìm "Cài đặt" không thấy. Fix: nhóm 3 thẻ gập (Hồ sơ / Cài đặt / Hỗ trợ), hoặc icon bánh răng trong header Tài khoản trỏ tới cuộn tới mục. File: `screen.js` (b7 settings block), header `.me-bar-end`.
+14. **b8 · 390 · Khách: hai link chữ gạch chân ("Đăng nhập hoặc tạo tài khoản →", "Để sau, xem tiếp Khám phá →") làm CTA chính.** Link chính không phải nút; hai link cách nhau thừa 24px; danh sách "Vì sao trống" bị dock cắt giữa chữ "Lịch của tôi" (dòng phụ). Fix: nút đặc 52px "Đăng nhập" + nút phụ "Xem tiếp Khám phá", thêm padding-bottom ≥ dock (96px) cho `.me-scroll`. File: `screen.js` ~1487, `screen.css` (`.me-scroll` padding-bottom).
+15. **b5 · 390 · Thread: tiêu đề "Nhà Chung" + thẻ sự kiện "Một Buổi May Đo" với "Mở ↗" ~12px chạm nhỏ; bubble "Bạn" nền be đậm, bubble host không có nền, chỉ khác bằng chữ nhỏ.** Hai bên không phân biệt rõ, "Bạn 18:20" 11px. Fix: bubble host nền trắng viền, bubble bạn nền clay nhạt canh phải, timestamp 12px, "Mở" thành nút 44px. File: `screen.css` (`.me-msg`, `.me-msg-me`).
+
+## P2
+
+16. **b1-b9 · 390 · Header "Của tôi" 11px + "Lịch" serif 28px:** kicker "Của tôi" thừa (dock đã nói), serif Newsreader vs thân Be Vietnam Pro: tốt cho tiêu đề, nhưng "Thứ Bảy, 28 tháng 11" 34px serif ngay dưới "Lịch" 28px tạo hai tiêu đề cạnh tranh. Fix: bỏ kicker, hạ ngày xuống 24px. File: `screen.css` (`.me-title`, `.me-date-h`).
+17. **b1,b2 · 390 · Segmented "Lịch của tôi | Khám phá" nằm giữa tiêu đề ngày và dòng giờ, như bộ lọc nhưng là điều hướng.** Nó cắt ngày khỏi nội dung của ngày. Fix: chuyển lên trên tuần hoặc bỏ (xem #3). File: `screen.js` segmented b1/b2.
+18. **b2 · 390 · Dòng "Giờ Sài Gòn (GMT+7)" 11px xám nhạt chiếm riêng một hàng** cho người Việt ở Việt Nam là thừa. Fix: chỉ hiện khi múi giờ thiết bị khác. File: `screen.js` (tz note).
+19. **b7 · 390 · Tabs "Tổ chức | Cá nhân" ở Thành viên chưa tổ chức: "Tổ chức" nằm bên trái và Cá nhân đang chọn** — thứ tự ngược với trọng tâm của thành viên; "Hosting" tiếng Anh vs "Tổ chức" cùng cụm (một khái niệm, hai từ: Hosting / Host / Tổ chức / Chế độ tổ chức ở b9). Fix: chốt "Tổ chức" (hoặc "Host") cho mọi chỗ. File: copy trong `me/screen.js` (grep "Hosting", "Mở Hosting").
+20. **b8 · 390 · "Khách" avatar chữ K nâu y hệt avatar thành viên** → không thấy "chưa đăng nhập". Fix: avatar outline + icon người. File: `screen.css` (`.me-avatar`).
+21. **b9 · 390 · "Chế độ tổ chức: Vừa bật. Tên tổ chức: Chưa đặt tên."** Hai trạng thái trong một dòng 13px; công tắc đặt trên đầu trang kéo mọi thứ xuống. Fix: "Tên tổ chức" thành dòng nhập có chevron. File: `screen.js` b9.
+22. **b1-b9 · 1440 · Layout 3 cột (rail 84 + lịch 320 + nội dung + cột "Tuần này"):** gọn nhưng nội dung chính chiếm ~700px còn ~250px trống phía dưới bên trái, "Tuần này 2 đã lưu" lặp "Đã lưu 2 sự kiện" bên trái. Cột phải lặp thông tin cột trái (Tài khoản: "Tóm tắt" lặp ba số). Fix: bỏ cột phải ở b2/b7 hoặc đưa thông tin mới (Vé sắp tới, gợi ý). File: `devices.css` (@1194+ grid), `screen.js` aside.
+23. **b2,b5,b7 · 1440 · Dải vai full-width 64px giữa tiêu đề và nội dung** vẫn là chrome dev (xem #1); trên 1440 nó cắt cột rail khỏi tiêu đề trông như lỗi layout. Fix: như #1.
+24. **b5 · 1440 · Panel chat rộng ~720px: dòng tin nhắn 1 dòng 90+ ký tự, composer cách tin cuối ~110px trống.** Fix: `max-width: 62ch` cho bubble, canh đáy thread. File: `screen.css` (`.me-thread`).
+25. **A11y chung · 390:** chạm <44 ở "⋯" (36px), link gạch chân (≈20px cao), "?" 20px, "Mở ↗"; chữ phụ 11-12px, màu xám `#8a8478`-ish trên kem ≈3.6:1; chữ clay-vàng "chưa có" ≈3.4:1. Fix: token chữ phụ ≥ 4.5:1, min-height 44 cho `.me-link`, `.me-more`, `.me-help` (cẩn thận ghi đè `premium.css`/`devices.css`, lỗi cascade đã gặp ngày 6).
+
+## Ghi chú click
+- b2 → bấm buổi: mở thẻ chi tiết tại chỗ, Back (‹) ở header, có "Bỏ lưu / Thêm vào lịch (.ics) / Trang sự kiện ↗ / Đóng": ổn, nhưng 4 link chữ 13px xếp ngang hàng, "Đóng" thừa vì đã có Back.
+- "Bảng quyền": sheet đầy chữ (8 vai x 3 cột), đúng cho review, sai cho người dùng (xem #1).
+- Bấm nón lá không phản hồi được bằng selector `.nonla`; chưa kiểm hành vi bubble.

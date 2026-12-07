@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngày 7 · Nối liền · Năm cụm, một app · banbe prototype</title>
+<style>
+  :root {
+    color-scheme: light;
+    --desk: #e7e0cf;
+    --paper: #fbf8f1;
+    --paper-2: #fffdf7;
+    --ink: #1b1916;
+    --muted: #5b5548;
+    --clay: #9c5b3b;
+    --clay-ink: #854a2c;
+    --rule: rgba(27, 25, 22, 0.16);
+    --moss: #5d6b4a;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--desk);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hub {
+    width: min(1320px, 100%);
+    margin: 0 auto;
+    padding: 40px 24px 56px;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 22px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--clay); flex: none; }
+  .kicker { font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+  .crumb { padding-left: 12px; border-left: 1px solid var(--rule); }
+  h1 {
+    max-width: 860px;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(38px, 5.4vw, 64px);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+  .lede {
+    max-width: 700px;
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+  .lede b { color: var(--ink); font-weight: 650; }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 26px 0 0;
+  }
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 13px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: rgba(255, 253, 247, 0.55);
+    color: var(--ink);
+    font: 600 12.5px/1 var(--sans);
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .tab:hover { background: var(--paper-2); }
+  .tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .tab small { opacity: 0.62; font-size: 10.5px; font-weight: 600; }
+  .tab .n {
+    min-width: 18px;
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: rgba(27, 25, 22, 0.08);
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tab[aria-selected="true"] .n { background: rgba(251, 248, 241, 0.18); }
+
+  .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 344px;
+    gap: 16px;
+    align-items: start;
+    margin-top: 18px;
+  }
+  .stage {
+    min-width: 0;
+    display: grid;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    background: rgba(251, 248, 241, 0.6);
+    box-shadow: 0 18px 44px -34px rgba(27, 25, 22, 0.55);
+  }
+  .stagebar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .stagebar .now {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
+    min-width: 0;
+    margin-right: auto;
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+  .stagebar .now b { color: var(--ink); font-size: 13px; font-weight: 650; }
+  .stagebar .now .st {
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(156, 91, 59, 0.12);
+    color: var(--clay-ink);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .sizes { display: inline-flex; gap: 4px; }
+  .size {
+    min-width: 44px;
+    min-height: 32px;
+    padding: 0 8px;
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    font: 600 10.5px/1 var(--sans);
+    cursor: pointer;
+  }
+  .size[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .size:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .walkbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 13px;
+    border: 1px solid var(--clay-ink);
+    border-radius: 999px;
+    background: var(--clay-ink);
+    color: #fffaf3;
+    font: 650 12px/1 var(--sans);
+    cursor: pointer;
+  }
+  .walkbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .walkbtn[disabled] { opacity: 0.55; cursor: progress; }
+
+  .viewport {
+    display: flex;
+    justify-content: center;
+    min-height: 560px;
+    height: min(72vh, 860px);
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: #ddd5c2;
+  }
+  .viewport iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: var(--paper);
+    transition: width 220ms ease;
+  }
+  .viewport[data-w="390"] iframe {
+    width: 390px;
+    max-width: 100%;
+    border-inline: 1px solid rgba(27, 25, 22, 0.2);
+    box-shadow: 0 0 0 8px rgba(27, 25, 22, 0.04);
+  }
+  .viewport[data-w="834"] iframe { width: 834px; max-width: 100%; }
+  .viewport[data-w="1440"] iframe { width: 100%; }
+
+  .panel {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  .card {
+    padding: 14px 15px;
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    background: var(--paper);
+  }
+  .card h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .card .k {
+    margin: 0 0 6px;
+    color: var(--clay-ink);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .trail {
+    display: grid;
+    gap: 0;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    max-height: 250px;
+    overflow: auto;
+  }
+  .trail li {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    gap: 7px;
+    align-items: baseline;
+    padding: 7px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+  .trail li:first-child { border-top: 0; }
+  .trail .i { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 10.5px; }
+  .trail .p { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .trail .p b { font-weight: 650; }
+  .trail .p .arr { color: var(--muted); padding: 0 3px; }
+  .trail .tag {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(27, 25, 22, 0.06);
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .trail .tag.is-link { background: rgba(93, 107, 74, 0.14); color: var(--moss); }
+  .trail .tag.is-state { background: rgba(156, 91, 59, 0.12); color: var(--clay-ink); }
+  .empty { margin: 10px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+
+  .status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    align-items: baseline;
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+  .status b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .status .pass { color: var(--moss); font-weight: 700; }
+  .status .fail { color: var(--clay-ink); font-weight: 700; }
+
+  .answers { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .answers li { display: grid; gap: 1px; padding-top: 8px; border-top: 1px solid var(--rule); }
+  .answers li:first-child { border-top: 0; padding-top: 0; }
+  .answers .c { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+  .answers .a { font-size: 12px; line-height: 1.4; }
+  .answers .a b { font-weight: 650; }
+  .answers .note { color: var(--muted); font-size: 10.5px; line-height: 1.4; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .links a:hover { background: var(--paper-2); }
+  .links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .foot {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.6;
+  }
+  .foot code { font-size: 10.5px; }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 1050px) {
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    .panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 700px) {
+    .hub { padding: 28px 14px 44px; }
+    .crumb { padding-left: 0; border-left: 0; }
+    .panel { grid-template-columns: minmax(0, 1fr); }
+    .viewport { height: 640px; min-height: 520px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tab, .viewport iframe { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="hub">
+  <div class="top">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="kicker">banbe · prototype</span>
+    <span class="crumb">Ngày 7/8 · Nối liền · 2026-12-06</span>
+  </div>
+
+  <h1>Năm cụm,<br>một đường về.</h1>
+  <p class="lede">
+    Một vỏ mở cả năm cụm. Đổi cụm bằng tab, đổi bề rộng bằng 390/834/1440, hoặc bấm
+    <b>Đi 12 bước</b> để đi ngẫu nhiên qua link thật trong app. Mỗi lần đi, bảng bên phải
+    ghi lại <b>từ đâu, tới đâu, bằng link hay bằng state</b> — và câu trả lời Glance của cụm đó.
+  </p>
+
+  <div class="tabs" role="tablist" aria-label="Năm cụm">
+    <button type="button" class="tab" role="tab" data-cluster="onboarding" aria-selected="false" aria-controls="stage">Onboarding <small>first-run</small> <span class="n">9</span></button>
+    <button type="button" class="tab" role="tab" data-cluster="discover" aria-selected="true" aria-controls="stage">Khám phá <small>Home · Map</small> <span class="n">7</span></button>
+    <button type="button" class="tab" role="tab" data-cluster="event" aria-selected="false" aria-controls="stage">Sự kiện <small>vé</small> <span class="n">17</span></button>
+    <button type="button" class="tab" role="tab" data-cluster="me" aria-selected="false" aria-controls="stage">Của tôi <small>lịch · hộp thư</small> <span class="n">9</span></button>
+    <button type="button" class="tab" role="tab" data-cluster="host" aria-selected="false" aria-controls="stage">Host <small>vận hành</small> <span class="n">9</span></button>
+  </div>
+
+  <div class="shell">
+    <section class="stage" aria-label="Khung app">
+      <div class="stagebar">
+        <span class="now"><b data-now>Khám phá</b> <span class="st" data-step>#b1</span> <span data-url-note>· đang mở trong vỏ</span></span>
+        <div class="sizes" role="group" aria-label="Bề rộng khung">
+          <button type="button" class="size" data-w="390" aria-pressed="false" title="390 × 844">390</button>
+          <button type="button" class="size" data-w="834" aria-pressed="false" title="834 × 1194">834</button>
+          <button type="button" class="size" data-w="1440" aria-pressed="false" title="1440 × 900">1440</button>
+          <button type="button" class="size" data-w="fit" aria-pressed="true" title="Vừa vỏ">Vừa</button>
+        </div>
+        <button type="button" class="walkbtn" data-walk>Đi 12 bước</button>
+      </div>
+      <div class="viewport" data-viewport data-w="fit">
+        <iframe id="stage" data-iframe title="Prototype banbe, năm cụm trong một vỏ" src="discover/index.html?embed=1#b1"></iframe>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <section class="card">
+        <p class="k">Đường đi</p>
+        <h2>Vừa đi qua đâu</h2>
+        <ol class="trail" data-trail>
+          <li><span class="i">00</span><span class="p"><b>Khám phá</b> <span class="arr">→</span> mở trong vỏ</span><span class="tag">b1</span></li>
+        </ol>
+        <p class="empty" data-empty hidden>Chưa đi bước nào. Bấm <b>Đi 12 bước</b> hoặc một tab.</p>
+        <p class="status" role="status" aria-live="polite" data-status><b>0</b> bước · <span>chưa chạy</span></p>
+      </section>
+
+      <section class="card">
+        <p class="k">Năm câu Glance · đã trả lời</p>
+        <h2>Đường về của từng cụm</h2>
+        <ul class="answers">
+          <li><span class="c">Onboarding · onb-next</span><span class="a"><b>For You có gu vừa chọn</b></span><span class="note">Gu đi theo <code>?types=</code>; Home xếp lại, không lọc mất buổi khác.</span></li>
+          <li><span class="c">Khám phá · dis-next</span><span class="a"><b>Giữ lọc + vị trí</b></span><span class="note">Home ↔ Map dùng chung tab, loại, khu vực, từ khoá.</span></li>
+          <li><span class="c">Sự kiện · evt-back</span><span class="a"><b>Đúng chỗ vừa rời, kể cả scroll</b></span><span class="note">Back trả cụm gốc, đúng bước và từng vùng cuộn.</span></li>
+          <li><span class="c">Của tôi · me-ticket</span><span class="a"><b>Cùng một vé, mở đúng ngày</b></span><span class="note">Vé mang <code>?ticket=</code>; Lịch mở đúng buổi, đánh dấu hàng.</span></li>
+          <li><span class="c">Host · host-handoff</span><span class="a"><b>Mở đúng event trong Hub</b></span><span class="note">Sự kiện → Host mang <code>?event=</code>; dải ngữ cảnh nói tên buổi.</span></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <p class="k">Nộp kèm</p>
+        <h2>Bảng nối liền</h2>
+        <p class="empty">Từ → đến, sống/hụt/đổi giọng, 12 bước và những chỗ đã sửa: <code>continuity.md</code>.</p>
+        <div class="links">
+          <a href="continuity.md">Đọc continuity.md</a>
+          <a href="research/sources-continuity.md">Nguồn</a>
+          <a href="../decisions/day-07.json">5 câu trả lời</a>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <p class="foot">
+    Ngày 7 · Nối liền · 2026-12-06 · Nền: <code>day-06-devices/</code>, 51 state V3 giữ nguyên.
+    Vỏ này chạy 5 cụm bằng <code>?embed=1</code> nên khung là khung thật, không phải ảnh.
+    Prototype, không sửa <code>src/</code>, <code>ios/</code>, migration.
+  </p>
+</main>
+
+<script>
+(() => {
+  const ORDER = ['onboarding', 'discover', 'event', 'me', 'host'];
+  const LABEL = { onboarding: 'Onboarding', discover: 'Khám phá', event: 'Sự kiện', me: 'Của tôi', host: 'Host' };
+  const STEPS = { onboarding: 9, discover: 7, event: 17, me: 9, host: 9 };
+  const frame = document.querySelector('[data-iframe]');
+  const nowEl = document.querySelector('[data-now]');
+  const stepEl = document.querySelector('[data-step]');
+  const trailEl = document.querySelector('[data-trail]');
+  const emptyEl = document.querySelector('[data-empty]');
+  const statusEl = document.querySelector('[data-status]');
+  const viewport = document.querySelector('[data-viewport]');
+  const walkBtn = document.querySelector('[data-walk]');
+  const tabs = [...document.querySelectorAll('.tab')];
+  let state = { cluster: 'discover', step: 1 };
+  let trail = [];
+  let walking = false;
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  /* Seed cố định: cùng một cây cho cùng một đường đi, để lần kiểm tái lập được. */
+  function mulberry32(a) {
+    return function rand() {
+      let t = (a += 0x6d2b79f5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rand = mulberry32(707);
+
+  function setPressed() {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.cluster === state.cluster)));
+  }
+  function paintNow() {
+    nowEl.textContent = LABEL[state.cluster] || state.cluster;
+    stepEl.textContent = `#b${state.step}`;
+    setPressed();
+  }
+  function urlFor(cluster, step) {
+    return `${cluster}/index.html?embed=1#b${Math.max(1, Math.min(STEPS[cluster], step))}`;
+  }
+  function readFrame() {
+    try {
+      const win = frame.contentWindow;
+      const doc = frame.contentDocument;
+      const stage = doc.querySelector('[data-stage]');
+      const hash = /#b(\d+)/.exec(win.location.hash || '');
+      return {
+        ok: !!stage,
+        cluster: stage?.dataset.cluster || state.cluster,
+        step: hash ? Number(hash[1]) : 1,
+        href: win.location.href,
+      };
+    } catch {
+      return { ok: false, cluster: state.cluster, step: state.step, href: '' };
+    }
+  }
+  function pushTrail(from, to, kind) {
+    trail.push({ from, to, kind });
+    if (trail.length > 12) trail.shift();
+    emptyEl.hidden = true;
+    trailEl.innerHTML = trail
+      .map((h, i) => `<li><span class="i">${String(i + 1).padStart(2, '0')}</span>
+        <span class="p"><b>${LABEL[h.from.cluster]}</b> b${h.from.step} <span class="arr">→</span> <b>${LABEL[h.to.cluster]}</b> b${h.to.step}</span>
+        <span class="tag ${h.kind === 'link' ? 'is-link' : 'is-state'}">${h.kind === 'link' ? 'link' : 'state'}</span></li>`)
+      .join('');
+    trailEl.scrollTop = trailEl.scrollHeight;
+  }
+  function paintStatus(done = 0, total = 0, dead = 0) {
+    if (!total) {
+      statusEl.innerHTML = `<b>${trail.length}</b> bước · <span>${trail.filter((h) => h.kind === 'link').length} bằng link</span>`;
+      return;
+    }
+    const cls = dead ? 'fail' : 'pass';
+    statusEl.innerHTML = `<b>${done}/${total}</b> bước · <span class="${cls}">${dead ? `${dead} ngõ cụt` : '0 ngõ cụt'}</span>`;
+  }
+
+  function load(cluster, step, { record = false, kind = 'state' } = {}) {
+    const from = { ...state };
+    state = { cluster, step };
+    paintNow();
+    const done = new Promise((resolve) => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        frame.removeEventListener('load', finish);
+        const got = readFrame();
+        state = { cluster: got.cluster, step: got.step };
+        paintNow();
+        if (record) pushTrail(from, { ...state }, kind);
+        paintStatus();
+        resolve(got);
+      };
+      frame.addEventListener('load', finish);
+      frame.src = urlFor(cluster, step);
+      setTimeout(finish, 2200);
+    });
+    return done;
+  }
+
+  const keyOf = (href) => {
+    try { const u = new URL(href, location.href); return u.pathname + u.hash; } catch { return href; }
+  };
+
+  function visibleLinks() {
+    try {
+      const doc = frame.contentDocument;
+      const win = frame.contentWindow;
+      const here = keyOf(win.location.href);
+      const out = [];
+      doc.querySelectorAll('a[href]').forEach((a) => {
+        let url;
+        try { url = new URL(a.getAttribute('href'), doc.baseURI); } catch { return; }
+        const m = url.pathname.match(/\/(onboarding|discover|event|me|host)\/index\.html$/);
+        if (!m || m[1] === state.cluster) return;
+        if (keyOf(url.href) === here) return;
+        if (!a.getClientRects().length) return;
+        if (a.getAttribute('aria-disabled') === 'true' || a.hasAttribute('disabled')) return;
+        const r = a.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > win.innerHeight || r.right < 0 || r.left > win.innerWidth) return;
+        /* Link bị một lớp khác che (sheet/nền) thì không tính là đường đi được. */
+        const hit = doc.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        if (hit && hit !== a && !a.contains(hit) && !hit.contains(a)) return;
+        out.push({ a, cluster: m[1], href: url.href });
+      });
+      return out;
+    } catch { return []; }
+  }
+  function nextStepButton() {
+    try {
+      const doc = frame.contentDocument;
+      const controls = [...doc.querySelectorAll('[data-go], [data-step-dot], [data-state-step]')]
+        .filter((el) => el.getClientRects().length && !el.disabled);
+      return controls.length ? controls[Math.floor(rand() * controls.length)] : null;
+    } catch { return null; }
+  }
+
+  async function walk() {
+    if (walking) return;
+    walking = true;
+    walkBtn.disabled = true;
+    trail = [];
+    trailEl.innerHTML = '';
+    emptyEl.hidden = true;
+    await load('discover', 1);
+    let dead = 0;
+    let prevKey = '';
+    /* Gắn listener TRƯỚC khi bấm: trang local có thể load xong trước 120 ms. */
+    const loaded = () => new Promise((resolve) => {
+      let done = false;
+      const fin = () => { if (done) return; done = true; frame.removeEventListener('load', fin); resolve(); };
+      frame.addEventListener('load', fin);
+      setTimeout(fin, 2200);
+    });
+    for (let i = 0; i < 12; i += 1) {
+      const before = { ...state };
+      const beforeKey = keyOf(readFrame().href);
+      let moved = false;
+      /* Không quay lại đúng trang vừa rời, và không bấm link bị che.
+         Ưu tiên cụm chưa ghé; nửa sau bắt buộc phủ đủ 5 cụm. */
+      const visited = new Set(['discover', ...trail.map((h) => h.to.cluster)]);
+      const mustCover = i >= 6 && visited.size < ORDER.length;
+      let links = visibleLinks().filter((l) => keyOf(l.href) !== prevKey && keyOf(l.href) !== beforeKey);
+      const fresh = links.filter((l) => !visited.has(l.cluster)).sort(() => rand() - 0.5);
+      const rest = links.filter((l) => visited.has(l.cluster)).sort(() => rand() - 0.5);
+      links = mustCover ? fresh : [...fresh, ...rest];
+      for (const pick of links.slice(0, 4)) {
+        const done = loaded();
+        pick.a.click();
+        await done;
+        const got = readFrame();
+        if (got.ok && (got.cluster !== before.cluster || got.step !== before.step)) {
+          state = { cluster: got.cluster, step: got.step };
+          prevKey = beforeKey;
+          paintNow();
+          pushTrail(before, { ...state }, 'link');
+          moved = true;
+          break;
+        }
+      }
+      if (!moved && !mustCover) {
+        const control = nextStepButton();
+        if (control) {
+          const done = loaded();
+          control.click();
+          await done;
+          await sleep(180);
+          const got = readFrame();
+          if (got.ok && (got.cluster !== before.cluster || got.step !== before.step)) {
+            state = { cluster: got.cluster, step: got.step };
+            prevKey = beforeKey;
+            paintNow();
+            pushTrail(before, { ...state }, 'state');
+            moved = true;
+          }
+        }
+      }
+      if (!moved) {
+        /* Không có đường trong màn: nhảy có tên tuổi sang cụm chưa ghé, ghi là state. */
+        const unseen = ORDER.filter((c) => c !== state.cluster && !visited.has(c));
+        const pool = unseen.length ? unseen : ORDER.filter((c) => c !== state.cluster);
+        const cluster = pool[Math.floor(rand() * pool.length)];
+        const step = 1 + Math.floor(rand() * STEPS[cluster]);
+        const got = await load(cluster, step);
+        if (!got.ok) dead += 1;
+        prevKey = beforeKey;
+        pushTrail(before, { ...state }, 'state');
+      }
+      paintStatus(i + 1, 12, dead);
+    }
+    walking = false;
+    walkBtn.disabled = false;
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      load(tab.dataset.cluster, 1);
+      history.replaceState(null, '', `#c${ORDER.indexOf(tab.dataset.cluster) + 1}`);
+    });
+  });
+  document.querySelectorAll('[data-w]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-w]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      viewport.dataset.w = btn.dataset.w;
+    });
+  });
+  walkBtn.addEventListener('click', walk);
+  frame.addEventListener('load', () => {
+    const got = readFrame();
+    if (got.ok) {
+      state = { cluster: got.cluster, step: got.step };
+      paintNow();
+    }
+  });
+
+  const start = ORDER[Math.max(0, Math.min(4, Number((location.hash.match(/#c(\d)/) || [])[1] || 2) - 1))];
+  load(start, 1);
+  paintStatus();
+})();
+</script>
+</body>
+</html>
