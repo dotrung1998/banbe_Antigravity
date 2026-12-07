@@ -3,34 +3,34 @@ tags: [code-graph]
 ---
 # Home.jsx
 
-`code-graph` · area `7` · **361 symbols** across **46 files** · 1.7% of the graph.
+`code-graph` · area `834` · **201 symbols** across **28 files** · 0.9% of the graph.
 
-**Start with:** `src/lib/mapDiscovery.js:226` — `cityFor()`
+**Start with:** `src/lib/homeDiscovery.js:176` — `applyDiscoveryFilters()`
 
-**Key symbols:** `Home()` · `MapExplore()` · `NativeSheet()` · `Search()` · `HomeFilterSheet()` · `applyDiscoveryFilters()` · `fetchLiveEvents()` · `CategoryGlyph()` · `AreaSheet()` · `matchesSearchQuery()` · `normalizeSearchText()` · `cityFor()` · `EventRowV23()` · `normalizeFilters()`
+**Key symbols:** `Home()` · `Search()` · `HomeFilterSheet()` · `applyDiscoveryFilters()` · `CategoryGlyph()` · `normalizeFilters()` · `CategorySheet()` · `DiscoveryCard()` · `UnifiedTypeGrid()` · `UnifiedTypeSheet()` · `relaxationHints()` · `sortEvents()` · `categorySheetKeys()` · `fillBadge()`
 
 ## Files
 
 | File | Symbols |
 | --- | ---: |
-| `src/lib/mapDiscovery.js` | 41 |
 | `src/lib/homeDiscovery.js` | 38 |
-| `src/lib/locationTree.js` | 29 |
-| `src/lib/mapTimeWindow.js` | 25 |
 | `src/lib/unifiedDiscovery.js` | 21 |
-| `src/screens/MapExplore.jsx` | 15 |
 | `src/components/home/HomeDiscoveryParts.jsx` | 14 |
 | `src/components/home/UnifiedHomeParts.jsx` | 11 |
-| _+38 more files_ | |
+| `src/components/home/NextUpV23.jsx` | 10 |
+| `src/lib/nextUp.js` | 10 |
+| `src/screens/Home.jsx` | 10 |
+| `src/lib/searchBarStore.js` | 9 |
+| _+20 more files_ | |
 
 ## Connected areas
 
-- [[graph/web-app-shell-theme|Web App Shell & Theme]] — 199 edges
-- [[graph/banbecontext-jsx|BanBeContext.jsx]] — 104 edges
-- [[graph/tour-calendar-sharing-web|Tour, calendar & sharing (web)]] — 73 edges
-- [[graph/countdown-js|countdown.js]] — 30 edges
-- [[graph/eventonboarding-jsx|EventOnboarding.jsx]] — 21 edges
-- [[graph/eventdetail-jsx|EventDetail.jsx]] — 10 edges
+- [[graph/web-app-shell-theme|Web App Shell & Theme]] — 117 edges
+- [[graph/events-js|events.js]] — 58 edges
+- [[graph/mapdiscovery-js|mapDiscovery.js]] — 51 edges
+- [[graph/tour-calendar-sharing-web|Tour, calendar & sharing (web)]] — 48 edges
+- [[graph/banbecontext-jsx|BanBeContext.jsx]] — 42 edges
+- [[graph/eventonboarding-jsx|EventOnboarding.jsx]] — 14 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]

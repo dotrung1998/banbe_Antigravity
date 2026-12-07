@@ -3,7 +3,7 @@ tags: [code-graph]
 ---
 # Schema & migrations (SQL)
 
-`code-graph` · area `29` · **243 symbols** across **66 files** · 1.2% of the graph.
+`code-graph` · area `29` · **243 symbols** across **66 files** · 1.1% of the graph.
 
 **Start with:** `supabase/migrations/20261025000113_113_strict_invite_only_events.sql:25` — `event_invites`
 

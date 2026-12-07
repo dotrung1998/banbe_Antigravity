@@ -1,11 +1,11 @@
-# Prototype ladder — day 1–6 built, day 7 on disk, day 8 not written
+# Prototype ladder — day 1–7 built and verified, day 8 not written
 
 Canonical source: `docs/prototypes/README.md` (the ladder, its 6 rules, the missions) and each day's own
 `README.md` / `notes.md`. This page is the vault's summary of **where the ladder stands**, so the next agent
 does not have to read eight folders to find out. Prototypes never touch app source (rule 5): nothing here is
 implemented in the app until a separate apply session.
 
-## Where it stands (2026-12-05)
+## Where it stands (2026-12-06)
 
 | Day | Folder | State on disk |
 | --- | --- | --- |
@@ -15,7 +15,8 @@ implemented in the app until a separate apply session.
 | 4 · motion | `day-04-motion/` | done; copies the V3 clusters and adds rhythm |
 | 5 · roles | `day-05-roles/`, `days-5-roles_v2/`, `days-5-roles_v3/` | **three passes**; `days-5-roles_v3/` (2026-12-04) is the newest |
 | 6 · devices | `day-06-devices/` | **done 2026-12-05**: 5 clusters × 5 frames (incl. Split 597), `devices.md`, 255-run measurement, 31/31 keyboard, `decisions/day-06.json` |
-| 7 · continuity | `day-07-continuity/` | clusters present; **`continuity.md` not written** |
+| 7 · continuity | `day-07-continuity/` | **built + verified 2026-12-06**: continuity layer, context strips, 5-tab hub; 51 states unchanged; **589 pass · 0 fail · 102 state loads** |
+| 7 · continuity v2 | `day-07-continuity_v2/` | **committed + pushed 2026-12-07**: 6 fresh-eye reviews + 4 self-grill rounds (`research/grill-v2.md`); role band out of the phone ("Dải vai" toggle), big nón lá moments + corner helper that steps away, Back trail that carries role/tab/taste, taste reorders Khám phá, sign-in remembers the event, dev strings removed, one word per concept; v1 kept for comparison; **589 pass · 0 fail · 102 state loads** (4 assertions updated for intentional changes) |
 | 8 · review | `day-08-review/` | README + research + frames only: **no review, no APPLY prompt** |
 
 `days-5-roles_v3/` is a presentation revision of day 5, not a new lens: same states, URLs, step order and data
@@ -89,6 +90,17 @@ Host hand-off opens the right event inside the Hub.
 `docs/prototypes/day-06-devices/{devices.md, README.md, research/sources-devices.md}`, each cluster's
 `notes.md` section `## Ngày 6 · Thiết bị`, and the two harnesses in `tools/`. The hub is
 `day-06-devices/index.html`.
+
+## Day 7 evidence lives in
+
+`docs/prototypes/day-07-continuity/{continuity.md,index.html,shared/continuity.js,shared/continuity.css,tools/check-continuity.cjs}`,
+plus each cluster's `notes.md` section `## Ngày 7 — Nối liền`. The five clusters keep the 51 V3 states and `#bN`;
+day 7 only adds the continuity layer, the context strips and the hub. `decisions/day-07.json` is unchanged.
+**Final verification 2026-12-06:** one fresh process + fresh server — 102 state loads (51 × 390/1440),
+510 matrix checks incl. per-state vocabulary, flows 2a–2g, five 12-step cluster walks, and the hub
+12/12 across all five clusters with 0 dead ends: **589 pass, 0 fail**. The harness waits for
+`stageReady` + integer `BBStage.step` after every navigation (reload once), so no fake `#bundefined`.
+Committed + pushed 2026-12-07, no deploy.
 
 ## Where the next agent starts
 

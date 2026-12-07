@@ -3,7 +3,7 @@ tags: [code-graph]
 ---
 # Rewards schema (SQL)
 
-`code-graph` · area `40` · **326 symbols** across **24 files** · 1.6% of the graph.
+`code-graph` · area `40` · **326 symbols** across **24 files** · 1.5% of the graph.
 
 **Start with:** `supabase/migrations/20261212000165_165_rewards_badges_streaks.sql:61` — `public.reward_ledger`
 
