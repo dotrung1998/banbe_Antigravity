@@ -49,17 +49,6 @@ function zoneTag(timeZone, T) {
 }
 const POSITION_LABELS = { free: ['miễn phí', 'free'], below: ['dưới mức thường', 'below typical'], typical: ['mức thường gặp', 'typical'], premium: ['cao cấp', 'premium'] };
 
-const IMPORT_FIELD_LABELS = {
-  name: ['Tên sự kiện', 'Event name'],
-  location: ['Địa điểm', 'Location'],
-  event_date: ['Ngày', 'Date'],
-  event_time: ['Giờ', 'Time'],
-  price_vnd: ['Giá vé', 'Ticket price'],
-  capacity: ['Số chỗ', 'Seats'],
-  cover_image: ['Ảnh bìa', 'Cover photo'],
-  intro: ['Giới thiệu sự kiện', 'Event introduction'],
-};
-
 const MAX_PHOTOS = 8;
 const MIN_PHOTOS = 3;
 const ALLOWED_PHOTO_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);

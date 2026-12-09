@@ -2,6 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
+import { SUPABASE_ANON_KEY as ANON_KEY } from './supabaseConfig.js';
 
 // FEATURE 3 / PRODUCT CHANGE 3 / BUG 4 (07-notifications.md, 2026-09-22
 // tenth follow-up) — horizontal DRAG/swipe now moves between HOST GROUPS
@@ -10,7 +11,6 @@ import { createClient } from '@supabase/supabase-js';
 // final host, a forward drag reveals the real screen underneath (Home)
 // instead of a gray/empty companion card.
 
-const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVrY2hkZ2Rud3l0cmV0dnFqanF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg3MjMyMjYsImV4cCI6MjEwNDI5OTIyNn0.TgyEJLTXTZgCa6ulsseY3JlrdSmEfOgqVPNh0nSgu90';
 const TEST_EMAIL = 'doqanh0906+banbe-fast-suite-shared@gmail.com';
 const TEST_PASSWORD = 'BanbeE2e!Test1234';
 const ORG_A = 'org_phong302';

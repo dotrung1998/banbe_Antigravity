@@ -539,32 +539,3 @@ export default function ProfileShareSheet({ open, onClose, kindLabel, name, subt
     </NativeSheet>
   );
 }
-
-// The "Share your profile card" / "Share your host card" entry row (iOS
-// `shareCardCTA`), shared by the Account screen's personal + host tabs.
-export function ShareCardRow({ host = false, onClick, testId, marginTop = 14 }) {
-  const { T } = useBanBe();
-  return (
-    <div
-      onClick={onClick} role="button" data-testid={testId}
-      style={{
-        display: 'flex', alignItems: 'center', gap: 12, margin: `${marginTop}px 20px 0`, padding: '14px 16px', borderRadius: 18, cursor: 'pointer',
-        background: 'var(--bb-honey-bg)', border: '1px solid rgba(140,96,20,0.45)', color: ink,
-      }}
-    >
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--bb-honey)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ flex: 'none' }}>
-        <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" />
-        <path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3" />
-      </svg>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 2, flex: 1, minWidth: 0 }}>
-        <span style={{ fontSize: 15, fontWeight: 600 }}>
-          {host ? T('Chia sẻ thẻ tổ chức của bạn', 'Share your host card') : T('Chia sẻ thẻ hồ sơ của bạn', 'Share your profile card')}
-        </span>
-        <span style={{ fontSize: 'var(--bb-text-meta)', opacity: 0.8 }}>{T('Thẻ có mã QR, tuỳ chỉnh màu và ảnh nền', 'A card with a QR code, pick your colours and background')}</span>
-      </div>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--bb-honey)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ flex: 'none' }}>
-        <path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6" />
-      </svg>
-    </div>
-  );
-}

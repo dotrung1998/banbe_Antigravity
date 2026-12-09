@@ -282,7 +282,7 @@
 
 .ob-foot {
   position: sticky;
-  bottom: 0;
+  bottom: var(--nl-cover, 0px);
   z-index: 3;
   display: flex;
   flex-direction: column;
@@ -2401,6 +2401,9 @@ html[data-embed] .bb-device { position: relative; }
 @container screen (min-width: 834px) {
   .bb-screen .r-foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .bb-screen .r-foot .link-quiet { grid-column: 1 / -1; justify-self: center; }
+  /* A member has no login button; the primary then owns the whole row instead
+     of leaving a dead half beside it. */
+  .bb-screen .r-foot:not(:has(> .btn-quiet:not([hidden]))) > .btn-primary { grid-column: 1 / -1; }
 }
 
 /* ── welcome · one primary, one quiet secondary, same size ─────────── */
@@ -2773,21 +2776,23 @@ html[data-embed] .bb-device { position: relative; }
 /* Admin: thẻ consent tổ chức bị ẩn, chỉ còn khối lý do. */
 .consent-card[hidden] { display: none !important; }
 
-/* ── the figure peeks from the bottom edge ───────────────────────────
-   The paper's viewport ends --nl-cover from the bottom, 8 px above the
-   visible hat, so the sticky action foot and the last preview rows stop
-   before it at every step. JS writes --nl-cover on .bb-device (head top
-   + 8, or the 40 px band at 1194). At 1194+ the paper is the desk surface:
-   paint the band below it the same, so the cut reads as one sheet, not a
-   strip. */
-.app-paper { margin-bottom: calc(var(--nl-cover, 0px) + var(--nl-tip, 0px)); }
+/* ── the figure peeks out of the sheet itself ────────────────────────
+   The sheet (the .ob card) now reaches the frame's bottom edge and keeps
+   the room for the figure *inside* it: padding-bottom of --nl-cover on the
+   card, and the sticky action foot is offset by the same amount. So the hat
+   peeks over paper, the last row stops 8 px above the hat, and no strip of
+   another colour (or a card edge) can show below the sheet. JS writes
+   --nl-cover on .bb-device (head top + 8; 46 px at 1194, where only the
+   head peeks). */
+.app-paper { margin-bottom: 0; }
+.app-paper > .ob { padding-bottom: var(--nl-cover, 0px); }
 @container screen (min-width: 1194px) {
-  .app-body { background: var(--shell-desk); }
+  .app-body { background: var(--bb-paper); }
 }
 
-/* The welcome is a night sheet. Below 1194 the frame under the cut is the
-   same night, not the paper's cream, so no stray strip shows below the
-   figure (the desk takes over at 1194+, where the sheet sits on it). */
+/* The welcome is a night sheet. Below 1194 the screen behind its rounded
+   corners is night too, not the paper's cream, so no pale line can show
+   where the sheet meets the frame; above that the sheet is the paper card. */
 @container screen (max-width: 1193px) {
   .bb-screen:has(.ob-welcome.is-current) .app-body { background: var(--ob-night); }
 }
@@ -2904,7 +2909,7 @@ html[data-embed] .bb-device { position: relative; }
 .ob-welcome .ob-main > * { flex-shrink: 0; }
 .ob-welcome .ob-main { min-height: 100%; }
 .bb-screen .w-collage { height: 214px; margin-top: 10px; }
-.ob-welcome .nl-moment { margin: auto; padding: 0; width: auto; align-self: center; }
+.ob-welcome .nl-moment { margin: 12px auto 0; padding: 0; width: auto; align-self: center; }
 .ob-welcome .w-actions { margin-top: 0; padding-top: 4px; }
 .ob-reveal .r-masthead .nl-moment {
   position: absolute;
@@ -2925,9 +2930,16 @@ html[data-embed] .bb-device { position: relative; }
 @container screen (min-width: 834px) {
   .bb-screen .w-collage { height: 250px; }
   .ob-welcome .nl-moment .nl-moment-fig { width: 112px; height: 112px; }
-  .ob-welcome .nl-moment .nl-moment-halo { display: none; }
 }
 
 /* v2 journeys: "Quay lại giữ chỗ" after a simulated sign-in from the Event page. */
 .login-return { display: flex; width: 100%; justify-content: center; margin-top: 10px; text-decoration: none; }
 .login-return[hidden] { display: none; }
+
+/* 1280+: only the hat and face peek over the card's bottom edge, in the
+   card's own 46 px pocket. The evidence keeps its full height; with the
+   36 px padding its last row ended under the 44 px tap target, so the
+   padding gives way to the pocket. */
+@container screen (min-width: 1280px) {
+  .ob-evidence { padding-bottom: 0; }
+}

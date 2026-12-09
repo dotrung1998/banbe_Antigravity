@@ -1377,10 +1377,10 @@ body.v2-discover .map-stage[data-empty="true"] .map-sheet { max-height: var(--sh
 
 /* ── the figure peeks from behind the dock ───────────────────────────
    The list ends --nl-cover above the frame's bottom at every width: 8 px
-   above the visible head, or the 40 px band at 1194. JS writes --nl-cover
-   on .bb-device. Below 1100 the dock floats over the list, so the list can
+   above the visible head (46 px at 1194, where only the head peeks).
+   JS writes --nl-cover on .bb-device. Below 1100 the dock floats over the list, so the list can
    use the space beside it at 834 instead of losing a 96 px strip. */
-.sh-main:not([data-map="true"]) { margin-bottom: calc(var(--nl-cover, 0px) + var(--nl-tip, 0px)); }
+.sh-main:not([data-map="true"]) { margin-bottom: var(--nl-cover, 0px); }
 
 /* Map only: its sheet is pinned to the frame, so the dock still gets its
    96 px below the sheet. */
@@ -1467,7 +1467,6 @@ body.v2-discover .map-stage[data-empty="true"] .map-sheet { max-height: var(--sh
 /* Moments in empty states: tighter, the text sits close under the figure */
 .empty > .nl-moment, .map-empty-card > .nl-moment { margin: 0 auto; }
 .empty .nl-moment-fig, .map-empty-card .nl-moment-fig { width: 112px; height: 112px; }
-.empty .nl-moment-halo, .map-empty-card .nl-moment-halo { width: 136px; height: 136px; margin-left: -68px; }
 
 /* v2 journeys: "Khớp gu" label and block when the taste comes from onboarding. */
 .rr-match, .pc-match {
@@ -1484,3 +1483,134 @@ body.v2-discover .map-stage[data-empty="true"] .map-sheet { max-height: var(--sh
 .bb-cont-taste { flex-wrap: wrap; row-gap: 6px; }
 .bb-cont-taste .k { flex: 1 1 100%; }
 .bb-cont-taste a { margin-left: auto; }
+
+/* ── quick settings · the gear opens the app's quick panel ────────────
+   Same shape as the real app: a bottom sheet over the current screen, not
+   a jump to Account. Account, three quick destinations, then the full
+   settings screen as an explicit row. At 700+ it becomes a centred sheet
+   so the iPad frame does not get a full-width bar. */
+.sh-quick-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(20, 18, 13, 0.44);
+}
+.sh-quick-layer[hidden] { display: none !important; }
+.sh-quick-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+.sh-quick-panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 440px);
+  max-height: 86%;
+  overflow: auto;
+  padding: 8px 0 calc(16px + env(safe-area-inset-bottom, 0px));
+  border-radius: 22px 22px 0 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 -22px 50px -32px rgba(20, 18, 13, 0.55);
+  overscroll-behavior: contain;
+  animation: sh-quick-in 240ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+.sh-quick-panel:focus { outline: none; }
+@keyframes sh-quick-in {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@container screen (min-width: 700px) {
+  .sh-quick-layer { padding: 24px; }
+  .sh-quick-panel { border-radius: 22px; }
+}
+.sh-quick-grab { display: block; width: 38px; height: 4px; margin: 2px auto 8px; border-radius: 999px; background: var(--rule); }
+.sh-quick-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 8px 20px 12px; }
+.sh-quick-kicker { margin: 0 0 4px; font-size: 11px; letter-spacing: 0.02em; color: var(--muted); }
+.sh-quick-title { margin: 0; font-family: var(--bb-serif); font-size: 22px; font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; }
+.sh-quick-x {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -2px -6px 0 0;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper-2);
+  color: var(--ink);
+  cursor: pointer;
+}
+.sh-quick-x:hover { background: var(--field); }
+.sh-quick-account {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 16px 0;
+  padding: 12px;
+  border: 1px solid var(--rule-soft);
+  border-radius: 16px;
+  background: var(--paper-2);
+  text-decoration: none;
+}
+.sh-quick-account:hover { background: var(--field); }
+.sh-quick-avatar {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--clay);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.sh-quick-who { min-width: 0; }
+.sh-quick-who b { display: block; font-size: 15px; font-weight: 600; }
+.sh-quick-who small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: var(--muted); }
+.sh-quick-go { color: var(--muted); font-size: 18px; line-height: 1; }
+.sh-quick-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 16px 0; }
+.sh-quick-tiles a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 76px;
+  padding: 10px 6px;
+  border: 1px solid var(--rule-soft);
+  border-radius: 14px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sh-quick-tiles a:hover { background: var(--field); }
+.sh-quick-ico { display: grid; place-items: center; color: var(--ink-soft); }
+.sh-quick-ico svg { display: block; }
+.sh-quick-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 16px 0;
+  padding: 12px 4px 0;
+  border-top: 1px solid var(--rule-soft);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sh-quick-row:hover { color: var(--clay-ink); }

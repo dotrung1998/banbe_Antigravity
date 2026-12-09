@@ -1036,19 +1036,19 @@ img.me-thumb { display: block; }
 /* ── chừa chỗ cho linh vật nón lá ─────────────────────────────────────
    Hình lấp ló ở góc dưới phải khung (shared/nonla.css), chỉ nhô nón + mặt
    lên khỏi dock/mép khung. Cột đọc kết thúc ở --nl-cover, tức 8 px trên
-   đỉnh hình (hoặc dải 40 px ở 1194/Tài khoản 1440), để dòng cuối không
+   đỉnh hình (46 px ở 1194/Tài khoản 1440: chỉ nón + mặt lấp ló), để dòng cuối không
    bao giờ nằm dưới hình; hình giữ nguyên một chỗ, không nhảy vì một hàng
    chữ. */
 /* premium.css đặt .v2-me .me-pane (0,2,0) sau file này, nên phải cao hơn
    một bậc để đáy cột đọc thật sự chừa góc. */
-.bb-screen .me-shell .me-pane { padding-bottom: calc(var(--nl-cover, 0px) + var(--nl-tip, 0px)); }
+.bb-screen .me-shell .me-pane { padding-bottom: var(--nl-cover, 0px); }
 
 /* Vùng cuộn thật sự kết thúc trước hình: không phải padding cuối danh sách
    mà chiều cao .me-scroll bị cắt, nên một hàng đang cuộn giữa chừng cũng
    không thể hiện ra dưới hình. --nl-cover do nonla.js đặt trên device (đáy
-   khung − đỉnh hình + 8 px, hoặc 40 px ở dải 1194), nên đúng cả khi hình
+   khung − đỉnh hình + 8 px; 46 px ở 1194 vì chỉ nón + mặt lấp ló), nên đúng cả khi hình
    trượt ra khỏi chỗ nấp. */
-.bb-screen .me-shell .me-main { padding-bottom: calc(var(--nl-cover, 260px) + var(--nl-tip, 0px)); }
+.bb-screen .me-shell .me-main { padding-bottom: var(--nl-cover, 260px); }
 
 /* Ở 390, mục lục Lịch nằm trên tờ đọc: chừa đáy ở đó sẽ đẩy tờ đọc xuống
    dưới hình. Chỉ chừa khi mục lục đứng một mình (Hộp thư/Tài khoản view
@@ -1056,7 +1056,7 @@ img.me-thumb { display: block; }
 @container screen (max-width: 833px) {
   .bb-screen .me-shell[data-screen="inbox"][data-view="index"] .me-index,
   .bb-screen .me-shell[data-screen="account"][data-view="index"] .me-index {
-    padding-bottom: calc(var(--nl-cover, 0px) + var(--nl-tip, 0px));
+    padding-bottom: var(--nl-cover, 0px);
   }
 }
 

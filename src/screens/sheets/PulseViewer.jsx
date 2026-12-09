@@ -67,12 +67,11 @@ function usePulseImageDecode(urls) {
 // `transform: translateX(...)` continuously reveals the real, live Home
 // underneath — never a snapshot, never white — for both the X tap and an
 // edge-swipe, as ONE shared animation, never a second/different one
-// depending on which control triggered it. `EDGE_ZONE_PX` mirrors
+// depending on which control triggered it. The 24 px edge zone mirrors
 // RootView's iOS `edgeSwipeZoneWidth`/MapExplore's own touch-scoping
 // convention: only a touch starting in that thin leading strip is ever
 // offered this gesture at all, so the scrollable card list's own vertical
 // scroll and every tab/card tap elsewhere are untouched.
-const EDGE_ZONE_PX = 24;
 const DISMISS_DURATION_MS = 440;
 
 function eventPhotoUrl(path) {

@@ -402,3 +402,20 @@ Skipped, with reasons:
 - Taste strip is now rendered by discover (`data-cont-taste`, so the shared injector skips it) and says "theo 1 câu trả lời": only the types travel in the URL.
 - P0-4: the non-link "Giữ chỗ trên trang sự kiện" is a real link to `../event/index.html?event=<id>#b1`.
 - P1-7 / P2-6: header subtitle is computed ("7 buổi đang mở · 1 hết chỗ · …"); the area chip counts open events only; host/team "7 buổi" text now comes from `OWN_N`, "8 buổi" from `OPEN_N`.
+
+## 2026-12-08 · linh vật lấp ló + bảng cài đặt nhanh
+
+- 1194 và Tài khoản 1440: trợ lý góc chỉ nhô 38 px trên mép dưới (`data-mode="peek-edge"`), `--nl-cover: 46`
+  giữ hàng cuối bên trong tờ giấy nên chip lọc cuối hàng không còn bị che. Sửa ở `../shared/nonla.js` +
+  `../shared/nonla.css`.
+- **Bỏ hẳn `--nl-tip`.** Bubble không kéo giãn đáy giấy ở bất kỳ cụm nào: mở gợi ý không đẩy chữ, không loé
+  dải màu, không nhảy scroll. Nó chỉ lách lên trên thanh/footer dính đáy để không che nút chính. `shared/nonla.js`
+  (`placeBubble`) + bỏ `+ var(--nl-tip)` ở `discover/screen.css`, `event/screen.css`, `host/screen.css`,
+  `me/screen.css`, `onboarding/screen.css`.
+- Nút bánh răng trên band: mở bottom sheet **Cài đặt nhanh** thay vì link sang Của tôi #b7 — tài khoản
+  (đổi theo vai), Lịch / Đã lưu / Hộp thư, rồi "Mở cài đặt đầy đủ"; X, scrim, Esc đóng; trợ lý góc lui khi mở.
+  `discover/index.html`, `discover/screen.js`, `discover/screen.css`.
+- Kiểm: Playwright 390/597/834/1194/1440 × 9 bước onboarding + 7/11/9/9 state các cụm: mở bubble không
+  đặt `--nl-tip`, không đổi scroll/footer; ảnh dải đáy không có vệt desk; frame-diff 390/1194/1440 chỉ đổi
+  đúng vùng bubble. Click tự động ở 597/1194 dưới tải nhanh thỉnh thoảng bị nuốt (mở lại từng trang thì được)
+  — flake của harness, không phải UI. Checker `PASS · 589 pass · 0 fail · 102 state loads`.

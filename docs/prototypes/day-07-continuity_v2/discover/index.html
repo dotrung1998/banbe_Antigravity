@@ -84,6 +84,34 @@
           </div>
 
         </div>
+
+        <!-- The gear opens the app's quick panel, not the full Account screen. -->
+        <div class="sh-quick-layer" data-quick-sheet hidden>
+          <button type="button" class="sh-quick-scrim" data-quick-close tabindex="-1" aria-label="Đóng cài đặt nhanh"></button>
+          <section class="sh-quick-panel" role="dialog" aria-modal="true" aria-labelledby="sh-quick-title" tabindex="-1">
+            <span class="sh-quick-grab" aria-hidden="true"></span>
+            <header class="sh-quick-head">
+              <div>
+                <p class="sh-quick-kicker">Tài khoản</p>
+                <h2 class="sh-quick-title" id="sh-quick-title">Cài đặt nhanh</h2>
+              </div>
+              <button type="button" class="sh-quick-x" data-quick-close aria-label="Đóng">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg>
+              </button>
+            </header>
+            <a class="sh-quick-account" href="../me/index.html#b7">
+              <span class="sh-quick-avatar" data-quick-avatar aria-hidden="true">MA</span>
+              <span class="sh-quick-who"><b data-quick-name>Minh Anh</b><small data-quick-role>Tài khoản cá nhân</small></span>
+              <span class="sh-quick-go" aria-hidden="true">›</span>
+            </a>
+            <div class="sh-quick-tiles" aria-label="Đi nhanh">
+              <a href="../me/index.html#b2"><span class="sh-quick-ico" data-quick-icon="calendar" aria-hidden="true"></span>Lịch</a>
+              <a href="../discover/index.html#b6"><span class="sh-quick-ico" data-quick-icon="heart" aria-hidden="true"></span>Đã lưu</a>
+              <a href="../me/index.html#b4"><span class="sh-quick-ico" data-quick-icon="inbox" aria-hidden="true"></span>Hộp thư</a>
+            </div>
+            <a class="sh-quick-row" href="../me/index.html#b7"><span>Mở cài đặt đầy đủ</span><span class="sh-quick-go" aria-hidden="true">›</span></a>
+          </section>
+        </div>
       </div>
       <div class="dsc-layer" data-layer hidden></div>
       <div class="bb-dock-layer" data-bb-dock data-cluster="discover" data-dock-active="home"></div>

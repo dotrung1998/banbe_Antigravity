@@ -183,7 +183,7 @@ private struct AnimatedGIFView: UIViewRepresentable {
 }
 
 /// A photo from the catalogue, loaded remotely from the deployed web app's
-/// static assets (see PhotoCatalog / CatalogEvent.photoURL).
+/// static assets (see CatalogEvent.photoURL).
 struct CatalogPhoto: View {
     let path: String
     var height: CGFloat?

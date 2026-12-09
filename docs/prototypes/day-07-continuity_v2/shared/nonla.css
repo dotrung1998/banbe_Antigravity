@@ -3,7 +3,10 @@
    nhô nón + mặt lên khỏi dock/thanh đáy (hoặc mép dưới màn hình khi không
    có thanh), phần thân còn lại bị cắt đúng đường mép thanh. Nhờ vậy không
    cần dải giấy riêng để chứa hình. Ở desktop 1440 hình đứng trọn trong lề
-   giấy phải; 1194 giữ một dải 40 px sát đáy. nonla.js đặt
+   giấy phải, trừ Tài khoản và Onboarding (chỉ lấp ló nón + mặt trên mép
+   dưới); 1194 cũng lấp ló, bấm mới nhô hẳn lên, và chỗ của hình nằm trong
+   tờ giấy (không còn dải màu ở đáy khung).
+   nonla.js đặt
    --nl-right/--nl-bottom để nó luôn đứng trên dock, thanh giữ chỗ, chân
    onboarding hay ô soạn tin, và lùi sang trái một cột đặt vé ghim ở mép
    phải. Hộp của companion không bắt chạm; chỉ hình nhân vật, nhãn gợi ý
@@ -22,7 +25,8 @@
 /* One size for the figure, shared by .bb-screen (parent of every screen) and
    .nl-companion (its sibling inside .bb-device). --nl-cover is set by
    nonla.js on .bb-device: the frame's bottom minus the figure's visible top
-   + 8 px (or the 40 px band at 1194). Screens cut their scroll area to it;
+   + 8 px (46 px at 1194, where only the head peeks). Screens cut their
+   scroll area to it;
    it must NOT be declared here, or this value would shadow the device's. */
 .bb-screen,
 .nl-companion {
@@ -134,6 +138,9 @@ html[data-embed] .bb-device:has(> .nl-companion) { position: relative; }
   pointer-events: auto;
   cursor: pointer;
 }
+/* Peeking at the frame's edge: the target starts at the visible hat, not
+   10 px above it, so it never reaches into the content above. */
+.nl-companion[data-mode="peek-edge"]:not(.is-open) .nl-hit { top: 0; }
 /* Standing fully in the paper margin: the whole figure is tappable. */
 .nl-companion[data-mode="margin"] .nl-hit,
 .nl-companion.is-open .nl-hit {
@@ -225,7 +232,7 @@ html[data-embed] .bb-device:has(> .nl-companion) { position: relative; }
   box-sizing: border-box;
   width: 254px;
   max-width: calc(100cqw - 24px);
-  padding: 12px 34px 12px 14px;
+  padding: 12px 34px 10px 14px;
   border: 1px solid var(--nl-rule);
   border-radius: 16px;
   background: var(--nl-surface);
@@ -281,6 +288,30 @@ html[data-embed] .bb-device:has(> .nl-companion) { position: relative; }
   line-height: 1.45;
   color: var(--nl-ink);
 }
+/* “Gợi ý khác”: chỉ hiện khi bước đó còn câu khác để nói. */
+.nl-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  margin: 2px 0 -4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nl-clay);
+  font: 600 11.5px/1.3 var(--bb-sans, "Be Vietnam Pro", sans-serif);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+.nl-more::after { content: "→"; color: currentColor; }
+.nl-more:hover { color: var(--nl-ink); }
+.nl-more:focus-visible { outline: 2px solid var(--nl-ink); outline-offset: 2px; }
+.nl-more[hidden] { display: none; }
+.nl-bubble.is-next .nl-text { animation: nl-text-in 220ms cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+@keyframes nl-text-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
 .nl-close {
   position: absolute;
   top: 4px;
@@ -312,6 +343,7 @@ html[data-embed] .bb-device:has(> .nl-companion) { position: relative; }
   .nl-figure,
   .nl-mascot,
   .nl-bubble,
+  .nl-bubble.is-next .nl-text,
   .nl-hint:not([hidden]) { animation: none !important; }
   .nl-companion.is-open .nl-figure,
   .nl-mascot:hover .nl-figure { transform: none; }
@@ -319,8 +351,10 @@ html[data-embed] .bb-device:has(> .nl-companion) { position: relative; }
 
 /* ── v2 · moment: the character itself, large and central ─────────────
    Filled by nonla.js from <div data-nonla-moment="…" data-size="sm|md|lg">.
-   A soft straw halo breathes behind the figure; the figure floats on a
-   slow 6 s loop. Both stop under reduced motion. */
+   No backdrop: the figure is cut out on the screen's own paper and the say
+   line sits under it, so a large mascot never paints a yellow block. The
+   figure floats on a slow 6 s loop and changes face every 9 s; both stop
+   under reduced motion. */
 .nl-moment {
   position: relative;
   display: grid;
@@ -329,18 +363,6 @@ html[data-embed] .bb-device:has(> .nl-companion) { position: relative; }
   margin: 8px auto 4px;
   width: 100%;
   pointer-events: none;
-}
-.nl-moment-halo {
-  position: absolute;
-  top: calc(var(--nl-m) * 0.04);
-  left: 50%;
-  width: calc(var(--nl-m) * 1.22);
-  height: calc(var(--nl-m) * 1.22);
-  margin-left: calc(var(--nl-m) * -0.61);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(237, 203, 134, 0.55), rgba(237, 203, 134, 0.18) 62%, transparent 100%);
-  filter: blur(2px);
-  animation: nl-moment-breathe 5.2s ease-in-out infinite;
 }
 .nl-moment-fig {
   position: relative;
@@ -368,12 +390,8 @@ html[data-embed] .bb-device:has(> .nl-companion) { position: relative; }
   0%, 100% { transform: translateY(0) rotate(-1deg); }
   50% { transform: translateY(-6px) rotate(1deg); }
 }
-@keyframes nl-moment-breathe {
-  0%, 100% { transform: scale(0.96); opacity: 0.85; }
-  50% { transform: scale(1.04); opacity: 1; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .nl-moment-fig, .nl-moment-halo { animation: none; }
+  .nl-moment-fig { animation: none; }
 }
 
 /* v2 · the corner helper grows a little (56–64 → 64–72) so it reads as a

@@ -3,7 +3,7 @@ tags: [code-graph]
 ---
 # Code map — open this before grepping the repo
 
-> Generated from `graphify-out/graph.json` (graph written 2026-12-07 01:02 UTC · repo HEAD `fef9ad39` · graphify base commit `fef9ad39`): **21,919 symbols**, 54,969 edges, 26 areas. Do not hand-edit — run `node scripts/second-brain-code-graph.mjs`
+> Generated from `graphify-out/graph.json` (graph written 2026-12-09 15:01 UTC · repo HEAD `6dcb91b1` · graphify base commit `6dcb91b1`): **22,436 symbols**, 56,219 edges, 26 areas. Do not hand-edit — run `node scripts/second-brain-code-graph.mjs`
 >
 > **Fresh:** the graph was written after the current HEAD commit, so it includes the committed code.
 
@@ -21,67 +21,67 @@ If a file disagrees with a note, the file wins: the graph is stale. Refresh with
 
 | Area | Symbols | Files | Open |
 | --- | ---: | ---: | --- |
-| Inbox & notifications (iOS) | 1508 | 36 | [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] |
-| BanBeContext.jsx | 662 | 29 | [[graph/banbecontext-jsx|BanBeContext.jsx]] |
-| Web App Shell & Theme | 476 | 100 | [[graph/web-app-shell-theme|Web App Shell & Theme]] |
-| Rewards schema (SQL) | 326 | 24 | [[graph/rewards-schema-sql|Rewards schema (SQL)]] |
-| MapExploreView | 325 | 3 | [[graph/mapexploreview|MapExploreView]] |
-| Components.swift | 302 | 15 | [[graph/components-swift|Components.swift]] |
-| AppState+Payments.swift | 262 | 1 | [[graph/appstate-payments-swift|AppState+Payments.swift]] |
-| CreateEventView | 246 | 4 | [[graph/createeventview|CreateEventView]] |
-| Schema & migrations (SQL) | 243 | 66 | [[graph/schema-migrations-sql|Schema & migrations (SQL)]] |
-| OnboardingTourController | 237 | 3 | [[graph/onboardingtourcontroller|OnboardingTourController]] |
-| EventDetailView | 216 | 3 | [[graph/eventdetailview|EventDetailView]] |
-| Home.jsx | 201 | 28 | [[graph/home-jsx|Home.jsx]] |
-| HomeView.swift | 201 | 9 | [[graph/homeview-swift|HomeView.swift]] |
-| SwipeSafeButton | 200 | 5 | [[graph/swipesafebutton|SwipeSafeButton]] |
-| EventDetail.jsx | 197 | 23 | [[graph/eventdetail-jsx|EventDetail.jsx]] |
-| Tour, calendar & sharing (web) | 188 | 20 | [[graph/tour-calendar-sharing-web|Tour, calendar & sharing (web)]] |
-| events.js | 174 | 30 | [[graph/events-js|events.js]] |
-| EventOnboarding.jsx | 156 | 12 | [[graph/eventonboarding-jsx|EventOnboarding.jsx]] |
-| mapDiscovery.js | 143 | 18 | [[graph/mapdiscovery-js|mapDiscovery.js]] |
-| AppState+Rewards.swift | 138 | 1 | [[graph/appstate-rewards-swift|AppState+Rewards.swift]] |
-| SwiftUI | 134 | 15 | [[graph/swiftui|SwiftUI]] |
-| Project Tasks & Day-of (iOS) | 123 | 1 | [[graph/project-tasks-day-of-ios|Project Tasks & Day-of (iOS)]] |
-| AdminManageEventsView | 122 | 4 | [[graph/adminmanageeventsview|AdminManageEventsView]] |
-| NotificationsView | 93 | 2 | [[graph/notificationsview|NotificationsView]] |
-| ProjectUI.jsx | 63 | 7 | [[graph/projectui-jsx|ProjectUI.jsx]] |
-| Secondary screens (iOS) | 57 | 4 | [[graph/secondary-screens-ios|Secondary screens (iOS)]] |
+| Schema & migrations (SQL) | 811 | 70 | [[graph/schema-migrations-sql|Schema & migrations (SQL)]] |
+| Inbox & notifications (iOS) | 749 | 19 | [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] |
+| useBanBe | 415 | 89 | [[graph/usebanbe|useBanBe]] |
+| Tour, calendar & sharing (web) | 407 | 48 | [[graph/tour-calendar-sharing-web|Tour, calendar & sharing (web)]] |
+| MapExploreView | 328 | 4 | [[graph/mapexploreview|MapExploreView]] |
+| AppState+Data.swift | 325 | 2 | [[graph/appstate-data-swift|AppState+Data.swift]] |
+| AppState+Payments.swift | 302 | 4 | [[graph/appstate-payments-swift|AppState+Payments.swift]] |
+| EventDetail.jsx | 294 | 36 | [[graph/eventdetail-jsx|EventDetail.jsx]] |
+| SupabaseService | 286 | 8 | [[graph/supabaseservice|SupabaseService]] |
+| Home.jsx | 276 | 45 | [[graph/home-jsx|Home.jsx]] |
+| CreateEventView | 215 | 5 | [[graph/createeventview|CreateEventView]] |
+| EventDetailView | 211 | 4 | [[graph/eventdetailview|EventDetailView]] |
+| Rewards schema (SQL) | 196 | 19 | [[graph/rewards-schema-sql|Rewards schema (SQL)]] |
+| RewardsPayload | 192 | 4 | [[graph/rewardspayload|RewardsPayload]] |
+| mapDiscovery.js | 177 | 20 | [[graph/mapdiscovery-js|mapDiscovery.js]] |
+| ReportsPresentation | 174 | 6 | [[graph/reportspresentation|ReportsPresentation]] |
+| ProjectUI.jsx | 170 | 22 | [[graph/projectui-jsx|ProjectUI.jsx]] |
+| AppState+Surveys.swift | 164 | 3 | [[graph/appstate-surveys-swift|AppState+Surveys.swift]] |
+| theme.js | 160 | 20 | [[graph/theme-js|theme.js]] |
+| flagOn | 148 | 24 | [[graph/flagon|flagOn]] |
+| Components.swift | 133 | 1 | [[graph/components-swift|Components.swift]] |
+| HomeView | 115 | 4 | [[graph/homeview|HomeView]] |
+| public.profiles | 108 | 20 | [[graph/public-profiles|public.profiles]] |
+| ConfirmedView | 107 | 2 | [[graph/confirmedview|ConfirmedView]] |
+| HomeView · 2 files | 104 | 2 | [[graph/homeview-2|HomeView · 2 files]] |
+| NotificationsView | 77 | 3 | [[graph/notificationsview|NotificationsView]] |
 
 ## Hot files (highest coupling — read carefully before editing)
 
 | File | Symbols | Degree | Area |
 | --- | ---: | ---: | --- |
-| `apps/ios/BanbeApp/State/AppState.swift` | 276 | 4191 | [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] |
-| `apps/ios/BanbeApp/State/AppState+Data.swift` | 306 | 1445 | [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] |
-| `src/theme.js` | 46 | 1387 | [[graph/web-app-shell-theme|Web App Shell & Theme]] |
+| `apps/ios/BanbeApp/State/AppState.swift` | 276 | 4188 | [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] |
+| `apps/ios/BanbeApp/State/AppState+Data.swift` | 303 | 1434 | [[graph/appstate-data-swift|AppState+Data.swift]] |
+| `src/theme.js` | 45 | 1376 | [[graph/theme-js|theme.js]] |
 | `apps/ios/BanbeApp/Views/MapExploreView.swift` | 196 | 1130 | [[graph/mapexploreview|MapExploreView]] |
 | `apps/ios/BanbeApp/Views/OnboardingViews.swift` | 191 | 1029 | [[graph/createeventview|CreateEventView]] |
-| `apps/ios/BanbeApp/State/AppState+Payments.swift` | 262 | 996 | [[graph/appstate-payments-swift|AppState+Payments.swift]] |
+| `apps/ios/BanbeApp/State/AppState+Payments.swift` | 261 | 994 | [[graph/appstate-payments-swift|AppState+Payments.swift]] |
 | `apps/ios/BanbeApp/Views/Components.swift` | 133 | 913 | [[graph/components-swift|Components.swift]] |
-| `apps/ios/BanbeApp/State/AppState+Reports.swift` | 59 | 904 | [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] |
-| `src/state/BanBeContext.jsx` | 42 | 844 | [[graph/banbecontext-jsx|BanBeContext.jsx]] |
+| `apps/ios/BanbeApp/State/AppState+Reports.swift` | 59 | 901 | [[graph/reportspresentation|ReportsPresentation]] |
+| `src/state/BanBeContext.jsx` | 42 | 842 | [[graph/tour-calendar-sharing-web|Tour, calendar & sharing (web)]] |
 | `apps/ios/BanbeApp/Views/EventDetailView.swift` | 175 | 831 | [[graph/eventdetailview|EventDetailView]] |
-| `apps/ios/BanbeApp/Views/HomeView.swift` | 88 | 622 | [[graph/homeview-swift|HomeView.swift]] |
+| `apps/ios/BanbeApp/Views/HomeView.swift` | 88 | 622 | [[graph/homeview-2|HomeView · 2 files]] |
 | `supabase/migrations/20260906000001_001_core_schema.sql` | 7 | 578 | [[graph/schema-migrations-sql|Schema & migrations (SQL)]] |
 | `apps/ios/BanbeApp/Models/CatalogEvent.swift` | 109 | 497 | [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] |
-| `apps/ios/BanbeApp/Views/OnboardingFlowViews.swift` | 100 | 493 | [[graph/onboardingtourcontroller|OnboardingTourController]] |
-| `apps/ios/BanbeApp/State/AppState+Rewards.swift` | 138 | 492 | [[graph/appstate-rewards-swift|AppState+Rewards.swift]] |
-| `docs/prototypes/day-05-roles/me/screen.js` | 91 | 488 | [[graph/banbecontext-jsx|BanBeContext.jsx]] |
-| `apps/ios/BanbeApp/Models/EventProject.swift` | 123 | 487 | [[graph/project-tasks-day-of-ios|Project Tasks & Day-of (iOS)]] |
+| `apps/ios/BanbeApp/Views/OnboardingFlowViews.swift` | 100 | 493 | [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] |
+| `apps/ios/BanbeApp/State/AppState+Rewards.swift` | 138 | 492 | [[graph/rewardspayload|RewardsPayload]] |
+| `docs/prototypes/day-05-roles/me/screen.js` | 91 | 488 | [[graph/schema-migrations-sql|Schema & migrations (SQL)]] |
+| `apps/ios/BanbeApp/Models/EventProject.swift` | 123 | 487 | [[graph/supabaseservice|SupabaseService]] |
+| `docs/prototypes/day-07-continuity_v2/me/screen.js` | 94 | 487 | [[graph/schema-migrations-sql|Schema & migrations (SQL)]] |
 | `apps/ios/BanbeApp/Views/HowBanbeWorksView.swift` | 83 | 486 | [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] |
 | `docs/prototypes/day-06-devices/event/screen.js` | 87 | 480 | — |
+| `docs/prototypes/day-07-continuity_v2/event/screen.js` | 87 | 480 | — |
 | `docs/prototypes/day-07-continuity/event/screen.js` | 87 | 480 | — |
-| `docs/prototypes/day-06-devices/me/screen.js` | 92 | 477 | [[graph/banbecontext-jsx|BanBeContext.jsx]] |
-| `docs/prototypes/day-07-continuity/me/screen.js` | 92 | 477 | [[graph/banbecontext-jsx|BanBeContext.jsx]] |
-| `docs/prototypes/days-5-roles_v2/me/screen.js` | 92 | 477 | [[graph/banbecontext-jsx|BanBeContext.jsx]] |
-| `docs/prototypes/days-5-roles_v3/me/screen.js` | 92 | 477 | [[graph/banbecontext-jsx|BanBeContext.jsx]] |
+| `docs/prototypes/day-06-devices/me/screen.js` | 92 | 477 | [[graph/schema-migrations-sql|Schema & migrations (SQL)]] |
+| `docs/prototypes/day-07-continuity/me/screen.js` | 92 | 477 | [[graph/schema-migrations-sql|Schema & migrations (SQL)]] |
+| `docs/prototypes/days-5-roles_v2/me/screen.js` | 92 | 477 | [[graph/schema-migrations-sql|Schema & migrations (SQL)]] |
+| `docs/prototypes/days-5-roles_v3/me/screen.js` | 92 | 477 | [[graph/schema-migrations-sql|Schema & migrations (SQL)]] |
 | `docs/prototypes/day-05-roles/event/screen.js` | 86 | 472 | — |
 | `docs/prototypes/days-5-roles_v2/event/screen.js` | 86 | 472 | — |
 | `docs/prototypes/days-5-roles_v3/event/screen.js` | 86 | 472 | — |
 | `apps/ios/BanbeApp/Lib/MapDiscovery.swift` | 83 | 466 | [[graph/mapexploreview|MapExploreView]] |
-| `supabase/migrations/20261231000210_210_event_project_core.sql` | 94 | 428 | [[graph/rewards-schema-sql|Rewards schema (SQL)]] |
-| `apps/ios/BanbeApp/Lib/OnboardingFlow.swift` | 99 | 412 | [[graph/onboardingtourcontroller|OnboardingTourController]] |
 
 Every hot file has exactly one home — its own community when that is big enough, otherwise the area it links to most. `—` only appears for a file no area links to at all: open that one directly.
 

@@ -75,7 +75,7 @@ const SIMPLE_ICONS = {
 // that icon's own dominant shape in ICONS below, just exported standalone
 // so App.jsx's pull-to-refresh indicator can `.trim()`-style travel a
 // stroke around the REAL icon shape instead of a generic circle). Keyed
-// by screen name (App.jsx's own DOCK_ORDER values), not by the icon id
+// by screen name (App.jsx's own root-tab order), not by the icon id
 // ICONS itself uses. Each is either a single `<path d>` or a basic shape
 // SVG already supports a `pathLength` attribute on, so the same
 // stroke-dasharray/dashoffset trick works for all five without a manual
@@ -159,12 +159,6 @@ const BAR_SCREENS = new Set(['home', 'mapExplore', 'schedule', 'inbox', 'profile
 export function showsBottomBar(screen) {
   return BAR_SCREENS.has(screen);
 }
-
-// Stage 2 (2026-09-27 nav/discovery pass) — the ordered list root-tab
-// swipe (App.jsx's Shell) navigates through; must match `items` above's
-// own key order exactly (that array can't be reused directly — it's built
-// from hooks inside the component below).
-export const DOCK_ORDER = ['home', 'mapExplore', 'schedule', 'inbox', 'profile'];
 
 // BUG 2 (64f2719) / BUG 3 (623ec1e) follow-ups: bumped from 22/19
 // (expanded/collapsed) to one fixed, bigger size, then bumped again for

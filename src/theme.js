@@ -4,7 +4,6 @@
 
 export const paper = 'var(--bb-bg)';
 export const ink = 'var(--bb-fg)';
-export const inkDeep = 'var(--bb-ink-deep)';
 export const rule = 'var(--bb-rule)';
 export const fieldSolid = 'var(--bb-field)';
 // Warning/destructive accent — the one non-palette color the app uses

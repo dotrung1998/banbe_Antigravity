@@ -4,7 +4,9 @@ import { getSupabaseAdmin, resolveAuthUserId, linkRegistration, getRedirectUrl }
 import { findOpenEventsBlockingDeletion } from '../_lib/accountDeletion.js';
 import { createClient } from '@supabase/supabase-js';
 import { signReauthProof, verifyReauthProof } from '../_lib/reauthProof.js';
+import { supabaseUrl, supabaseAnonKey } from '../_lib/supabaseConfig.js';
 import { gatherOrganizerFacts, planOrganizerCleanup, applyOrganizerCleanup } from '../_lib/organizerCleanup.js';
+import { createAuthEmailThrottle } from '../_lib/rateLimit.js';
 import { renderEmail, renderEmailText } from '../_lib/emailTemplate.js';
 import { passwordMeetsRules } from '../../src/lib/passwordRules.js';
 import { emailIsValid } from '../../src/lib/emailRules.js';
@@ -17,6 +19,20 @@ import { emailIsValid } from '../../src/lib/emailRules.js';
 
 // Shared with the apps (src/lib/emailRules.js): 2+ letter endings, no known provider typos.
 const EMAIL_PATTERN = { test: (v) => emailIsValid(v) };
+
+// The three actions below send mail through our own provider, outside Supabase's
+// own auth rate limits. Per instance: 8 messages per address per caller IP, 120
+// per caller IP, in 15 minutes. See api/_lib/rateLimit.js for why the key is
+// IP + address and why a missing IP fails open.
+const emailThrottle = createAuthEmailThrottle();
+
+function throttled(req, res, email) {
+  const result = emailThrottle(req, email);
+  if (result.ok) return false;
+  res.setHeader('Retry-After', String(result.retryAfter));
+  res.status(429).json({ error: 'RATE_LIMITED', retryAfter: result.retryAfter });
+  return true;
+}
 
 function getText(value) {
   return typeof value === 'string' ? value.trim() : '';
@@ -46,6 +62,7 @@ async function handleSendEmailCode(req, res, admin, body) {
   if (!EMAIL_PATTERN.test(email)) return res.status(400).json({ error: 'VALID_EMAIL_REQUIRED' });
   if (!isRespondMode && mode !== 'signup' && mode !== 'login') return res.status(400).json({ error: 'VALID_AUTH_MODE_REQUIRED' });
   if (mode === 'signup' && !displayName) return res.status(400).json({ error: 'VALID_NAME_REQUIRED' });
+  if (throttled(req, res, email)) return;
 
   const { userId: authUserId, resolved, sources } = await resolveAuthUserId(admin, email);
 
@@ -138,6 +155,7 @@ async function handleSendEmailCode(req, res, admin, body) {
 async function handleSendPasswordReset(req, res, admin, body) {
   const email = getText(body.email).toLowerCase();
   if (!EMAIL_PATTERN.test(email)) return res.status(400).json({ error: 'VALID_EMAIL_REQUIRED' });
+  if (throttled(req, res, email)) return;
 
   const { userId: authUserId, resolved, sources } = await resolveAuthUserId(admin, email);
   if (!resolved) {
@@ -216,6 +234,7 @@ async function handleSignupPassword(req, res, admin, body) {
   if (!displayName) return res.status(400).json({ error: 'VALID_NAME_REQUIRED' });
   // Same checklist the sign-up form shows (src/lib/passwordRules.js), so a client that skips it is still refused.
   if (!passwordMeetsRules(password)) return res.status(400).json({ error: 'VALID_PASSWORD_REQUIRED' });
+  if (throttled(req, res, email)) return;
 
   const { userId: authUserId, resolved, sources } = await resolveAuthUserId(admin, email);
   if (!resolved) {
@@ -314,14 +333,14 @@ async function handleVerifyReauth(req, res, admin, body) {
   const dob = getText(body.dob);
   const code = getText(body.code);
 
-  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+  const url = supabaseUrl;
+  const anonKey = supabaseAnonKey;
   const proof = () => res.status(200).json({ proof: signReauthProof(userId, process.env.SUPABASE_SERVICE_ROLE_KEY) });
 
   if (dob) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(dob)) return res.status(400).json({ error: 'REAUTH_DOB_INVALID' });
     // PostgREST takes the ROLE from the caller's bearer token; `apikey` only has to be a valid project key.
-    // So when the anon key isn't set on the server, the service key works as the gateway key and the RPC
+    // The shared public key is the gateway; the service key stays as a last-resort fallback, and the RPC
     // still runs as the caller (auth.uid() = caller).
     const gatewayKey = anonKey || process.env.SUPABASE_SERVICE_ROLE_KEY;
     if (!url || !gatewayKey) return res.status(503).json({ error: 'AUTH_EMAIL_SERVICE_NOT_CONFIGURED' });

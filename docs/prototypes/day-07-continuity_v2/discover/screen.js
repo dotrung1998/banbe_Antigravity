@@ -610,7 +610,8 @@ The same seven V3 states and the same nine records, now under a role lens:
   const tabKeys = () => ['foryou', 'tonight', 'weekend'];
   const WHERE_ALL = 'Mọi nơi';
   const BAND_DATE = `${WEEK_FULL[nowZ.wd]}, ${nowZ.d} tháng ${nowZ.m}`;
-  const gearHTML = () => `<a class="sh-icon sh-gear" ${cross('me', '../me/index.html', '#b7')} aria-label="Cài đặt">${ICON.gear}</a>`;
+  /* Mở bảng nhanh như app thật; Cài đặt đầy đủ vẫn nằm sau một dòng trong đó. */
+  const gearHTML = () => `<button type="button" class="sh-icon sh-gear" data-quick-settings aria-haspopup="dialog" aria-expanded="false" aria-label="Cài đặt nhanh">${ICON.gear}</button>`;
     /* The folded band's menu: the view (For you / Tonight / Weekend) and the area, one tap each. */
   function quickMenuHTML() {
     const s = slice();
@@ -1694,12 +1695,13 @@ The same seven V3 states and the same nine records, now under a role lens:
     openCrossLink(crossLink);
   });
   document.addEventListener('click', (event) => {
-    const el = event.target.closest('[data-go-step],[data-open-map],[data-open-browse],[data-see-all],[data-try-tab],[data-tab],[data-ev],[data-open-sheet],[data-type],[data-area],[data-clear],[data-clear-all],[data-search-open],[data-area-menu],[data-area-pick],[data-type-toggle],[data-guest-prompt],[data-sheet-toggle],[data-zoom],[data-map-area],[data-recent],[data-search-clear],[data-map-results],[data-close-layer],[data-save],[data-sheet-save],[data-state-step],[data-lens],[data-quick-open],[data-quick-tab],[data-perms],[data-gate],[data-admin-remove],[data-remove-confirm],[data-undo-remove]');
+    const el = event.target.closest('[data-go-step],[data-open-map],[data-open-browse],[data-see-all],[data-try-tab],[data-tab],[data-ev],[data-open-sheet],[data-type],[data-area],[data-clear],[data-clear-all],[data-search-open],[data-area-menu],[data-area-pick],[data-type-toggle],[data-guest-prompt],[data-sheet-toggle],[data-zoom],[data-map-area],[data-recent],[data-search-clear],[data-map-results],[data-close-layer],[data-save],[data-sheet-save],[data-state-step],[data-lens],[data-quick-open],[data-quick-tab],[data-quick-settings],[data-perms],[data-gate],[data-admin-remove],[data-remove-confirm],[data-undo-remove]');
     if ((state.areaMenu || state.quickMenu) && !event.target.closest('.sh-areawrap')) { state.areaMenu = false; state.quickMenu = false; renderTop(); }
     const roleBtn = event.target.closest('[data-role-switch] [data-role]');
     if (roleBtn) { setRole(roleBtn.dataset.role); return; }
     if (!el) return;
 
+    if (el.hasAttribute('data-quick-settings')) { openQuick(el); return; }
     if (el.hasAttribute('data-close-layer')) { closeLayer(); return; }
     if (el.hasAttribute('data-perms')) { openPerms(el); return; }
     if (el.hasAttribute('data-gate')) { openGate(el.dataset.gate, el); return; }
@@ -1895,6 +1897,46 @@ The same seven V3 states and the same nine records, now under a role lens:
     }
   });
 
+  /* ── quick settings: bảng nhanh thay cho trang Cài đặt đầy đủ ──────── */
+  const QUICK_ROLE = {
+    guest: { name: 'Khách', note: 'chỉ xem · đăng nhập để lưu và giữ chỗ', avatar: 'K' },
+    member: { name: 'Minh Anh', note: 'Tài khoản cá nhân · đã lưu 2 buổi', avatar: 'MA' },
+    host: { name: 'Nhà Chung', note: 'Host · quản lý 7 buổi', avatar: 'NC' },
+    team: { name: 'Minh Anh', note: 'Manager · đội của Nhà Chung', avatar: 'MA' },
+    admin: { name: 'banbe', note: 'Admin · có lý do', avatar: 'BA' },
+  };
+  let quickTrigger = null;
+  function fillQuick(layer) {
+    const copy = QUICK_ROLE[role()] || QUICK_ROLE.member;
+    const set = (sel, text) => { const el = $(sel, layer); if (el) el.textContent = text; };
+    set('[data-quick-avatar]', copy.avatar);
+    set('[data-quick-name]', copy.name);
+    set('[data-quick-role]', copy.note);
+    for (const slot of $$('[data-quick-icon]', layer)) {
+      if (!slot.firstChild && window.BBIcon) slot.innerHTML = window.BBIcon(slot.dataset.quickIcon, 22);
+    }
+  }
+  function openQuick(trigger) {
+    const layer = $('[data-quick-sheet]');
+    if (!layer) return;
+    fillQuick(layer);
+    quickTrigger = trigger;
+    layer.hidden = false;
+    trigger?.setAttribute('aria-expanded', 'true');
+    $('.sh-quick-panel', layer)?.focus({ preventScroll: true });
+  }
+  function closeQuick() {
+    const layer = $('[data-quick-sheet]');
+    if (!layer || layer.hidden) return;
+    layer.hidden = true;
+    quickTrigger?.setAttribute('aria-expanded', 'false');
+    quickTrigger?.focus?.({ preventScroll: true });
+    quickTrigger = null;
+  }
+  document.addEventListener('click', (event) => {
+    if (event.target.closest?.('[data-quick-close]')) closeQuick();
+  });
+
   document.addEventListener('input', (event) => {
     const input = event.target.closest?.('[data-search-input]');
     if (!input) return;
@@ -1903,6 +1945,7 @@ The same seven V3 states and the same nine records, now under a role lens:
   });
 
   document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !$('[data-quick-sheet]')?.hidden) { event.preventDefault(); closeQuick(); return; }
     if (event.key === 'Escape' && !layerEl.hidden) { event.preventDefault(); closeLayer(); return; }
     if (event.key === 'Escape' && (state.areaMenu || state.quickMenu)) { state.areaMenu = false; state.quickMenu = false; renderTop(); return; }
     /* Ngày 6: after Enter puts focus on a result, Escape still leaves Search. */

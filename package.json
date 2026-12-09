@@ -1,8 +1,11 @@
 {
-  "name": "app",
+  "name": "banbe",
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -22,7 +25,6 @@
   "dependencies": {
     "@sparticuz/chromium": "^131.0.1",
     "@supabase/supabase-js": "^2.49.1",
-    "better-auth": "1.7.27",
     "dynaura": "^0.2.2",
     "jspdf": "^4.2.1",
     "jsqr": "^1.4.0",
@@ -39,10 +41,8 @@
   "devDependencies": {
     "@playwright/test": "^1.63.0",
     "@types/node": "^26.4.1",
-    "@types/nodemailer": "^8.0.1",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "better-auth": "1.7.27",
     "vite": "^6.1.0",
     "wrangler": "4.166.0"
   },

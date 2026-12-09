@@ -20,7 +20,6 @@ export function flashLevel(t) {
 
 export const clamp01 = v => Math.min(1, Math.max(0, v));
 export const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-export const easeOut = t => 1 - Math.pow(1 - t, 3);
 const lerp = (a, b, t) => a + (b - a) * t;
 
 /** Deterministic PRNG so a given reveal looks the same in tests. */

@@ -191,9 +191,7 @@ async function main() {
   const buf = await createBanbeEventTemplateXlsx();
   fs.mkdirSync('public/templates', { recursive: true });
   fs.writeFileSync('public/templates/banbe_event_template.xlsx', buf);
-  fs.mkdirSync('apps/ios/BanbeApp/Resources', { recursive: true });
-  fs.writeFileSync('apps/ios/BanbeApp/Resources/banbe_event_template.xlsx', buf);
-  console.log('Successfully generated banbe_event_template.xlsx in public/templates and apps/ios/BanbeApp/Resources!');
+  console.log('Successfully generated banbe_event_template.xlsx in public/templates!');
 }
 
 main().catch(console.error);

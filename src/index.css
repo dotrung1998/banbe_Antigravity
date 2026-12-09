@@ -744,13 +744,11 @@ input::placeholder, textarea::placeholder {
 /* "How banbe works" V2: title drifts up, the deck glides in from the right, captions cross-fade, little stamps pop. */
 @keyframes bbHiwDeck { from { opacity: 0; transform: translateX(90px); } to { opacity: 1; transform: none; } }
 @keyframes bbHiwStamp { from { opacity: 0; transform: scale(1.6) rotate(-8deg); } to { opacity: 1; transform: none; } }
-@keyframes bbHiwFlow { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 22px); opacity: 0; } }
 @keyframes bbHiwPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(60,154,95,0.55); } 50% { box-shadow: 0 0 0 6px rgba(60,154,95,0); } }
 .bb-hiw-title { animation: bbStoryRise .8s cubic-bezier(.22,1,.36,1) both; }
 .bb-hiw-caption { animation: bbStoryRise .45s cubic-bezier(.22,1,.36,1) both; }
 .bb-hiw-deck { animation: bbHiwDeck 1s cubic-bezier(.22,1,.36,1) .2s both; }
 .bb-hiw-stamp { animation: bbHiwStamp .55s cubic-bezier(.22,1,.36,1) both; }
-.bb-hiw-flow { animation: bbHiwFlow 1.8s ease-in-out .3s infinite; }
 @keyframes bbHiwFlowDown { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 22px); opacity: 0; } }
 .bb-hiw-flow-down { animation: bbHiwFlowDown 1.8s ease-in-out .3s infinite; }
 @keyframes bbHiwHint { 0%, 100% { opacity: .35; translate: 2px 0; } 50% { opacity: .95; translate: -4px 0; } }
@@ -767,9 +765,8 @@ input::placeholder, textarea::placeholder {
   /* Fade only: no travel, no scale, no glow, no looping. */
   .bb-wel-l, .bb-wel-r, .bb-wel-m, .bb-wel-chip, .bb-wel-rise,
   .bb-hiw-title, .bb-hiw-caption, .bb-hiw-deck, .bb-hiw-stamp { animation: bbFadeOnly .3s ease-out both !important; }
-  .bb-hiw-flow, .bb-hiw-flow-down, .bb-hiw-pulse, .bb-hiw-hint, .bb-hiw-finish { animation: none !important; }
+  .bb-hiw-flow-down, .bb-hiw-pulse, .bb-hiw-hint, .bb-hiw-finish { animation: none !important; }
   .bb-hiw-cheer { animation: bbFadeOnly .3s ease-out both !important; }
-  .bb-hiw-flow { left: calc(50% - 11px); }
   .bb-hiw-flow-down { top: calc(50% - 11px); }
 }
 
@@ -948,21 +945,16 @@ input::placeholder, textarea::placeholder {
 /* Map v6 (note 74): sideways photo pager (src/components/PhotoPager.jsx) and the Map peek strip scroll without a bar. */
 .bb-pager-track { scrollbar-width: none; }
 .bb-pager-track::-webkit-scrollbar { display: none; }
-/* Map full height: the floating "Map" pill pops in with a little overshoot (owner 2026-11-01). */
-@keyframes bb-pop-in { 0% { opacity: 0; transform: translateX(-50%) scale(0.6); } 100% { opacity: 1; transform: translateX(-50%) scale(1); } }
-.bb-pop-in { animation: bb-pop-in 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-@media (prefers-reduced-motion: reduce) { .bb-pop-in { animation: none; } }
-
-/* Note 77: Event Detail entrance. Parts rise into place one after another (set animation-delay per part). */
-@keyframes bbRiseIn { from { opacity: 0; transform: translate(var(--bb-rise-x, 0px), var(--bb-rise-y, 18px)) scale(var(--bb-rise-scale, 1)); } to { opacity: 1; transform: none; } }
-@keyframes bbPopNum { from { transform: scale(0.82); } 60% { transform: scale(1.06); } to { transform: none; } }
+/* Note 77: Event Detail entrance. Parts rise into place one after another (set animation-delay per part).
+   Named separately from the For You `bbRiseIn`: two top-level keyframes with one name meant this later
+   definition silently replaced the For You one, so that intro never got its own 24px rise. */
+@keyframes bbRiseInDetail { from { opacity: 0; transform: translate(var(--bb-rise-x, 0px), var(--bb-rise-y, 18px)) scale(var(--bb-rise-scale, 1)); } to { opacity: 1; transform: none; } }
 /* The stub's date block flips down from its top edge like a tear-off calendar page. */
 @keyframes bbCalFlip { 0% { opacity: 0; transform: perspective(500px) rotateX(-100deg); } 15% { opacity: 1; } 65% { transform: perspective(500px) rotateX(14deg); } 85% { transform: perspective(500px) rotateX(-5deg); } 100% { opacity: 1; transform: perspective(500px) rotateX(0); } }
 .bb-flip-in { transform-origin: 50% 0; animation: bbCalFlip .75s cubic-bezier(.3,.7,.4,1) backwards; }
-.bb-rise-in { animation: bbRiseIn .52s cubic-bezier(.22,.8,.3,1) backwards; }
-.bb-pop-in { display: inline-block; animation: bbPopNum .55s cubic-bezier(.3,1.4,.5,1) backwards; }
-.bb-no-entrance .bb-rise-in, .bb-no-entrance .bb-pop-in, .bb-no-entrance .bb-flip-in { animation: none; }
-@media (prefers-reduced-motion: reduce) { .bb-rise-in, .bb-pop-in, .bb-flip-in { animation: none; } }
+.bb-rise-in { animation: bbRiseInDetail .52s cubic-bezier(.22,.8,.3,1) backwards; }
+.bb-no-entrance .bb-rise-in, .bb-no-entrance .bb-flip-in { animation: none; }
+@media (prefers-reduced-motion: reduce) { .bb-rise-in, .bb-flip-in { animation: none; } }
 
 /* Map E+ (note 79) time bar: the two range knobs are small at rest and grow only while touched or focused; the value
    bubble shows only then. Reduced motion: the same state, instantly. */

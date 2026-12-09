@@ -1,37 +1,51 @@
-# React + Vite
+# banbe
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+banbe is a small-event discovery and ticketing product: a React web app, a SwiftUI iOS app, and a Vercel serverless API on top of Supabase (Postgres + RLS + Storage).
 
-Currently, two official plugins are available:
+## Layout
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Path | What it is |
+| --- | --- |
+| `src/` | Web app (React 19 + Vite). `src/screens/` holds screens, `src/lib/` holds shared rules, `src/data/` holds shared JSON. |
+| `api/` | Vercel serverless functions. `api/_lib/` holds shared code and `api/_lib/handlers/` holds handlers routed by the public functions. |
+| `apps/ios/` | SwiftUI app. `apps/ios/project.yml` is the XcodeGen source; the `.xcodeproj` is generated and not committed. |
+| `supabase/migrations/` | Database schema, RLS policies, RPCs and jobs. Applied with the Supabase CLI. |
+| `tests/` | `tests/unit/` runs on `node:test`; `tests/*.spec.js` and `tests/public/` run on Playwright. |
+| `docs/second-brain/` | The project vault. Start at `docs/second-brain/START-HERE.md`. |
+| `.claude/notes/` | Feature history and status, one note per change. Read the matching note before changing an area. |
 
-## React Compiler
+## Requirements
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 22 or newer, npm.
+- Xcode 16 or newer and XcodeGen for the iOS app.
+- The Supabase CLI for local database work.
 
-
-## Authentication redirect
-
-Set `VITE_AUTH_REDIRECT_URL` in the deployed app environment to the public app origin, for example `https://your-domain.example`. `VITE_SITE_URL` is accepted as a fallback name. If neither variable is set, local development uses the current browser origin.
-
-## Email API
-
-Server-side email is sent by `sendEmail()` in `api/_lib/email.js` (used by `api/notify.js`, `api/auth/*`, the dispute email and the document purge cron). There is no public send endpoint: the old `POST /api/send-email` relay was removed because it had no auth, origin check or rate limit. Install the mailer with:
+## Commands
 
 ```sh
-npm install nodemailer
+npm ci                      # install exact dependencies
+npm run dev                 # web app on http://127.0.0.1:5173
+npm run build               # production web build
+npm run test:unit           # unit tests (node:test)
+npx playwright test         # browser tests (needs a running app and test env)
+npx playwright test -c playwright.public.config.js   # public-page, signed-out specs
+cd apps/ios && xcodegen generate   # regenerate the Xcode project after adding files
 ```
 
-The project is JavaScript-only, so `@types/nodemailer` is not needed. For a TypeScript route, install it with `npm install -D @types/nodemailer`.
+## Environment
 
-Set `RESEND_API_KEY`, `EMAIL_FROM` (default `banbe <no-reply@banbe.app>`; the domain must be verified in Resend), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `AUTH_REDIRECT_URL` in local `.env.local` and in Vercel Project Settings > Environment Variables. Gmail (`GMAIL_USER`, `GMAIL_APP_PASSWORD`) is only a fallback when `RESEND_API_KEY` is unset; the app password is generated in Google Account > Security > 2-Step Verification > App passwords; regular Gmail passwords are not supported. Never expose `SUPABASE_SERVICE_ROLE_KEY` to the browser or prefix it with `VITE_`.
+Copy `.env.example` and fill in the values. Client-exposed values must use the `VITE_` prefix. Server values (`SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `CRON_SECRET`, bank, Wallet, MapKit and APNs keys) must never use `VITE_` and must never be committed.
 
-For the deployed app, add all five variables to Vercel's **Production** environment and redeploy. Vercel does not deploy `.env.local`. Copy the Supabase service-role key from Supabase Project Settings > API directly into Vercel; never commit it to `.env.example` or expose it to the browser.
+Supabase is the source of truth for schema and access rules. Do not restate an RLS rule in application code as the only check; the database policy decides, and the server code may add a second check but never replace it.
 
-Email sign-up and login links are generated server-side with Supabase Admin and delivered through Gmail by `POST /api/auth/send-email-link`. Supabase Auth does not send these email messages, so its two-per-hour email limit does not apply. Phone OTP continues to use the existing Supabase flow.
+## Deploy
 
-## Expanding the Oxlint configuration
+- Web and API: Vercel, from `main`. `vercel.json` holds the rewrites, cron jobs and image settings.
+- Database: Supabase project, migrations applied with the Supabase CLI. Read `.claude/notes/61-retention-run-production-log.md` before applying anything to production.
+- iOS: Xcode archive, signed with the team configuration in `apps/ios/Config/`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Working in this repo
+
+- Read `docs/second-brain/START-HERE.md` before searching the code. The generated code map points at the area that owns each file.
+- Keep the vault current in the same session as a change. See `CLAUDE.md` for the rule.
+- Commits go to `main` with no bot trailer.

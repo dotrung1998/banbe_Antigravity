@@ -3,7 +3,7 @@ tags: [code-graph]
 ---
 # MapExploreView
 
-`code-graph` · area `98` · **325 symbols** across **3 files** · 1.5% of the graph.
+`code-graph` · area `98` · **328 symbols** across **4 files** · 1.5% of the graph.
 
 **Start with:** `apps/ios/BanbeApp/Views/MapExploreView.swift:58` — `MapExploreView`
 
@@ -16,15 +16,16 @@ tags: [code-graph]
 | `apps/ios/BanbeApp/Views/MapExploreView.swift` | 196 |
 | `apps/ios/BanbeApp/Lib/MapDiscovery.swift` | 83 |
 | `apps/ios/BanbeApp/Models/Event.swift` | 46 |
+| `apps/ios/BanbeApp/Views/Map/MapListOverlaySpike.swift` | 3 |
 
 ## Connected areas
 
-- [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] — 112 edges
-- [[graph/eventdetailview|EventDetailView]] — 22 edges
-- [[graph/components-swift|Components.swift]] — 7 edges
-- [[graph/swipesafebutton|SwipeSafeButton]] — 6 edges
-- [[graph/homeview-swift|HomeView.swift]] — 4 edges
-- [[graph/swiftui|SwiftUI]] — 2 edges
+- [[graph/inbox-notifications-ios|Inbox & notifications (iOS)]] — 82 edges
+- [[graph/reportspresentation|ReportsPresentation]] — 23 edges
+- [[graph/appstate-data-swift|AppState+Data.swift]] — 7 edges
+- [[graph/appstate-surveys-swift|AppState+Surveys.swift]] — 6 edges
+- [[graph/homeview|HomeView]] — 6 edges
+- [[graph/components-swift|Components.swift]] — 5 edges
 
 ---
 [[graph/Code map|Code map]] · [[Home]]

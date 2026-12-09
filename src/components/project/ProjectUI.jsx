@@ -7,8 +7,6 @@ import { paper, ink, ink2, ink3, block, blockInset, divider, fieldSolid, clay, c
 /** The element the app scrolls in (App.jsx), not window: sticky strips and scroll listeners hang off it. */
 export const appScroller = () => (typeof document === 'undefined' ? null : document.querySelector('[data-testid="app-scroll-viewport"]'));
 
-export const TOKENS = { paper, ink, ink2, ink3, block, blockInset, divider, fieldSolid, clay, clayBg, honey, honeyBg, alert };
-
 export function Card({ children, padding = 16, style, ...rest }) {
   return <div style={{ background: block, borderRadius: 20, padding: `${padding}px 16px`, ...style }} {...rest}>{children}</div>;
 }

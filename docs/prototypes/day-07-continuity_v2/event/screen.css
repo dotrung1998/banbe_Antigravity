@@ -2381,17 +2381,17 @@
 /* ── the figure peeks from behind the reserve bar ────────────────────
    On a phone the reserve bar reaches the corner and the head shows just
    above it; on wider frames the bar is centred and the head shows above
-   the frame's bottom edge (1440: full figure in the right margin). The
-   detail viewport ends --nl-cover from the bottom, 8 px above the head,
-   so price/“Còn chỗ” rows never sit under it. JS writes --nl-cover on
-   .bb-device. */
-.v23-scroll { margin-bottom: calc(var(--nl-cover, 0px) + var(--nl-tip, 0px)); }
+   the frame's bottom edge (1440: full figure in the right margin; 1194: full
+   figure over the sheet in the bottom-right corner). The detail viewport ends
+   --nl-cover from the bottom, 8 px above the head (46 px at 1194), so
+   price/“Còn chỗ” rows never sit under it. JS writes --nl-cover on .bb-device. */
+.v23-scroll { margin-bottom: var(--nl-cover, 0px); }
 
 /* Order flow and ticket flow scroll under the figure too. The order flow's
    CTA bar is pinned under it (data-nl-bar), so its scroll stops a bar-height
    earlier; the ticket flow is a plain full-height scroll. */
-.flow-scroll { margin-bottom: max(0px, calc(var(--nl-cover, 0px) + var(--nl-tip, 0px) - 73px)); }
-.ticket-scroll { margin-bottom: calc(var(--nl-cover, 0px) + var(--nl-tip, 0px)); }
+.flow-scroll { margin-bottom: max(0px, calc(var(--nl-cover, 0px) - 73px)); }
+.ticket-scroll { margin-bottom: var(--nl-cover, 0px); }
 
 /* The wide page keeps its 1200 px columns but ends them left of the figure:
    the frame reserves the figure's width (size + 24 px corner) on the right,

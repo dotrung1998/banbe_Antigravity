@@ -1,7 +1,6 @@
 // Unified discovery on Home (note 99, switch `unified_discovery`, prototype docs/prototype/unified-home-map-prototype-v2.html):
-// the state bar (what the shared search + filters are narrowing to), Browse by type that filters Home in place (the 5
-// busiest types + an "All types" tile that becomes the picked type), the type sheet with its own search, and the map
-// banner under the list. Pure rules: src/lib/unifiedDiscovery.js. iOS twin: Views/UnifiedHomeViews.swift.
+// Browse by type that filters Home in place (the 5 busiest types + an "All types" tile that becomes the picked type)
+// and the type sheet with its own search. Pure rules: src/lib/unifiedDiscovery.js. iOS twin: Views/UnifiedHomeViews.swift.
 import { useState } from 'react';
 import NativeSheet from '../NativeSheet.jsx';
 import { CategoryGlyph } from './HomeDiscoveryParts.jsx';
@@ -14,35 +13,12 @@ const KEYS = DEFS.map(d => d.key);
 const Icon = ({ d, size = 18, sw = 1.6 }) => (
   <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round">{d}</svg>
 );
-const SYNC = <><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8" /><path d="M3 21v-5h5M21 3v5h-5" /></>;
-const MAP = <><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z" /><path d="M9 4v14M15 6v14" /></>;
-const X = <path d="m6 6 12 12M18 6 6 18" />;
 const SEARCH = <><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" /></>;
+const X = <path d="m6 6 12 12M18 6 6 18" />;
 const ARROW = <path d="M5 12h14M13 6l6 6-6 6" />;
 
 const typeName = (k, T) => (DEF[k] ? T(DEF[k].vi, DEF[k].en) : k);
 const evN = (n, T) => T(`${n} sự kiện`, `${n} ${n === 1 ? 'event' : 'events'}`);
-
-/** "“jazz” · Âm nhạc · Tối nay · 3 sự kiện" + Map + clear. Shown while a query or an owned filter is on. */
-export function UnifiedStateBar({ parts, count, onMap, onClear, T }) {
-  return (
-    <div data-testid="home-state-bar" style={{ margin: '16px 16px 0', minHeight: 52, display: 'flex', alignItems: 'center', gap: 10, padding: '6px 6px 6px 14px', borderRadius: 999, background: 'var(--bb-block)' }}>
-      <span style={{ color: 'var(--bb-clay-ink)', display: 'grid' }}><Icon d={SYNC} size={17} /></span>
-      <span style={{ flex: 1, minWidth: 0, fontSize: 13.5, lineHeight: 1.3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-        {parts.map((p, i) => <span key={i}>{i ? ' · ' : ''}<b style={{ fontWeight: p.strong ? 600 : 400 }}>{p.text}</b></span>)}
-        <span style={{ color: 'var(--bb-fg-3)' }}> · {evN(count, T)}</span>
-      </span>
-      <button type="button" onClick={onMap} data-testid="home-state-bar-map" className="bb-press"
-        style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 6, minHeight: 40, padding: '0 14px', borderRadius: 999, border: 'none', background: 'var(--bb-fg)', color: 'var(--bb-bg)', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600, cursor: 'pointer' }}>
-        <Icon d={MAP} size={16} />{T('Bản đồ', 'Map')}
-      </button>
-      <button type="button" onClick={onClear} data-testid="home-state-bar-clear" aria-label={T('Xoá tìm kiếm và bộ lọc', 'Clear search and filters')}
-        style={{ flex: 'none', width: 40, height: 40, borderRadius: '50%', border: 'none', background: 'none', color: 'var(--bb-fg-2)', display: 'grid', placeItems: 'center', cursor: 'pointer' }}>
-        <Icon d={X} size={16} />
-      </button>
-    </div>
-  );
-}
 
 /** Browse by type that filters Home in place: 5 busiest types + "All types" (or the picked type when it is not a tile). */
 // `compact` (the Filters sheet, owner 2026-11-19): the same tiles, smaller, without the heading or the page padding,

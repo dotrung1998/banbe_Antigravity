@@ -44,56 +44,6 @@ enum UnifiedText {
     }
 }
 
-// MARK: - State bar (under the live line)
-
-/// "“query” · Type · Price · Tonight · N events", an ink Map pill and × (clears query and filters, keeps the time).
-struct UnifiedStateBar: View {
-    @EnvironmentObject private var app: AppState
-    let count: Int
-    let onMap: () -> Void
-    let onClear: () -> Void
-
-    var body: some View {
-        let q = app.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
-        let f = app.homeFilters
-        let parts = (q.isEmpty ? [] : ["“\(q)”"]) + UnifiedText.filterParts(app, f, sort: app.homeSort)
-            + [UnifiedText.time(app, f.date)].compactMap { $0 }
-        HStack(spacing: 10) {
-            Image(systemName: "arrow.triangle.2.circlepath")
-                .font(.app(size: 13, weight: .semibold)).foregroundStyle(app.palette.clay)
-                .accessibilityHidden(true)
-            (Text(parts.joined(separator: " · ")).font(.app(size: 13, weight: .semibold))
-             + Text(" · " + UnifiedText.events(app, count)).font(.app(size: 13)).foregroundColor(app.palette.ink2))
-                .lineLimit(2)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Button(action: { Haptics.selection(); onMap() }) {
-                Text(app.T("Bản đồ", "Map"))
-                    .font(.app(size: 13, weight: .semibold))
-                    .padding(.horizontal, 12).frame(height: 32)
-                    .foregroundStyle(app.palette.paper)
-                    .background(app.palette.ink, in: Capsule())
-                    .frame(minHeight: 44).contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(app.T("Xem trên bản đồ", "See on the map"))
-            .accessibilityIdentifier("home.state.map")
-            Button(action: { Haptics.selection(); onClear() }) {
-                Image(systemName: "xmark").font(.app(size: 13, weight: .bold))
-                    .frame(width: 44, height: 44).contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(app.T("Xoá tìm kiếm và bộ lọc", "Clear search and filters"))
-            .accessibilityIdentifier("home.state.clear")
-        }
-        .foregroundStyle(app.palette.ink)
-        .padding(.leading, 14).padding(.trailing, 2)
-        .background(app.palette.block, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .padding(.horizontal, 20).padding(.top, 10)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("home.stateBar")
-    }
-}
-
 // MARK: - Browse by type (filters Home in place)
 
 struct UnifiedBrowseSection: View {

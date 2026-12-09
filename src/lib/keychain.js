@@ -110,7 +110,6 @@ const subs = new Set();
 export const getMineSnapshot = () => mine;
 export function setMine(value, uid) { mine = { loaded: true, value, uid: uid ?? mine.uid }; subs.forEach(f => f()); }
 export function subscribeMine(f) { subs.add(f); return () => subs.delete(f); }
-export function resetMine() { mine = { loaded: false, value: null, uid: null }; subs.forEach(f => f()); }
 
 // Set by the profile's "Edit charm" button; KeychainSettings scrolls itself into view once on mount.
 export const keychainFocus = { pending: false };

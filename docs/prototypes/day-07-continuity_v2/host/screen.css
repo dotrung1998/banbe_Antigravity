@@ -2516,11 +2516,12 @@
 }
 
 /* ── the figure peeks from the bottom edge ───────────────────────────
-   At 1440 it stands in the right paper margin; below that only its head
+   At 1440 it stands in the right paper margin; at 1194 the whole figure
+   rests in the bottom-right corner over the sheet; below that only its head
    shows above the frame's bottom. The form/hub viewport ends --nl-cover
-   from the bottom, 8 px above the head, so no row or action label ever
-   scrolls under it. JS writes --nl-cover on .bb-device. */
-.st-scroll { margin-bottom: calc(var(--nl-cover, 0px) + var(--nl-tip, 0px)); }
+   from the bottom, 8 px above the head (46 px at 1194), so no row or action
+   label ever scrolls under it. JS writes --nl-cover on .bb-device. */
+.st-scroll { margin-bottom: var(--nl-cover, 0px); }
 
 /* ═══════════════ v2 (2026-12-07): dễ hiểu, một nút chính, không chữ dev ═══════════════ */
 

@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { requestOrigin } from '../origin.js';
+import { supabaseUrl, supabaseAnonKey } from '../supabaseConfig.js';
 import {
   readWalletConfig, getWalletAdmin, buildPass, stateHash, isLive, isLiveGift, TICKET_SELECT,
 } from '../walletPass.js';
@@ -80,11 +81,6 @@ export default async function handler(req, res) {
   const cfg = readWalletConfig();
   if (!cfg) return res.status(503).json({ error: 'WALLET_NOT_CONFIGURED' });
 
-  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
-    || 'https://ukchdgdnwytretvqjjqu.supabase.co';
-  const anonKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY
-    || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVrY2hkZ2Rud3l0cmV0dnFqanF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg3MjMyMjYsImV4cCI6MjEwNDI5OTIyNn0.TgyEJLTXTZgCa6ulsseY3JlrdSmEfOgqVPNh0nSgu90';
-
   const token = text((req.headers.authorization || '').replace(/^Bearer\s+/i, ''));
   if (!token) return res.status(401).json({ error: 'AUTH_REQUIRED' });
 
@@ -105,7 +101,7 @@ export default async function handler(req, res) {
     }
   }
 
-  const client = createClient(url, anonKey, {
+  const client = createClient(supabaseUrl, supabaseAnonKey, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: { headers: { Authorization: `Bearer ${token}` } },
   });

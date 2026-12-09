@@ -43,15 +43,6 @@ export function AccountTileGrid({ tiles, T }) {
   );
 }
 
-/** Section label above a group ("More"). */
-export function AccountSectionLabel({ label, testId }) {
-  return (
-    <div data-testid={testId} style={{ padding: '24px 24px 8px' }}>
-      <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase', color: ink3 }}>{label}</span>
-    </div>
-  );
-}
-
 /** The grouped "More" card: rows separated by `divider` hairlines. */
 export function MoreList({ children, testId }) {
   const rows = [].concat(children).flat().filter(Boolean);

@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { renderPaymentDocument } from '../src/lib/paymentDocument.js';
 import { requestOrigin } from './_lib/origin.js';
+import { supabaseUrl, supabaseAnonKey } from './_lib/supabaseConfig.js';
 
 // Renders one invoice or receipt as a standalone HTML page.
 //
@@ -28,24 +29,16 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'METHOD_NOT_ALLOWED' });
   }
 
-  // Same fallback constants src/lib/supabase.js bundles into the web app —
-  // the anon key is meant to be public (it only ever acts as `anon` or
-  // `authenticated` under RLS) and is already shipped in the client bundle
-  // and committed in .env.example. Without this fallback, this endpoint 503s
-  // on any deployment where only VITE_SUPABASE_* (baked in at build time,
-  // not necessarily present as an actual Vercel env var) was ever set.
-  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
-    || 'https://ukchdgdnwytretvqjjqu.supabase.co';
-  const anonKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY
-    || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVrY2hkZ2Rud3l0cmV0dnFqanF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg3MjMyMjYsImV4cCI6MjEwNDI5OTIyNn0.TgyEJLTXTZgCa6ulsseY3JlrdSmEfOgqVPNh0nSgu90';
-  if (!url || !anonKey) {
+  // Public config shared with the web app and the other API functions; the
+  // anon key only ever acts as `anon` or `authenticated` under RLS.
+  if (!supabaseUrl || !supabaseAnonKey) {
     return res.status(503).json({ error: 'SUPABASE_NOT_CONFIGURED' });
   }
 
-  // Accept the token from the header (iOS sets it on the web view's initial
-  // request) or from ?token= (a web view redirect can't always carry one).
-  const headerToken = getText((req.headers.authorization || '').replace(/^Bearer\s+/i, ''));
-  const token = headerToken || getText(req.query?.token);
+  // Header only: iOS sets the caller's access token on the web view's own
+  // initial request. Never accept it from the query string, where it would
+  // outlive the session in history, logs or a shared link.
+  const token = getText((req.headers.authorization || '').replace(/^Bearer\s+/i, ''));
   if (!token) return res.status(401).json({ error: 'AUTH_REQUIRED' });
 
   const id = getText(req.query?.id);
@@ -53,7 +46,7 @@ export default async function handler(req, res) {
 
   const lang = getText(req.query?.lang) === 'en' ? 'en' : 'vi';
 
-  const client = createClient(url, anonKey, {
+  const client = createClient(supabaseUrl, supabaseAnonKey, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: { headers: { Authorization: `Bearer ${token}` } },
   });
@@ -74,7 +67,7 @@ export default async function handler(req, res) {
 
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    // The access token may arrive in ?token=; never leak it through a referrer.
+    // Keep the document id out of any referrer this page could send.
     res.setHeader('Referrer-Policy', 'no-referrer');
     // It carries someone's name, address and tax code — never let a shared
     // cache hold on to it.

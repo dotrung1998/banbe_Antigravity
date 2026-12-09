@@ -17,7 +17,10 @@ export default defineConfig({
   /* tests/unit/*.test.mjs are node:test files (npm run test:unit). Playwright's
      default testMatch picks up *.test.mjs too, so without this every worker
      imported and ran the unit suite as a side effect of collecting specs. */
-  testIgnore: ['**/unit/**'],
+  /* tests/public/** has its own signed-out config (playwright.public.config.js) and its own
+     port. Without the `public` entry below every public spec ran twice: once here with the
+     shared signed-in session, once there without it. One spec, one runner. */
+  testIgnore: ['**/unit/**', '**/public/**'],
   /* Signs in a persistent shared test account once and saves the session
      as storageState (tests/.auth/user.json) — Task 1 (mandatory login,
      2026-09-18) means every screen requires a session now, which most of
@@ -43,7 +46,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
-    baseURL: 'http://localhost:5173',
+    baseURL: 'http://127.0.0.1:5173',
     /* The shared signed-in session global-setup.js produces — empty/absent
        (rather than an error) if global-setup skipped for lack of a service
        role key, which just means every test runs signed out as before. */
@@ -73,8 +76,10 @@ export default defineConfig({
 
   /* Run your local dev server before starting the tests */
   webServer: {
-    command: 'npm run dev',
-    url: 'http://localhost:5173',
+    // Bind IPv4 explicitly: Vite's default `localhost` listens on ::1 only, while
+    // Chromium resolves localhost to 127.0.0.1 and aborts the navigation.
+    command: 'npm run dev -- --host 127.0.0.1',
+    url: 'http://127.0.0.1:5173',
     reuseExistingServer: !process.env.CI,
   },
 });

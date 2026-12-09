@@ -290,3 +290,22 @@ Skipped
 - P0-3: with `from=event` (and `event=`) #b8 reads "Đăng nhập để giữ chỗ <tên buổi>"; "Gửi mã" shows a simulated success and a primary "Quay lại giữ chỗ" link to `../event/index.html?event=<id>#b2`.
 - #b8 back: "Về Sự kiện" (from=event), "Về <cụm>" for other origins, otherwise the real previous step ("Host").
 - P1-7: reveal title is "N trong 7 buổi hợp với bạn"; total 7 (open events) matches the CTA and Khám phá's "7 buổi đang mở".
+
+## 2026-12-08 · reveal foot + dải giấy dưới tờ
+
+- 1194: `.app-body` dưới tờ giấy dùng `--bb-paper` (trước là `--shell-desk`), nên 46 px chừa cho trợ lý lấp ló
+  đọc như phần cuối của tờ chứ không phải một dải màu.
+- Reveal foot: khi vai không có nút đăng nhập (Thành viên/Host/Đội/Admin), CTA chính chiếm cả hàng
+  (`:has` trên `.r-foot`), không còn nửa phải trống.
+- Kiểm: Playwright 1194 vai Thành viên; checker `589 pass · 0 fail`.
+
+## 2026-12-08 · tờ giấy chạy tới mép + không đẩy chữ
+
+- Bỏ `--nl-tip` toàn cụm: mở bubble không kéo giãn đáy tờ, không đẩy footer/chữ lên, không loé dải màu.
+- Card `.ob` giữ chỗ cho hình *bên trong*: `padding-bottom: var(--nl-cover)` + footer sticky `bottom:
+  var(--nl-cover)`; `.app-paper` không còn margin đáy. Ở 1194 card chạy tới mép nên nón lấp ló trên giấy;
+  ở 1440 hình chỉ lấp ló 38 px ở mép dưới card (cột phải), 46 px chừa sẵn trong card, nên không che dòng
+  gợi ý cuối và không đứng trên desk.
+- Kiểm: Playwright 390/split/834/1194/1440 × 9 bước: mở bubble ở 390/834/1440 và các bước kiểm lại ở
+  1194/split không đổi scroll/footer; card chạm mép khung ở mọi width; checker `PASS · 589 pass · 0 fail ·
+  102 state loads`.

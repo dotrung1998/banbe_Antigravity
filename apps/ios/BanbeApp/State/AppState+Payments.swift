@@ -596,8 +596,6 @@ extension AppState {
 
 // MARK: - Row shapes used only for decoding
 
-private struct BookingIDRow: Decodable { let id: UUID }
-
 private struct HoldingRow: Decodable {
     let holdExpiresAt: Date?
     let events: HoldingEvent?

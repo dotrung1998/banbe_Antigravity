@@ -190,8 +190,6 @@ private struct OrganizerRow: Decodable {
     }
 }
 private struct UUIDRow: Decodable { let id: UUID }
-private struct OrganizerRef: Decodable { let organizerId: String?
-    enum CodingKeys: String, CodingKey { case organizerId = "organizer_id" } }
 /// STAGE B (2026-09-25) — one row of `loadOrganizerPhotos()`'s real
 /// photo library (a real `event_photos` row, not the static catalogue).
 struct OrganizerPhoto: Decodable, Identifiable, Equatable {
@@ -6063,15 +6061,6 @@ struct AdminReviewEventParams: Encodable {
 
 /// RPC parameter payloads (PostgREST needs one Encodable value per call;
 /// mixed-type dictionaries aren't expressible in Swift).
-struct HoldSeatsParams: Encodable {
-    let event: String
-    let qty: Int
-    enum CodingKeys: String, CodingKey {
-        case event = "p_event"
-        case qty = "p_qty"
-    }
-}
-
 struct CreateEventParams: Encodable {
     let name: String
     let category: String

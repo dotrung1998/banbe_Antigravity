@@ -375,5 +375,3 @@ export const CREATE_PALETTES = [
   { key: 'studio', name: 'Gạch', bg: '#B0573C', text: '#F7F4EC', accent: '#F7F4EC' },
   { key: 'smoke', name: 'Khói', bg: '#8C8577', text: '#F7F4EC', accent: '#F7F4EC' },
 ];
-
-export const CREATE_PHOTO_SLOT_IDS = LOCAL_PHOTOS.slice(0, 8);

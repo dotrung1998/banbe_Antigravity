@@ -44,11 +44,6 @@ import ForYouChip from './ForYouChip.jsx';
 import { paper, ink, ink2, ink3, rule, clay, clayBg, surface2, photoPill, RADIUS, DISPLAY_FACE, display } from '../theme.js';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
-// Category glyph per FILTER_DEFS key — no icon set exists anywhere else in
-// this app (see .claude/notes/11-realtime-map.md), so these are plain
-// minimal glyphs rather than an invented illustrated icon language.
-const CAT_GLYPH = { all: '▪︎', supper: '🍽️', fashion: '👗', gallery: '🖼️', music: '🎵', popup: '🛍️' };
-
 // Same disabled-button opacity this app already uses everywhere else
 // (apps/ios/BanbeApp/Views/Components.swift:151, Login.jsx's loginBtnStyle)
 // — reused verbatim for the compass button while location is denied.

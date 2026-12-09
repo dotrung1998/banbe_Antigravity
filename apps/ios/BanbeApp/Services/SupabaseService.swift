@@ -32,17 +32,26 @@ enum SupabaseService {
     }()
 }
 
-/// Values copied from the web app's src/lib/supabase.js. In a real deployment,
-/// prefer injecting these via an .xcconfig / Info.plist entry per build
-/// configuration (Debug/Release) rather than hardcoding — see README.md.
+/// Supabase project values, read from the same bundled JSON the web app and
+/// API functions use (src/data/supabase.json). Keeping them out of this file
+/// means the public anon key has exactly one copy in the repo; project.yml
+/// adds the JSON to the app bundle as a resource.
 ///
 /// Named AppConfig, not Environment — SwiftUI's own `Environment` property
 /// wrapper lives in the same module namespace, and a same-named enum here
 /// shadows it everywhere in the app (breaks `@Environment(\.dismiss)` etc.
 /// with a confusing "cannot be used as an attribute" error).
 enum AppConfig {
-    static let supabaseURL = "https://ukchdgdnwytretvqjjqu.supabase.co"
-    static let supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVrY2hkZ2Rud3l0cmV0dnFqanF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg3MjMyMjYsImV4cCI6MjEwNDI5OTIyNn0.TgyEJLTXTZgCa6ulsseY3JlrdSmEfOgqVPNh0nSgu90"
+    private static let sharedSupabase: [String: Any] = {
+        guard let url = Bundle.main.url(forResource: "supabase", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            fatalError("Missing bundled supabase.json — run xcodegen generate")
+        }
+        return json
+    }()
+    static let supabaseURL = sharedSupabase["url"] as? String ?? ""
+    static let supabaseAnonKey = sharedSupabase["anonKey"] as? String ?? ""
 
     /// Base URL of the deployed web app's /api/* Vercel functions — the
     /// same origin AUTH_REDIRECT_URL points at in .env.example. A relative

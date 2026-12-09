@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { requestOrigin } from './_lib/origin.js';
+import { supabaseUrl, supabaseAnonKey } from './_lib/supabaseConfig.js';
 import { escapeHtml } from './_lib/emailTemplate.js';
 import { rowTimeZone, VN_TIME_ZONE } from '../src/lib/eventMarket.js';
 
@@ -47,16 +48,10 @@ function getText(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-// Same public anon-key fallback api/payment-document.js already uses — the
-// anon key is meant to be public (RLS-scoped) and is already in the client
-// bundle; without the fallback this 404s on a deployment that only set
-// VITE_SUPABASE_* at build time, not as an actual Vercel env var.
+// Shared public Supabase config (src/data/supabase.json): the anon key is
+// RLS-scoped and is the same one the client bundle ships.
 function anonClient() {
-  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
-    || 'https://ukchdgdnwytretvqjjqu.supabase.co';
-  const anonKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY
-    || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVrY2hkZ2Rud3l0cmV0dnFqanF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg3MjMyMjYsImV4cCI6MjEwNDI5OTIyNn0.TgyEJLTXTZgCa6ulsseY3JlrdSmEfOgqVPNh0nSgu90';
-  return createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  return createClient(supabaseUrl, supabaseAnonKey, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
 async function resolveRealPhoto(pid) {
@@ -76,7 +71,7 @@ async function resolveRealPhoto(pid) {
 }
 
 const EVENT_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
-const STORAGE_PUBLIC = () => `${process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://ukchdgdnwytretvqjjqu.supabase.co'}/storage/v1/object/public/event-photos/`;
+const STORAGE_PUBLIC = () => `${supabaseUrl}/storage/v1/object/public/event-photos/`;
 
 async function resolveEvent(eid) {
   if (!EVENT_ID_PATTERN.test(eid)) return null;

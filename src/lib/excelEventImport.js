@@ -1,15 +1,6 @@
 import JSZip from 'jszip';
 import { VN_TIME_ZONE, wallClockToMs } from './eventMarket.js';
 
-// Canonical categories definition matching project standards
-export const CANONICAL_CATEGORIES = [
-  { key: 'supper', vi: 'Supper club', en: 'Supper club' },
-  { key: 'fashion', vi: 'Thời trang', en: 'Fashion' },
-  { key: 'gallery', vi: 'Phòng tranh', en: 'Gallery' },
-  { key: 'music', vi: 'Nhạc', en: 'Music' },
-  { key: 'popup', vi: 'Pop-up', en: 'Pop-up' },
-];
-
 export function normalizeCategory(catStr) {
   if (!catStr) return { key: 'supper', label: 'Supper club' };
   const raw = String(catStr).trim().toLowerCase();

@@ -10,14 +10,14 @@
 // If the function doesn't exist yet (migration not deployed) it is allowed, so
 // this can ship before the migration. Any other failure is treated as blocked.
 
+import { supabaseUrl, supabaseAnonKey } from './supabaseConfig.js';
+
 export async function accountGateStatus(token) {
-  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-  const anonKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY;
-  if (!url || !anonKey || !token) return { ok: false, reason: 'GATE_CHECK_UNAVAILABLE' };
+  if (!supabaseUrl || !supabaseAnonKey || !token) return { ok: false, reason: 'GATE_CHECK_UNAVAILABLE' };
   try {
-    const response = await fetch(`${url.replace(/\/$/, '')}/rest/v1/rpc/account_gate_ok`, {
+    const response = await fetch(`${supabaseUrl.replace(/\/$/, '')}/rest/v1/rpc/account_gate_ok`, {
       method: 'POST',
-      headers: { apikey: anonKey, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      headers: { apikey: supabaseAnonKey, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: '{}',
     });
     if (response.status === 404) return { ok: true }; // function not deployed
